@@ -1,0 +1,192 @@
+{
+  "by_draw": {
+    "losses": 64,
+    "max": -140.0,
+    "min": -212.0,
+    "n": 64,
+    "ties": 0,
+    "wins": 0
+  },
+  "by_segment": {
+    "losses": 36,
+    "max": -1.296875,
+    "min": -7.984375,
+    "n": 36,
+    "ties": 0,
+    "wins": 0
+  },
+  "by_segment_draw": {
+    "losses": 2219,
+    "max": 4.0,
+    "min": -21.0,
+    "n": 2304,
+    "ties": 71,
+    "wins": 14
+  },
+  "file_sha256": {
+    "check.json": "0e43b8e91e91c1ff1ffcc92c358687886b994aee205c32aa74855883a0f966c8",
+    "draws.csv": "20962cb0aeee3587ad464e2f773adaca16ea678f90d652914ed7e3e72dce1a13",
+    "grid.csv": "fc1a878b7e9fc7854ba47e5c67b01397d72547f4a4140c3ea9658a64827bd289",
+    "pairs.csv": "131665b095d172a4761f9c03d6289c0ad89e9e255ce07066921a9759fa46eda3",
+    "plan.json": "80c6c7a0b88a759cfe19e867b14db43f6ef6317d0875f06156bc80e9e290e49a",
+    "records.csv.gz": "caab382d4d3c50ca76f1068e6d4ecba535af8c3681e93ec04ce065c3543b9b2a",
+    "segments.csv": "aec21010917bc115e0e7f3e2d2c18b514f789cb6c84d54e4bf2e855cfa39d014"
+  },
+  "grids": 1536,
+  "mc_sd_difference": 14.00792540693836,
+  "min_margin_um": 4.969306299784648e-07,
+  "numpy": "2.5.1",
+  "pairs": 780,
+  "plan_lf_sha256": "0f68ce1adb2e95c2d4881028c76e286487b075395fa65b2ad0bf719165744eac",
+  "primary": [
+    {
+      "draws": 64,
+      "equal_pp": -18.85490602794363,
+      "exposures": 951,
+      "fast_hits": 29186,
+      "fast_in": 23945,
+      "inside_pp": -16.99991172316384,
+      "losses": 36,
+      "max_gap": -1.296875,
+      "mean_gap": -165.484375,
+      "min_gap": -7.984375,
+      "pp": -17.401090956887487,
+      "run": "pooled",
+      "slow_hits": 18595,
+      "slow_in": 16242,
+      "ties": 0,
+      "visible": 708,
+      "wins": 0
+    },
+    {
+      "draws": 64,
+      "equal_pp": -18.636623792873795,
+      "exposures": 171,
+      "fast_hits": 2756,
+      "fast_in": 2629,
+      "inside_pp": -21.44396551724138,
+      "losses": 12,
+      "max_gap": -1.296875,
+      "mean_gap": -32.90625,
+      "min_gap": -5.328125,
+      "pp": -19.24342105263158,
+      "run": "uo-060-180-180",
+      "slow_hits": 650,
+      "slow_in": 639,
+      "ties": 0,
+      "visible": 145,
+      "wins": 0
+    },
+    {
+      "draws": 64,
+      "equal_pp": -22.485016696570977,
+      "exposures": 235,
+      "fast_hits": 5786,
+      "fast_in": 4933,
+      "inside_pp": -26.18140243902439,
+      "losses": 12,
+      "max_gap": -2.53125,
+      "mean_gap": -53.25,
+      "min_gap": -5.75,
+      "pp": -22.659574468085108,
+      "run": "uo-180-180-180",
+      "slow_hits": 2378,
+      "slow_in": 2185,
+      "ties": 0,
+      "visible": 164,
+      "wins": 0
+    },
+    {
+      "draws": 64,
+      "equal_pp": -15.44307759438612,
+      "exposures": 545,
+      "fast_hits": 20644,
+      "fast_in": 16383,
+      "inside_pp": -11.611058897243108,
+      "losses": 12,
+      "max_gap": -2.671875,
+      "mean_gap": -79.328125,
+      "min_gap": -7.984375,
+      "pp": -14.555619266055047,
+      "run": "uo-180-180-095",
+      "slow_hits": 15567,
+      "slow_in": 13418,
+      "ties": 0,
+      "visible": 399,
+      "wins": 0
+    }
+  ],
+  "records": 55296,
+  "reviewed_sources_lf_sha256": {
+    "lag.py": "bd1d42abe2340d858eaf1275b0e8b68162912be818b996859eb3f1ac698fe46a",
+    "lag_stats.py": "e1d686c47f9f3476dece0e041450bd4387ed2a0d1da239c821cff87d6cb92986",
+    "rates.py": "4f21145d67c8f744ce571e90510aceefae6dd1f4bc3bbd3960b95b0d6d2f96ee",
+    "reachable.py": "4216a569c53fb79d58a08a893b71eb6321dc9c4ce673915be6cd6c8b3efc2eff",
+    "reachable_data.py": "224b5d27cfe37c2db516fc7dd3696483aaf837e79689a9bdb8f29705833d78dc"
+  },
+  "segments_with_all_losses": 10,
+  "segments_with_any_win": 9,
+  "sensitivity": {
+    "positive_tau": {
+      "all_36_loss": 87,
+      "equal_pp": {
+        "losses": 144,
+        "max": -4.385724980135105,
+        "min": -36.1560354717826,
+        "n": 144,
+        "ties": 0,
+        "wins": 0
+      },
+      "inside_pp": {
+        "losses": 144,
+        "max": -1.279284833538841,
+        "min": -32.79901356350185,
+        "n": 144,
+        "ties": 0,
+        "wins": 0
+      },
+      "pooled_pp": {
+        "losses": 144,
+        "max": -3.129929022082019,
+        "min": -33.51548269581056,
+        "n": 144,
+        "ties": 0,
+        "wins": 0
+      },
+      "settings_with_segment_win": 8
+    },
+    "zero_tau": {
+      "all_36_loss": 7,
+      "equal_pp": {
+        "losses": 43,
+        "max": 26.136819898892227,
+        "min": -15.579277951747692,
+        "n": 48,
+        "ties": 0,
+        "wins": 5
+      },
+      "inside_pp": {
+        "losses": 33,
+        "max": 23.181257706535142,
+        "min": -10.609389454209065,
+        "n": 48,
+        "ties": 0,
+        "wins": 15
+      },
+      "pooled_pp": {
+        "losses": 38,
+        "max": 24.95446265938069,
+        "min": -11.425603369763206,
+        "n": 48,
+        "ties": 0,
+        "wins": 10
+      },
+      "settings_with_segment_win": 25
+    }
+  },
+  "settings_sign": {
+    "-1": 182,
+    "1": 10
+  },
+  "verified_draw_rows": 64
+}

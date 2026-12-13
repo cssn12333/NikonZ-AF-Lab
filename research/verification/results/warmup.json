@@ -1,0 +1,13 @@
+{
+  "clock": 28000,
+  "comparison_lf_sha256": "f37500f79f099d984fa392a3516cdbe6e93b1109779947c11f729d0c849a9afd",
+  "counts_sha256": "f2e214157b84707ebad108c877db06ef5dcd1a33d018043a3405f410d915777c",
+  "fields_per_runrow": 21,
+  "matched": 850,
+  "sources": {
+    "afnight.lag": "bd1d42abe2340d858eaf1275b0e8b68162912be818b996859eb3f1ac698fe46a",
+    "afnight.lead": "ed0cac51a87dc01ce6dc1a5d182328c7f1e536da02f7938fe02a7807d2d609f3",
+    "afnight.reachable_data": "224b5d27cfe37c2db516fc7dd3696483aaf837e79689a9bdb8f29705833d78dc",
+    "afnight.transfer": "d5dcebe6783610ece20176bc267238c7955cc7436973047ca4a6da7008754f0d"
+  }
+}

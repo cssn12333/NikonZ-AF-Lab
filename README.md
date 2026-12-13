@@ -6,6 +6,8 @@
 
 **公开衍生数据**　[数据仓库](https://github.com/cssn12333/NikonZ-AF-Data)收录 46 张 CSV，共 1,862 行。对照本研究快照时，请用[首批发布目录](https://github.com/cssn12333/NikonZ-AF-Data/blob/5ed3225acc08cc8c3cf64f795d73f70c4f6163a8/TABLES.md)。公开版独立保存，只含数值汇总、合成对照、方法说明和校验文件。
 
+**复现与样本**　[研究补充材料](research/README.md)包含逐曝光记录、独立复算、软件核查和外部来源清单。[Z5II 样本库](https://github.com/cssn12333/NikonZ-AF-Samples)提供 11 份 CC0 NEF 和离线对焦框叠加页。无需样片也可用 `python -B research/check.py` 核对汇总。
+
 ## 如何阅读
 
 在 GitHub 上，直接点下面各篇报告。要使用交互图，请[下载整份仓库](https://github.com/cssn12333/NikonZ-AF-Lab/archive/refs/heads/main.zip)，完整解压后双击根目录的 **`研究导航.html`**。查看本地报告和合成演示不需要 Python、相机或网络。

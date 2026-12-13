@@ -1,0 +1,71 @@
+{
+  "checked": 2304,
+  "clock_cases": [
+    {
+      "base": 795,
+      "cap": "0.28",
+      "delay_ms": 30,
+      "fps": 7,
+      "shots": 942,
+      "wait": 794
+    },
+    {
+      "base": 899,
+      "cap": "0.56",
+      "delay_ms": 30,
+      "fps": 7,
+      "shots": 942,
+      "wait": 899
+    },
+    {
+      "base": 795,
+      "cap": "0.28",
+      "delay_ms": 80,
+      "fps": 7,
+      "shots": 942,
+      "wait": 761
+    },
+    {
+      "base": 899,
+      "cap": "0.56",
+      "delay_ms": 80,
+      "fps": 7,
+      "shots": 942,
+      "wait": 865
+    },
+    {
+      "base": 911,
+      "cap": "0.28",
+      "delay_ms": 30,
+      "fps": 8,
+      "shots": 1085,
+      "wait": 907
+    },
+    {
+      "base": 1031,
+      "cap": "0.56",
+      "delay_ms": 30,
+      "fps": 8,
+      "shots": 1085,
+      "wait": 1031
+    },
+    {
+      "base": 911,
+      "cap": "0.28",
+      "delay_ms": 80,
+      "fps": 8,
+      "shots": 1085,
+      "wait": 876
+    },
+    {
+      "base": 1031,
+      "cap": "0.56",
+      "delay_ms": 80,
+      "fps": 8,
+      "shots": 1085,
+      "wait": 997
+    }
+  ],
+  "maximum_rows": 288,
+  "phase_cells": 512
+}
