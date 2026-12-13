@@ -34,7 +34,7 @@ blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
 <article><h1>把三套候选对焦点叠到同一张 Z5II 照片上</h1>
 <p>离线页从 <strong>7740 的 M12</strong> 开始。选择图片后，可分别勾选三层标记，或选择“仅看选中点”。圆圈、加号和菱形分别对应 Focus Points、NFView 和 digiKam 的候选中心。标记大小只帮助辨认。图下的斜线带显示画外位置，未移动这些中心来迁就边界。</p>
 <h2>生成和打开</h2>
-<p>本机研究目录已生成 <code>private/outputs/z5-overlay/index.html</code>，可直接双击。页面包含公开照片的缩略图和校验信息，全部资源内嵌。公开项目仅提供生成器、测试及<a href="../examples/z5/fixtures.json">无像素的字段夹具</a>。原片链接、ID 和整文件 SHA-256 见夹具。来源为 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> 样本。</p>
+<p>本机研究目录已生成 <code>private/outputs/z5-overlay/index.html</code>，可直接双击。页面包含公开照片的缩略图和校验信息，全部资源内嵌。样本库另提供 CC0 来源照片和离线叠加页。主仓库提供生成器、测试及<a href="../examples/z5/fixtures.json">无像素的字段夹具</a>。原片链接、ID 和整文件 SHA-256 见夹具。来源为 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> 样本。</p>
 <p>要重新生成，在 <code>af-lab</code> 下运行以下命令。使用 Python 3.13、Pillow、NumPy 和 ExifTool 13.68。脚本沿用连拍工具查找 ExifTool，也可追加 <code>--exiftool ../private/tools/Image-ExifTool-13.68/exiftool</code>，Perl 版需要本机安装 Perl。已有页面时换一个输出目录，不会覆盖已有的 <code>index.html</code>。</p>
 <pre><code class="language-powershell"># 如缺少原片，可先执行 python -m aflab.z5_fetch --out ../private/work/rawcheck --fetch 补取
 python -m aflab.z5_overlay --source-dir ../private/work/rawcheck --out ../private/outputs/z5-overlay

@@ -142,4 +142,4 @@ for my $c (['empty',0,0,0], ['jpg7',0x032000e0,5,1], ['jpg8',0x03200100,5,1],
 <li>对已定义五项的 18 个版本，另运行原测试（在源码根目录可用 <code>perl -Ilib ./burst56.t</code>，脚本路径按位置调整），脚本 SHA-256 为 <code>8a0b21d72789fcaa38c6ac77e64285effe68f9d5be389261b0d66adec0155869</code>。每条分别检查是否有解析警告或错误、五项是否符合预期。每版 18 个断言中仅第 6、12、14、16 失败，对应 JPG 8、272、616、8（卡槽 2），进程返回 4。旧版没有五项定义，CSV 中对应测试列留空。</li>
 <li>CSV 的 <code>production</code> 为 1 表示发布记录明确标为生产版。<code>table_sha256</code> 取 <code>Nikon.pm</code> 原文件，从 <code>%Image::ExifTool::Nikon::MakerNotes0x56 = (</code> 开始，至该定义结尾单独一行的 <code>);</code> 为止，不含末尾换行。13.51 至 13.68 之间，<code>Nikon.pm</code> 整文件有 5 种散列，子表只有 1 种。各版运行结果均由本版读取所得。</li>
 </ul></main>
-<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>原创代码 MIT　·　研究内容 CC BY 4.0</span></div></body></html>

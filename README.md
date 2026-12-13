@@ -1,5 +1,7 @@
 # Nikon Z AF Lab
 
+**复用许可**　[原创代码 · MIT](LICENSE)　·　[研究报告、图表与原创数据 · CC BY 4.0](LICENSES/CC-BY-4.0.txt)　·　[第三方例外与署名示例](RIGHTS.md)　·　[引用信息](CITATION.cff)
+
 **绿框亮了，曝光时指定的眼睛就一定清楚吗？** 这里把相机显示、文件里的对焦记录和照片锐度分开核对。项目包含 Nikon Z5II、Z50II、Z8 等机型的公开资料复核、跟焦仿真、元数据读取实验和实拍盲评工具。
 
 [开源项目与六期视频核查](af-lab/docs/landscape.md) · [研究总览](night-lab/README.md) · [实拍操作](af-lab/docs/field-guide.md) · [补充研究](补充研究/README.md) · [复算说明](night-lab/docs/reproduce.md)
@@ -38,4 +40,4 @@ Windows 下可依次运行 `night-lab/preflight.cmd`、`af-lab/start.cmd` 和 `n
 
 ## 来源和使用范围
 
-研究快照日期为 2026-12-13。仓库未包含个人实拍、真实评分记录、外部图库原件、模型权重、第三方二进制程序或固件。派生数值和引用保留来源，参见[首版来源](af-lab/docs/reuse.md)和[分发边界](night-lab/docs/distribution.md)。原创部分尚未选定对外许可。尚未向上游提交问题或补丁。
+研究快照日期为 2026-12-13。仓库未包含个人实拍、真实评分记录、外部图库原件、模型权重、第三方二进制程序或固件。派生数值和引用保留来源，参见[首版来源](af-lab/docs/reuse.md)和[分发边界](night-lab/docs/distribution.md)。原始 ZIP 保留打包时的文字与校验值，其中的原创内容同样适用[按材料划分的授权](RIGHTS.md)。尚未向上游提交问题或补丁。

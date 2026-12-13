@@ -61,4 +61,4 @@ python -B ./build.py ./rebuilt.html
 python -B ./check_originals.py --lab ../../night-lab --exiftool C:/tools/exiftool.exe --exiv2 C:/tools/exiv2.exe --inputs D:/sources
 ```
 
-样张公开可读不等于许可重新发布。对外优先分享算法和合成例。发布前另核衍生表及内嵌数据的使用条件，并为原创内容选定许可。
+样张公开可读不等于许可重新发布。对外优先分享算法和合成例。原创代码按 MIT 授权，原创研究文档、图表及数据汇编按 CC BY 4.0 授权。第三方材料保留各自条款。

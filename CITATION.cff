@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+type: software
+title: "NikonZ-AF-Lab"
+message: "Please cite this research software and identify the version used. Original code is MIT. Reports, figures and data have separate terms in RIGHTS.md."
+authors:
+  - name: "cssn12333"
+date-released: "2026-12-13"
+url: "https://github.com/cssn12333/NikonZ-AF-Lab"

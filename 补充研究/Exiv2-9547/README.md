@@ -53,4 +53,4 @@ python -B ./compare.py C:/tools/parent/exiv2.exe C:/tools/pr/exiv2.exe ../../nig
 python -B ./compare.py C:/tools/parent/exiv2.exe C:/tools/pr/exiv2.exe ../../night-lab ./run-all --rewrite-synthetic --inputs D:/sources
 ```
 
-本补充只含原创检查代码、说明和汇总。未分发照片、上游源码和二进制。原创部分尚待作者选定许可。
+本补充只含原创检查代码、说明和汇总。未分发照片、上游源码和二进制。原创代码按 MIT 授权，原创研究文档、图表及数据汇编按 CC BY 4.0 授权。第三方材料保留各自条款。

@@ -4,7 +4,7 @@
 
 ## 生成和打开
 
-本机研究目录已生成 `private/outputs/z5-overlay/index.html`，可直接双击。页面包含公开照片的缩略图和校验信息，全部资源内嵌。公开项目仅提供生成器、测试及[无像素的字段夹具](../examples/z5/fixtures.json)。原片链接、ID 和整文件 SHA-256 见夹具。来源为 [raw.pixls.us](https://raw.pixls.us/) 的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 样本。
+本机研究目录已生成 `private/outputs/z5-overlay/index.html`，可直接双击。页面包含公开照片的缩略图和校验信息，全部资源内嵌。样本库另提供 CC0 来源照片和离线叠加页。主仓库提供生成器、测试及[无像素的字段夹具](../examples/z5/fixtures.json)。原片链接、ID 和整文件 SHA-256 见夹具。来源为 [raw.pixls.us](https://raw.pixls.us/) 的 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) 样本。
 
 要重新生成，在 `af-lab` 下运行以下命令。使用 Python 3.13、Pillow、NumPy 和 ExifTool 13.68。脚本沿用连拍工具查找 ExifTool，也可追加 `--exiftool ../private/tools/Image-ExifTool-13.68/exiftool`，Perl 版需要本机安装 Perl。已有页面时换一个输出目录，不会覆盖已有的 `index.html`。
 

@@ -59,4 +59,4 @@ code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f
 <p>在每版单独复制的 <code>lib/Image/ExifTool/Nikon.pm</code> 中，找到 <a href="https://github.com/exiftool/exiftool/blob/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e/lib/Image/ExifTool/Nikon.pm#L12097-L12101">0x0056 子表</a>的 <code>Name =&gt; 'BurstFlag',</code>，仅在下一行插入 <code>Format =&gt; 'int32u',</code>（行首 8 个空格，LF 换行）。在原版与副本根目录分别按<a href="README.html">原说明</a>运行同一脚本和短例。两侧各用独立 Perl 进程，核对实际加载的模块路径。复查全部复制的 <code>.pm</code>，每版只有这一行差异。</p>
 <p><a href="trial.csv">trial.csv</a>按版本列出本轮两侧通过数、专项进程退出码、11 条中结果未变的条数、副本各条输出和两份模块散列。原版逐条读数与<a href="versions.csv">原表</a>一致。<code>-</code> 表示五项均缺失，数字依次为卡槽、目录、起始号、类型码、趟内序号。</p>
 <p>本轮限于小端 <code>0100</code> 合成输入，只检查上述字段的读取。没有运行上游完整测试，也未覆盖其他布局、真实发生率或写回行为。</p></main>
-<div class="foot"><a href="../index.html">补充研究首页</a><a href="trial.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="trial.md">查看 Markdown</a><span>原创代码 MIT　·　研究内容 CC BY 4.0</span></div></body></html>

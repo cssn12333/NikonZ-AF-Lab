@@ -40,7 +40,7 @@ def render(doc):
 <title>{html.escape(title)} · Nikon Z 补充研究</title><style>{STYLE}</style></head>
 <body id="{'note' if sub else 'landing'}"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong>{nav}</div>
 <main lang="{'en' if en else 'zh-CN'}">{body}</main>
-<div class="foot"><a href="{prefix}index.html">补充研究首页</a><a href="{doc.name}">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>
+<div class="foot"><a href="{prefix}index.html">补充研究首页</a><a href="{doc.name}">查看 Markdown</a><span>原创代码 MIT　·　研究内容 CC BY 4.0</span></div></body></html>
 '''
 
 if __name__=='__main__':
