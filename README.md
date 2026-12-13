@@ -4,6 +4,8 @@
 
 [开源项目与六期视频核查](af-lab/docs/landscape.md) · [研究总览](night-lab/README.md) · [实拍操作](af-lab/docs/field-guide.md) · [补充研究](补充研究/README.md) · [复算说明](night-lab/docs/reproduce.md)
 
+**公开衍生数据**　[数据仓库](https://github.com/cssn12333/NikonZ-AF-Data)收录 46 张 CSV，共 1,862 行。对照本研究快照时，请用[首批发布目录](https://github.com/cssn12333/NikonZ-AF-Data/blob/5ed3225acc08cc8c3cf64f795d73f70c4f6163a8/TABLES.md)。公开版独立保存，只含数值汇总、合成对照、方法说明和校验文件。
+
 ## 如何阅读
 
 在 GitHub 上，直接点下面各篇报告。要使用交互图，请[下载整份仓库](https://github.com/cssn12333/NikonZ-AF-Lab/archive/refs/heads/main.zip)，完整解压后双击根目录的 **`研究导航.html`**。查看本地报告和合成演示不需要 Python、相机或网络。
@@ -29,7 +31,7 @@ Windows 下可依次运行 `night-lab/preflight.cmd`、`af-lab/start.cmd` 和 `n
 
 - [主研究 v0.2.0](release/NikonZ-AF-Lab-v0.2.0.zip)包含同级的 `af-lab` 和 `night-lab`，请保留目录关系。[主包及 6 份专项包的 SHA-256](release/SHA256SUMS-v0.2.0.txt)。
 - [补充包 01](补充研究包/NikonZ-AF-Supplement-01.zip)含六项补充研究。[ExifTool 英文稿和无照片测试](补充研究包/ExifTool-Burst56-first-contact.zip)可以单独取用。[补充包 SHA-256](补充研究包/SHA256SUMS.txt)。
-- 原研究环境具备外部材料时，两组测试共通过 669 项。干净副本没有随附原片、上游表和部分工具，相关测试会跳过。原报告中的 RAW 并列计数请结合[勘误](night-lab/docs/row-ties.md)阅读，专项包使用 v1.1。
+- 原研究环境具备外部材料时，两组测试共通过 669 项。从 Git 导出干净副本复测，通过 652 项，另有 17 项需要未随包分发的样片、上游表或外部工具，按测试条件跳过。原报告中的 RAW 并列计数请结合[勘误](night-lab/docs/row-ties.md)阅读，专项包使用 v1.1。
 - 原始报告保留当时的版本与试验范围。Exiv2 新分组、Z50II 实拍位图和新版投稿建议优先查看[后续核验](投稿前先看.md)。
 
 ## 来源和使用范围
