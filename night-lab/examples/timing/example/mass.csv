@@ -1,0 +1,5 @@
+direction,clock,left_ms,right_ms,mass
+near_far,independent,105.0,115.0,0.5998219164303649
+near_far,independent,195.0,235.0,0.0004452089240877986
+near_far,independent,295.0,375.0,0.39973287464554724
+far_near,independent,255.0,345.0,1.0

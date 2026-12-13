@@ -1,0 +1,70 @@
+{
+  "collections": {
+    "gallery": {
+      "additional_distance_sources": 0,
+      "changed_display": 51,
+      "default_inf": 0,
+      "drive_inf": 67,
+      "focus_distance_0x4e": 154,
+      "headers": 154,
+      "layout": {
+        "0802": 154
+      },
+      "paired": 35,
+      "printed_inf": 51,
+      "subject_range_zero": 154,
+      "target": 0,
+      "warnings": {}
+    },
+    "lens": {
+      "additional_distance_sources": 0,
+      "changed_display": 7,
+      "default_inf": 0,
+      "drive_inf": 4,
+      "focus_distance_0x4e": 32,
+      "headers": 32,
+      "layout": {
+        "0801": 17,
+        "0802": 15
+      },
+      "paired": 0,
+      "printed_inf": 7,
+      "subject_range_zero": 32,
+      "target": 32,
+      "warnings": {
+        "[minor] Data too short for AutoCaptureOffset": 7,
+        "[minor] Data too short for OrientationOffset": 17
+      }
+    },
+    "shift": {
+      "additional_distance_sources": 0,
+      "changed_display": 27,
+      "default_inf": 0,
+      "drive_inf": 42,
+      "focus_distance_0x4e": 45,
+      "headers": 45,
+      "layout": {
+        "0800": 1,
+        "0801": 3,
+        "0802": 41
+      },
+      "paired": 0,
+      "printed_inf": 27,
+      "subject_range_zero": 45,
+      "target": 0,
+      "warnings": {
+        "Bad GPS directory": 45,
+        "Bad SubIFD directory": 45,
+        "Bad SubIFD1 directory": 45,
+        "Bad SubIFD2 directory": 45,
+        "Bad SubIFD3 directory": 42,
+        "Bad SubIFD4 directory": 42,
+        "Bad SubIFD5 directory": 41,
+        "[minor] Data too short for AutoCaptureOffset": 6,
+        "[minor] Data too short for OrientationOffset": 4
+      }
+    }
+  },
+  "exiftool": "13.68",
+  "nikon_pm_sha256": "1f3c4fcfb4898e331a113bb8a6b320c93e727a6b9572cdb6a367e648c7eb28ce"
+}

@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'">
+<link rel="stylesheet" href="sync.css"><title>绿框与快门 · 对齐编号板</title></head><body>
+<header><nav><b>AF LAB　/　SYNC</b><a href="../../index.html">研究首页</a><a href="../../docs/sync.html">摆位与方法</a><a href="review.html">对齐记录 →</a></nav></header>
+<main><h1>把相机照片和手机录像对到同一段</h1>
+<p>让相机拍进纸靶旁的号码。手机从后方同时录下<strong>电脑上的同一块号码</strong>和<strong>相机背屏上的框色</strong>。手机看到的相机回显可能延迟，不能用回显里的号码代替电脑上的号码。</p>
+<div class="toolbar">
+<label>趟号<br><input type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" size="3" id="run" value="01"></label>
+<label>计划换号<br><select id="period"><option value="50">50 ms</option><option value="100">100 ms</option></select></label>
+<label>位置<br><select id="place"><option value="right">右侧</option><option value="left">左侧</option><option value="center">居中</option></select></label>
+<label>字号<br><select id="size"><option value="4">小</option><option value="6" selected>中</option><option value="9">大</option></select></label>
+<button id="go" class="primary">开始 20 秒</button><button id="save" disabled>保存本趟日志</button></div>
+<div class="preview"><span class="tile" id="preview">01 000 8</span></div>
+<p class="sub">上面为样式预览。依次是两位趟号、三位序号、一位校验码。X 代表校验值 10。开始后按空格、Esc 或点底部按钮可结束。每趟后自动换号，重开网页前检查趟号。</p>
+<div class="note" id="status" role="status">先确认相机和手机都能读清数字，纸靶与号码尽量水平并列。用一趟试拍检查条纹、拖影和背屏是否自动熄灭。</div>
+<div class="two"><section><h2>第一步 · 先只做静态试拍</h2><p>确认 a10 的 AF-C 合焦显示已开。单点对准纸靶，号码放到检测区之外，避免抢焦和反光。用手机同一帧同时看到电脑和背屏，录像期间不要切窗口。</p></section>
+<section><h2>第二步 · 先盲评照片，再看框色</h2><p>每个号码连续看完手机录像里对应的所有画面。混号、黑屏、丢帧、滚动条纹或无法辨认都标未知。<a href="review.html">用记录页检查相邻号码</a>，只报告曝光附近采样到的状态。</p></section></div>
+<p class="sub">编号按浏览器动画回调安排，不能证明物理刷新时刻。日志记录相邻换号请求、中途跳号、末尾缺号和结束时刻。刷新异常以手机画面为准。<a href="../../docs/sync-limits.html">看时间错位仿真</a></p></main>
+<div id="stage" hidden><span class="tile" id="display"></span><button id="stop">结束 · Esc</button></div>
+<script src="board.js"></script><script src="show.js"></script></body></html>

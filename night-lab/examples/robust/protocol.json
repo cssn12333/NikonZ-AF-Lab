@@ -1,0 +1,30 @@
+{
+  "name": "robust-v1",
+  "ancestor_lf_sha256": "7a3a9a85ff5a79ad2ce28efba039ef2ec9f093a48df76cb029fa67aaaafe26e8",
+  "model_lf_sha256": "84cc5cb5ec5980c22383bfd85ce9a6db5030c3f826c2820736f53e8dc3dea350",
+  "scenes": ["approach","accelerate","static","stop","reverse","drop_reverse","near","far","single_near","single_far","switch_near","switch_far"],
+  "profile_columns": ["measure_ms","command_ms","sigma","missing_probability","lag_ms","clock_ppm","shutter_jitter_ms"],
+  "train": {
+    "profiles": [[9,7,0.00065,0.01,13,-2000,1],[21,16,0.0015,0.04,20,1300,2],[33,11,0.0024,0.06,32,-850,3],[28,24,0.0032,0.07,44,2600,2]],
+    "speeds": [0.70,1.00,1.27],
+    "seeds": [55011,55012,55013,55014,55015,55016],
+    "event_ms": [840,1060], "duration_ms": [60,120,200], "offset_q": [0.032,0.055,0.080],
+    "accel_limit": 1.6, "blind_ms": 100, "phase_offsets_ms": [0,48,96]
+  },
+  "test": {
+    "profiles": [[8,4,0.00045,0.005,9,1750,2],[16,19,0.0012,0.025,17,-3200,3],[23,9,0.0021,0.05,29,2450,4],[39,13,0.0027,0.08,35,-1600,4],[31,29,0.0038,0.12,51,3500,5],[12,27,0.0018,0.095,41,-2700,5]],
+    "speeds": [0.57,0.96,1.42],
+    "seeds": [86001,86002,86003,86004,86005,86006,86007,86008,86009,86010,86011,86012,86013,86014,86015,86016,86017,86018,86019,86020],
+    "event_ms": [769,1161], "duration_ms": [40,80,160,240,320], "offset_q": [0.026,0.045,0.067,0.091],
+    "accel_limit": 2.4, "blind_ms": 140, "phase_offsets_ms": [0,36,72,108]
+  },
+  "trajectory": "Same prior 2s, 1ms plant, start 3.8 m, start walking at 200 ms. One event T per seed uniform integer in the split range, no event labels to tracker. Stop or reverse instantly at T. Blind reverse drops [T,T+blind_ms). Accelerate alone changes acceleration every 200 ms from a seed-uniform draw within +/-limit, constrain forward speed to 0.15..1.65 m/s. B starts at qA(T)+/-offset and moves with independent constant speed uniform -0.45..0.55 m/s. Near/far = observe B for duration then A, always score A. Single = B at first scheduled sample >=T. Switch = identical mixture until transient ends but B continues and becomes truth at T. Duration and offsets cycle through seed indices. Static counted once per profile/seed. All share drop and noise streams before policy evaluation.",
+  "clocks": "Relative to AF clock (20 ms grid with per-seed random phase), 7 fps with phase = (random base + offset) modulo 143 ms, linear clock rate error, exposure lag and independent integer jitter per frame. Generate 14 candidates, discard outside [0,2000). Same random draws per matched scene. All exposures scored despite missing or ambiguous input.",
+  "baselines": ["hold","cv5","short_2.0"],
+  "candidates": {"history": [8,12], "knot_z": [2.4,3.5], "confirm_ms": [20,60,120]},
+  "policy": "Causal regularized hinge fit mixed with a linear fit. Limit extrapolated velocity. Use a provisional alternative track for abrupt jumps until confirmed. Search only the listed Cartesian grid. Compare locked winner with no jump guard, no hinge, and half/double confirmation time on test. Never reselect on test.",
+  "windows": "Static all, approach/accelerate from 400ms, switches first five from T, all remaining scenes first three from T. Also report first, next two and full sequence. Threshold 0.004 m^-1. Hits in pooled windows per scene; phases share traces. Exposure labels are post-hoc only.",
+  "floors_pp_vs_cv5": {"approach":-1.0,"accelerate":-1.0,"static":-1.0,"stop":0.5,"reverse":0.5,"drop_reverse":-2.0,"near":4.0,"far":4.0,"single_near":-1.0,"single_far":-1.0,"switch_near":-3.0,"switch_far":-3.0},
+  "selection": "Success requires every primary floor vs cv5 AND pooled first-three reverse gain >=0.5 pp relative to short_2.0. Maximize macro mean primary delta vs cv5 among passes. If none pass minimize worst positive floor violation then maximize macro gain. Ties in grid order. Repeat same pass rule on unseen split, keep failures.",
+  "diagnostics": "Full-sequence speed-only best hit count with perfect foresight, plus pairwise impossible-hit transitions with spacing*speed+2*tolerance. Remove measurement or command delay or both, updating predictor lead, and report marginal gains averaged over both orders. Separately remove exposure lag with commands fixed; compare hit rates, not additive. Aggregate by seed for matched diagnostics, by profile and by anomaly duration. Retain every negative window in per-trial results."
+}

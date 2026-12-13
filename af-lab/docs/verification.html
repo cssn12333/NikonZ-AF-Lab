@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>验证记录 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../index.html">← AF LAB</a><a href="../README.html">使用说明</a><a href="verification.md">Markdown</a></div></nav>
+<article><h1>验证记录</h1>
+<p>2026-12-13 在 Windows 上完成。解释器为 Python 3.13.7，NumPy 2.5.1，Pillow 12.3.0，Tk 8.6。查阅本地报告无需安装这些依赖。下列数字描述测试覆盖面和数据来源。</p>
+<h2>输入与输出</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>复核</th>
+<th>尚不能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="z8-audit.html">Z8 作者公开的三份表</a></td>
+<td>对固定版本校验 SHA-256，核对 34 趟 1,651 帧，并按相邻帧、实际时间重算</td>
+<td>没有原图，不能复测目标像素、独立标注焦平面或确认遥测时延</td>
+</tr>
+<tr>
+<td><a href="z5-overlay.html">Z5II 的 11 张 CC0 原片</a></td>
+<td>整文件共 159,340,608 字节。逐份核对库方 SHA-256、80 字节 AFInfo2、ExifTool 13.68 和完整内嵌预览尺寸。287 条置位记录均可重算</td>
+<td>11 张全是 AF-A，镜头为 24–70 mm f/4 S。无法验证原厂 AF-C 表现。尼康工坊窗口标识异常，未取得官方回放坐标</td>
+</tr>
+<tr>
+<td><a href="simulation.html">曝光时刻仿真</a></td>
+<td>默认轨迹、控制策略、参数扫描、66 组留出组合。固定种子和相位</td>
+<td>尚无实机时间线或镜头标定。不能将仿真单位直接换成私有镜位码</td>
+</tr>
+<tr>
+<td><a href="field-guide.html">图片盲评</a></td>
+<td>24 张合成图走浏览器盲评，验证放大、部分标签保存及恢复、揭盲、导出和再次加载。另用两份同尺寸 CC0 NEF 人工安排目录，仅检查读取与窗口流程</td>
+<td>没有待测机镜的 A/B 连拍。自动按键只测软件逻辑，和目标清晰度无关</td>
+</tr>
+</tbody>
+</table></div>
+<h2>本机检查</h2>
+<ul>
+<li>在开发工作区运行 <code>check.cmd --no-pause</code>，78 项全部通过，含 Z8 上游三表集成测试。干净解压目录不含上游三表，按设计只跳过这一项。测试不要求联网。</li>
+<li>独立的 Tk 隐藏窗口集成测试两项通过。用模拟的目录选择和浏览器调用，核对反向拖框、错误尺寸、后台线程、进度、结果和按钮恢复。检查过输入文件大小和修改时间。未模拟相机 USB 操作。</li>
+<li>本地 Chrome 检查桌面和窄屏布局。Z8、仿真、Z5II 原片叠加、盲评的测试中未向外部发送 HTTP 请求。相机工具和浏览器本身的系统行为不在这些页面测试范围内。</li>
+<li>随包自动评分记录中 24 张有 6 张标为无法判断。按可判帧计算，A01−B01 和 A02−B02 分别为 +33.33、+25.00 个百分点，中位数 +29.17。只用于检查两种实现是否算出同一个答案。无机身判定的覆盖数为 0。</li>
+<li>浏览器在 1320 和 390 像素宽度下检查 17 个页面。20 组生成物的 SHA-256 比对一致，其中包括完整原片与最小夹具生成的 4 组同名表和页面。检查压缩包文件清单、文本中的本机绝对路径、HTML 内部链接和解压后逐文件 SHA-256。用独立目录重建数据表和页面，另行提供公开原片、ExifTool 和 Z8 表做完整比对。外部网站日后可能更改或离线。</li>
+</ul>
+<p>完整命令见<a href="../README.html">使用说明</a>。原始数据与生成物各自的校验值只对固定版本有意义。换系统、库版本、浮点实现、PNG 编码器或换行符后，若二进制结果变化，应先对比数值、键名、分组和单位。</p></article></html>

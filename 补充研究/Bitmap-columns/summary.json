@@ -1,0 +1,55 @@
+{
+  "Z5_2": {
+    "files": 13,
+    "points": 369,
+    "table_columns": 23,
+    "table_wins": 13,
+    "ties": 0,
+    "other_wins": 0,
+    "E21": 495,
+    "E23": 586,
+    "mean_edges_per_point21": 1.324605,
+    "mean_edges_per_point23": 1.5626,
+    "sum_optimum": [
+      23
+    ],
+    "normalized_optimum": [
+      23
+    ],
+    "unique_expected": 13,
+    "tied_expected": 0,
+    "other_optimum": 0,
+    "drop_one_delta_range": [
+      76,
+      88
+    ],
+    "distinct_masks": 13
+  },
+  "Z50_2": {
+    "files": 6,
+    "points": 244,
+    "table_columns": 21,
+    "table_wins": 6,
+    "ties": 0,
+    "other_wins": 0,
+    "E21": 406,
+    "E23": 335,
+    "mean_edges_per_point21": 1.653021,
+    "mean_edges_per_point23": 1.367955,
+    "sum_optimum": [
+      21
+    ],
+    "normalized_optimum": [
+      21
+    ],
+    "unique_expected": 6,
+    "tied_expected": 0,
+    "other_optimum": 0,
+    "drop_one_delta_range": [
+      56,
+      66
+    ],
+    "distinct_masks": 6
+  },
+  "sha256": "9f89552b815318f077bf120e28d6ae0baa279ff61bca846d4c8ac221853144fe"
+}

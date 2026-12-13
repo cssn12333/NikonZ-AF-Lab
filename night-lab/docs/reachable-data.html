@@ -1,0 +1,241 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>把实测行走轨迹放进追焦模型 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="reachable-data.md">Markdown</a></div></nav><article><h1 id="把实测行走轨迹放进追焦模型">把实测行走轨迹放进追焦模型</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#同一条路怎样的差距值得注意">同一条路，怎样的差距值得注意</a></li>
+<li><a href="#无需插值时能否重复">无需插值时能否重复</a></li>
+<li><a href="#轨迹来源和固定方法">轨迹来源和固定方法</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/reachable-data/plan.json">预先固定的方案</a> · <a href="../examples/reachable-data/audit.csv">来源核对</a> · <a href="../examples/reachable-data/segments.csv">保留与排除</a> · <a href="../examples/reachable-data/records.csv">全部 1,152 组</a> · <a href="../examples/reachable-data/summary.csv">分场统计</a> · <a href="../examples/reachable-data/exploratory.csv">事后补算</a></p>
+<p><strong>把行走简化成匀速，会高估这条简单预测规则在这批轨迹上的总体表现。</strong> 在 36 段真实行走轨迹上，用假想 85 mm f/1.8、7 张/秒、30 ms 延迟，两点外推命中 673/940。同样的起点、终点与用时改成匀速，命中 728/940。相比之下，预知每次曝光真值并提前规划的理论上限只从 799 变为 800。只看上限，会漏掉简单预测实际多丢的 55 次。</p>
+<p>真实的是行人的平面运动记录。相机、光轴、焦位速度、测距、曝光和命中标准均为假设。这里连目标是否还在画面里都要另查，不能据此给 STM、SSVCM 或某台机身标追眼距离。</p>
+<h2 id="同一条路怎样的差距值得注意">同一条路，怎样的差距值得注意</h2>
+<p>每次曝光只考察轴向离焦圆直径是否不超过 12 µm。所有条件使用同一虚拟焦位速度上限 0.28 m⁻¹/s。下表均为实测轨迹、7 张/秒、30 ms，前三列的分母都是 940 次曝光。最右两列为事后补算的连续命中末距和画幅内命中数。入画分母已预先约定。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>光学条件</th>
+<th style="text-align: right;">保持最近读数</th>
+<th style="text-align: right;">两点外推</th>
+<th style="text-align: right;">全知上限</th>
+<th style="text-align: right;">连续命中末距中位数</th>
+<th style="text-align: right;">水平画幅内的外推命中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>35 mm f/4</td>
+<td style="text-align: right;">818</td>
+<td style="text-align: right;">855</td>
+<td style="text-align: right;">891</td>
+<td style="text-align: right;">1.36 m</td>
+<td style="text-align: right;">834/913</td>
+</tr>
+<tr>
+<td>35 mm f/1.8</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">823</td>
+<td style="text-align: right;">855</td>
+<td style="text-align: right;">1.53 m</td>
+<td style="text-align: right;">808/913</td>
+</tr>
+<tr>
+<td>85 mm f/4</td>
+<td style="text-align: right;">366</td>
+<td style="text-align: right;">783</td>
+<td style="text-align: right;">819</td>
+<td style="text-align: right;">1.69 m</td>
+<td style="text-align: right;">548/598</td>
+</tr>
+<tr>
+<td>85 mm f/1.8</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">799</td>
+<td style="text-align: right;">1.80 m</td>
+<td style="text-align: right;">481/598</td>
+</tr>
+</tbody>
+</table></div>
+<p>“从头可全中到”取每段从第一张起能连续命中的最长前缀，报告该前缀末张的目标轴向距离。对这组 85 mm f/1.8，只有 2/36 段能一直全中到截取结束。各段末次曝光可能早于 1 米边界。这里 1,152 组的最优张数恰巧都等于最长前缀张数，<a href="reachable.html">原理与反例</a>说明这个等式并不普遍。</p>
+<p>三场均为 1.80 m 宽走廊，各取 12 段。仍看 85 mm f/1.8、7 张/秒、30 ms。左右两道门的宽度来自数据集，表中时间是截取后的时长中位数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>入口 / 出口宽 m</th>
+<th style="text-align: right;">时长 s</th>
+<th style="text-align: right;">曝光数</th>
+<th style="text-align: right;">保持</th>
+<th style="text-align: right;">外推</th>
+<th style="text-align: right;">配对匀速外推</th>
+<th style="text-align: right;">全知上限</th>
+<th style="text-align: right;">连续命中末距中位数 m</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.60 / 1.80</td>
+<td style="text-align: right;">1.97</td>
+<td style="text-align: right;">167</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">98</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">2.12</td>
+</tr>
+<tr>
+<td>1.80 / 1.80</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">243</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">166</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">1.80</td>
+</tr>
+<tr>
+<td>1.80 / 0.95</td>
+<td style="text-align: right;">7.16</td>
+<td style="text-align: right;">530</td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">429</td>
+<td style="text-align: right;">464</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">1.24</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>窄出口场占 530/940 次曝光。若每段先各算命中率再等权平均，外推为 65.0%，全知上限 78.1%，低于按曝光计数的 71.6% 和 85.0%。步速、跟随关系与采集次序都可能不同，不能把差距归因于门宽。</li>
+<li>外推对保持是 36 胜、0 平、0 负。外推在实测轨迹上与自身的配对匀速结果相比，6 段较好、7 段相同、23 段较差。全知上限则有 10 段较好、16 段相同、10 段较差。总差一张也可能来自多段抵消。35 mm f/4 的外推对保持有 5 段持平。</li>
+<li><strong>构图会先出问题。</strong> 预先约定按宽 36 mm 的水平画幅计数，横向偏移满足 <code>|x−0.90| ≤ d × 18/f_mm</code> 才算点位入画。85 mm 下 342/940 次曝光的点位已越界。右列事后只在入画时计分，画外仍给控制器完美读数。入画不代表目标可见，没有检查人群遮挡、垂直裁切和人脸大小，也没有摇摄。这个筛选改变了难度，不能把 481/598 与 673/940 直接当成策略提升。</li>
+</ul>
+<h2 id="无需插值时能否重复">无需插值时能否重复</h2>
+<p>8 张/秒正好取每第二个原始时刻。下表使用同一批轨迹，均为 85 mm f/1.8。匀速对照保留每段原始采样节拍，以整段端点生成新的轨迹，再顺次喂给控制器。端点信息只用于生成对照。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>每秒张数</th>
+<th style="text-align: right;">延迟 ms</th>
+<th style="text-align: right;">曝光数</th>
+<th style="text-align: right;">实测轨迹保持</th>
+<th style="text-align: right;">实测轨迹外推</th>
+<th style="text-align: right;">匀速外推</th>
+<th style="text-align: right;">实测轨迹全知上限</th>
+<th style="text-align: right;">匀速全知上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">143</td>
+<td style="text-align: right;">673</td>
+<td style="text-align: right;">728</td>
+<td style="text-align: right;">799</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">601</td>
+<td style="text-align: right;">685</td>
+<td style="text-align: right;">799</td>
+<td style="text-align: right;">800</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">1,081</td>
+<td style="text-align: right;">176</td>
+<td style="text-align: right;">680</td>
+<td style="text-align: right;">698</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">919</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">1,081</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">736</td>
+<td style="text-align: right;">826</td>
+<td style="text-align: right;">913</td>
+<td style="text-align: right;">919</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种节拍下，匀速对照都高估了外推的合计命中数。但 <strong>30 与 80 ms 的排序反转</strong>。8 张/秒时，曝光总落在同一个读数相位。30 ms 延迟时，最近指令已执行 32.5 ms，80 ms 时为 45 ms。该规则每次都瞄准下一条指令到来时的预测位置，执行器又有速度上限，曝光落在这段动作的哪里会影响结果。这项检查同时改变了曝光数量和相位，无法单独估计插值误差，也不能据此建议增加延迟。原始记录本身还可能有定位误差，无法把轨迹波动全解释为步态。</p>
+<h2 id="轨迹来源和固定方法">轨迹来源和固定方法</h2>
+<p>采用德国于利希研究中心与伍珀塔尔大学等合作的 <a href="https://ped.fz-juelich.de/da/doku.php?id=corridor3">Hermes 2009 开边界走廊实验</a>，<a href="https://doi.org/10.34735/ped.2009.14">DOI 10.34735/ped.2009.14</a>，BMBF 项目 Hermes。按<a href="https://ped.fz-juelich.de/da/">数据档案的研究使用说明</a>注明来源。页面标明维基内容一般采用 CC BY 4.0，<a href="https://api.datacite.org/dois/10.34735/ped.2009.14">数据集登记</a>未另列轨迹文件许可。本包仅含派生统计及抽样序号，没有原始坐标、人员 ID、图片或视频。</p>
+<ol>
+<li>先看官方元数据、数字 ZIP 索引和试读场 <code>uo-050-180-180</code>，确认单位、走廊和 Y 递减方向。试读场不进入正式样本。随后固定 plan.json，再读取指定三场的 TXT。方案按 UTF-8、LF 规范化后的 SHA-256 为 <code>d7b64d780c641351e80b12b3bfdf120c5b3eb42b05b2e24e67844949755c8fe0</code>。这是本地留档，没有第三方预注册时间戳。</li>
+<li>官方说明给出 16 Hz、ID、帧号和以厘米计的 X、Y、Z。X、Y 除以 100 得米，不使用 Z。将发布的行人位置作为目标代理点，未将它当作眼位。三场分别有 66、220、159 个不同 ID，与元数据人数逐场一致。共 134,512 行，逐 ID 按帧号排序后无重复帧、缺帧或大于 0.25 m 的相邻平面位移，最大一步 0.155689 m。帧号连续无法排除身份交换、平滑或时间戳漂移。</li>
+<li>每场将 N 个 ID 按数值排序，取零起始索引 <code>floor((2j+1)N/24)</code>，j 从 0 到 11。三场都完整保留 12 段。各段仅是确定性选样，同场行人互相影响，跨场可能有人重复。没有 36 名独立受试者或 940 次独立试验的假设。</li>
+<li>虚拟相机在 (0.90, −2.50) m，光轴沿 +Y，假设高度与代理点齐平。离焦计算用轴向物距 d = Y + 2.50 m。相机位于通行路径内，假定不妨碍运动。首次从 Y &gt; 1.50 m 走到 Y ≤ 1.50 m 的记录作零时刻，到首次 Y ≤ −1.50 m 的前一帧止，约从 4 m 走到 1 m。两侧各多一帧仅用于边界检查。缺少穿越、检查区间有帧号异常或单步超过 0.25 m、段长不在 0.5 至 20 s 内均排除，不替补。窄出口场第 12 段有 6 个 Y 上升步，全部保留。</li>
+<li>零时刻精确合焦，经过延迟后才可动。第 i 次曝光在 i/fps 秒，i 从 1 开始，截止于最后一个保留时刻。7 张/秒时只为打分和全知上限在相邻测点间线性插值平面坐标，先插值再取 1/d。保持与外推只能看到已经延迟送达的原始读数。与<a href="reachable.html">合成实验</a>的 20 ms 读数不同，本研究每 62.5 ms 读一次。第一条命令保持，此后外推用最近两次 1/d 之差估计斜率，向前看延迟加 62.5 ms。执行器限速移动至当前指令目标，提前到达便停下。</li>
+<li>沿用 12 µm 薄透镜闭区间和单路最优化，每秒用 14,000 个整数刻度以精确表示上述时刻。完整回放逐组校验冲突链和可行路径，再用区间并集动态规划独立核对最大张数与最长前缀。全知上限允许连续规划与未来信息，和简单外推的差额不能全部归于预测误差。没有标定真实镜头速度、加速度、初始搜索、光学像差、测距噪声或运动模糊。</li>
+</ol>
+<h2 id="复算">复算</h2>
+<p>在 night-lab 目录用 Python 标准库执行。无需原始数据即可核对四张主要表的行数、条件、命中范围与分组求和。补充表的分母与边界另有测试。</p>
+<pre><code class="language-powershell">python -B -m unittest discover -s tests -p test_reachable_data.py -v
+python -B -m afnight.reachable_data --verify
+</code></pre>
+<p>完整回放只需把官方<a href="https://ped.fz-juelich.de/experiments/2009.05.12_Duesseldorf_Messe_Hermes/data/zip/2009unidirectional_open_metadata.json">开边界元数据 JSON</a>和<a href="https://ped.fz-juelich.de/experiments/2009.05.12_Duesseldorf_Messe_Hermes/data/zip/2009unidirectional_open_trajectories_txt.zip">数字轨迹 ZIP</a>按原名放进同一私有输入目录。也可只放 JSON 和列在 audit.csv 的三个同名 TXT。程序离线核对 JSON 及解压后各 TXT 的 SHA-256。哈希不同即停，避免混入新版本。</p>
+<pre><code class="language-powershell">$inputDir = '../private/inputs/hermes'
+$outputDir = '../private/outputs/hermes-replay'
+python -B -m afnight.reachable_data --data $inputDir --out $outputDir
+python -B -m afnight.reachable_data_extra --data $inputDir --results $outputDir
+python -B -m afnight.reachable_data --verify $outputDir
+</code></pre>
+<p>第一条回放命令要求新输出目录。第二条只生成事后补充的 exploratory.csv，含最长连续命中末距中位数及水平画幅内的策略命中数。主表中 measured 为实测轨迹，chord 为端点匀速对照。maximum 为全知上限，prefix 为从头可全中的张数，inside_x 为点位水平入画数，wins、ties、losses 均在同一条件下按段比较外推与保持。pooled 汇总三场，不能再与分场行相加。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

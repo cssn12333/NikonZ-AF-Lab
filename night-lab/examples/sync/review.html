@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' file:;style-src 'self' file:">
+<link rel="stylesheet" href="sync.css"><title>绿框与快门 · 编号配对</title></head><body>
+<header><nav><b>AF LAB　/　SYNC</b><a href="index.html">编号板</a><a href="../../docs/sync.html">操作说明</a><a href="../../docs/sync-limits.html">时间误差</a></nav></header>
+<main><h1>匹配照片与前后几帧的可见框色</h1>
+<p>先给照片盲评，最后再录入手机观察。全程离线，仅处理键入的代号。两栏使用同一趟、同一段连续录像。号码均须抄全，包含趟号和校验位，省略号码内的空格。</p>
+<div class="toolbar"><button id="sample">载入合成示例</button><button id="shared">试一个共用手机帧的例子</button><button id="clear">清空并新录</button>
+<button id="draft">保存两栏原文</button><button id="resume">载入原文</button>
+<input id="backup" type="file" hidden accept=".json,application/json"></div>
+<div class="two"><section><h2>一 · 照片的独立盲评</h2>
+<p class="sub">每张一行，依次填匿名代号、六位号码和清晰度。例 <code>A01 010008 S</code>。清晰 S，发软 B，无法判断 U。混号或读不清时用 ? 代替整个号码。</p>
+<textarea aria-label="照片盲评" id="photos" spellcheck="false" placeholder="A01 010008 S&#10;A02 ? U"></textarea>
+<p class="sub">只用字母、数字、下划线和短横线作代号，首位须为字母或数字。不要用屏幕编号推断焦位。</p></section>
+<section><h2>二 · 手机看到的实体号码与背屏</h2>
+<p class="sub">每个号码一行，例如 <code>010008 GGG</code>。同号期间的手机画面按顺序逐帧写，绿 G，明确非绿 R，遮挡、黑屏、颜色不清 U。</p>
+<textarea aria-label="手机帧序列" id="phone" spellcheck="false" placeholder="010008 GGG&#10;010012 GGU"></textarea>
+<p class="sub">读到的是电脑上的号码，不能抄相机回显。不要略过画面。半号、缺帧、回放断续或不明号处必须断段，每段分别保存和计算。空行不能断段。</p></section></div>
+<div class="note"><label class="check"><input id="ok" type="checkbox"><span>我核对了同趟、a10 已开、号码位置和可见框，手机录像这一段连续无缺帧、无混号、无可疑停顿。只评价可见状态。</span></label></div>
+<div class="toolbar"><button id="calc" class="primary">核对前后号码</button><button id="save" disabled>导出匿名 CSV</button></div>
+<p id="notice" class="sub" role="status">未勾选时所有匹配均保留为未知。换段或刷新前请保存两栏原文。CSV 只导出配对结果。</p>
+<section id="results" hidden><h2 id="title">逐张配对</h2><div id="total" class="report"></div><div class="report" id="table"></div>
+<p class="sub">保护段从前一号末帧到下一号首帧，包含本号全部手机帧。结论只表示这些画面里观察到的颜色。两帧间、实际曝光瞬间和内部对焦状态仍未知。</p></section>
+<section id="sensitivity" hidden>
+<h2>重复出现的手机帧，只补判一次</h2>
+<p id="coverage"></p>
+<div class="note"><b>只看保护段完整的照片</b><p id="inner"></p></div>
+<div class="note2"><b>再让缺号照片任意计入或排除</b><p id="outer"></p></div>
+<details><summary>哪些全绿张数可以同时成立</summary><div class="report" id="ranges"></div></details>
+<p class="sub">把无法判色的手机帧逐一假设为绿或非绿。同一帧在所有照片中取相同假设。清晰度未知的照片也分别考虑发软和清晰。范围只描述假设下保护段全绿的照片中发软的比例，不更改逐张记录或导出。若画面实际黑屏，补判仅是压力测试。<a href="../../docs/overlap.html">查看反例和算法</a></p>
+</section>
+</main><script src="board.js"></script><script src="overlap.js"></script><script src="review.js"></script></body></html>

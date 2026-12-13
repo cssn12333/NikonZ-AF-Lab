@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>遮挡之后 · 继续外推吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(92%,900px);padding:26px 0;background:#f5f6f1;color:#153837;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,.row,label,.legend{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:5px 0 12px;border-bottom:1px solid #becdc6;font-size:14px;font-weight:650}
+h1{font-size:clamp(25px,4vw,35px);margin:18px 0 6px}p{color:#456460;margin:6px 0 14px}
+section{background:white;border:1px solid #d6e1db;padding:20px;border-radius:12px;margin:14px 0}
+select,button{font:inherit;color:#153837;background:white;border:1px solid #95ada5;border-radius:6px;min-height:42px;padding:5px 10px}
+input{width:100%;accent-color:#007567}button{cursor:pointer}
+#weights{font-size:15px;color:#516460}
+.legend{margin:16px 0;padding:10px 0;justify-content:flex-start;font-size:14px}
+.legend span::before{display:inline-block;content:"";background:var(--c);width:14px;height:12px;margin-right:6px}
+#delta{font-size:19px;display:block;margin:18px 0 0;color:#126052}
+.line{display:grid;grid-template-columns:155px auto 73px;align-items:center;gap:10px;margin:13px 0}
+.track{display:flex;border-radius:3px;overflow:hidden;height:22px;background:#e9efec}
+.line b{text-align:right;font-variant-numeric:tabular-nums}.line small{color:#556962}
+footer{font-size:14px}
+@media(max-width:560px){section{padding:12px}.line{grid-template-columns:91px auto 55px;gap:5px;font-size:14px}.legend{gap:7px}.row{gap:8px}select,button{font-size:15px}.line small{display:block}}
+</style>
+<header>AF LAB　/　短时失测<span>仅合成 · 事后情景加权</span></header>
+<h1>短时失测后，要不要继续外推？</h1>
+<p>选一种干扰，改变三种运动的假设比例。比较干扰结束后前两次曝光的模拟焦面命中率。以下比例由你指定，无法从机身数据读出。</p>
+<section><div class="row"><label>干扰<select id="fault"><option value="missing">测距缺失</option><option value="background">测距跳到背景</option></select></label>
+<label>时长<select id="dur"><option value="0">四档等权</option><option>40</option><option>100</option><option>180</option><option>260</option></select> ms</label></div>
+<label style="margin-top:18px">继续迎面的比例<input type="range" id="go" min="0" max="100" value="50"></label>
+<label>其余情况中急停的比例<input type="range" id="stop" min="0" max="100" value="50"></label>
+<div class="row"><b id="weights"></b><button id="equal">三种运动等权</button></div></section>
+<section>
+<div class="row"><b>命中率及各运动的贡献</b><span id="denom"></span></div>
+<div class="legend"><span style="--c:#00796a">继续迎面</span><span style="--c:#4367a2">急停</span><span style="--c:#c7782a">反向</span><span style="--c:#e9efec">未命中</span></div>
+<div id="ranking"></div><b id="delta" aria-live="polite"></b>
+</section>
+<footer><p>灰底长度为加权失误率。保持指令保留上一份提前量，退回测距会要求镜头回到最后一次接受的读数。渐减根据失测时间和斜率误差调整续推量。末两项另改了跳变处理。</p>
+<p>当前候选仅通过 13 项预设检验中的 8 项。页面只重算这批数据的加权平均，不能把某个滑块位置当作真实人群分布或机身参数。</p></footer>
+<script>
+const data={"background/0/continue":{"age":[923,2304],"cap":[917,2304],"fade":[901,2304],"hold":[646,2304],"last":[449,2304],"legacy":[798,2304],"linear":[949,2304],"plain":[207,2304]},"background/40/continue":{"age":[512,576],"cap":[513,576],"fade":[512,576],"hold":[448,576],"last":[322,576],"legacy":[513,576],"linear":[513,576],"plain":[192,576]},"background/100/continue":{"age":[300,576],"cap":[308,576],"fade":[291,576],"hold":[157,576],"last":[99,576],"legacy":[277,576],"linear":[308,576],"plain":[12,576]},"background/180/continue":{"age":[110,576],"cap":[96,576],"fade":[98,576],"hold":[41,576],"last":[28,576],"legacy":[5,576],"linear":[120,576],"plain":[1,576]},"background/260/continue":{"age":[1,576],"cap":[0,576],"fade":[0,576],"hold":[0,576],"last":[0,576],"legacy":[3,576],"linear":[8,576],"plain":[2,576]},"background/0/reverse":{"age":[471,2304],"cap":[470,2304],"fade":[474,2304],"hold":[635,2304],"last":[838,2304],"legacy":[934,2304],"linear":[450,2304],"plain":[505,2304]},"background/40/reverse":{"age":[205,576],"cap":[200,576],"fade":[203,576],"hold":[256,576],"last":[306,576],"legacy":[200,576],"linear":[200,576],"plain":[66,576]},"background/100/reverse":{"age":[105,576],"cap":[100,576],"fade":[106,576],"hold":[170,576],"last":[238,576],"legacy":[224,576],"linear":[100,576],"plain":[95,576]},"background/180/reverse":{"age":[70,576],"cap":[76,576],"fade":[72,576],"hold":[93,576],"last":[141,576],"legacy":[278,576],"linear":[68,576],"plain":[165,576]},"background/260/reverse":{"age":[91,576],"cap":[94,576],"fade":[93,576],"hold":[116,576],"last":[153,576],"legacy":[232,576],"linear":[82,576],"plain":[179,576]},"background/0/stop":{"age":[744,2304],"cap":[733,2304],"fade":[756,2304],"hold":[905,2304],"last":[1003,2304],"legacy":[1107,2304],"linear":[730,2304],"plain":[537,2304]},"background/40/stop":{"age":[362,576],"cap":[360,576],"fade":[361,576],"hold":[403,576],"last":[456,576],"legacy":[360,576],"linear":[360,576],"plain":[181,576]},"background/100/stop":{"age":[222,576],"cap":[217,576],"fade":[229,576],"hold":[292,576],"last":[328,576],"legacy":[390,576],"linear":[217,576],"plain":[188,576]},"background/180/stop":{"age":[104,576],"cap":[106,576],"fade":[109,576],"hold":[148,576],"last":[173,576],"legacy":[235,576],"linear":[97,576],"plain":[83,576]},"background/260/stop":{"age":[56,576],"cap":[50,576],"fade":[57,576],"hold":[62,576],"last":[46,576],"legacy":[122,576],"linear":[56,576],"plain":[85,576]},"missing/0/continue":{"age":[1667,2304],"cap":[1540,2304],"fade":[1589,2304],"hold":[1027,2304],"last":[736,2304],"legacy":[1540,2304],"linear":[1831,2304],"plain":[1540,2304]},"missing/40/continue":{"age":[512,576],"cap":[513,576],"fade":[512,576],"hold":[448,576],"last":[322,576],"legacy":[513,576],"linear":[513,576],"plain":[513,576]},"missing/100/continue":{"age":[483,576],"cap":[497,576],"fade":[468,576],"hold":[286,576],"last":[198,576],"legacy":[497,576],"linear":[497,576],"plain":[497,576]},"missing/180/continue":{"age":[388,576],"cap":[331,576],"fade":[355,576],"hold":[179,576],"last":[130,576],"legacy":[331,576],"linear":[436,576],"plain":[331,576]},"missing/260/continue":{"age":[284,576],"cap":[199,576],"fade":[254,576],"hold":[114,576],"last":[86,576],"legacy":[199,576],"linear":[385,576],"plain":[199,576]},"missing/0/reverse":{"age":[467,2304],"cap":[499,2304],"fade":[478,2304],"hold":[757,2304],"last":[996,2304],"legacy":[499,2304],"linear":[429,2304],"plain":[499,2304]},"missing/40/reverse":{"age":[205,576],"cap":[200,576],"fade":[203,576],"hold":[256,576],"last":[306,576],"legacy":[200,576],"linear":[200,576],"plain":[200,576]},"missing/100/reverse":{"age":[126,576],"cap":[119,576],"fade":[128,576],"hold":[203,576],"last":[280,576],"legacy":[119,576],"linear":[119,576],"plain":[119,576]},"missing/180/reverse":{"age":[80,576],"cap":[100,576],"fade":[85,576],"hold":[165,576],"last":[225,576],"legacy":[100,576],"linear":[69,576],"plain":[100,576]},"missing/260/reverse":{"age":[56,576],"cap":[80,576],"fade":[62,576],"hold":[133,576],"last":[185,576],"legacy":[80,576],"linear":[41,576],"plain":[80,576]},"missing/0/stop":{"age":[1209,2304],"cap":[1298,2304],"fade":[1249,2304],"hold":[1703,2304],"last":[2008,2304],"legacy":[1298,2304],"linear":[1141,2304],"plain":[1298,2304]},"missing/40/stop":{"age":[362,576],"cap":[360,576],"fade":[361,576],"hold":[403,576],"last":[456,576],"legacy":[360,576],"linear":[360,576],"plain":[360,576]},"missing/100/stop":{"age":[308,576],"cap":[296,576],"fade":[311,576],"hold":[412,576],"last":[496,576],"legacy":[296,576],"linear":[295,576],"plain":[296,576]},"missing/180/stop":{"age":[285,576],"cap":[319,576],"fade":[298,576],"hold":[442,576],"last":[526,576],"legacy":[319,576],"linear":[263,576],"plain":[319,576]},"missing/260/stop":{"age":[254,576],"cap":[323,576],"fade":[279,576],"hold":[446,576],"last":[530,576],"legacy":[323,576],"linear":[223,576],"plain":[323,576]}},$=id=>document.getElementById(id);
+const methods={last:"退回测距",hold:"保持指令",linear:"持续外推",cap:"上限 120 ms",age:"只按时长",fade:"时长与误差渐减",plain:"无跳变保护",legacy:"旧稳健策略"};
+const colors=["#00796a","#4367a2","#c7782a"];
+function draw(){
+ const a=Number($("go").value)/100,b=Number($("stop").value)/100,parts=[a,(1-a)*b,(1-a)*(1-b)];
+ const names=["继续","急停","反向"],group=["continue","stop","reverse"].map(x=>data[$("fault").value+"/"+$("dur").value+"/"+x]);
+ $("weights").textContent=parts.map((w,k)=>names[k]+" "+(100*w).toFixed(1)+"%").join("　");
+ $("denom").textContent="每种运动 "+group[0].cap[1]+" 次";
+ const board=$("ranking");board.replaceChildren();const rates={};
+ for(const [key,title] of Object.entries(methods)){
+    const row=document.createElement("div"),text=document.createElement("span"),track=document.createElement("div"),v=document.createElement("b");
+    row.className="line";track.className="track";text.textContent=title;
+    let rate=0;
+    group.forEach((x,k)=>{const size=100*parts[k]*x[key][0]/x[key][1],bar=document.createElement("div");rate+=size;
+      bar.style.width=size+"%";bar.style.background=colors[k];track.append(bar)});
+    rates[key]=rate;v.textContent=rate.toFixed(1)+"%";row.append(text,track,v);board.append(row)
+ }
+ const d=rates.linear-rates.hold;
+ $("delta").textContent="持续外推与保持指令相比，命中率"+(Math.abs(d)<.005?"持平。":(d>0?"提高 ":"下降 ")+Math.abs(d).toFixed(2)+" 个百分点。")
+}
+for(const id of ["fault","dur","go","stop"])$(id).oninput=draw;
+$("equal").onclick=()=>{$("go").step="any";$("go").value=100/3;$("stop").value=50;draw()};
+draw()
+</script></html>

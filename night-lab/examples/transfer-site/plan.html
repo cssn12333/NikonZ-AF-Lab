@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>BaSiGo 单向走廊跨批次检验，事前方案 v1 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="plan.md">Markdown</a></div></nav><article><h1 id="basigo-单向走廊跨批次检验事前方案-v1">BaSiGo 单向走廊跨批次检验，事前方案 v1</h1>
+<p>已知 Hermes 2009 的结果。在查看 BaSiGo 实验说明、官方元数据、档案使用说明与 DataCite 记录后冻结。尚未获取轨迹 ZIP、筛段或计算新成绩。此为项目内记录，不作为独立注册证明。</p>
+<ul>
+<li>来源锁定 <a href="https://doi.org/10.34735/ped.2013.6">10.34735/ped.2013.6</a>，<a href="https://ped.fz-juelich.de/da/doku.php?id=corridor5">实验页</a>的 16 Hz 普通 TXT 轨迹 ZIP 与原 JSON。限单进程。不用带个人编号的 addInfo、25 Hz、视频或个人资料。官方 JSON 的 SHA-256 为 2c1635c73225f8bb36291adeefd4db5831f64c2ced7da5793c266acf0ec3d2c2。记录 ZIP 与选中文件摘要。按出处和实验批次区分，同在杜塞尔多夫展馆，不验证跨场地。</li>
+<li>固定 03、04、05、06、07 五场，03、05、07 向右，04、06 向左。按实验说明排除有引导分流的 01、缺同版轨迹的 02、途中改出口的 08 和 09。人数按文件内不同局部轨迹键计，与元数据声明分列，不跨场链接。每场按数值键排序，N 条中取 M = min(N,80) 条，零起算序号 floor((2j+1)N/(2M))，j=0…M−1。先抽再检，不补样。至多 400 条。</li>
+<li>方向按元数据，不从运动结果推断。WKT 中部通道 y=0…5 m，中心线 2.5 m。设向右 s=1、向左 s=−1，虚拟相机在 (2.5s, 2.5) m 面向来人。轴向 g=−sx，深度 g+2.5 m，横偏 y−2.5 m。TXT 预期厘米，换算到米。若明示米则按米。单位不明时只在厘米假设唯一符合以下检查时继续。全场入中央区 |x|≤1.5 m 的点至少 95% 在 −0.25≤y≤5.25 m，且横向极差至少 2 m。全场至少 80% 的完整跨门方向应与说明一致，按从一侧门外到另一侧门外的首次完整穿越计。方向或尺度不能对齐就标为不可用，不翻轴重试，不换场、不看分调整门线。</li>
+<li>首次 g 从 &gt;1.5 到 ≤1.5 时起，到首次 g≤−1.5 前的最后一帧止。检查段前后一帧在内有重号、丢帧或 XY 单步 &gt;0.25 m 时排除。段内历时含端点须为 0.5 至 20 秒。保留倒步。分列未入、未出、断档或重号、跳跃、时长。样本不足每场 20 段或缺任一指定场，仅作描述，不作成功判定。</li>
+<li>完全复用 transfer-v1 主条件。16 Hz 原样采样倒数深度，起始焦位与第一次读数准确，30 ms 后读数可用，第一条指令保持。以后只用已到读数。限速 0.28、0.56 m⁻¹/s 各配 secant 和 lead4。前者按最近两点外推至下一次读数到达，限速到即停。后者最多四点最小二乘，额外提前 31.25 ms，整周期匀速且限幅。实际焦位一阶响应时间常数 31.25 ms。PCG64 种子 [77103259, 201300+场号, 抽样前的零起算排序序号]，按原段每帧 64 个标准正态量，首行丢弃，第二次读取加噪。两种误差共用创新量。IID 及系数 0.85 的 AR(1) 边际标准差均为 0.0015 m⁻¹。负读数截零。首张两种噪声应完全相同。</li>
+<li>从段首起 i/7 秒曝光，正整数 i，至最后保留点。按 85 mm、f/1.8、几何弥散圆直径 ≤12 µm 判命中。相邻 XY 线性插值只用于评分，水平入画为 85×绝对横偏 ≤18×深度，画外仍有读数。分列全段、仅入画、首张、前三张。主比较为慢 lead4 减快 secant。另报同用 secant、同用 lead4 的慢减快。</li>
+<li>主条件 IID 沿用原验收。合并曝光计数 慢 secant &lt; 快 secant &lt; 慢 lead4，且主差按段等权为正、入画合并为正、严格反超至少 3/5 场，才称本批条件性反超。另检验 AR85 下主差为负、IID 下同用 lead4 慢侧为负、IID 首张主差为负，分别报告是否保持。所有差值给分母、逐场及汇总。负结果照录。误差重放、相邻帧和各轨迹不当成独立人，不作显著性推断。仅发布聚合计数与程序。</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

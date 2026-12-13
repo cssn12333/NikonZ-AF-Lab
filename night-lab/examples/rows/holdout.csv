@@ -1,0 +1,5 @@
+file,id,model,stage,best,tested,strict_minimum,retained,candidate,reduction_pct,negative_pct,trials,tail,selected,passed
+DK-04.nef,90001,Z5II,extra,9,9,True,2515,2542,14.629197,66.12326,8192,0.00012205541315757354,False,True
+DK-06.nef,90002,Z5II,extra,9,9,True,1601,2542,35.70382,98.500937,8192,0.00012205541315757354,False,True
+PB-01.nef,90003,Z5II,extra,9,9,True,1695,2542,4.862628,61.710914,8192,0.00012205541315757354,False,False
+PB-02.nef,90004,Z5II,extra,9,9,True,2360,2542,13.635545,92.415254,8192,0.00012205541315757354,False,True

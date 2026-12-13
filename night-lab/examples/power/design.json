@@ -1,0 +1,48 @@
+{
+  "study": "Static AF-ON planning scenarios. No fitted camera parameters.",
+  "version": 1,
+  "date": "2026-12-13",
+  "target": "A holds AF-ON, B releases before burst. Each run independently reacquires from the same starting side. Paired strict sharp rates among judgeable frames. Sign direction A-B. Also report all-exposure denominator. Fixed five-pair alternating order AB BA AB BA AB is a pilot.",
+  "test": "Two-sided exact binomial sign test, alpha 0.05, omit ties and pairs with no denominator. False comparator: independent-frame two-proportion pooled normal test, two-sided. Report correct tests separately from confounded stress cases.",
+  "decision": "Illustrative minimum useful difference: 10 percentage points, not inferred from pilot. Grid detection target: 80% two-sided rejection under imposed effect, no optional stopping or interpolated sample sizes.",
+  "repetitions": 8192,
+  "seed": 811273,
+  "base": {
+    "order": "Independent fair AB/BA per pair, arm positions separately generated. Primary grid stationary across pairs, no period effect.",
+    "probability": "B baseline b. Shared pair shift +/-0.03. Independent run shift +/-0.02. A subtracts delta*(1 +/-0.50) with fresh sign per pair. All signs independent fair, all probabilities checked against [0,1].",
+    "serial": "Each run begins fresh. Binary state repeats with probability rho, otherwise refresh Bernoulli(p). Conditional serial correlation rho^lag.",
+    "missing": "Independent mask per frame at 5%; record rates on all and on judgeable. Exact rational comparisons; do not count ties as directional.",
+    "b": [0.55,0.8,0.9],
+    "rho": [0.0,0.5,0.85],
+    "delta": [0.0,0.05,0.10,0.15,0.20,0.25],
+    "n_per_run": 14,
+    "pairs": [5,6,10,15,20,30,40,60,80,120,160]
+  },
+  "budget": {
+    "total_140": [[5,14],[7,10],[10,7],[14,5]],
+    "total_560": [[5,56],[10,28],[14,20],[20,14],[28,10],[40,7],[56,5],[70,4]],
+    "b": 0.8,
+    "rho": [0.5,0.85],
+    "delta": 0.10,
+    "onset": "Stationary or delayed. Delayed: p_A equals no-effect probability for first 7 frames; both run states independently restarted at frame 8, from there apply full effect.",
+    "cost": "Per run: 8 s for reset and record + 1 s for AF + n/7 s shooting + 0.7 s times n for review. Excludes setup, breaks and reference photos."
+  },
+  "diagnostics": {
+    "pairs": [5,20,60],
+    "b": 0.8, "n_per_run": 14, "rho": 0.5, "delta": [0.0,0.10],
+    "profiles": [
+      "iid: no effects outside delta, no missing, independent frames",
+      "alternating: AB first, then BA, etc., stationary",
+      "drift_coin, drift_alternating, drift_all_AB: common linear time trend -0.025 to +0.025, independent second-period advantage 0.05 via +/-0.025",
+      "missing20: random 20% unjudgeable",
+      "selection: 5% unjudgeable plus 40 points if A nonsharp only",
+      "day: shared differential +/-0.04 applied to all A runs once per whole simulated trial, checking repeated sampling from only one day"
+    ]
+  },
+  "holdout": {
+    "seed": 771591, "pairs": [5,20,40,80,120], "n_per_run": 14,
+    "b": [0.65,0.85], "rho": [0.35,0.75], "delta": [0.0,0.10], "missing": 0.12,
+    "order": "Independent random AB/BA and drift as above. New probabilities, seeds, missingness and correlations. No refitting."
+  },
+  "pilot": "Local run.csv only. Estimate informative non-tie probability h with Clopper-Pearson bounds, supply hypothetical conditional direction chances q=0.6,0.7,0.8,0.9. Exact unconditional power by binomial averaging. Never infer a real camera effect size from five pairs."
+}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>尼康 Z 自动对焦研究 · 从这里开始</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ec;color:#173137;font:17px/1.74 "Microsoft YaHei",system-ui,sans-serif;overflow-wrap:anywhere}
+main,header .inside,footer{width:min(1110px,92%);margin:auto}header{background:#102d30;color:#fffef9}
+.inside{padding:26px 0 42px}.cap,.foot,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cap{font-size:.82rem;letter-spacing:1.6px;color:#c9e0d8}.tick{width:12px;height:12px;background:#f5ab54;display:inline-block;margin-right:8px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.95rem,4.8vw,3.55rem);line-height:1.26;letter-spacing:-.03em;margin:24px 0 17px}h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:28px 0 12px;line-height:1.44}h3{font-size:1.16rem;line-height:1.5;margin:8px 0 9px}
+p{max-width:49em}header p{color:#e3efea}a{color:#006256;font-weight:600;text-underline-offset:.24em;text-decoration-thickness:1px}a:hover{color:#a03e0b}a:focus-visible{outline:3px solid #f2a84d;outline-offset:4px}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:17px}.links a{font-size:.96rem}.nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.nav a{display:inline-block;color:#e8f3ef;border:1px solid #769491;font-weight:bold;text-decoration:none;padding:9px 19px;border-radius:7px}.nav a:first-child{background:#f9b661;color:#102d30;border-color:#f9b661}.nav a:hover{background:#fff;color:#173137}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}article,.box{border:1px solid #d1dcd7;border-radius:14px;background:#fffefa;padding:22px;min-width:0}
+article{display:flex;flex-direction:column;gap:8px}article p{font-size:.95rem}article .links{margin-top:auto;padding-top:10px}
+.tag{font-size:.8rem;font-weight:bold;color:#48605f;letter-spacing:.07em}.rule{height:4px;width:55px;background:#0d7463}.sky{background:#587894}.orange{background:#c46521}
+.box p+p{margin-top:10px}.box+.box{margin-top:16px}.step{margin-top:10px;font-size:.96rem;display:grid;grid-template-columns:42px auto;gap:10px}.step b{font-size:.85rem;background:#e4efe8;height:32px;text-align:center;border-radius:6px;line-height:32px}.step a{white-space:normal}.note{color:#526563;font-size:.91rem}.box strong{color:#113737}footer{font-size:.9rem;padding:18px 0 42px;line-height:1.85;color:#435b5a}footer a{white-space:nowrap;margin-right:15px}
+@media(max-width:795px){.grid{grid-template-columns:1fr}body{font-size:16px}article,.box{padding:18px}.inside{padding-bottom:26px}.cap{gap:5px}.nav a{flex:1 1 auto;text-align:center;padding:9px 13px}.step{grid-template-columns:32px minmax(0,1fr)}.links{gap:10px 16px}}
+</style>
+<header><div class="inside">
+<div class="cap"><span><span class="tick"></span>NIKON Z　 /　自动对焦研究</span><span>2026.12.13　 ·　离线阅读</span></div>
+<h1>绿框亮了，眼睛为什么还会糊？</h1>
+<p>绿框能说明相机当时怎样判断。要知道曝光时指定的虹膜是否清晰，还得把背屏、文件编号和照片逐张对上。现在已有公开数据、模型和核验工具，机主自己的对照实拍仍待补齐。</p>
+<div class="nav"><a href="补充研究/Eye-defocus/index.html">先试 85 mm 与 f/1.4</a><a href="af-lab/docs/landscape.html">看六期视频与开源项目</a><a href="night-lab/index.html">搜索主报告</a></div>
+</div></header>
+<main>
+<h2>三条可以先看的结果</h2>
+<section class="grid">
+<article><div class="rule"></div><div class="tag">公开数据复查　 /　Z8</div><h3>只按时间先后，也能判对 385 对</h3><p>在 389 对记录上，按框内清晰度猜结果码判对 384 对，只按先后顺序判对 385 对。有效比较来自四趟，不能据此证明结果码代表实际锐度。</p><div class="links"><a href="night-lab/docs/z8-confounds.html">复查四趟连拍 →</a></div></article>
+<article><div class="rule sky"></div><div class="tag">运动轨迹仿真　 /　非机身实测</div><h3>换一个条件，预测的优势会翻转</h3><p>把实测行走轨迹输入追焦模型。测距误差相互独立时，慢侧用预测可领先 5.57 个百分点。误差连续相关时，慢侧落后 4.68 个百分点。首张还要另看。</p><div class="links"><a href="night-lab/examples/transfer/index.html">切换条件 →</a><a href="night-lab/examples/warmup/index.html">看首张</a></div></article>
+<article><div class="rule orange"></div><div class="tag">解析器复核　 /　开源候选</div><h3>为什么一趟连拍的帧号全空？</h3><p>ExifTool 13.51 至 13.68 的 18 个版本都能复现。某些起始编号会让五个字段一起消失，足以干扰分组。可用无照片测试独立复核。</p><div class="links"><a href="补充研究/ExifTool-first/README.html">查看验证 →</a><a href="投稿前先看.html">准备反馈</a></div></article>
+</section>
+<h2>有空实拍时，只做第一对就可以开始</h2>
+<div class="box">
+<p class="note">暂按 Z5II 与 24–120 mm f/4 S 规划，先用 85 mm、f/4。手头器材不同时按实际型号和可用光圈记录。建议先拍静止纸靶，再做第二阶段人眼实验。</p>
+<div class="step"><b>01</b><span>看<a href="af-lab/docs/field-guide.html">单卡指引</a>，准备<a href="af-lab/examples/target.html">打印靶</a>。在仓库外新建 <strong>实拍输入</strong>，在其中建 MF、A01、B01 三个文件夹。MF 放 3–5 张手动对焦参考，A01 放预对焦后持续按 AF-ON 的一趟，B01 放预对焦后松开的一趟。另存<a href="templates/实拍记录.csv">空白记录表</a>后填写。</span></div>
+<div class="step"><b>02</b><span>从文件夹双击 <strong>night-lab\preflight.cmd</strong> 检查分组，再双击 <strong>af-lab\start.cmd</strong> 盲评，两次都选“实拍输入”总目录。先用<a href="af-lab/examples/blind.html">合成演示</a>熟悉按键。揭示分组后另存最终评分 JSON。</span></div>
+<div class="step"><b>03</b><span>想研究绿色框，拍摄时同步保留<a href="night-lab/docs/sync.html">背屏和实体编号</a>，评完照片再看框色。做<a href="night-lab/docs/eye-field.html">人眼阶段</a>时先指定哪一只眼和哪一块虹膜。<a href="night-lab/examples/eye-field/index.html">匿名记录页</a>可以先看 16 条合成例。</span></div>
+</div>
+<h2>从复算到分享</h2>
+<div class="box">
+<p><a href="补充研究/index.html">六项补充研究</a>可独立阅读。新增<a href="补充研究/Bitmap-columns/index.html">实拍点阵重排</a>、<a href="补充研究/Exiv2-9547/README.html">Exiv2 分支验证</a>与<a href="补充研究/NFView-size/README.html">NFView 缩放对照</a>。要保留研究，分别保存主包和补充包。要联系开源项目，优先只取两份首帖材料。</p>
+<div class="links"><a href="release/NikonZ-AF-Lab-v0.2.0.zip">主包 v0.2.0</a><a href="补充研究包/NikonZ-AF-Supplement-01.zip">补充包 01</a><a href="补充研究包/ExifTool-Burst56-first-contact.zip">首帖两件套</a><a href="投稿前先看.html">投稿前先看</a></div>
+<p class="note" style="margin-top:14px">尚未发布或选择原创许可。请勿上传整个 NikonZ，尤其是 private、实拍原件、评分记录和实验日志。<a href="night-lab/docs/distribution.html">分发说明</a>列出了第三方材料的边界。</p></div>
+</main>
+<footer><a href="README.md">完整索引</a><a href="night-lab/README.html">主报告摘要</a><a href="af-lab/index.html">首版研究</a><a href="release/SHA256SUMS-v0.2.0.txt">主包校验值</a><a href="补充研究包/SHA256SUMS.txt">补充包校验值</a></footer>
+</html>

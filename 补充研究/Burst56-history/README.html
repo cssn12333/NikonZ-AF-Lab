@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>Nikon 0x0056 连拍字段从哪一版开始漏读 · Nikon Z 补充研究</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head>
+<body id="note"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong><a href="../index.html">← 补充研究</a></div>
+<main lang="zh-CN"><h1>Nikon 0x0056 连拍字段从哪一版开始漏读</h1>
+<p><strong>ExifTool 13.51 引入五个连拍字段时，已经能复现五项一起缺失。</strong> 从 13.51 到 13.68 的 18 个公开版本逐版实测，结果相同。其中 13.55（2026-04-07）、13.65、13.66、13.68 是<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/Changes#L7-L291">发布记录</a>标出的生产版。13.50 只有旧的组号，不能用它证明五项曾正常显示。</p>
+<p>截至 2026-12-13（北京时间），本次仅比较原版 Perl 库对同一批内存合成数据的读取结果。未实测的 12.57 至 13.49 不作判断。没有对照片或软件做写入试验。</p>
+<p><a href="trial.html">另见 18 个原版与各自隔离副本的同输入对照</a>，仅副本把连拍判断改为读取 32 位。</p>
+<h2>两次变化</h2>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>可复核的变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12.55 → 12.56，2023-02-09</td>
+<td><a href="https://github.com/exiftool/exiftool/commit/8a18aca6afdd6c868c58ffd8b172d6e7f046cfbc">12.56 提交</a>的直接前版是 <a href="https://github.com/exiftool/exiftool/blob/66d3e6f6e5e80b50e30b1e53b153176dea73ec15/lib/Image/ExifTool/Nikon.pm#L1868-L1878">12.55</a>。12.56 加入 <a href="https://github.com/exiftool/exiftool/blob/8a18aca6afdd6c868c58ffd8b172d6e7f046cfbc/lib/Image/ExifTool/Nikon.pm#L1887-L1894">0x0056 入口</a>，注释指向 Z9。在<a href="https://github.com/exiftool/exiftool/blob/8a18aca6afdd6c868c58ffd8b172d6e7f046cfbc/lib/Image/ExifTool/Nikon.pm#L10513-L10526">子表</a>偏移 4 处读 16 位无符号整数 <code>BurstGroupID</code>。注释把同一连拍的值视为相同，并以零表示单张。</td>
+</tr>
+<tr>
+<td>13.50 → 13.51，2026-02-19</td>
+<td><a href="https://github.com/exiftool/exiftool/blob/e9609a9bcc0d32bd252a709a562fb822d6dd86f7/lib/Image/ExifTool/Nikon.pm#L12085-L12104">13.50</a>仍读 16 位组号。<a href="https://github.com/exiftool/exiftool/commit/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e">13.51 提交及变更记录</a>明确将原组号拆开。<a href="https://github.com/exiftool/exiftool/blob/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e/lib/Image/ExifTool/Nikon.pm#L12086-L12150">新表</a>同时引入隐藏值 <code>BurstFlag</code>。只有它非零才输出起始卡槽、文件夹、图号、类型以及趟内序号。</td>
+</tr>
+</tbody>
+</table></div>
+<p>12.56 入口标注的 <a href="https://github.com/exiftool/exiftool/blob/8a18aca6afdd6c868c58ffd8b172d6e7f046cfbc/lib/Image/ExifTool/Nikon.pm#L42">参考 28</a>对应 Warren Hatch，<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/Changes#L1743-L1752">当时的发布记录</a>也为尼康标签解码致谢。旧注释说明了区分单张和连拍的用途。新表引用<a href="https://exiftool.org/forum/index.php?topic=17835.0">旧论坛 17835</a>和 <a href="https://www.dpreview.com/forums/threads/nc_fllst-dat-for-the-z9-figured-out-what-its-for-and-deciphered-it.4757978/">DPReview 的 Z9 文件结构讨论</a>。本次未核实两篇原帖全文。发布记录只明确了拆分，无法确认作者为何没写判断所用的位宽，也不能据此主张首次发现。</p>
+<h2>为什么有时五项都空</h2>
+<p>在 <a href="https://github.com/exiftool/exiftool/blob/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e/lib/Image/ExifTool/Nikon.pm#L1745-L1751">13.51 的共用表属性</a>、子表和 <code>BurstFlag</code> 中都没有为这次读取另设格式。<a href="https://github.com/exiftool/exiftool/blob/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e/lib/Image/ExifTool.pm#L9831-L9837">二进制解析器</a>默认用 <code>int8u</code>，<a href="https://github.com/exiftool/exiftool/blob/ff3e94fc4a06b04705cb5f9ccc15c26a0bd7047e/lib/Image/ExifTool.pm#L9896-L9909">没有单项格式时</a>只读一个字节。起始信息的四个子项却各自从偏移 4 的 32 位值取位，趟内序号还在另一处偏移 8。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L12299-L12363">13.68 表</a>仍用同一条件。</p>
+<p>对本次小端 <code>0100</code> 布局，按新表的位掩码，起始图号 I 占第 5 至 18 位，起始类型 T 占最低 5 位（从零编号）。于是有</p>
+<pre><code class="language-text">旧版 16 位组号     = 32 × (I mod 2048) + T
+新版判断用的首字节 = 32 × (I mod 8)    + T
+</code></pre>
+<p>例如 JPG 起始、I 为 8 时，四字节是 <code>00 01 20 03</code>，组号为 256，新版只拿开头的 00 判断。即使趟内序号是 5，也不会输出五项。仅将起始类型换为 NEF 的代码 2，首字节变成 02，五项都回来。这里 JPG 和 NEF 仅表示<strong>起始类型码</strong>，全部输入容器都是合成 TIFF。</p>
+<h2>实测结果</h2>
+<p><a href="versions.csv">逐版记录 versions.csv</a>列出 21 个版本的返回值、版本提交、来源及 SHA-256。下表抽取部分条件，<code>—</code> 表示组号和五个新字段均不存在，<code>0</code> 是存在的数值。五项按卡槽 / 文件夹 / 起始号 / 类型码 / 趟内序号排列。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>合成记录</th>
+<th style="text-align: right;">12.55</th>
+<th style="text-align: right;">12.56 和 13.50 旧组号</th>
+<th>13.51 至 13.68 五项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起始值、序号均为零</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JPG 7</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">224</td>
+<td>1 / 100 / 7 / 0 / 5</td>
+</tr>
+<tr>
+<td>JPG 8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">256</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JPG 9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">288</td>
+<td>1 / 100 / 9 / 0 / 5</td>
+</tr>
+<tr>
+<td>NEF 8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">258</td>
+<td>1 / 100 / 8 / 2 / 5</td>
+</tr>
+<tr>
+<td>JPG 2048</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>JPG 2055</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">224</td>
+<td>1 / 100 / 2055 / 0 / 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后两例是新增的合成对照。7 和 2055 相差 2048，旧组号相同。2048 有非零起始信息和序号，旧组号却与空记录相同。因此在这套布局上，<strong>仅凭旧组号无法唯一还原起始编号，也不能把零当作单拍证据</strong>。这不说明早年相机实际使用同一布局。没有据此推算相机故障、实际漏报比例或其他文件格式的行为。</p>
+<h2>不需要照片的独立复核</h2>
+<p>本次为 Windows x64、PowerShell 7.7.0、Perl 5.40.5。选取表中相应 <code>archive_url</code> 的官方源码包，核对散列，在独立目录使用其原版 <code>lib</code>。本次五个生产版用 MetaCPAN 的分发包，其他用官方 GitHub 版本标签。GitHub 重新压缩会影响归档散列，可另核对提交、<code>lib/Image/ExifTool.pm</code> 和 <code>lib/Image/ExifTool/Nikon.pm</code> 的原始字节。每版都核验了实际加载的模块路径和版本。均使用 <code>ImageInfo</code> 和 <code>PrintConv =&gt; 0</code>，关闭用户配置文件，未应用补丁。</p>
+<p>在所选源码根目录运行以下 PowerShell 7 片段，将第一行改为对应版本。无需安装 ExifTool 或下载任何相机样张。输出首列为案例，其后是旧组号和五项，缺项显示 <code>-</code>。</p>
+<pre><code class="language-powershell">$v = '13.51'
+$lib = (Resolve-Path -LiteralPath ./lib).Path
+@'
+use strict;
+use warnings;
+BEGIN { $Image::ExifTool::configFile = '' }
+use Image::ExifTool;
+die &quot;wrong version&quot; unless $Image::ExifTool::VERSION eq shift;
+my $et = Image::ExifTool-&gt;new;
+$et-&gt;Options(PrintConv =&gt; 0);
+my @keys = qw(BurstGroupID BurstStartSlotNumber BurstStartFolderNumber
+              BurstStartImageNumber BurstStartImageType BurstShotNumber);
+my $ii = pack 'a2vV', 'II', 42, 8;
+my $base = $ii . pack('v(vvVV)3V', 3, 271,2,18,50, 272,2,11,68, 34665,4,1,80, 0)
+    . &quot;NIKON CORPORATION\0NIKON Z5_2\0\0&quot;
+    . pack('vvvVVV', 1, 37500,7,52,98, 0) . &quot;Nikon\0\x02\x11\0\0&quot; . $ii
+    . pack('vvvVVV', 1, 86,7,16,26, 0) . '0100';
+for my $c (['empty',0,0,0], ['jpg7',0x032000e0,5,1], ['jpg8',0x03200100,5,1],
+           ['jpg9',0x03200120,5,1], ['nef8',0x03200102,5,1], ['jpg272',0x03202200,1,0],
+           ['jpg616',0x03204d00,5,1], ['jpg8b',0x23200100,7,1], ['empty2',0,0,1],
+           ['jpg2048',0x03210000,5,1], ['jpg2055',0x032100e0,5,1]) {
+    my ($label,@v) = @$c;
+    my $buf = $base . pack('V3', @v);
+    my $d = $et-&gt;ImageInfo(\$buf);
+    die $label if $d-&gt;{Error} || $d-&gt;{Warning} || $d-&gt;{FileType} ne 'TIFF';
+    print join(&quot;\t&quot;, $label, map { defined $d-&gt;{$_} ? $d-&gt;{$_} : '-' } @keys), &quot;\n&quot;;
+}
+'@ | perl &quot;-I$lib&quot; - $v
+</code></pre>
+<h3>复核口径</h3>
+<ul>
+<li>短例共 11 条，每条 150 字节。前 9 条与 <code>Nikon-Burst56-Reproducer-v1.zip</code> 内 <code>burst56/burst56.t</code> 生成的输入逐字节一致。<code>jpg8b</code> 是卡槽 2，<code>empty2</code> 仅末尾标记不同。11 条依次直接拼接的 SHA-256 为 <code>5fb03258dca697f5e253386f783366867a3346cf044292fb53de352a234e97c2</code>。所有版本读这 11 条均未报 Error 或 Warning。</li>
+<li>对已定义五项的 18 个版本，另运行原测试（在源码根目录可用 <code>perl -Ilib ./burst56.t</code>，脚本路径按位置调整），脚本 SHA-256 为 <code>8a0b21d72789fcaa38c6ac77e64285effe68f9d5be389261b0d66adec0155869</code>。每条分别检查是否有解析警告或错误、五项是否符合预期。每版 18 个断言中仅第 6、12、14、16 失败，对应 JPG 8、272、616、8（卡槽 2），进程返回 4。旧版没有五项定义，CSV 中对应测试列留空。</li>
+<li>CSV 的 <code>production</code> 为 1 表示发布记录明确标为生产版。<code>table_sha256</code> 取 <code>Nikon.pm</code> 原文件，从 <code>%Image::ExifTool::Nikon::MakerNotes0x56 = (</code> 开始，至该定义结尾单独一行的 <code>);</code> 为止，不含末尾换行。13.51 至 13.68 之间，<code>Nikon.pm</code> 整文件有 5 种散列，子表只有 1 种。各版运行结果均由本版读取所得。</li>
+</ul></main>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>

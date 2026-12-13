@@ -1,0 +1,10 @@
+focus,area,code,box_w,box_h,n
+AF-C,Wide-L,2,266,266,1
+AF-C,Wide-L,2,314,316,1
+AF-C,Wide-L,2,316,316,1
+AF-S,Auto,2,,,4
+AF-S,Single,1,293,316,28
+AF-S,Single,2,293,316,35
+AF-S,Wide-S,1,815,884,2
+AF-S,Wide-S,2,815,884,5
+Manual,Single,2,293,316,13

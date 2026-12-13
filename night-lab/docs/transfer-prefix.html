@@ -1,0 +1,224 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>短连拍前几张，慢侧能补回首张的差距吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="transfer-prefix.md">Markdown</a></div></nav><article><h1 id="短连拍前几张慢侧能补回首张的差距吗">短连拍前几张，慢侧能补回首张的差距吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#第三张补回了什么">第三张补回了什么</a></li>
+<li><a href="#曝光开始时只有两次读数">曝光开始时只有两次读数</a></li>
+<li><a href="#短段怎样计数">短段怎样计数</a></li>
+<li><a href="#独立核对">独立核对</a></li>
+</ul>
+</div>
+</details>
+<p><strong>在这组模拟里，累计到第三张时，慢侧只多中 0.36 个百分点。</strong> 单看画幅内，仍少中 80 次。25 场中只有 9 场的累计差为正。到第五张，领先的场次才过半。若快侧也用相同的提前预测，前 1 至 12 张的每个累计窗口都由快侧领先。</p>
+<p>这是<a href="transfer.html">跨场复核</a>的<strong>事后补查</strong>。已知完整主条件和第一张、后续曝光的差距后，才<a href="../examples/transfer-prefix/plan.html">写下短连拍检查方法</a>，随后计算第 1 到第 12 张的结果。原始行人轨迹沿用同一批资料，未额外采集。这里的“第几张”以给定门线、初焦和曝光时钟为准，不能当成实机要拍够几张的建议。</p>
+<p><a href="../examples/transfer-prefix/prefix.csv">前 12 张汇总</a>　·　<a href="../examples/transfer-prefix/by-run.csv">逐场累计计数</a>　·　<a href="../afnight/transfer_prefix.py">独立复算程序</a></p>
+<h2 id="第三张补回了什么">第三张补回了什么</h2>
+<p>主比较用慢侧 <code>lead4</code> 减快侧 <code>secant</code>，正值表示慢侧多中。前者用最近至多四次读数拟合，并固定多提前 31.25 ms。后者用最近两次读数直线外推，按限速走到即停。速度上限分别为 0.28 和 0.56 m⁻¹/s，详见<a href="lead.html">不同控制方法的对照</a>。下表各差值均为命中率的<strong>百分点</strong>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">拍至第 k 张</th>
+<th style="text-align: right;">仅第 k 张的差</th>
+<th style="text-align: right;">前 k 张累计差</th>
+<th style="text-align: right;">只计水平入画的累计差</th>
+<th style="text-align: right;">慢侧累计领先的场次</th>
+<th style="text-align: right;">两侧都用 lead4 的累计差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">−24.42</td>
+<td style="text-align: right;">−24.42</td>
+<td style="text-align: right;">−24.51</td>
+<td style="text-align: right;">1/25</td>
+<td style="text-align: right;">−2.07</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+21.35</td>
+<td style="text-align: right;">−1.54</td>
+<td style="text-align: right;">−2.01</td>
+<td style="text-align: right;">8/25</td>
+<td style="text-align: right;">−1.22</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+4.15</td>
+<td style="text-align: right;">+0.36</td>
+<td style="text-align: right;">−0.012</td>
+<td style="text-align: right;">9/25</td>
+<td style="text-align: right;">−0.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">+5.27</td>
+<td style="text-align: right;">+1.59</td>
+<td style="text-align: right;">+1.31</td>
+<td style="text-align: right;">9/25</td>
+<td style="text-align: right;">−0.62</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">+16.69</td>
+<td style="text-align: right;">+4.61</td>
+<td style="text-align: right;">+4.23</td>
+<td style="text-align: right;">17/25</td>
+<td style="text-align: right;">−0.53</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">+10.71</td>
+<td style="text-align: right;">+5.63</td>
+<td style="text-align: right;">+5.27</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−0.52</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">+1.36</td>
+<td style="text-align: right;">+5.02</td>
+<td style="text-align: right;">+4.80</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−0.57</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">+8.40</td>
+<td style="text-align: right;">+5.44</td>
+<td style="text-align: right;">+5.32</td>
+<td style="text-align: right;">24/25</td>
+<td style="text-align: right;">−0.68</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+14.89</td>
+<td style="text-align: right;">+6.49</td>
+<td style="text-align: right;">+6.32</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−0.82</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">+3.27</td>
+<td style="text-align: right;">+6.17</td>
+<td style="text-align: right;">+6.09</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−0.92</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">+3.61</td>
+<td style="text-align: right;">+5.94</td>
+<td style="text-align: right;">+6.00</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−1.00</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">+10.63</td>
+<td style="text-align: right;">+6.32</td>
+<td style="text-align: right;">+6.46</td>
+<td style="text-align: right;">25/25</td>
+<td style="text-align: right;">−1.09</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>总数过零。</strong> 各段第一张合计少中 78,305 次，第二张单张多中 68,454 次，第三张多中 13,307 次。累计前三张为 601,326 对 597,870，多中 3,456 次，分母为 5,010 段 × 3 张 × 64 轮。只计水平入画，分母为 10,666 × 64，差为 −80 次。</li>
+<li><strong>多少段获益。</strong> 每段分别合计 64 轮后，前三张是 2,396 胜、89 平、2,525 负。前四张变成 2,673 胜、90 平、2,247 负。按场合并则仍有 16 场落后。各段多中或少中的张数不同，各场段数也不同。</li>
+<li><strong>有些场次会再掉回去。</strong> 前六张时 25 场总数都领先。到第八张，<code>uo-100-300-300</code> 变为 19,840 对 19,850，差 10 次，分母为 800 × 64。累计到第九张又全部领先。各窗口共享前面的读数和照片时点，不能当成独立重复。</li>
+<li><strong>分开看算法和限速。</strong> 固定慢侧上限，换用 <code>lead4</code> 相比原 <code>secant</code> 在第一张低 7.12 个百分点，累计前三张高 11.42 个百分点。但原来两侧都用 <code>secant</code> 时，慢侧前三张已经落后 11.06 个百分点，抵消后只剩 0.36。快侧也换用 <code>lead4</code>，慢侧前三张反而低 0.82 个百分点。</li>
+</ul>
+<h2 id="曝光开始时只有两次读数">曝光开始时只有两次读数</h2>
+<p>仍使用假想的 85 mm、f/1.8、7 fps、30 ms 读数延迟、31.25 ms 一阶响应时间常数。取倒数物距，第一条准确并假设已放在准确焦位。每 62.5 ms 测量一次，后续读数加标准差 0.0015 m⁻¹ 的独立高斯噪声，负数裁到零。64 轮共用配对噪声，不增加行人数。第一张在开始后 142.86 ms 曝光。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">从段首算起</th>
+<th>可用信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0 ms</td>
+<td>初焦准确，无预先积累的速度</td>
+</tr>
+<tr>
+<td style="text-align: right;">30 ms</td>
+<td>收到第一个读数，仍保持初位</td>
+</tr>
+<tr>
+<td style="text-align: right;">92.5 ms</td>
+<td>收到第二个读数，首次能估计变化率</td>
+</tr>
+<tr>
+<td style="text-align: right;">142.86 ms</td>
+<td>第一次曝光，距首次有速度指令约 50.36 ms</td>
+</tr>
+<tr>
+<td style="text-align: right;">155 ms</td>
+<td>第三个读数到达，已晚于第一张</td>
+</tr>
+</tbody>
+</table></div>
+<p>首张还没有完整四点历史。第一张的差距包含速度上限、目标提前量、走到即停与匀速过渡、初始条件和曝光相位的共同作用。响应按命令的开环一阶跟随计算，未模拟机身在按下快门前已连续追踪的情形。水平画幅外仍可继续获取读数。位置来自行人平面轨迹，未测眼睛、开关快门、识别成功或实际镜头的合焦。</p>
+<h2 id="短段怎样计数">短段怎样计数</h2>
+<ol>
+<li><code>available</code> 包含 25 场 5,010 个合格段。每段只计已有的前 min(k, 实有张数) 张。第八张开始有短段结束。到第十二张时共计 59,910 个时点，仍有第十二张的为 4,861 段。缺少的曝光没有当成未命中。</li>
+<li><code>at_least_12</code> 固定只看至少 12 张的 4,861 段。首张、前两张、前三张、前四张依次差 −25.07、−1.69、+0.31、+1.64 个百分点。前三张的画幅内差仍负，为 −0.081 个百分点。各 k 的领先场次数和上表一致。段长信息只用于这项事后分组，控制器不读取未来长度。</li>
+<li>表中 <code>base</code>、<code>slow</code>、<code>fast</code>、<code>same</code> 依次表示慢 secant、慢 lead4、快 secant、快 lead4 的累计命中数。<code>shots</code> 是每轮累计曝光数，<code>appearing</code> 是每轮实际出现第 k 张的段数，<code>visible</code> 是每轮累计水平入画数。<code>gap</code> 为 slow 减 fast，<code>kth_gap</code> 只取本张增量。换算率时分母分别乘 64。胜平负以每段或每场的累计命中差符号计算。</li>
+</ol>
+<h2 id="独立核对">独立核对</h2>
+<p>采用 BMBF 项目 Hermes 的<a href="https://doi.org/10.34735/ped.2009.14">2009 年开边界走廊档案</a>，提供者为 Forschungszentrum Jülich、University of Wuppertal、Cologne University 等。<a href="reachable-data.html">原始数据说明</a>列取档入口与使用范围。<a href="../examples/transfer/availability.json">可用性记录</a>保留缺失的三场。每场相机横坐标设为走廊宽度的一半，纵坐标 −2.50 m。保留与主文一致的入口、出口、时长与异常检查。只发布分场和汇总数字。</p>
+<p><a href="../afnight/transfer_prefix.py">复算程序</a>独立重建读数、回归与曝光时钟。用每条匀速命令起止时刻的单位斜坡响应之差，叠加求每次曝光的实际位置，再以薄透镜像距比和倒数物距容许区间交叉核对 12 µm 判界。首张各场计数另与<a href="../examples/transfer/primary.csv">全程主表</a>核对。完整轨迹只参与筛选，前十二张所需的读数与评分最多用段首 29 个样点。两次独立生成的 24 行汇总，按 UTF-8、LF 得到相同的 SHA-256。</p>
+<p>在 night-lab 下运行，需 Python 和 NumPy，核对环境为 Python 3.13.7、NumPy 2.5.1。前两条只用包内材料，第三条才读取本地官方 JSON 与原 ZIP，离线复算到新目录。可省略 <code>--out</code> 直接比较。</p>
+<pre><code class="language-powershell">python -B -m afnight.transfer_prefix
+python -B -m unittest discover -s tests -p test_transfer_prefix.py
+python -B -m afnight.transfer_prefix --source ../private/inputs/hermes --out ../private/outputs/short-burst
+</code></pre>
+<p><a href="../examples/transfer-prefix/plan.html">事后方案</a>的 LF 文本 SHA-256 为 <code>2cf6208e4fe6d7272ec043aaf7a3451e812f157a5f13f9cfc25ac69cd35605ab</code>。<a href="../examples/transfer-prefix/prefix.csv">汇总表</a>为 <code>1156edcb9a99f5bff19b65481fe425c948765edbb87cb147b01d5630530b89b1</code>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>已知是相机抖动，为什么仍会看起来像圆形模糊 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="motion.md">Markdown</a></div></nav><article><h1 id="已知是相机抖动为什么仍会看起来像圆形模糊">已知是相机抖动，为什么仍会看起来像圆形模糊</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#只有八次真实抖动">只有八次真实抖动</a></li>
+<li><a href="#照片上的原结果">照片上的原结果</a></li>
+<li><a href="#复算时发现了一个容易忽略的方向约定">复算时发现了一个容易忽略的方向约定</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><a href="reblur.html">两帧形状工具</a>在简化的近直线干扰中超过 99% 给出线状判断。现在换成真实拍到的运动模糊。<strong>原尺度 288 对局部里，114 对被判成圆形，61 对线状，113 对无法判断。</strong> 三条沿用的压力条件均未通过。如果把所有偏圆的结果归因于对焦错误，此处会错判很多实例。</p>
+<h2 id="只有八次真实抖动">只有八次真实抖动</h2>
+<p>取 <a href="https://people.csail.mit.edu/billf/papers/deconvLevinEtalCVPR09.pdf#page=6">Levin、Weiss、Durand、Freeman 的 CVPR 2009 研究第 4.2 节</a>和<a href="https://webee.technion.ac.il/people/anat.levin/">作者主页的 Motion blur data</a>。平面场景，三脚架一个旋转轴固定，另外两轴松开，85 mm、0.3 s。作者用清晰参考和模糊照片估计非负核，8 次运动曝光各裁 4 块独立位置，共 32 对 255 × 255。文件里没有尼康追焦日志。这些实测核不等同于陀螺仪读数。</p>
+<p>本项在合成试验和 <a href="reblur-bath.html">Bath 焦栈</a>结果已知后设计。先检查一个文件的字段和范围，再写下<a href="../examples/motion/protocol.json">原尺度与两种降采样方案</a>，冻结比较的代码与判据。原始包 SHA-256 以 <code>87dff21f</code> 开头。逐项核验 32 个 MAT，获得 8 份不同的 f 核，同一次曝光的四块所给核数值相同。x 有 23 份不同数组，不能把所有参考当作逐位相同的复用。</p>
+<h2 id="照片上的原结果">照片上的原结果</h2>
+<p>原尺度每块取九个 68 × 68 裁片，以 47、127、207 三个坐标的组合为中心。输入用 x、y 乘 255 后四舍五入和截断，守住了低纹理拒判。另取每个文件中心，比较原尺度、2 × 2 块平均、3 × 3 块平均。未挑选最佳尺度。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>实测 x 对 y</th>
+<th style="text-align: right;">比较数</th>
+<th style="text-align: right;">判圆形</th>
+<th style="text-align: right;">判线状</th>
+<th style="text-align: right;">未知</th>
+<th style="text-align: right;">中央 24 px 框梯度能量减半</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原尺度全部</td>
+<td style="text-align: right;">288</td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">113</td>
+<td style="text-align: right;">259</td>
+</tr>
+<tr>
+<td>原尺度仅中心</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>每 2 × 2 块平均后中心</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>每 3 × 3 块平均后中心</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">18</td>
+</tr>
+</tbody>
+</table></div>
+<p>拿参考和自身比较，原尺度 288 对都给出无明显变化。真实第 5 次曝光中，核的长短轴均方根比约 1.41，36 个局部有 35 个被判圆形。第 4 次曝光该比值约 5.01，仍有 8 个被判圆形、26 个未知。很多真实核比模型里最长的 7 px 直线更宽，轨迹也可能多次改变方向。降采样同时改变有效核宽和实际视场，不能从这几行断定缩小三倍普遍更好。按原有近直线模拟的三条读数要求比较，只有最后一行都满足。<strong>没有独立的“所有核都一定是直线”真值</strong>，故不可将线状比例直接称为运动检测准确率。</p>
+<p><a href="../examples/motion/outcomes.csv">逐项结果</a>　·　<a href="../examples/motion/by_exposure.csv">按曝光统计</a>　·　<a href="../examples/motion/summary.csv">预定对照</a></p>
+<h2 id="复算时发现了一个容易忽略的方向约定">复算时发现了一个容易忽略的方向约定</h2>
+<p>上表直接用实拍 x 和 y。另做数值对照时，一开始把文件 f 直接当数学卷积核，按每边裁掉 32 px 后的残差，在 8 个核中只给 16/32 对找回了同编号核。保留这项<a href="../examples/motion/controls.csv">原始结果</a>。代码中 <code>reconvolved</code> 一栏专指这次未经对齐的直接卷积，不能充当拍摄真值。</p>
+<p>追加了<a href="../examples/motion/registration.json">明确标作事后的检查</a>。在同一次曝光的四块中，用其中三块为每个核估计一个共用整数平移，横纵各 ±14。固定该平移在第四块上检验。预测图在 (u+dx,v+dy) 的值与 y(u,v) 比较。误差为中央 191 × 191 的差平方和，除以 y 去掉自身均值的平方和。没有再调亮度、旋转或缩放。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>读 f 的方式</th>
+<th style="text-align: right;">同编号核在留出块残差最小</th>
+<th style="text-align: right;">指定同编号核的留出误差中位数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数学卷积</td>
+<td style="text-align: right;">20/32</td>
+<td style="text-align: right;">0.031969</td>
+</tr>
+<tr>
+<td>互相关，即先将 f 旋转 180° 再卷积</td>
+<td style="text-align: right;">32/32</td>
+<td style="text-align: right;">0.002558</td>
+</tr>
+<tr>
+<td>只对齐清晰图，不加模糊</td>
+<td style="text-align: right;">不适用</td>
+<td style="text-align: right;">0.189906</td>
+</tr>
+</tbody>
+</table></div>
+<p>互相关下，八次曝光按顺序的 (dx, dy) 为 (−1,0)、(1,0)、(−1,−1)、(−3,2)、(0,0)、(−4,4)、(−2,2)、(−2,2)。每次四折给出相同偏移。另一份独立实现也得到以上命中数与误差，直接逐核求和和 FFT 在 5,120 个抽查值上的最大绝对差小于 1.2 × 10⁻¹⁴。仅平移拟合留出了区域。原核本身已经参考拍摄结果估计，不能称作独立盲估核。互相关和旋转是数组使用约定，不能由此推断真实相机的移动方向。</p>
+<p><a href="../examples/motion/registration.csv">留出逐块表</a>　·　<a href="../examples/motion/alignment.csv">方向汇总</a>　·　<a href="../examples/motion/checks.json">数据检查</a></p>
+<h2 id="复算">复算</h2>
+<p>从<a href="https://webee.technion.ac.il/people/anat.levin/papers/LevinEtalCVPR09Data.rar">作者研究数据包</a>取得对应文件。只读已核验的 RAR，通过支持该格式的 bsdtar 读取指定 MAT 到内存。此次用 Windows 11 提供的 tar.exe。依赖 SciPy、NumPy 和 OpenCV。文件不进入交付包。</p>
+<pre><code class="language-powershell">python -B -m afnight.motion --rar ../private/night/motion/original.rar --out ../private/motion
+python -B -m afnight.motion_register --rar ../private/night/motion/original.rar --out ../private/motion-register
+python -B -m unittest discover -s tests -p test_motion.py
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

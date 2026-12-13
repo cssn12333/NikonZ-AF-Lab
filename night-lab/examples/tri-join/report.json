@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "session": "tri-join-synthetic-v1",
+  "synthetic": true,
+  "match": "group_and_image_basename_only",
+  "same_source_verified": false,
+  "references": {
+    "NEAR": 3,
+    "MF": 3,
+    "FAR": 3
+  },
+  "guard": {
+    "legacy": true,
+    "suppressed": false,
+    "notes": [
+      "原三卡记录没有 field_guard。已按当前实拍入口另查参考，保留原记录中的未知。"
+    ]
+  },
+  "warnings": {
+    "blind": [
+      "教学示例。主卡分数、顺序和缺失标记由程序填写，没有人给照片打分。",
+      "部分帧无 breakBefore，按趟内输入顺序视为相邻。",
+      "部分帧无 pairVerified，按旧版规则保留。未核实这些帧的配对。"
+    ],
+    "three": []
+  },
+  "matrix": [
+    [
+      1,
+      6,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1
+    ]
+  ],
+  "runs": [
+    {
+      "group": "A01",
+      "n": 9,
+      "matrix": [
+        [
+          1,
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ],
+      "order_changes": 2
+    },
+    {
+      "group": "B01",
+      "n": 9,
+      "matrix": [
+        [
+          0,
+          4,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "order_changes": 0
+    }
+  ],
+  "frames": [
+    {
+      "run": "A01",
+      "frame": 1,
+      "id": "F0002",
+      "mark": 1,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_11.png",
+      "tri_number": 2,
+      "display": "far"
+    },
+    {
+      "run": "A01",
+      "frame": 2,
+      "id": "F0001",
+      "mark": 2,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_10.png",
+      "tri_number": 1,
+      "display": "far"
+    },
+    {
+      "run": "A01",
+      "frame": 3,
+      "id": "F0003",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_12.png",
+      "tri_number": 3,
+      "display": "center"
+    },
+    {
+      "run": "A01",
+      "frame": 4,
+      "id": "F0004",
+      "mark": 1,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_13.png",
+      "tri_number": 4,
+      "display": "near"
+    },
+    {
+      "run": "A01",
+      "frame": 5,
+      "id": "F0005",
+      "mark": 2,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_14.png",
+      "tri_number": 5,
+      "display": "near"
+    },
+    {
+      "run": "A01",
+      "frame": 6,
+      "id": "F0006",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_15.png",
+      "tri_number": 6,
+      "display": "near"
+    },
+    {
+      "run": "A01",
+      "frame": 7,
+      "id": "F0007",
+      "mark": 3,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_16.png",
+      "tri_number": 7,
+      "display": "far"
+    },
+    {
+      "run": "A01",
+      "frame": 8,
+      "id": "F0008",
+      "mark": 2,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_17.png",
+      "tri_number": 8,
+      "display": "far"
+    },
+    {
+      "run": "A01",
+      "frame": 9,
+      "id": "F0009",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_18.png",
+      "tri_number": 9,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 1,
+      "id": "F0010",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_19.png",
+      "tri_number": 1,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 2,
+      "id": "F0011",
+      "mark": 1,
+      "pairVerified": null,
+      "breakBefore": null,
+      "file": "SYN_20.png",
+      "tri_number": 2,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 3,
+      "id": "F0012",
+      "mark": 3,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_21.png",
+      "tri_number": 3,
+      "display": "unknown"
+    },
+    {
+      "run": "B01",
+      "frame": 4,
+      "id": "F0013",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_22.png",
+      "tri_number": 4,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 5,
+      "id": "F0014",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_23.png",
+      "tri_number": 5,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 6,
+      "id": "F0015",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_24.png",
+      "tri_number": 6,
+      "display": "far"
+    },
+    {
+      "run": "B01",
+      "frame": 7,
+      "id": "F0016",
+      "mark": 2,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_25.png",
+      "tri_number": 7,
+      "display": "unknown"
+    },
+    {
+      "run": "B01",
+      "frame": 8,
+      "id": "F0017",
+      "mark": 1,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_26.png",
+      "tri_number": 8,
+      "display": "center"
+    },
+    {
+      "run": "B01",
+      "frame": 9,
+      "id": "F0018",
+      "mark": 0,
+      "pairVerified": true,
+      "breakBefore": false,
+      "file": "SYN_27.png",
+      "tri_number": 9,
+      "display": "center"
+    }
+  ],
+  "sha256": {
+    "manifest.json": "60500e0ab31d408125a7b254cffd06fbfd1870fa61a68c22d56711caf7ce1fc3",
+    "labels.json": "5165be40595caea6f634ecbdf803fd7ace0c077708088576f8dd61e12d838aa9",
+    "readings.json": "ff0eb15b8be1a4eb9f0bc55236ddd1f2953d6cc9e5ed6c09331681d389eecd57"
+  }
+}

@@ -1,0 +1,218 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>NIKKOR Z 24–120mm f/4 S 的镜位码能跨机身对齐吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="lens.md">Markdown</a></div></nav><article><h1 id="nikkor-z-24120mm-f4-s-的镜位码能跨机身对齐吗">NIKKOR Z 24–120mm f/4 S 的镜位码能跨机身对齐吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#同一张-z5ii-照片为什么会读到-174-m-和-inf">同一张 Z5II 照片，为什么会读到 17.4 m 和 Inf？</a></li>
+<li><a href="#样片怎样选">样片怎样选</a></li>
+<li><a href="#怎样检验对齐">怎样检验对齐</a></li>
+<li><a href="#离线复算">离线复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>可以比较这批照片里远近的排列，暂时没有依据把镜位码差换算成同一把距离尺。</strong> Z5II 与其他三款机身有 21 对焦距相同、能比较的记录，距离码相同的有 <strong>0 对</strong>。无法从这些样片估计 Z5II 相对其他机型的偏移量。</p>
+<p>即使不换机型，单个距离码也可以对应多个镜位。Z5 的 LPB-02 和 LPB-04 同为 120 mm、AF-S、镜头固件读数 1.0.0、距离码 30073、步数码 2，镜位分别是 1432 和 1485。Z7 的 LFP-07 在相同条件下是 1676。三份都显示 8.71 m。仅凭这些记录分不出距离分档、镜头个体、机身、实际拍摄距离各自的影响。</p>
+<p><img alt="120 mm 下两组距离码与镜位的对应，标出加 -u 后改变的显示" src="../examples/lens/far.svg" /></p>
+<p><a href="../examples/lens/records.csv">32 份字段</a> · <a href="../examples/lens/headers.csv">来源与前缀散列</a> · <a href="../examples/lens/cross_body.csv">按机型配对</a> · <a href="../examples/lens/counts.csv">条件计数</a> · <a href="../examples/lens/exceptions.csv">例外明细</a> · <a href="../examples/lens/extraction.json">提取核对</a> · <a href="../examples/lens/summary.json">汇总</a></p>
+<h2 id="同一张-z5ii-照片为什么会读到-174-m-和-inf">同一张 Z5II 照片，为什么会读到 17.4 m 和 Inf？</h2>
+<p>用原版 ExifTool 13.68 读 <a href="https://www.fotopolis.pl/images/3/9/7/240397-DSC_0305.JPG">LF2-02 的公开 JPEG</a>，只改变读取选项就能重现。这里的 <code>Inf</code> 是软件显示。没有独立测量能证明镜头物理上到了无穷远。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>读取方式</th>
+<th style="text-align: right;">FocusDistance</th>
+<th style="text-align: right;">LensPositionAbsolute</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>默认打印</td>
+<td style="text-align: right;">17.4 m</td>
+<td style="text-align: right;">446</td>
+</tr>
+<tr>
+<td>加 <code>-u</code></td>
+<td style="text-align: right;">Inf</td>
+<td style="text-align: right;">446</td>
+</tr>
+<tr>
+<td>加 <code>-u -n</code></td>
+<td style="text-align: right;">17.412727688615</td>
+<td style="text-align: right;">446</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/exiftool#L1308-L1312">ExifTool 参数处理</a>中，<code>-u</code> 打开未知标签的提取。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5918-L5956">Nikon.pm</a> 把步数码 <code>FocusStepsFromInfinity</code> 标为未知。打开后它会参与距离显示的判断，值为 0 时打印 <code>Inf</code>。<code>-n</code> 关闭打印转换，给出按公式解出的米数。LF2-01 也来自 Z5II，焦距、AF-S、距离码 33143、宽度码 83 都和 LF2-02 相同，步数码却为 1，镜位为 694，加 <code>-u</code> 后仍显示 17.4 m。</p>
+<p>在 231 份文件头上分别启用、关闭未知标签提取，<strong>85 份的距离显示从有限值变为 Inf</strong>，其中原有图库 51 份、CC0 归档 27 份、新增镜头样片 7 份。两次提取的距离码、数值换算及镜位码逐份相同。这里按文件计数，包含 35 对 JPEG 与 NEF 同拍文件。该结果只说明这个版本在这些输入上的表现。没有测试其他软件或相机屏幕。</p>
+<p>另用已核对整文件散列的 <a href="shift.html">CC0 原片 6885</a> 测试原版命令行，默认显示 26002 m，加 <code>-u</code> 后显示 Inf，镜位码均为 18。这里用 Zf 和另一款镜头检查读取行为，不将它加入 24–120 mm 的镜位比较。这个完整 NEF 也能复现，排除了必须截短文件才会出现这一现象的解释。</p>
+<h3 id="几个同名或相近的字段">几个同名或相近的字段</h3>
+<p>从 Nikon MakerNote 的 0x0098 取得 LensData，以下偏移从该块开头按零起算。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L2880-L2889">三个版本 0800、0801、0802 使用同一张解析表</a>。偏移及解释来自固定版本的开源提取器，未取得尼康对这些内部字段的标定资料。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>这次如何使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5716-L5761">0x0b FocusDistance</a></td>
+<td>旧数据分支，按 <code>0.01 × 10^(值/40)</code> 换算。231 份均未提取到这一项。遇到同名项须查组和 ID。</td>
+</tr>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5918-L5956">0x4e FocusDistance</a></td>
+<td>231 份各有一个。16 位无符号整数 D。Perl API 的 Raw 已是 D/256，乘回 256 后要求为整数，再核对换算值 <code>2^((D/256 − 80)/12)</code> 米。D、米数和显示文本不能算三项独立测距。</td>
+</tr>
+<tr>
+<td>0x58 FocusStepsFromInfinity</td>
+<td>8 位步数码。进入比较的 25 份里，11 种步数码与 11 种距离码一一对应。此处不拿步数当独立的真实距离。</td>
+</tr>
+<tr>
+<td>0x5a LensPositionAbsolute</td>
+<td>32 位有符号镜位码 P，保留负值。7 份加 <code>-u</code> 后显示 Inf 的记录中，6 份 P 仍为正，仅用正负号过滤会漏掉它们。</td>
+</tr>
+<tr>
+<td>0x4c FocusDistanceRangeWidth 与 0x56 LensDriveEnd</td>
+<td>也标为未知。提取器会在宽度为零时把后者判成 Inf。本批有 5 份步数为零但后者为 No，另有 2 份步数为 1 但后者为 Inf。不能互相替用。该偏移与<a href="burst56.html">另一个 MakerNote 条目 0x0056</a>分属两层。</td>
+</tr>
+<tr>
+<td>其他距离项</td>
+<td>231 份均未提取到 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L2260-L2263">Nikon ManualFocusDistance</a> 或 EXIF SubjectDistance。SubjectDistanceRange 全是 0，显示 Unknown。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="样片怎样选">样片怎样选</h2>
+<p>2026-12-13 先检查<a href="gallery.html">已有的 154 份</a>和 <a href="shift.html">45 份 CC0 归档</a>，均未发现目标镜头。核对前者已知的 35 对同拍文件，这次检查的镜头字段也都相同。再从公开原片链接选取少量 JPEG，仅保留至首个 Exif APP1 末尾的 65,538 字节。按页面标注在每种机型取前 2 份 24 mm、前 3 份 120 mm，另取 32–38 和 80–90 mm 区间的样片。本地编号按各页的候选链接独立排列，其中 LFP 仅计扩展名为大写 <code>.JPG</code> 的原片入口。编号不能表示时间先后。未下载整套图库或 RAW 压缩包。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>机型与固件读数</th>
+<th>LensData</th>
+<th style="text-align: right;">文件数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.photographyblog.com/reviews/nikon_z_24_120mm_f4_s_review/sample_images">Photography Blog，LPB</a></td>
+<td>Z5，01.10.e0</td>
+<td>0801</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td><a href="https://www.fotopolis.pl/testy/obiektywy/35482-nikkor-z-24-120-mm-f-4-s-zdjecia-przykladowe">Fotopolis 镜头样片，LFP</a></td>
+<td>Z7，03.40.b0</td>
+<td>0801</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="https://www.fotopolis.pl/testy/obiektywy/35482-nikkor-z-24-120-mm-f-4-s-zdjecia-przykladowe">同一镜头样片页，LFP</a></td>
+<td>Z9，01.00.k0</td>
+<td>0802</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><a href="https://www.fotopolis.pl/testy/aparaty/38556-nikon-z5ii-pierwsze-wrazenia-i-zdjecia-przykladowe-raw">Fotopolis 机身样片，LF2</a></td>
+<td>Z5II，01.00.d1</td>
+<td>0802</td>
+<td style="text-align: right;">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>LF2 页面在防抖段写 24–120，样片说明又写 24–105。纳入的 8 份文件头都写有 <code>NIKKOR Z 24-120mm f/4 S</code>，与其余 24 份的镜头名、<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5814-L5890">LensID 31</a>、卡口码 0 和镜头固件读数 1.0.0 相同。能确认同型号，不能确认是同一支实物。缺少不同镜头版本及同型号机身不同固件的对照。</p>
+<p><strong>没有恰好 35 或 85 mm 的记录。</strong> 35 附近实际为 33.5、34、37、38 mm，85 附近为 80、81、82、84、86、89 mm。LPB-34 页面写 33，EXIF 写 33.5，LensData 写 33。LFP-10 页面写 90，两处文件字段都为 89。配对要求 EXIF 与 LensData 两列分别相等。不能以相近焦段代替 35 或 85 mm 的实拍，更不能外推到美科、唯卓仕定焦镜头。</p>
+<p>定焦镜头这里只核对了厂商命名。<a href="https://meikeglobal.com/products/3518proz">美科的产品页</a>标题带 Pro，同页的版本表把型号简写为 35mm F1.8 Z mount。仅凭少了 Pro 几个字不能确定是另一代。<a href="https://viltrox.com/pages/af-85-1-8-z">唯卓仕的 Z 口页面</a>列为 AF 85/1.8 Z，另有 <a href="https://viltrox.com/pages/af-85-1-8-fe-ii-1">AF 85/1.8 FE II</a>。不能把 FE 的 II 后缀直接套到 Z 口。记录实拍时以镜身全称、卡口和相机实际读数为准，这里未确认个人镜头版本。</p>
+<h2 id="怎样检验对齐">怎样检验对齐</h2>
+<p>在读取新增样片的距离和镜位前，先写下主比较规则，<a href="../examples/lens/summary.json">汇总</a>保留本地方案 SHA-256。这是小样本探索。主比较只取自动对焦、步数码大于 0、P 大于 0 的 25 份。每对只计一次。若 D 不同，预期 D 越大、P 越小。D 或 P 相同分别记账。没有按照片顺序推断镜头运动。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较条件</th>
+<th style="text-align: right;">对数</th>
+<th style="text-align: right;">D 和 P 方向相反</th>
+<th style="text-align: right;">同向反例</th>
+<th style="text-align: right;">同 D 异 P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同机型、机身固件、LensData 版本和焦距</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>只放宽焦距</td>
+<td style="text-align: right;">73</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>换机型，焦距相同，机身固件与 LensData 版本可随之变化</td>
+<td style="text-align: right;">38</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>三组均无同 P 异 D 或两码全相同的配对。另有 183 对同时换机型和焦距，单列为 mixed。每份照片可以出现在多对里，不能把这些数当作独立试验次数。在 D 不同的配对里没看到同向反例。这只支持本批记录内部的远近次序，不能据此认定所有焦段共用一条标定曲线。</p>
+<ul>
+<li>同焦距跨机型的三个同码对都来自 Z5 与 Z7。两对共享同一份 LFP-07，另一对是 24 mm、步数码 1、宽度码 0。涉及 Z5II 的 21 对都缺少同码对照。</li>
+<li>同机型换焦距也会看到同码异位。Z5 在 34 mm 和 120 mm 同为 AF-S、距离码 30073，镜位分别为 2066 和 1432、1485。此例不能单独证明变焦造成了差异。</li>
+<li>另做两项敏感性检查。要求对焦模式也一致时，固定条件只剩 4 对，仍有 1 对同码异位。去掉 LensDriveEnd 为 Inf 的记录后，跨机型同焦距剩 28 对，其中 2 对同码异位。两项检查分开运行。</li>
+</ul>
+<p><strong>实拍时先固定同一支镜头、同一机身和焦距。</strong> 同步留存 D、步数码、P 和读取选项。要跨机身比较，在 35 与 85 mm 分开拍同一固定目标，从机身焦平面标记量距，从近、远两个方向重复合焦并独立判清晰。先量出同机重复时的波动，再判断换机后是否多出稳定偏差。不要把<a href="z8-direction.html">Z8 实验的另一种编码</a>或本表的码差直接用作失焦门槛。</p>
+<h2 id="离线复算">离线复算</h2>
+<p>在 <code>night-lab</code> 下运行。第一条只需 Python 3.10 及以上和随包字段表，输出配对表、汇总与图。第二条用未改动的 ExifTool 13.68 Perl 发行包重新读取本机头部。两个旧样本目录参数可分别省略。选择新的输出目录。字段表里的 <code>default_display</code> 是默认打印，<code>distance_display</code> 是开启未知标签后的打印。</p>
+<pre><code class="language-powershell">python -B -m afnight.lens_audit --out ../private/night/lens-audit/replay-new
+python -B -m afnight.lens_audit --source-dir ../private/night/lens-audit/heads --gallery-dir ../private/night/gallery/long --shift-dir ../private/night/shift/headers --exiftool ../private/tools/Image-ExifTool-13.68/exiftool --out ../private/night/lens-audit/audit-new
+python -B -m unittest discover -s tests -p test_lens_audit.py -v
+</code></pre>
+<p><a href="../afnight/lens_extract.py">提取代码</a>只读固定清单内的本地文件。按清单命名，在有权使用样片的前提下提供相应原片或足长前缀。逐份核对前缀 SHA-256、TIFF、ExifIFD、Nikon Type 3 和 108 字节的 0x0098 块。JPEG 只将 APP1 内 TIFF 交给 Perl，NEF 直接传前缀。块边界与版本另行解析，解密及字段换算仍依赖同一套 ExifTool。<a href="../examples/lens/extraction.json">提取报告</a>列明截短和其他字段的警告，出现未知警告、重复字段、其他距离来源或数值不符时停止。公开表不含原照片、原始头部、序列号、姓名或地点。</p>
+<p>为排除截到 APP1 末尾对 JPEG 识别的影响，另取 LF2-02 前 131,072 字节，核对前 65,538 字节一致后，直接送入原版命令行程序，重现上面的三种结果。长前缀 SHA-256 为 <code>7f4ee60e779eddc38988dcf665b2ed2f1e26d0ceb79bf1ea0b0ee84b8e71c7df</code>。该复核不另计样本。<a href="../tests/test_lens_audit.py">测试</a>在本机 <code>../private/night/lens-audit/check/LF2-02.jpg</code> 可用时执行这一项，另在 <code>../private/night/shift/full/6885.NEF</code> 可用时核验完整 NEF。没有本地原片、前缀或相应工具时跳过对应的提取测试，仍可离线核对<a href="../afnight/lens_audit.py">配对计算</a>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

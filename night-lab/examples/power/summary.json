@@ -1,0 +1,13 @@
+{
+  "design_sha256": "661fa35be5b61da85e132f0a29757f11a8c712532c5c41d907d168dca7f8bbf7",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "reps": 8192,
+  "simulated": true,
+  "max_mcse": 0.005524271728019902,
+  "effective_frames_14": {
+    "0.0": 14.0,
+    "0.5": 5.15786,
+    "0.85": 1.86887
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "files": {
+    "D750_legacy": 1,
+    "Z50_2_direct": 9,
+    "Z5_2_bitmap": 13,
+    "Z5_2_direct": 4,
+    "compared_nonempty_numeric": 182,
+    "head_xmp_warnings": 54,
+    "parent_xmp_warnings": 54,
+    "point_names": 369,
+    "reconstructed_bytes": 2080
+  },
+  "head_sha256": "b8963a16b94b9a750050ad62d3209f8ea83fd70b21ba69105384373aa958b685",
+  "parent_sha256": "658b5ab058adab9e0efc9dc60fcf157dbf8abe03a37a174cb5d7cf8e2ea1801c",
+  "preserved_0402_after_artist": 544,
+  "synthetic": {
+    "D750_legacy": 1,
+    "Z50_2_bitmap": 232,
+    "Z50_2_direct": 6,
+    "Z5_2_bitmap": 300,
+    "Z5_2_direct": 6,
+    "compared_nonempty_numeric": 2248,
+    "head_xmp_warnings": 0,
+    "parent_xmp_warnings": 0,
+    "point_names": 532,
+    "reconstructed_bytes": 43520
+  }
+}

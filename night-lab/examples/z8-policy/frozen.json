@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-12T19:06:13.666649+00:00",
+  "sha256_lf": {
+    "afnight/z8_policy.py": "d3c62b725897fc3bf39088b79249a4cf3dc7fba460ce79f978b954b92e9639f3",
+    "examples/z8-policy/plan.json": "2c73ccdcfa5d839c35d483e9bad3f9f442491981d4b636f6693822c2cab0d869",
+    "afnight/z8_prediction_data.py": "37f20e9a61c2ffbe5a4036da5f20e3ac34f8ccb6d222faba46879b1272675650",
+    "afnight/z8_prediction_fit.py": "a0ff19c876f439133cb86f47e315e52bfcd110bc5bb514606e38c078680e0bff",
+    "afnight/z8_direction.py": "e245edd98f4c1ca81111c5838eb869e2edf1fd8f0f5955e84ffb13a7cc0d08bf",
+    "examples/z8_prediction/metrics.csv": "888a1d806aa75f79c0cdcf826f33d918d75f04fb2fd6604360b2456ac5f14ea9"
+  },
+  "note": "First check aborted on newline convention before evaluation. Normalized plan digest to LF, no change to plan, thresholds or analysis.",
+  "signals_sha256": "2de64a745c38046d15cf24c6e873c66421046a274b38a7860f2dab5f45f53723",
+  "results": {
+    "summary.json": "f078affa3cfbdab978e7d217ce8ad7052335e983b4d2128aab4b1ec72fbf4e93",
+    "signals.csv": "2de64a745c38046d15cf24c6e873c66421046a274b38a7860f2dab5f45f53723",
+    "alerts.csv": "dcb7c006c12191cafc8c531ffde49c37095a0375fe965ac66b96414302ad2c8c",
+    "policy.csv": "a683d14984985bcaca9b054700d7b744cdc0926cf603acd59d0626937fd00e88",
+    "units.csv": "284c6e9e00438001fe084a734e6ba9196013292e13423a8e6ac43509e6361d57",
+    "random.csv": "df7c022498306b28d99343dd737d4eb851a486abec69d9bfa6e891e165a3cc6c"
+  },
+  "numpy": "2.5.1",
+  "scipy": "1.18.1"
+}

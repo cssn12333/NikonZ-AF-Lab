@@ -1,0 +1,17 @@
+{
+  "exiftool": 13.68,
+  "exiv2": "exiv2 0.28.9",
+  "real": {
+    "D750/control": 1,
+    "Z50_2/direct": 9,
+    "Z5_2/bitmap": 13,
+    "Z5_2/direct": 4
+  },
+  "synthetic": {
+    "D750/control": 1,
+    "Z50_2/bitmap": 232,
+    "Z50_2/direct": 6,
+    "Z5_2/bitmap": 300,
+    "Z5_2/direct": 6
+  }
+}

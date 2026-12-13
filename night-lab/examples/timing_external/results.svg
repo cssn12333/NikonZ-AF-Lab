@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="806" viewBox="0 0 1140 806">
+<title>同一条调焦曲线，两种稀疏采样结果</title>
+<desc>电流从 70 变为 190 mA。第一组五次均达标，但中间仍越界。第二组直到第三次才见达标，漏看早先的短暂达标。表格列出六条轨迹各相位的重采样结果。</desc>
+<metadata>Adapted from Daisuke Iwai, Hidetoshi Izawa, Kenji Kashima, Tatsuyuki Ueda and Kosuke Sato, © The Author(s) 2019, https://doi.org/10.1038/s41598-019-48900-z Fig. 1(b), https://creativecommons.org/licenses/by/4.0/ . Digitized and reanalysed.</metadata>
+<rect width="1140" height="806" fill="#f4f4ef"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="46" y="54" font-size="30" fill="#102d32" text-anchor="start" font-weight="700">同一条调焦曲线，晚一点采样会看到什么？</text>
+<text x="1092" y="51" font-size="17" fill="#087165" text-anchor="end" font-weight="600">电调透镜实测图  /  不代表相机 AF</text>
+<text x="46" y="93" font-size="18" fill="#486263" text-anchor="start" font-weight="400">事后选例  ·  70 → 190 mA  ·  两组都每 4 ms 采一次，相差 1.25 ms。容差为光焦度阶跃幅度的 ±10%。</text>
+<text x="46" y="152" font-size="17" fill="#102d32" text-anchor="start" font-weight="400">每 0.25 ms 读图</text>
+<text x="46" y="209" font-size="17" fill="#102d32" text-anchor="start" font-weight="400">从 2.25 ms 开始</text>
+<text x="46" y="259" font-size="17" fill="#102d32" text-anchor="start" font-weight="400">从 3.50 ms 开始</text>
+<path d="M212.0 121L212.0 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="212.0" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">0</text>
+<path d="M298.4 121L298.4 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="298.4" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">2</text>
+<path d="M384.8 121L384.8 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="384.8" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">4</text>
+<path d="M471.20000000000005 121L471.20000000000005 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="471.20000000000005" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">6</text>
+<path d="M557.6 121L557.6 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="557.6" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">8</text>
+<path d="M644.0 121L644.0 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="644.0" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">10</text>
+<path d="M730.4000000000001 121L730.4000000000001 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="730.4000000000001" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">12</text>
+<path d="M816.8000000000001 121L816.8000000000001 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="816.8000000000001" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">14</text>
+<path d="M903.2 121L903.2 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="903.2" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">16</text>
+<path d="M989.6 121L989.6 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="989.6" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">18</text>
+<path d="M1076.0 121L1076.0 273" stroke="#d2ded4" stroke-width="1"/>
+<text x="1076.0" y="297" font-size="16" fill="#486263" text-anchor="middle" font-weight="400">20</text>
+<text x="46" y="297" font-size="16" fill="#486263" text-anchor="start" font-weight="400">图示时间 / ms</text>
+<rect width="9" height="24" x="207.5" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="218.3" y="134" fill="#a34826"/>
+<path d="M219.8 151L225.8 141" stroke="#f4f4ef" stroke-width="1.5"/>
+<rect width="9" height="24" x="229.1" y="134" fill="#a34826"/>
+<path d="M230.6 151L236.6 141" stroke="#f4f4ef" stroke-width="1.5"/>
+<rect width="9" height="24" x="239.9" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="250.7" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="261.5" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="272.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="283.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="293.9" y="134" fill="#087165"/>
+<rect width="9" height="24" x="304.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="315.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="326.3" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="337.1" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="347.9" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="358.70000000000005" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="369.5" y="134" fill="#a34826"/>
+<path d="M371.0 151L377.0 141" stroke="#f4f4ef" stroke-width="1.5"/>
+<rect width="9" height="24" x="380.3" y="134" fill="#a34826"/>
+<path d="M381.8 151L387.8 141" stroke="#f4f4ef" stroke-width="1.5"/>
+<rect width="9" height="24" x="391.1" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="401.9" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="412.70000000000005" y="134" fill="#087165"/>
+<rect width="9" height="24" x="423.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="434.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="445.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="455.9" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="466.70000000000005" y="134" fill="#087165"/>
+<rect width="9" height="24" x="477.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="488.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="499.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="509.9000000000001" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="520.7" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="531.5" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="542.3" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="553.1" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="563.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="574.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="585.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="596.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="607.1" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="617.9000000000001" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="628.7" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="639.5" y="134" fill="#a34826"/>
+<rect width="9" height="24" x="650.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="661.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="671.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="682.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="693.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="704.3" y="134" fill="#087165"/>
+<rect width="9" height="24" x="715.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="725.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="736.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="747.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="758.3000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="769.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="779.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="790.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="801.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="812.3000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="823.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="833.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="844.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="855.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="866.3000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="877.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="887.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="898.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="909.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="920.3000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="931.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="941.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="952.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="963.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="974.3000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="985.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="995.9000000000001" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1006.7" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1017.5" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1028.3000000000002" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1039.1" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1049.9" y="134" fill="#087165"/>
+<rect width="9" height="24" x="1060.7" y="134" fill="#087165"/>
+<circle cx="309.2" cy="203" r="7" fill="#087165"/>
+<circle cx="482.0" cy="203" r="7" fill="#087165"/>
+<circle cx="654.8" cy="203" r="7" fill="#087165"/>
+<circle cx="827.6" cy="203" r="7" fill="#087165"/>
+<circle cx="1000.4000000000001" cy="203" r="7" fill="#087165"/>
+<rect x="356.20000000000005" y="246" width="14" height="14" fill="#a34826"/>
+<rect x="529.0" y="246" width="14" height="14" fill="#a34826"/>
+<circle cx="708.8" cy="253" r="7" fill="#087165"/>
+<circle cx="881.6" cy="253" r="7" fill="#087165"/>
+<circle cx="1054.4" cy="253" r="7" fill="#087165"/>
+<path d="M654.8 125L654.8 167" stroke="#102d32" stroke-width="2"/>
+<text x="662.8" y="182" font-size="16" fill="#102d32" text-anchor="start" font-weight="600">10.25 ms 起图中持续达标</text>
+<text x="46" y="337" font-size="16" fill="#087165" text-anchor="start" font-weight="600">绿色达标</text>
+<text x="153" y="337" font-size="16" fill="#a34826" text-anchor="start" font-weight="600">赭色越界</text>
+<text x="260" y="337" font-size="16" fill="#486263" text-anchor="start" font-weight="400">斜线表示曲线超出图框。第一组五点全达标，却漏掉了 7.50 ms 的越界。</text>
+<text x="260" y="363" font-size="16" fill="#486263" text-anchor="start" font-weight="400">第二组直到 11.50 ms 才见达标，漏掉了 2.25 ms 的短暂达标。</text>
+<path d="M46 388L1092 388" stroke="#d2ded4" stroke-width="1"/>
+<text x="46" y="431" font-size="24" fill="#102d32" text-anchor="start" font-weight="700">六条曲线的全部采样相位</text>
+<text x="46" y="466" font-size="17" fill="#486263" text-anchor="start" font-weight="400">下表统计曲线与相位的组合数。同一条曲线的不同相位互相关联。</text>
+<text x="107" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">间隔 / ms</text>
+<text x="245" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">组合数</text>
+<text x="397" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">首次偏早</text>
+<text x="567" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">连续两次偏早</text>
+<text x="754" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">未见连续两次</text>
+<text x="967" y="515" font-size="17" fill="#486263" text-anchor="middle" font-weight="400">漏看后续越界</text>
+<path d="M46 530L1092 530" stroke="#d2ded4" stroke-width="1"/>
+<text x="107" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">1</text>
+<text x="245" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">24</text>
+<text x="397" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">24</text>
+<text x="567" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">17</text>
+<text x="754" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">0</text>
+<text x="967" y="563" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">1</text>
+<text x="107" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">2</text>
+<text x="245" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">48</text>
+<text x="397" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">47</text>
+<text x="567" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">22</text>
+<text x="754" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">0</text>
+<text x="967" y="599" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">14</text>
+<text x="107" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">4</text>
+<text x="245" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">96</text>
+<text x="397" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">71</text>
+<text x="567" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">28</text>
+<text x="754" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">0</text>
+<text x="967" y="635" font-size="20" fill="#087165" text-anchor="middle" font-weight="700">50</text>
+<text x="107" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">8</text>
+<text x="245" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">192</text>
+<text x="397" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">99</text>
+<text x="567" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">1</text>
+<text x="754" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">91</text>
+<text x="967" y="671" font-size="20" fill="#102d32" text-anchor="middle" font-weight="400">82</text>
+<path d="M46 690L1092 690" stroke="#d2ded4" stroke-width="1"/>
+<text x="46" y="727" font-size="16" fill="#486263" text-anchor="start" font-weight="400">偏早指早于图中最后一段连续达标的起点。连续达标以第二次为准。漏看后续越界计入首次偏早。</text>
+<text x="46" y="770" font-size="15" fill="#486263" text-anchor="start" font-weight="400">图源  Iwai 等，Scientific Reports 9, 12365 (2019) 图 1b   ·   CC BY 4.0   ·   重新读图与统计   ·   观察截至 19.75 ms</text>
+</g></svg>

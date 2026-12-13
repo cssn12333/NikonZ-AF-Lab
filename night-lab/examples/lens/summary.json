@@ -1,0 +1,33 @@
+{
+  "bodies": {
+    "NIKON Z 5": 11,
+    "NIKON Z 7": 6,
+    "NIKON Z 9": 7,
+    "NIKON Z5_2": 8
+  },
+  "end_flags": {
+    "steps0_0_driveInf_0": 23,
+    "steps0_0_driveInf_1": 2,
+    "steps0_1_driveInf_0": 5,
+    "steps0_1_driveInf_1": 2
+  },
+  "exact_35_or_85": [],
+  "files": 32,
+  "finite": 25,
+  "finite_code_step_combinations": 11,
+  "finite_distance_codes": 11,
+  "finite_steps": 11,
+  "focal_disagreement": [
+    "LFP-10.jpg",
+    "LPB-34.jpg"
+  ],
+  "lens_firmware": {
+    "1.0.0": 32
+  },
+  "modes": {
+    "AF-C": 8,
+    "AF-S": 24
+  },
+  "plan_sha256": "864ac4b705061c0984367113f4bd85c7fe4d966818fc0e98ac7b47599fa93ddc",
+  "positive_positions_at_printed_inf": 6
+}

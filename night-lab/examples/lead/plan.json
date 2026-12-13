@@ -1,0 +1,28 @@
+{
+  "id": "lead-v1",
+  "when": "Fixed after seeing rates and lag, before computing the fourth selection's outcomes or trying compensation. All three source files were used previously. The 36 new segments are held out by procedure within runs; these are not independent acquisition sessions.",
+  "source": "https://doi.org/10.34735/ped.2009.14",
+  "selection": "Remove three previous batches of 12 per run by successive reachable_data.sample calls, apply the same rank rule a fourth time. No substitution. Same crop and exclusions. Reuse lag's nominal model and noise pairing with a distinct RNG seed. Do not export individual coordinates or IDs.",
+  "primary": "85 mm f/1.8, 7 fps, 30 ms lag, tau=31.25 ms, sigma 0.0015 inverse m, 64 draws. Primary comparison: fixed lead4 at cap 0.28 vs secant at 0.56 inverse m/s, with 0.28 secant as the matched baseline. Before claiming a reversal require 0.28 secant < 0.56 secant pooled, new slow > fast pooled, equal trajectory mean > 0, more wins than losses by segment, and more hits restricted to horizontally visible points. Show fast lead4 and old ramp regardless of results. No generalisation from meeting this criterion.",
+  "policy": "All receive a noiseless first position. No movement until a second position is available. hold-free secant and ramp use lag.py conventions. For fit4 use a linear least squares fit to the last min(4, observed) positions at equal time steps (including current) and forecast to next command arrival. For lead2 and lead4 extend the forecast horizon by a fixed 31.25 ms regardless of actual tau. lead2 uses the latest two samples and lead4 the same fit as fit4. fit4, lead2 and lead4 use ramp traversal and identical speed caps.",
+  "sensitivity": "Two read delays, two frame rates, 4 optical designs, 4 actual lag constants, 3 noise levels, 2 speed caps. Compare all, including zero noise and tau. Check every noiseless secant/ramp exposure path at zero tau against the rates implementation and one full synthetic stop/reversal example. Count over all recorded exposures, not a statistical test. These are assumptions about optics and a first-order open-loop system.",
+  "assumed_lead_ms": 31.25,
+  "seed": 62314811,
+  "draws": 64,
+  "noise": [
+    0,
+    0.0015,
+    0.004
+  ],
+  "tau_ms": [
+    0,
+    15.625,
+    31.25,
+    62.5
+  ],
+  "caps": [
+    "0.28",
+    "0.56"
+  ],
+  "stop": "Construct a noiseless test directly in inverse depth. q=0.25+0.20 t up to t=1 s. Then hold, continue, or reverse at the same speed. 16 Hz samples through 2 s. Same primary optics, lag, and 7fps including exposure t=1. Summarize the first three strictly after 1 and all seven after 1. Report each policy and cap; no fitting."
+}

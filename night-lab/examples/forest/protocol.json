@@ -1,0 +1,14 @@
+{
+  "id":"forest-retrospective-1",
+  "source":"https://github.com/aoyukkk/forest-bird-af/tree/e448bc11ad3d65b71c721482e33cc94fafb5ab5b/benchmark/1000",
+  "scope":"Retrospective. Public totals and examples reviewed before deciding metrics. No image data or detection model inference. No person or camera inference.",
+  "thresholds":{"eye":0.60,"head":0.50,"bird":0.40},
+  "radii":[0,1,2,3,4,5,6,8],
+  "primary_radius":4,
+  "uncertainty":[0,1,2,4],
+  "unit":"384 by 256 detector input pixel",
+  "check":"Reproduce one-to-one eye F1 at 4 and 8 px using every published candidate, and selected geometry support and selected eye totals at fixed score cutoffs. Require integer counts to match. No composite reimplementation.",
+  "primary":"Per cohort, split selected eyes into eye-labelled hit, eye-labelled miss, unassessable for missing eyes and explicit empty. Count exact rectangles and exact center coincidence. Describe selected eye hits among eye-labelled images, and the fraction of supported present images with an eye selected and confirmed within 4 pixels.",
+  "secondary":"Bound labelled-eye hits when each eye reference can move independently by an unknown vector with L2 norm <= epsilon, ignoring image borders. Also bound selected-eye precision adding unlabelled possible hits to upper bound only. Repeat by hard leakage_group_id (give groups equal weight conditional on any eye label), ordinary source and using all candidate detections for count limits.",
+  "exclusions":"No confidence calibration, inferential p-values, re-labelling, winner selection, dynamics, optical focal plane or actual eye visibility inferred. Exact geometry agreement alone does not establish annotation dependence or an error."
+}

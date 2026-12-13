@@ -1,0 +1,521 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z8 在下一张会不会出现大镜位码差或框内分数减半？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="z8-prediction.md">Markdown</a></div></nav><article><h1 id="z8-在下一张会不会出现大镜位码差或框内分数减半">Z8 在下一张会不会出现大镜位码差或框内分数减半？</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#这次预测的是什么">这次预测的是什么</a></li>
+<li><a href="#时间和输入的边界">时间和输入的边界</a></li>
+<li><a href="#主检验与误报负担">主检验与误报负担</a></li>
+<li><a href="#增量能否跨趟保留">增量能否跨趟保留</a></li>
+<li><a href="#哪些结果容易改变">哪些结果容易改变</a></li>
+<li><a href="#探索性拆分与复算">探索性拆分与复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>留出整组连拍后，当前相位读数仍能小幅改善这两项预测。驱动读数的额外作用不稳定。</strong> 在 1,266 个相邻区间上，用历史加相位预测的平均概率误差最低。再加驱动后，两个终点的误差都略有回升。合并相位和驱动仍优于只看历史，且达到原方案的六项判据。</p>
+<p>最需要保留的疑问是分数减半。联合模型只在 25 趟中的 13 趟胜过历史模型。改为只用前 13 趟训练时，后 12 趟中仅胜 4 趟。按训练折前两成风险设提示线，326 次提示只命中 46 次，另有 32 次下降未提示。<strong>这组结果不足以判断某张照片是否失焦，也不能当作实时预警性能。</strong></p>
+<p><img alt="按 12 组分别比较相位、驱动和联合模型" src="../examples/z8_prediction/groups.svg" /></p>
+<h2 id="这次预测的是什么">这次预测的是什么</h2>
+<p>沿用<a href="z8-direction.html">方向分析</a>的数据。Tony-Liu217 的<a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/tree/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official">固定版本公开表</a>记录了 Z8 实验版本 04.24、500 PF + FTZ、AF-C 鸟类识别、室内三脚架鸟靶等条件。程序只读两份清洗后的 CSV 和清洗清单，逐份核对 <a href="../examples/z8_prediction/summary.json">SHA-256</a>。表中共 1,651 帧、34 趟，保留 B06–B30 的全部 1,297 行、25 趟、12 个条件组。其余 9 趟的镜头、模式或识别设置不同。这里没有新拍摄、原图盲评、独立机身或跨日期重复。</p>
+<p>每趟按原始帧号与快门号核对连续性。把第 t 行作为预测起点，下一行只用来判定结果和事后分层。预测两个互不排斥的事件。</p>
+<ul>
+<li><strong>大步</strong>（<code>move10</code>）指相邻两行 <code>hw_lens_enc</code> 码差的绝对值 ≥ 10。共 331/1,266（26.15%），25 趟均出现。这个阈值未标定成镜片位移或合焦容差。</li>
+<li><strong>减半</strong>（<code>drop20</code>）指下一行 <code>box_tenengrad</code> 降至当前正分数的一半或更低。按百分之一单位做整数比较，含恰好一半。共 78/1,266（6.16%），23 趟出现，B12、B15 没有。两类事件都覆盖 12 组。框内梯度还受选框、纹理、曝光期间的画面运动和图像处理影响。</li>
+</ul>
+<p>每趟末行都没有同趟下一张，不外推。其余 1,272 个起点中，B18 的第 0–5 行缺 AF 框、原始镜位码和分数，不能发出预测。可用的 1,266 个起点均有下一行读数。开头 6 个区间没有当作无事件，也没有跨缺值连线。表中清洗前已删去的照片无法恢复。未用 <code>focus_result</code>、稳态、换框、驱动目标是否存在或下一帧曝光条件筛选主样本。B14 的 3 个 <code>focus_result=0</code> 读数涉及 4 对，照常计入。</p>
+<p>上一份报告的 699 对要求两端均合格、同框、同曝光、同距离码。那 55 次两倍波动中有 28 次上升，只有 27 次下降。这里预报下降，所以 78 次中有 27 次在原子集，另 51 次在其余 567 对。大步分别有 152 和 179 次。这个子集需要查看下一张，不能作为事前选样条件。</p>
+<h2 id="时间和输入的边界">时间和输入的边界</h2>
+<p>用 <code>timestamp</code> 与 <code>epoch_s</code> 逐行交叉核对。把前者按无时区日历换算，两者相差固定 8 小时，1,297 行严格递增，时间落在 10 ms 网格上。按实际间隔复查<a href="../examples/z8_prediction/clock.csv">时钟表</a>，<code>af_seq</code> 的增量和两张照片的间隔随记录模式改变。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>名义速度</th>
+<th style="text-align: right;">区间数</th>
+<th style="text-align: right;">记录间隔</th>
+<th>AF 序号增量</th>
+<th style="text-align: right;">三列相位读数连续完全相同</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10 fps</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">90–110 ms</td>
+<td>均为 11</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>20 fps</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: right;">40–220 ms</td>
+<td>1,015 次为 5，其余为 7、9、11、27</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>60 fps</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">10–20 ms</td>
+<td>均为 1</td>
+<td style="text-align: right;">81</td>
+</tr>
+</tbody>
+</table></div>
+<p>60 fps 的 81 对重复中有 63 对连镜位码也相同。这里比较的是 <code>pdaf_final_def</code>、<code>pdaf_rel_span</code>、<code>pdaf_contrast_span</code> 三列。两趟高速记录为 JPG，其余为 NEF。重复可能反映读数更新节奏或记录过程。这些表无法给出传感器曝光、相位计算、镜片运动和字段写入的精确先后。<strong>“截至 t”仅指表中已经出现的记录。</strong> 不能证明拍下 t+1 之前程序能读取第 t 行的所有变量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>截至 t 的输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练率 <code>rate</code></td>
+<td>每个训练折使用（事件数 + 0.5）/（区间数 + 1）</td>
+</tr>
+<tr>
+<td>历史 <code>history</code></td>
+<td>连续可读段首标记、距上一行的时间、上一步有符号码差及绝对值、近三步平均绝对码差、当前码相对前三码中位数的偏移、当前框内分数、相对前一行的对数分数比及绝对值、框尺寸、框是否改变</td>
+</tr>
+<tr>
+<td>历史加相位 <code>phase</code></td>
+<td>追加最终离焦读数的带符号值和幅度，以及上述两列 span</td>
+</tr>
+<tr>
+<td>历史加驱动 <code>drive</code></td>
+<td>追加当前码减 <code>lens_pos_at_drive</code>、<code>drive_target_pos</code> 减当前码，各含带符号值及幅度。另加目标存在标记、上限设为 200 ms 的 <code>drive_age_ms</code> 和 65535 标记</td>
+</tr>
+<tr>
+<td>联合 <code>full</code></td>
+<td>历史、相位和驱动共 22 列</td>
+</tr>
+</tbody>
+</table></div>
+<p>差值采用保留符号的 log(1 + 绝对值)，非负量用 log(1 + 值)。分数和框宽高几何均值直接取自然对数。历史不足时取现有连续前缀，段首没有的差分填零。缺失目标的残差填零，并另列存在标记。无趟号、组名、绝对镜位、整趟统计、实际帧率、未来间隔或下一张图的任何特征。训练折独立拟合均值和总体标准差，常量列置零，标准化后截在 ±4。用逻辑回归最小化负对数似然总和加 λ/2 倍系数平方和，截距免罚。主模型 λ=10，未重采样、加类别权重或调参。</p>
+<p>有几项<a href="../examples/z8_prediction/audit.json">原表核对</a>会影响解释。</p>
+<ul>
+<li>1,291 行可读记录中 <code>hw_lens_enc</code> 和清洗码全部一致。计算只用原始码。<code>pdaf_defocus</code> 与 <code>pdaf_final_def</code> 全同，<code>pdaf_defocus_q8</code> 恒为 2084，均未重复加入。</li>
+<li><code>drive_target_pos</code> 在 627 行缺失，其中 616 行是预测起点。按码差重算的行程与 <code>travel_since_drive</code> 有 4 行不同，均为驱动时镜位填 0 的记录，涉及 B16、B20、B22。其中 3 行是预测起点。沿用方案中的重算值，零的语义未核实。</li>
+<li><code>drive_age_ms</code> 有 659 行为 34，两行为 65535。163 个高速起点中 147 个超过 200，另外 1,103 个起点没有超过 200 的记录。该列能间接区分拍摄条件。没有把它当作物理延迟。<code>servo_cmd_step</code> 大量为 0 或 −682，未作为实际镜片步长或预测量。</li>
+</ul>
+<h2 id="主检验与误报负担">主检验与误报负担</h2>
+<p>每折完整留出一个 <code>group_id</code>，其余 11 组训练。每个起点只收到一次折外预测。Brier 分数是预测概率与 0/1 结果的均方误差，越低越好。合并值给每个区间相同权重，等趟值先按趟取均值再平均。AP 是按并列分数整块进入计算的平均精确率。AUROC 是排序指标。后两列越高越好。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>终点</th>
+<th>模型</th>
+<th style="text-align: right;">Brier</th>
+<th style="text-align: right;">等趟 Brier</th>
+<th style="text-align: right;">对数损失</th>
+<th style="text-align: right;">AP</th>
+<th style="text-align: right;">AUROC</th>
+<th style="text-align: right;">提示命中 / 提示数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>大步</td>
+<td>训练率</td>
+<td style="text-align: right;">.19479</td>
+<td style="text-align: right;">.19894</td>
+<td style="text-align: right;">.57891</td>
+<td style="text-align: right;">.209</td>
+<td style="text-align: right;">.381</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td></td>
+<td>历史</td>
+<td style="text-align: right;">.15906</td>
+<td style="text-align: right;">.16345</td>
+<td style="text-align: right;">.49333</td>
+<td style="text-align: right;">.558</td>
+<td style="text-align: right;">.742</td>
+<td style="text-align: right;">152/262</td>
+</tr>
+<tr>
+<td></td>
+<td>加相位</td>
+<td style="text-align: right;"><strong>.15470</strong></td>
+<td style="text-align: right;"><strong>.15976</strong></td>
+<td style="text-align: right;">.48283</td>
+<td style="text-align: right;">.574</td>
+<td style="text-align: right;">.763</td>
+<td style="text-align: right;">161/263</td>
+</tr>
+<tr>
+<td></td>
+<td>加驱动</td>
+<td style="text-align: right;">.15800</td>
+<td style="text-align: right;">.16188</td>
+<td style="text-align: right;">.49022</td>
+<td style="text-align: right;">.573</td>
+<td style="text-align: right;">.746</td>
+<td style="text-align: right;">161/269</td>
+</tr>
+<tr>
+<td></td>
+<td>联合</td>
+<td style="text-align: right;">.15527</td>
+<td style="text-align: right;">.15978</td>
+<td style="text-align: right;">.48364</td>
+<td style="text-align: right;">.582</td>
+<td style="text-align: right;">.759</td>
+<td style="text-align: right;">167/268</td>
+</tr>
+<tr>
+<td>减半</td>
+<td>训练率</td>
+<td style="text-align: right;">.05811</td>
+<td style="text-align: right;">.05952</td>
+<td style="text-align: right;">.23389</td>
+<td style="text-align: right;">.044</td>
+<td style="text-align: right;">.328</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td></td>
+<td>历史</td>
+<td style="text-align: right;">.05449</td>
+<td style="text-align: right;">.05602</td>
+<td style="text-align: right;">.20991</td>
+<td style="text-align: right;">.188</td>
+<td style="text-align: right;">.730</td>
+<td style="text-align: right;">44/282</td>
+</tr>
+<tr>
+<td></td>
+<td>加相位</td>
+<td style="text-align: right;"><strong>.05084</strong></td>
+<td style="text-align: right;"><strong>.05240</strong></td>
+<td style="text-align: right;">.19779</td>
+<td style="text-align: right;">.303</td>
+<td style="text-align: right;">.754</td>
+<td style="text-align: right;">46/270</td>
+</tr>
+<tr>
+<td></td>
+<td>加驱动</td>
+<td style="text-align: right;">.05504</td>
+<td style="text-align: right;">.05609</td>
+<td style="text-align: right;">.21097</td>
+<td style="text-align: right;">.187</td>
+<td style="text-align: right;">.725</td>
+<td style="text-align: right;">46/324</td>
+</tr>
+<tr>
+<td></td>
+<td>联合</td>
+<td style="text-align: right;">.05217</td>
+<td style="text-align: right;">.05346</td>
+<td style="text-align: right;">.20403</td>
+<td style="text-align: right;">.268</td>
+<td style="text-align: right;">.732</td>
+<td style="text-align: right;">46/326</td>
+</tr>
+</tbody>
+</table></div>
+<p>提示线为各扩展模型和历史模型在各自训练折上预测概率的第 80 百分位，达到即提示，测试折的提示率可以超过 20%。联合模型的大步提示精确率 62.3%、召回率 50.5%。减半提示精确率仅 14.1%、召回率 59.0%。加相位模型对减半也命中 46 次，但少提示 56 次。命中总数相同不代表命中同一批事件。联合模型预测平均减半概率 7.27%，实际 6.16%。在预测 10% 至不足 20% 的 175 对中，平均预测 13.88%，仅 9 对实际发生（5.14%）。详见<a href="../examples/z8_prediction/metrics.csv">主表</a>和<a href="../examples/z8_prediction/calibration.csv">校准表</a>。</p>
+<p>把不同折的训练率合在一起，事件多的组被留出时训练率反而较低，所以合并 AUROC 可以低于 .5。单趟内训练率恒定，在同时有两类结果的趟内 AUROC 为 .5。事后按这种趟等权算，减半任务 23 趟的历史、加相位、联合 AUROC 分别为 .727、.723、.727，AP 为 .333、.382、.366。合并概率误差下降，并不意味着每趟内部都能更好地排序。</p>
+<h2 id="增量能否跨趟保留">增量能否跨趟保留</h2>
+<p>下文增益统一用历史 Brier 减去扩展模型 Brier，正数为改善。详细<a href="../examples/z8_prediction/gains.csv">配对差</a>和<a href="../examples/z8_prediction/units.csv">逐趟逐组表</a>保留所有正负值。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>划分或压力测试</th>
+<th style="text-align: right;">大步加相位</th>
+<th style="text-align: right;">大步加驱动</th>
+<th style="text-align: right;">大步联合</th>
+<th style="text-align: right;">减半加相位</th>
+<th style="text-align: right;">减半加驱动</th>
+<th style="text-align: right;">减半联合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐组留出，主检验</td>
+<td style="text-align: right;">+.00436</td>
+<td style="text-align: right;">+.00106</td>
+<td style="text-align: right;">+.00379</td>
+<td style="text-align: right;">+.00365</td>
+<td style="text-align: right;">−.00055</td>
+<td style="text-align: right;">+.00232</td>
+</tr>
+<tr>
+<td>逐趟留出</td>
+<td style="text-align: right;">+.00354</td>
+<td style="text-align: right;">+.00291</td>
+<td style="text-align: right;">+.00488</td>
+<td style="text-align: right;">+.00359</td>
+<td style="text-align: right;">+.00148</td>
+<td style="text-align: right;">+.00400</td>
+</tr>
+<tr>
+<td>留出整类条件</td>
+<td style="text-align: right;">+.00417</td>
+<td style="text-align: right;">+.00299</td>
+<td style="text-align: right;">+.00545</td>
+<td style="text-align: right;">+.00317</td>
+<td style="text-align: right;">+.00025</td>
+<td style="text-align: right;">+.00227</td>
+</tr>
+<tr>
+<td>早 13 趟训练，后 12 趟测试</td>
+<td style="text-align: right;">+.00333</td>
+<td style="text-align: right;">+.00155</td>
+<td style="text-align: right;">+.00266</td>
+<td style="text-align: right;">+.00185</td>
+<td style="text-align: right;">−.00101</td>
+<td style="text-align: right;">+.00083</td>
+</tr>
+<tr>
+<td>只用约 20 fps 重新分组训练</td>
+<td style="text-align: right;">+.00451</td>
+<td style="text-align: right;">+.00151</td>
+<td style="text-align: right;">+.00465</td>
+<td style="text-align: right;">+.00493</td>
+<td style="text-align: right;">+.00248</td>
+<td style="text-align: right;">+.00611</td>
+</tr>
+<tr>
+<td>逐组留出，λ=1</td>
+<td style="text-align: right;">+.00428</td>
+<td style="text-align: right;">+.00223</td>
+<td style="text-align: right;">+.00462</td>
+<td style="text-align: right;">+.00367</td>
+<td style="text-align: right;">−.00381</td>
+<td style="text-align: right;"><strong>−.00205</strong></td>
+</tr>
+<tr>
+<td>逐组留出，λ=100</td>
+<td style="text-align: right;">+.00400</td>
+<td style="text-align: right;">+.00191</td>
+<td style="text-align: right;">+.00472</td>
+<td style="text-align: right;">+.00188</td>
+<td style="text-align: right;">−.00001</td>
+<td style="text-align: right;">+.00174</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐趟留出允许同一条件的其他趟用于训练。整类留出合并 L4a–d、全部 L6 子组，共 6 类。除顺序留出外，模型可能从时间较晚的其他趟学习。顺序留出使用 B06–B18 的 652 对训练、B19–B30 的 614 对测试，后者有 149 次大步和 39 次减半。它同时改变了拍摄条件，不能单独量出时间漂移。</p>
+<p><a href="../examples/z8_prediction/plan.json">原方案</a>只对联合模型相对历史模型设置六项判据。两终点均通过，具体如下。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>需要满足的条件</th>
+<th style="text-align: right;">大步</th>
+<th style="text-align: right;">减半</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐组合并增益为正</td>
+<td style="text-align: right;">+.003790</td>
+<td style="text-align: right;">+.002320</td>
+</tr>
+<tr>
+<td>逐组等趟增益为正</td>
+<td style="text-align: right;">+.003665</td>
+<td style="text-align: right;">+.002563</td>
+</tr>
+<tr>
+<td>胜过历史的趟数过半</td>
+<td style="text-align: right;">15/25</td>
+<td style="text-align: right;">13/25</td>
+</tr>
+<tr>
+<td>逐趟留出合并增益为正</td>
+<td style="text-align: right;">+.004881</td>
+<td style="text-align: right;">+.004002</td>
+</tr>
+<tr>
+<td>顺序留出合并增益为正</td>
+<td style="text-align: right;">+.002660</td>
+<td style="text-align: right;">+.000828</td>
+</tr>
+<tr>
+<td>主增益超过错位增益的第 95 百分位</td>
+<td style="text-align: right;">.003790 &gt; .001032</td>
+<td style="text-align: right;">.002320 &gt; .000355</td>
+</tr>
+</tbody>
+</table></div>
+<p>负控在每趟的可评分起点上，把相位与驱动整块一起循环平移，偏移量从 1 到该趟起点数减 1 独立抽取。历史与标签不动。随机种子 684321，两个终点用同一批偏移，每次从头逐组拟合。199 次的中位增益分别为 −.001246、−.000583，最大值为 .003129、.001247，均有 0/199 次达到实际增益。<a href="../examples/z8_prediction/shifts.csv">全部错位记录</a>支持正确时间对齐有用。循环可能把未来读数带回早期，也破坏相位与历史的配合。序列未必平稳，0/199 不能解释为零概率或显著性检验。</p>
+<p>在主检验中，加相位的大步和减半分别胜 19 和 17 趟，均胜 10/12 组。加驱动分别胜 16 和 10 趟。联合分别胜 9 和 8 组。与历史加相位直接相比，联合的 Brier 分别高 .000569 和 .001330。<strong>现有比较支持相位在历史之外有信息，尚不能确认驱动在相位之外有稳定增量。</strong> 未为单个变量或三个扩展模型分别设立通过门槛。</p>
+<h2 id="哪些结果容易改变">哪些结果容易改变</h2>
+<p><strong>改变阈值或训练方式。</strong> 大步线改成 5 或 20，事件变为 580 和 174 次，联合增益为 .01339、.00257。分数改为降至 1/1.5 或 1/3，事件变为 156 和 38 次，增益为 .00242、.00064，但只胜 12 和 11 趟。减半任务减弱正则化到 λ=1 后联合增益转负。顺序测试的减半 AUROC 也从历史 .720 降到联合 .701。没有按这些结果重新选阈值或模型。</p>
+<p><strong>改变观察范围。</strong> 下表固定主检验的折外预测，只切分测试行。奇偶指每趟原始零基起帧号，每一套内部不共享照片，两套之间会共享。前七行来自<a href="../examples/z8_prediction/slices.csv">原分层</a>。最后两行来自<a href="../examples/z8_prediction/exploratory.csv">事后追加检查</a>。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>子集</th>
+<th style="text-align: right;">区间数</th>
+<th style="text-align: right;">大步 / 减半</th>
+<th style="text-align: right;">大步联合增益</th>
+<th style="text-align: right;">减半联合增益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方向分析原条件</td>
+<td style="text-align: right;">699</td>
+<td style="text-align: right;">152 / 27</td>
+<td style="text-align: right;">+.00068</td>
+<td style="text-align: right;">−.00097</td>
+</tr>
+<tr>
+<td>其他</td>
+<td style="text-align: right;">567</td>
+<td style="text-align: right;">179 / 51</td>
+<td style="text-align: right;">+.00763</td>
+<td style="text-align: right;">+.00638</td>
+</tr>
+<tr>
+<td>约 10 fps</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">14 / 3</td>
+<td style="text-align: right;">+.00139</td>
+<td style="text-align: right;">−.00861</td>
+</tr>
+<tr>
+<td>约 20 fps</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: right;">300 / 73</td>
+<td style="text-align: right;">+.00513</td>
+<td style="text-align: right;">+.00539</td>
+</tr>
+<tr>
+<td>约 60 fps</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: right;">17 / 2</td>
+<td style="text-align: right;">−.00386</td>
+<td style="text-align: right;">−.01306</td>
+</tr>
+<tr>
+<td>偶数起帧</td>
+<td style="text-align: right;">640</td>
+<td style="text-align: right;">162 / 47</td>
+<td style="text-align: right;">+.00271</td>
+<td style="text-align: right;">+.00186</td>
+</tr>
+<tr>
+<td>奇数起帧</td>
+<td style="text-align: right;">626</td>
+<td style="text-align: right;">169 / 31</td>
+<td style="text-align: right;">+.00489</td>
+<td style="text-align: right;">+.00279</td>
+</tr>
+<tr>
+<td>约 5 m 的 20 fps 组</td>
+<td style="text-align: right;">951</td>
+<td style="text-align: right;">279 / 70</td>
+<td style="text-align: right;">+.00631</td>
+<td style="text-align: right;">+.00628</td>
+</tr>
+<tr>
+<td>约 8.9 m 的两趟</td>
+<td style="text-align: right;">89</td>
+<td style="text-align: right;">21 / 3</td>
+<td style="text-align: right;">−.00748</td>
+<td style="text-align: right;">−.00412</td>
+</tr>
+</tbody>
+</table></div>
+<p>60 fps 仅有 2 次减半，联合模型却平均给出 10.03% 的概率，67 次提示只命中 1 次。对应驱动增益 −.01626，相位增益 +.00107。记录模式、读数重复和采样间隔都随组改变。无法归因于帧率或某一项设置。事后再限制为方向分析原条件、约 20 fps、去掉每趟首个可读起点、下一间隔 40–60 ms 且 AF 序号加 5，只余 507 对、24 次减半，减半联合增益转为 +.00262。这一筛法用到了未来信息。</p>
+<p><strong>换一个时间点。</strong> 每趟首个可读起点合计 25 对，其中 10 次大步、7 次减半。在这些起点，联合增益分别为 .03074、.03147。其余 1,241 对固定原预测时为 .00325、.00173。为公平比较滞后预测，只取有连续前一行的同一批 1,241 对并重新训练。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>输入时点</th>
+<th style="text-align: right;">大步历史 Brier</th>
+<th style="text-align: right;">大步联合 Brier</th>
+<th style="text-align: right;">减半历史 Brier</th>
+<th style="text-align: right;">减半联合 Brier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部截至 t</td>
+<td style="text-align: right;">.15603</td>
+<td style="text-align: right;">.15164</td>
+<td style="text-align: right;">.05217</td>
+<td style="text-align: right;">.05107</td>
+</tr>
+<tr>
+<td>全部截至 t−1</td>
+<td style="text-align: right;">.17553</td>
+<td style="text-align: right;">.17083</td>
+<td style="text-align: right;">.05355</td>
+<td style="text-align: right;">.05345</td>
+</tr>
+<tr>
+<td>历史截至 t，相位与驱动截至 t−1，事后追加</td>
+<td style="text-align: right;">.15603</td>
+<td style="text-align: right;">.15491</td>
+<td style="text-align: right;">.05217</td>
+<td style="text-align: right;">.05241</td>
+</tr>
+</tbody>
+</table></div>
+<p>历史不变、仅把附加读数移早一行时，联合增益由 .00439 和 .00110 降到 .00113 和 −.00024。如果全部变量均移早一行，大步模型虽仍比相应旧历史基线好，但绝对误差明显增加。没有把“早一行”解释成固定毫秒数。</p>
+<p><strong>少数连拍的影响。</strong> 主预测固定不重训，每次去掉一趟，联合增益范围是大步 .00317–.00463、减半 .00094–.00377。顺序测试单独看，减半范围跨零（−.00150 到 +.00205）。事后再枚举两趟删除的 300 种组合。减半增益最低出现在去掉 B17、B24 时，仅 .000012，剩余 1,157 对含 60 次减半。对该组合重新逐组拟合，增益为 .000525。大步最低出现在去掉 B15、B24 时，固定预测和重新拟合增益为 .00254 和 .00283。最小值组合是查看结果后挑出的，不能作为独立验证或置信区间。</p>
+<h2 id="探索性拆分与复算">探索性拆分与复算</h2>
+<p><a href="../examples/z8_prediction/exploratory.json">追加方案</a>写于主结果之后。只在历史基础上加最终离焦读数的幅度时，大步增益 .003865，仅加带符号值为 −.000105。减半恰好相反，分别是 .000058 和 .002412。单加两个 span 的减半增益 .001704，单加目标残差及存在标记为 .001378，单加驱动年龄及特殊值标记为 −.001494。这些是相关变量各自对基线的比较，不可相加或直接解释为焦点朝哪个方向移动。</p>
+<p>再把当前分数、对数分数比及其绝对值全部从输入中去掉。逐组联合增益为 .00498 和 .00171，顺序留出为 .00559 和 .00114。分数仍决定原样本的可读性和减半标签。此检查减少了模型对图像分数的依赖，仍需验证相机字段实际可用的时间。</p>
+<p>本地已有方案、主程序指纹和首轮汇总，未改写。按原脚本重跑的八份 CSV 和 <code>summary.json</code> 与留存结果逐字节相同。无法单靠本地记录证明方案形成于接触任何数据之前，整个项目按探索性复算解释。<a href="../examples/z8_prediction/audit.json">独立对照</a>为事后核验，用日历时间和原始 CSV 分别重建 27,852 个特征值、两个终点与样本键，另用 scikit-learn 的 L-BFGS 求解器核对逐组和顺序留出的 20 个模型组合。最大逐行概率差小于 6.5 × 10⁻⁷，提示标记完全相同，Brier、对数损失、AP、AUROC 的最大差小于 3.9 × 10⁻⁸。两套计算共享同一批观测。相邻预测可能共享照片，同一趟也可能有持续状态，未按独立的 1,266 次试验计算置信区间。</p>
+<p>在 <code>night-lab</code> 目录运行以下命令，结果写入单独目录并更新其中同名文件。实测 Python 3.13.7、NumPy 2.5.1、SciPy 1.18.1，独立对照另用 scikit-learn 1.9.1。输入路径应含 <code>frames_cleaned.csv</code>、<code>bursts_cleaned.csv</code> 和 <code>cleaning_manifest.json</code>。脚本离线运行。单测在缺原表时跳过原表重建，在缺 NumPy 或 SciPy 时跳过预测模块。</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = (Resolve-Path ../private/tmp).Path
+$env:OMP_NUM_THREADS = '1'
+$source = '../private/data/z8'
+$results = '../private/night/z8prediction/recheck'
+python -B -m afnight.z8_prediction --data $source --out $results
+python -B -m afnight.z8_prediction_checks --data $source --out $results
+python -B -m afnight.z8_prediction_audit --data $source --out $results
+python -B -m afnight.z8_prediction_plot --out $results
+python -B -m unittest discover -s tests -p test_z8_prediction.py -v
+</code></pre>
+<p>若要验证这条线索，下一批应在新的拍摄日固定机位和靶区，提前确定评分框和盲评规则，分别保留约 20 fps 与高速组，并独立记录曝光和各字段的可用时刻。当前结果无法推断 Z5II、其他镜头、飞鸟场景的失焦率或机内控制逻辑。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

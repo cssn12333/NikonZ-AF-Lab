@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4hwZoLBpQWiEXOKIv2D/MP9XzaIU9NL4xOEfXOAaSD0=' 'sha256-R4Mmfnnt3PK6dXeCrQGzCuiia13Ep5jlalmKn0K1Q8Y='; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>指定眼亮绿时，虹膜清楚吗？ · Z5II 人眼记录</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193341;--accent:#125b64;--muted:#4a6570;--rule:#c6d5d7;--paper:#f3f5f1}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1160px;padding:26px 26px 32px;margin:auto}
+header,footer,.bar,.choose,.metric{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.choose,.metric{justify-content:space-between}
+header{font-size:14px;color:var(--accent)}
+header b{letter-spacing:.08em}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(25px,3.6vw,37px);line-height:1.25;margin:10px 0 6px;letter-spacing:-.03em}
+h2{font-size:22px;line-height:1.4;margin:20px 0 5px}
+h3{font-size:17px;line-height:1.5;margin:18px 0 6px}
+a{color:#135565;text-underline-offset:3px}
+button,select{font:inherit;font-size:15px;line-height:1.35;padding:10px 15px;border:1px solid #aabfc1;border-radius:8px;background:white;color:var(--ink);cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e3efef}
+button.primary{background:#135b65;border-color:#135b65;color:#fff;font-weight:650}
+button.primary:hover{background:#0b454f}
+button.quiet{border-color:transparent;background:transparent;color:#185762;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #0e7687;outline-offset:4px}
+.bar{margin:17px 0 14px}
+#message{border:1px solid var(--rule);background:white;padding:11px 15px;border-radius:10px;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+#source{font-size:15px}
+.demo{color:#74420a;background:#fff1cb;border-radius:6px;padding:3px 8px}
+.own{color:#09584a;background:#d7eeea;border-radius:6px;padding:3px 8px}
+.error{color:#972518}
+#note{font-size:14px;color:var(--muted)}
+#source.error+#note{color:#972518;font-size:16px}
+.choose{justify-content:flex-start;margin:16px 0 0;font-weight:650}
+select{font-size:16px;color:#163a48;font-weight:600;padding-right:22px}
+.caption,.metric span,.block span,.legend,footer,figcaption{font-size:14px;color:var(--muted)}
+#incomplete{font-size:14px;font-weight:650;color:#90400d}
+#counts{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding:13px 0}
+#counts div{display:flex;align-items:baseline;gap:8px}
+#counts span{color:var(--muted);font-size:14px}
+#counts strong{font-size:19px}
+#cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+.card{background:#fff;padding:15px 14px 13px;border-radius:11px;border:1px solid var(--rule)}
+.card h3{margin:0;font-size:17px}
+.metric{align-items:baseline;gap:5px;margin:6px 0 1px}
+.metric strong{font-size:29px;line-height:1.4;color:#124e5c}
+.metric.hasSoft strong{color:#a5440e}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px;gap:4px}
+.block{padding:6px 0 7px;border-radius:6px;text-align:center;background:#e8eeef;color:#304955;min-width:0}
+.block span{display:block;font-size:12px;color:inherit}
+.block b{font-size:13px;display:block}
+.block.sharp{background:#d8f1e8;color:#185041}
+.block.soft{background:#ffe3c8;color:#843607}
+.block.unknown{background:#ece9f4;color:#4d4369}
+.block.empty{background:#fff;outline:1px dashed #b4c6c8;outline-offset:-1px;color:var(--muted)}
+#audit{border-left:4px solid #9fbabb;margin:17px 0 15px;padding:2px 16px;font-size:15px}
+#audit h3{margin:0 0 4px}
+#audit ul,ol{padding-left:1.35em}
+#audit p{margin-top:3px}
+.scroll{max-width:100%;overflow-x:auto;background:white;border:1px solid var(--rule);border-radius:8px}
+table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:15px}
+tr+tr,tbody{border-top:1px solid #e0e8e8}
+th,td{padding:8px 13px;text-align:right}
+thead{background:#e6efef;color:#284b58}
+thead th{font-size:14px}
+th:first-child{text-align:left;position:sticky;left:0}
+thead th:first-child{background:#e6efef}
+tbody th:first-child{background:white}
+.scroll+.caption{margin:5px 0 0}
+details{margin-top:13px;border:1px solid var(--rule);border-radius:10px;background:white}
+details[open]{padding-bottom:16px}
+summary{cursor:pointer;padding:12px 15px;font-weight:650}
+details>div{padding:0 15px}
+#instructions{scroll-margin:14px}
+#instructions li{padding:3px 0}
+dl{display:grid;grid-template-columns:minmax(140px,215px) 1fr;gap:8px 14px;margin:14px 0}
+dt{font:600 14px/1.6 ui-monospace,Consolas,monospace;color:#195563}
+dd{margin:0}
+footer{margin-top:20px;border-top:1px solid var(--rule);padding-top:12px}
+[hidden]{display:none!important}
+@media(max-width:1000px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}#counts{gap:6px 18px}}
+@media(max-width:570px){main{padding:16px 12px 28px}body{font-size:15px}header{gap:2px}header b{font-size:13px}
+.bar{gap:8px}.bar button{font-size:14px;padding:10px}
+.choose{gap:4px}select{width:100%;font-size:15px;padding:10px 7px}
+#cards{grid-template-columns:1fr;gap:10px}.card{padding:12px}
+.card h3{font-size:16px}.metric strong{font-size:27px}
+th,td{padding:8px 10px}dl{display:block}dt{margin-top:9px}
+#counts{gap:3px 14px}#counts strong{font-size:17px}#counts div{gap:4px}
+#audit{padding:3px 10px}h2{font-size:20px}}
+@media print{body{background:white}.bar,#instructions,footer{display:none}.card,.scroll,#audit{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Z5II　/　静态人眼试拍</b><span>本地核对 · 无需照片 · 不联网</span></header>
+<h1>指定眼亮绿时，虹膜清楚吗？</h1>
+<p>用背屏录像核对曝光附近的框色，再对照独立评出的虹膜细节。先按画面左右指定一只眼。</p>
+<div class="bar">
+<button type="button" id="pick" class="primary">选择本地 CSV</button>
+<input id="file" type="file" accept=".csv,.txt" hidden aria-label="选择匿名试拍表">
+<button type="button" id="example">载入 16 次示例</button>
+<button type="button" id="template">下载排好顺序的空表</button>
+<button type="button" id="help">怎样填表</button>
+<button type="button" id="clear" class="quiet">清空</button>
+</div>
+<noscript>需允许浏览器运行此离线页的内嵌脚本，才能读表和计算。</noscript>
+<div id="message" role="status" aria-live="polite" aria-atomic="true"><strong id="source">尚未载入</strong><span id="note"></span></div>
+<section id="result" hidden>
+<div class="choose"><label for="condition">当前条件</label><select id="condition"></select></div>
+<div id="counts"></div>
+<p id="incomplete" hidden>这一条件未填满 16 个位置。只统计已登记尝试，未填不算失败。</p>
+<h2>指定眼在保护段内一直显绿</h2>
+<p class="caption">分母只含对时完整、始终在指定眼、全绿且虹膜可判的照片。单点只作位置对照。四格按组标出结果，灰色和紫色都不进该分母。</p>
+<div id="cards"></div>
+<p class="legend">清晰对应 0，轻软或明显软对应 1 或 2。这里的全绿仅指录像取到的画面。非绿不等于失焦。</p>
+<div id="audit"></div>
+<div id="mainTable"></div>
+<details id="checks"><summary>展开各层分母、不可判原因和回放对照</summary><div id="extra"></div></details>
+<details id="records"><summary>逐次查原始标签</summary><div id="rows"></div></details>
+</section>
+<details id="instructions"><summary>填表步骤和全部代码</summary>
+<div>
+<ol>
+<li>用上方按钮下载 16 行空表，已排好四组顺序。也可打开<a href="record.csv" download>只有表头的空表</a>。用电子表格或文本编辑器填写，每次按键一行，未尝试的整行移除。不要写人名、文件名、序列号、位置或时间。</li>
+<li>一个镜头、固定机位、同一套触发方式用一份表。每种光圈、a1 和目标眼的组合各有 16 个位置。不同组合可追加到同一文件，保留一行表头。相同条件的另一轮另存。拍摄时走错模式请保留原记录另查，不要改标签凑顺序。</li>
+<li>先隐藏框和模式，评完两眼再看录像。用同一块实体编号屏对时，手机须同时直接拍到实体号码与相机背屏。照片号为 k 时，保护段取手机中前号最后一帧、本号全部帧和后号第一帧。不能用背屏回显的号码校时。</li>
+<li>另存为 UTF-8、英文逗号分隔的 CSV，最多 256 KiB。按“选择本地 CSV”，确认来源标签和当前条件。多条件文件用下拉框切换。清空或换表会移除旧统计。</li>
+</ol>
+<dl>
+<dt>kind</dt><dd>实填 real，练习 synthetic。不能混用。<a href="demo.csv" download>下载合成练习表</a></dd>
+<dt>block, slot, mode</dt><dd>组次、组内顺位各为 1–4。四组顺序为 SADW、AWSD、WDAS、DSWA。S 单点、A 自动区域、W 宽区域(S)、D 3D 跟踪。后三者均设人物。</dd>
+<dt>a1, f_number, target</dt><dd>释放 R、对焦 F、对焦＋释放 FR。光圈只填数字，如 1.8。指定眼按画面左 L 或右 R。别用人物自己的左右。</dd>
+<dt>shot</dt><dd>有照片 1，没拍成 0，无法核实 U。后两种从 sync 开始八格全部填 NA。同拍 NEF 与 JPEG 只算一次。</dd>
+<dt>sync</dt><dd>号码与帧连续 OK，号码不清 CODE，缺邻号、丢帧或有断点 GAP。后两种 point 和 color 均填 U。能评分的照片仍照常评分。</dd>
+<dt>point</dt><dd>始终在指定眼 T、始终在另一眼 O、连续看见从目标转到另一眼 TO、只有脸框 F、黑屏或停画 B，其余 U。以可辨的活动小框或单点中心为准。</dd>
+<dt>color</dt><dd>只有 T 或 O 才能填全绿 G、全程明确非绿 N。混色、看不清或其他点位均填 U。</dd>
+<dt>view</dt><dd>目标虹膜可评 OK。瞬目 BLINK、遮挡 HIDE、明显拖影 SMEAR、参考不足或不明 U，均需把 iris 填 U。</dd>
+<dt>iris, lashes, other</dt><dd>依次评目标虹膜、同眼睫毛、另一眼虹膜。和参考一样清楚 0，局部并线 1，明显丢失 2，不能判断 U。view 为 OK 时 iris 只能是 0、1、2。</dd>
+<dt>replay</dt><dd>相机回放点在指定眼 T、另一眼 O、多点或其他 M、未见 N、未查或不明 U。回放不能补颜色。</dd>
+</dl>
+<p>本页只核对所填字段。不能验证原片、曝光瞬间、机身内部判据或产生模糊的原因。试拍次数少，结果用于定位值得复查的照片。</p>
+</div></details>
+<footer>只在当前页内读取匿名文本。不会上传或自动保存。手机窄屏可左右滑动表格。</footer>
+</main>
+<script type="text/plain" id="demo">kind,block,slot,mode,a1,f_number,target,shot,sync,point,color,view,iris,lashes,other,replay
+synthetic,1,1,S,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,1,2,A,R,1.8,L,1,OK,O,G,OK,2,1,0,O
+synthetic,1,3,D,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,1,4,W,R,1.8,L,1,OK,T,G,OK,2,0,1,T
+synthetic,2,1,A,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,2,2,W,R,1.8,L,1,OK,T,G,BLINK,U,U,U,T
+synthetic,2,3,S,R,1.8,L,1,OK,T,N,OK,1,0,2,T
+synthetic,2,4,D,R,1.8,L,1,OK,TO,U,OK,2,1,0,O
+synthetic,3,1,W,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,3,2,D,R,1.8,L,1,OK,B,U,OK,0,0,0,T
+synthetic,3,3,A,R,1.8,L,1,OK,F,U,OK,0,1,0,M
+synthetic,3,4,S,R,1.8,L,1,CODE,U,U,OK,1,0,1,T
+synthetic,4,1,D,R,1.8,L,0,NA,NA,NA,NA,NA,NA,NA,NA
+synthetic,4,2,S,R,1.8,L,1,OK,T,G,OK,0,0,0,T
+synthetic,4,3,W,R,1.8,L,1,OK,T,G,OK,1,0,1,O
+synthetic,4,4,A,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+</script>
+<script id="logic">"use strict";
+const EyeField = (() => {
+  const header = "kind,block,slot,mode,a1,f_number,target,shot,sync,point,color,view,iris,lashes,other,replay";
+  const fields = header.split(",");
+  const plan = ["SADW", "AWSD", "WDAS", "DSWA"];
+  const modes = ["S","A","W","D"];
+  const labels = { S:"单点对照", A:"自动区域", W:"宽区域 (S)", D:"3D 跟踪" };
+  const priority = { R:"释放", F:"对焦", FR:"对焦＋释放" };
+  const sides = { L:"画面左眼", R:"画面右眼" };
+  const limit = 256 * 1024;
+  class Invalid extends Error {}
+  function stop(message, line) {
+    throw new Invalid((line ? "第 " + line + " 行　" : "") + message);
+  }
+  function cells(line, num) {
+    const parts = line.split(",");
+    if (parts.length !== fields.length) stop("需有 16 列，使用英文逗号。请从空表复制表头，不要加备注列。", num);
+    return parts.map((v,i) => {
+      let s = v.trim();
+      if (/^"[^"]*"$/.test(s)) s = s.slice(1,-1).trim();
+      if (!s || /[^A-Za-z0-9_.]/.test(s)) stop("请检查 " + fields[i] + "。不能留空、写公式或填写其他文字。", num);
+      return s;
+    });
+  }
+  function validate(r, line) {
+    const fail = text => stop(text,line);
+    function pick(k,values) {
+      if (!values.split(" ").includes(r[k])) fail(k + " 只能填 " + values.split(" ").join("、") + "。");
+    }
+    pick("kind","real synthetic");
+    pick("block","1 2 3 4"); pick("slot","1 2 3 4");
+    pick("mode","S A W D"); pick("a1","R F FR"); pick("target","L R");
+    const expected = plan[Number(r.block)-1][Number(r.slot)-1];
+    if (r.mode !== expected) fail("组次与预排顺序不符，该位置应为 " + expected + "。请核对原记录，不要为通过检查改写实际模式。");
+    if (!/^\d{1,3}(?:\.\d{1,3})?$/.test(r.f_number) || Number(r.f_number) <= 0)
+      fail("f_number 只填正数，例如 1.8 或 4。小数点用英文句点，最多三位小数。");
+    r.f_number = String(Number(r.f_number));
+    pick("shot","1 0 U");
+    if (r.shot !== "1") {
+      if (fields.slice(8).some(k => r[k] !== "NA")) fail("shot 为 0 或 U 时，sync 起的 8 列都填 NA。");
+      return;
+    }
+    pick("sync","OK CODE GAP"); pick("point","T O TO F B U"); pick("color","G N U");
+    if (r.sync !== "OK" && (r.point !== "U" || r.color !== "U"))
+      fail("对时不完整时，point 与 color 都应填 U。");
+    if (r.point !== "T" && r.point !== "O" && r.color !== "U")
+      fail("仅明确整段在同一只眼上的 T 或 O 可以判色。其他情况 color 填 U。");
+    pick("view","OK BLINK HIDE SMEAR U");
+    for (const k of ["iris","lashes","other"]) pick(k,"0 1 2 U");
+    if ((r.view === "OK") !== (r.iris !== "U"))
+      fail("view 为 OK 时，iris 填 0、1 或 2。瞬目、遮挡、明显拖影或不能判断时，iris 填 U。");
+    pick("replay","T O M N U");
+  }
+  function parse(text) {
+    if (typeof text !== "string" || text.length > limit) stop("只读取不超过 256 KiB 的匿名文本 CSV。");
+    const lines = text.replace(/^\uFEFF/,"").replace(/\r\n?/g,"\n").split("\n");
+    while (lines.length && !lines[lines.length-1].trim()) lines.pop();
+    if (!lines.length) stop("未读到表头，请先下载空表。");
+    if (cells(lines[0],1).join(",") !== header) stop("表头或列顺序不匹配，请使用本页空表的 16 列。",1);
+    if (lines.length === 1) stop("这张表只有表头。至少填一次试拍，未试的行请整行移除。");
+    const rows = [], seen = new Map();
+    for (let i=1;i<lines.length;i++) {
+      const row = Object.fromEntries(cells(lines[i],i+1).map((v,j) => [fields[j], v]));
+      validate(row,i+1);
+      if (rows.length && row.kind !== rows[0].kind) stop("不能把 synthetic 和 real 混在一份表内。",i+1);
+      row.group = [row.f_number,row.a1,row.target].join("/");
+      const key = [row.group,row.block,row.slot].join("/");
+      if (seen.has(key)) stop("与第 " + seen.get(key) + " 行的条件和组次重复。相同条件的不同轮次请分文件核对。",i+1);
+      seen.set(key,i+1);
+      rows.push(row);
+    }
+    return rows;
+  }
+  function blank() {
+    const lines = [header];
+    plan.forEach((seq,i) => [...seq].forEach((m,j) =>
+      lines.push(["real",i+1,j+1,m,...Array(12).fill("")].join(","))));
+    return lines.join("\r\n")+"\r\n";
+  }
+  const green = r => r.shot==="1" && r.sync==="OK" && r.point==="T" && r.color==="G";
+  const soft = r => r.iris==="1" || r.iris==="2";
+  const count = (rows, test) => rows.filter(test).length;
+  function summarize(rows) {
+    const photos = rows.filter(r=>r.shot==="1");
+    const synced = photos.filter(r=>r.sync==="OK");
+    const target = synced.filter(r=>r.point==="T");
+    function partition(list,k,values) {
+      return Object.fromEntries(values.split(" ").map(v=>[v,count(list,r=>r[k]===v)]));
+    }
+    function scores(list) {
+      const judged = list.filter(r=>r.view==="OK");
+      return {total:list.length,judged:judged.length, unknown:list.length-judged.length,
+              sharp:count(judged,r=>r.iris==="0"), mild:count(judged,r=>r.iris==="1"),
+              strong:count(judged,r=>r.iris==="2"), soft:count(judged,soft)};
+    }
+    const g = photos.filter(green);
+    const gsoft = g.filter(soft);
+    return {
+      attempts:rows.length, photos:photos.length, noShot:count(rows,r=>r.shot==="0"),
+      unknownShot:count(rows,r=>r.shot==="U"),
+      sync:partition(photos,"sync","OK CODE GAP"),
+      point:partition(synced,"point","T O TO F B U"),
+      targetColor:partition(target,"color","G N U"),
+      anyUnknownColor:count(photos,r=>r.color==="U"),
+      view:partition(photos,"view","OK BLINK HIDE SMEAR U"),
+      g:scores(g), n:scores(target.filter(r=>r.color==="N")),
+      all:scores(photos),
+      greenBlink:count(g,r=>r.view==="BLINK"),
+      greenLashSharp:count(gsoft,r=>r.lashes==="0"),
+      greenReplay:partition(g,"replay","T O M N U"),
+      replayT:scores(g.filter(r=>r.replay==="T")),
+      otherGreen:count(synced,r=>r.point==="O" && r.color==="G"),
+      otherSharp:count(gsoft,r=>r.other==="0")
+    };
+  }
+  function report(text) {
+    const rows=parse(text), parts=new Map();
+    for (const row of rows) {
+      if (!parts.has(row.group)) parts.set(row.group,[]);
+      parts.get(row.group).push(row);
+    }
+    const groups = [...parts.values()].map(list=>{
+      list.sort((a,b)=>Number(a.block)-Number(b.block)||Number(a.slot)-Number(b.slot));
+      const {f_number,a1,target}=list[0];
+      const byMode = modes.map(mode=>{
+        const subset=list.filter(r=>r.mode===mode);
+        return {mode, rows:subset, ...summarize(subset)};
+      });
+      return {f_number,a1,target,rows:list,byMode};
+    });
+    groups.sort((a,b)=>Number(a.f_number)-Number(b.f_number)||a.a1.localeCompare(b.a1)||a.target.localeCompare(b.target));
+    return {kind:rows[0].kind,groups,registered:rows.length,missing:16*groups.length-rows.length,
+            photos:count(rows,r=>r.shot==="1"),noShot:count(rows,r=>r.shot==="0"),
+            unknownShot:count(rows,r=>r.shot==="U")};
+  }
+  function classify(row) {
+    if (!row) return ["未填","empty"];
+    if (row.shot==="0") return ["无片","unknown"];
+    if (row.shot==="U") return ["待核","unknown"];
+    if (row.sync==="CODE") return ["号码不清","unknown"];
+    if (row.sync==="GAP") return ["断点","unknown"];
+    const pointText={O:"另一眼",TO:"换眼",B:"黑屏",F:"脸框",U:"点未知"};
+    if (row.point!=="T") return [pointText[row.point],"exclude"];
+    if (row.color==="U") return ["色未知","unknown"];
+    if (row.color==="N") return ["非绿","exclude"];
+    if (row.view!=="OK") return [{BLINK:"瞬目",HIDE:"遮挡",SMEAR:"拖影",U:"图未知"}[row.view],"unknown"];
+    return [["清晰","轻软","明显软"][Number(row.iris)],soft(row)?"soft":"sharp"];
+  }
+  return {header,labels,modes,priority,sides,limit,Invalid,blank,parse,report,classify,green,soft};
+})();
+</script>
+<script id="ui">"use strict";
+(() => {
+  const api=EyeField, $=id=>document.getElementById(id);
+  const source=$("source"), note=$("note"), condition=$("condition"), result=$("result"), input=$("file");
+  let current=null, version=0;
+  function el(tag,text,cls) {
+    const n=document.createElement(tag);
+    if (text!==undefined) n.textContent=String(text);
+    if (cls) n.className=cls;
+    return n;
+  }
+  function stat(label,value) {
+    const cell=el("div");
+    cell.append(el("span",label),el("strong",value));
+    return cell;
+  }
+  function table(parent,title,headers,rows) {
+    const wrap=el("div",undefined,"scroll");
+    wrap.tabIndex=0;
+    wrap.setAttribute("role","region");
+    wrap.setAttribute("aria-label", title);
+    const grid=el("table"), head=el("thead"), body=el("tbody"), first=el("tr");
+    for (const name of headers) {
+      const th=el("th",name);
+      th.scope="col"; first.append(th);
+    }
+    head.append(first);
+    for (const cells of rows) {
+      const tr=el("tr");
+      cells.forEach((v,i)=>{
+        const cell=el(i===0?"th":"td",v);
+        if (i===0) cell.scope="row";
+        tr.append(cell);
+      });
+      body.append(tr);
+    }
+    grid.append(head,body); wrap.append(grid);
+    parent.append(el("h3",title),wrap);
+  }
+  const ratio = s => s.judged ? s.soft+" / "+s.judged : "不可估";
+  const num = r=>r.block+" 组 "+r.slot+" 次";
+  const name = m=>m.mode+" "+api.labels[m.mode];
+  const points={T:"指定眼",O:"另一眼",TO:"换眼",F:"脸框",B:"黑屏",U:"未知",NA:"—"};
+  const colors={G:"绿",N:"非绿",U:"未知",NA:"—"};
+  const views={OK:"可评",BLINK:"瞬目",HIDE:"遮挡",SMEAR:"拖影",U:"不明",NA:"—"};
+  const ticks={OK:"完整",GAP:"断点",CODE:"号不清",NA:"—"};
+  const replay={T:"指定眼",O:"另一眼",M:"多点等",N:"未见",U:"未知",NA:"—"};
+  const scores={"0":"清晰","1":"轻软","2":"明显软",U:"未知",NA:"—"};
+  function card(m) {
+    const wrap=el("article",undefined,"card");
+    const h=el("h3", name(m));
+    const hero=el("div",undefined,"metric"+(m.g.soft ? " hasSoft" : ""));
+    hero.append(el("strong",ratio(m.g)),el("span","发软 / 可判"));
+    const sub=el("p","全绿 "+m.g.total+" 张，其中不可判 "+m.g.unknown+" 张","caption");
+    const blocks=el("div",undefined,"blocks");
+    for (let b=1;b<=4;b++) {
+      const r=m.rows.find(row=>Number(row.block)===b);
+      const [text,cls]=api.classify(r);
+      const tile=el("div",undefined,"block "+cls);
+      tile.append(el("span",b+" 组"),el("b",text));
+      blocks.append(tile);
+    }
+    wrap.append(h,hero,sub,blocks);
+    return wrap;
+  }
+  function showGroup() {
+    if (!current) return;
+    const group=current.groups[Number(condition.value)];
+    if (!group) return;
+    const modes=group.byMode, list=group.rows;
+    $("counts").replaceChildren(stat("已登记 / 计划",list.length+" / 16"),
+      stat("有照片",list.filter(r=>r.shot==="1").length),
+      stat("没拍成",list.filter(r=>r.shot==="0").length),
+      stat("得片待核",list.filter(r=>r.shot==="U").length),
+      stat("未填写",16-list.length));
+    $("incomplete").hidden=list.length===16;
+    $("cards").replaceChildren(...modes.map(card));
+    const audit=$("audit");
+    audit.replaceChildren();
+    const focus=list.filter(r=>api.green(r)&&api.soft(r));
+    if (focus.length) {
+      audit.append(el("h3","值得回看的记录"));
+      const ul=el("ul");
+      for (const r of focus) {
+        const detail=[r.mode+" · "+num(r),"目标虹膜"+scores[r.iris],"同眼睫毛"+scores[r.lashes],"另一眼虹膜"+scores[r.other],"回放"+replay[r.replay]];
+        ul.append(el("li",detail.join("　")));
+      }
+      audit.append(ul);
+    } else {
+      audit.append(el("p","各模式中没有可列出的指定眼附近全绿且虹膜发软记录。若分母为零，不能判断是否发生过。"));
+    }
+    const exclusions=list.filter(r=>r.shot==="1"&&r.point==="O"&&r.color==="G");
+    const blinks=list.filter(r=>api.green(r)&&r.view==="BLINK");
+    if (exclusions.length) audit.append(el("p","另一眼全绿，排除于指定眼分母　"+exclusions.map(r=>r.mode+" · "+num(r)).join("，")));
+    if (blinks.length) audit.append(el("p","指定眼附近全绿但成片瞬目　"+blinks.map(r=>r.mode+" · "+num(r)).join("，")));
+    const main=$("mainTable");
+    main.replaceChildren();
+    table(main,"各模式的发软张数与可判张数",["模式","全绿","全绿且回放同眼","明确非绿","全部得片","全绿时轻软","全绿时明显软"],
+      modes.map(m=>[name(m),ratio(m.g),ratio(m.replayT),ratio(m.n),ratio(m.all),m.g.mild,m.g.strong]));
+    main.append(el("p","前四列均为发软 / 可判。前三列只算保护段内始终在指定眼上的点。全部得片列按照片评分，无论框位和颜色。回放不改主判。","caption"));
+    table(main,"容易混淆的情况",["模式","另一眼","其中全绿","转到另一眼","黑屏或停画","色未知","瞬目","其中指定眼全绿"],
+      modes.map(m=>[name(m),m.point.O,m.otherGreen,m.point.TO,m.point.B,m.anyUnknownColor,m.view.BLINK,m.greenBlink]));
+    main.append(el("p","色未知统计所有得片中的 U，包含对时失败和黑屏。各列可能重合，不能横向相加。","caption"));
+    const extra=$("extra");
+    extra.replaceChildren();
+    table(extra,"登记 → 得片 → 对时",["模式","登记","没拍成","待核","得片","号码不清","断点","对时完整"],
+      modes.map(m=>[name(m),m.attempts,m.noShot,m.unknownShot,m.photos,m.sync.CODE,m.sync.GAP,m.sync.OK]));
+    table(extra,"对时完整时的点位",["模式","对时完整","指定眼","另一眼","换眼","脸框","黑屏或停画","位置未知"],
+      modes.map(m=>[name(m),m.sync.OK,m.point.T,m.point.O,m.point.TO,m.point.F,m.point.B,m.point.U]));
+    table(extra,"指定眼的颜色",["模式","指定眼","全绿","明确非绿","色不明"],
+      modes.map(m=>[name(m),m.point.T,m.targetColor.G,m.targetColor.N,m.targetColor.U]));
+    table(extra,"所有得片的目标虹膜可见性",["模式","得片","可评","瞬目","遮挡","拖影","其他未知"],
+      modes.map(m=>[name(m),m.photos,m.view.OK,m.view.BLINK,m.view.HIDE,m.view.SMEAR,m.view.U]));
+    table(extra,"指定眼附近全绿时的回放点",["模式","全绿","同眼","另一眼","多点或其他","未见","未查或不明"],
+      modes.map(m=>[name(m),m.g.total,m.greenReplay.T,m.greenReplay.O,m.greenReplay.M,m.greenReplay.N,m.greenReplay.U]));
+    table(extra,"指定眼附近全绿且虹膜发软的照片",["模式","发软","其中睫毛清楚","其中另一眼清楚"],
+      modes.map(m=>[name(m),m.g.soft,m.greenLashSharp,m.otherSharp]));
+    extra.append(el("p","末两列可以同时成立。睫毛清楚不足以证明前移，另一眼清楚也不足以证明换眼。","caption"));
+    const detail=$("rows");
+    detail.replaceChildren();
+    table(detail,"已填试拍 · 依组次排列",["组次","模式","得片","对时","点位","颜色","画面","虹膜","睫毛","另一眼","回放"],
+      list.map(r=>[num(r),r.mode,{"1":"有","0":"无",U:"待核"}[r.shot],ticks[r.sync],points[r.point],colors[r.color],views[r.view],scores[r.iris],scores[r.lashes],scores[r.other],replay[r.replay]]));
+    $("checks").open=false; $("records").open=false;
+  }
+  function reset(label,detail,cls="") {
+    current=null;
+    for(const id of ["condition","counts","cards","audit","mainTable","extra","rows"]) $(id).replaceChildren();
+    input.value="";
+    result.hidden=true; source.className=cls; source.textContent=label; note.textContent=detail;
+  }
+  function render(text, demo) {
+    const data=api.report(text);
+    if (demo && data.kind!=="synthetic") throw new api.Invalid("内置示例标记错误。");
+    current=data;
+    const real=data.kind==="real";
+    source.className=real?"own":"demo";
+    source.textContent=real?"本地记录 · 表内标记为 real，未验证原片":(demo?"内置合成示例 · 无实拍":"本地合成练习 · 无实拍");
+    note.textContent="共 "+data.groups.length+" 种条件，登记 "+data.registered+" 次，得片 "+data.photos+" 张，没拍成 "+data.noShot+" 次，得片待核 "+data.unknownShot+" 次。按已出现条件尚有 "+data.missing+" 个位置未填。";
+    data.groups.forEach((g,i)=>{
+      const label="f/"+g.f_number+"　·　a1 "+api.priority[g.a1]+"　·　"+api.sides[g.target]+"　("+g.rows.length+"/16)";
+      const opt=el("option",label); opt.value=String(i); condition.append(opt);
+    });
+    condition.value="0";
+    showGroup(); result.hidden=false;
+  }
+  function fail(err) {
+    reset("未统计 · 已清空此前结果",err instanceof api.Invalid ? err.message : "读取失败。请另存为 UTF-8 逗号分隔 CSV，检查是否有 16 列。","error");
+  }
+  function example(){
+    version++;
+    reset("正在读取示例","");
+    try { render($("demo").textContent,true); } catch(e) { fail(e); }
+  }
+  $("example").onclick=example;
+  $("clear").onclick=()=>{
+    version++;
+    reset("记录已清空","选择实填 CSV 或重新载入合成示例。");
+  };
+  $("pick").onclick=()=>input.click();
+  condition.onchange=showGroup;
+  input.onchange=async()=>{
+    const file=input.files[0];
+    if (!file) return;
+    const token=++version;
+    reset("正在核对本地表格","");
+    try {
+      if (!/\.(csv|txt)$/i.test(file.name) || file.size>api.limit)
+        throw new api.Invalid("请选择不超过 256 KiB 的 CSV 或 TXT 纯文本表格。不要选择照片或工作簿。");
+      const bytes=await file.arrayBuffer();
+      if (token!==version) return;
+      const text=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+      render(text,false);
+    } catch(e){ if(token===version) fail(e); }
+  };
+  $("template").onclick=()=>{
+    const link=el("a");
+    const url=URL.createObjectURL(new Blob([api.blank()],{type:"text/csv;charset=utf-8"}));
+    link.href=url; link.download="eye-field-16.csv"; document.body.append(link); link.click(); link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  $("help").onclick=()=>{ $("instructions").open=true; $("instructions").scrollIntoView({block:"start"}); };
+  example();
+})();
+</script>
+</body>
+</html>

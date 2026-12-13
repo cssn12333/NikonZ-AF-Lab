@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>两点与四点预测的误差</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;color:#183738;background:#f4f5f1}
+main{width:min(1000px,94%);margin:18px auto}
+h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:15px 0 8px}
+p{margin:8px 0 14px}a{color:#11665b}
+section{background:white;border:1px solid #d4ded9;border-radius:14px;padding:clamp(9px,2vw,22px)}
+label{display:block}
+select,input{display:block;width:100%;font:inherit;margin:6px 0;min-height:30px;color:#123337;accent-color:#11665b}
+select{border:1px solid #a5c1ba;border-radius:6px;padding:4px;background:white}
+button{font:inherit;background:white;color:#07523b;border:1px solid #759d94;border-radius:7px;padding:4px 9px;margin:3px;cursor:pointer}
+:focus-visible{outline:3px solid #3172b2;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1.7fr 2fr 1fr 1fr;gap:14px}
+output{font-weight:650}
+.buttons{display:flex;flex-wrap:wrap;align-items:center}
+small{color:#365b57}
+#choice{background:#e7f2ed;border-left:4px solid #087456;padding:11px 15px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}
+th,td{text-align:right;padding:6px;border-bottom:1px solid #d4ded9}
+th:first-child,td:first-child{text-align:left}th{font-weight:550}
+.orange{color:#944914}.green{color:#056149}
+.chart{width:min(820px,100%);margin:auto}svg{display:block;width:100%;height:auto;font-size:18px}
+.scroll{overflow:auto}
+@media(max-width:690px){.controls{grid-template-columns:1fr 1fr;gap:8px}label output{display:block}button{font-size:14px}table{font-size:13px}th,td{padding:4px}svg{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<h1>读数误差相关，四点还占优吗？</h1>
+<p>两种方法预测同一未来时刻的倒数物距。这里单看预测目标的均方根误差，越低越好。没有模拟镜头、曝光或命中率。</p>
+<section>
+<div class="controls">
+<label>相邻误差相关系数 ρ　<output id="rhoValue" for="rho"></output><input id="rho" type="range" min="0" max="100" step="1" value="85"></label>
+<label>倒数物距加速度　<output id="accValue" for="acc"></output><input id="acc" type="range" min="0" max="40" step="1" value="12"></label>
+<label>读数延迟<select id="delay"><option value="30">30 ms</option><option value="80">80 ms</option></select></label>
+<label>额外提前<select id="extra"><option value="0">0 ms</option><option value="31.25" selected>31.25 ms</option></select></label>
+</div>
+<div class="buttons"><button id="iid">独立误差</button><button id="ar">ρ = 0.85</button><button id="linear">匀速变化</button><button id="reset">还原反例</button></div>
+<p id="choice" aria-live="polite"></p>
+<div class="chart">
+<svg role="img" viewBox="0 0 750 364" aria-labelledby="figTitle figDesc">
+<title id="figTitle">相邻误差相关系数与均方根误差</title>
+<desc id="figDesc">横轴从独立误差到完全相同的偏移。橙色实线为两点，绿色虚线为四点。所选相关系数下的读数列在下表。</desc>
+<g fill="#365b57">
+<text x="68" y="26">均方根误差（10⁻³ m⁻¹）</text>
+<path d="M65 54H702 M65 167H702 M65 280H702 M383.5 54V280 M702 54V280" stroke="#d4ded9" fill="none"/>
+<path d="M65 54V280H702" stroke="#8eaba2" fill="none" stroke-width="2"/>
+<g text-anchor="end"><text x="55" y="61" id="yTop"></text><text x="55" y="174" id="yMid"></text><text x="55" y="287">0</text></g>
+<g text-anchor="middle"><text x="65" y="312">0</text><text x="383.5" y="312">0.5</text><text x="702" y="312">1</text><text x="383.5" y="349">相邻误差相关系数 ρ</text></g>
+</g>
+<path id="line" stroke="#385955" stroke-width="2"/>
+<path id="two" stroke="#b55823" stroke-width="5" fill="none"/>
+<path id="four" stroke="#087456" stroke-width="5" stroke-dasharray="11 7" fill="none"/>
+<circle id="mark2" r="9" fill="white" stroke-width="4" stroke="#b55823"/>
+<circle id="mark4" r="5" fill="white" stroke-width="3" stroke="#087456"/>
+</svg>
+</div>
+<div class="scroll">
+<table>
+<thead><tr><th>方法</th><th>标准差</th><th>偏差</th><th>均方根误差</th></tr></thead>
+<tbody>
+<tr class="orange"><td>两点 · 实线</td><td id="sd2"></td><td id="bias2"></td><td id="err2"></td></tr>
+<tr class="green"><td>四点 · 虚线</td><td id="sd4"></td><td id="bias4"></td><td id="err4"></td></tr>
+</tbody>
+</table>
+</div>
+<small>误差单位均为 10⁻³ m⁻¹。均方根误差等于标准差与偏差各自平方、相加后开方。相关系数调到 1，表示这些读数共用一个随机偏移。</small>
+</section>
+<p>先用“还原反例”，再交替点“独立误差”和“ρ = 0.85”。四点的标准差较小，但弯曲轨迹的偏差较大。点“匀速变化”把加速度归零，再试一次。</p>
+<p>采样周期 62.5 ms。每次读数的噪声标准差固定为 0.0015 m⁻¹。假设倒数物距 q 在观察与预测窗口内按二次函数变化，加速度为 q 对时间的二阶导数，单位 m⁻¹/s²。两个窗口均已装满带噪读数。计算在非负裁切之前进行。</p>
+<a href="comparison.csv">下载同一预测时距的比较表</a>　<a href="variance.csv">查看方差和偏差</a>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+function moments(n,h,r,a){
+ const weights=n===2?[1+h,-h]:[.7+.3*h,.4+.1*h,.1-.1*h,-.2-.3*h];
+ let gain=0,b=-h*h;
+ for(let i=0;i<n;i++){
+    b+=i*i*weights[i];
+    for(let j=0;j<n;j++)gain+=weights[i]*weights[j]*r**Math.abs(i-j);
+ }
+ const bias=b*a*1000/512, sd=1.5*Math.sqrt(gain);
+ return {sd,bias,err:Math.hypot(bias,sd)};
+}
+function draw(){
+ const p=+get("rho").value, r=p/100, a=+get("acc").value/100;
+ const span=62.5+(+get("delay").value)+(+get("extra").value),h=span/62.5;
+ get("rhoValue").textContent=r.toFixed(2);
+ get("accValue").textContent=a.toFixed(2)+" m⁻¹/s²";
+ const curves=[2,4].map(n=>Array.from({length:101},(_,i)=>moments(n,h,i/100,a)));
+ const top=Math.ceil(Math.max(...curves.flat().map(s=>s.err))*1.06);
+ const x=i=>65+637*i/100, y=v=>280-226*v/top;
+ get("yTop").textContent=top;
+ get("yMid").textContent=top/2;
+ get("line").setAttribute("d","M"+x(p)+" 54V280");
+ for(const [k,n] of [[0,2],[1,4]]){
+    const row=curves[k],selected=row[p];
+    get(k?"four":"two").setAttribute("d",row.map((s,i)=>(i?"L":"M")+x(i)+" "+y(s.err)).join(" "));
+    const circle=get("mark"+n);
+    circle.setAttribute("cx",x(p));circle.setAttribute("cy",y(selected.err));
+    for(const key of ["sd","bias","err"])get(key+n).textContent=selected[key].toFixed(4);
+ }
+ const diff=curves[0][p].err-curves[1][p].err;
+ const verdict=Math.abs(diff)<1e-8?"两种方法相同":(diff>0?"四点":"两点")+"的均方根误差较小";
+ get("choice").textContent="从最后一次采样向前预测 "+span+" ms（"+h.toFixed(2)+" 个周期）。ρ = "+r.toFixed(2)+" 时，"+verdict+"。";
+}
+for(const id of ["delay","extra","rho","acc"])get(id).addEventListener("input",draw);
+get("iid").addEventListener("click",()=>{get("rho").value=0;draw()});
+get("ar").addEventListener("click",()=>{get("rho").value=85;draw()});
+get("linear").addEventListener("click",()=>{get("acc").value=0;draw()});
+get("reset").addEventListener("click",()=>{get("rho").value=85;get("acc").value=12;get("delay").value=30;get("extra").value=31.25;draw()});
+draw();
+</script>
+</body>
+</html>

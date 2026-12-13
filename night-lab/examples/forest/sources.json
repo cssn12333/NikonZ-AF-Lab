@@ -1,0 +1,107 @@
+{
+  "commit": "e448bc11ad3d65b71c721482e33cc94fafb5ab5b",
+  "source": "aoyukkk/forest-bird-af",
+  "credit": "forest-bird-af contributors, CC BY 4.0, 2026",
+  "files": [
+    {
+      "path": "benchmark/v1/lock.json",
+      "bytes": 4994,
+      "sha256": "ef1f060d27efbc2dad567599dbabd250a47f8d0ba4606ccd181b14bac6aeac89"
+    },
+    {
+      "path": "benchmark/500/cohort.json",
+      "bytes": 8981,
+      "sha256": "109957e9640c55a86924265a709b3c869cab567048850db9cf0fc86c356fc042"
+    },
+    {
+      "path": "data/annotations-2026-10-25/confirmed/confirmed.jsonl",
+      "bytes": 482767,
+      "sha256": "95704a91efb9eeeaca9c9c5355f68a0ab0cf13c925051de4e2ecdd233ebc324a"
+    },
+    {
+      "path": "data/annotations-2026-10-25/labels/community-corrections-v1.jsonl",
+      "bytes": 832751,
+      "sha256": "8e9a130d1c5cd2f5b21cb538ef761e06bfd4a85ecafc477c902fcb79c36431ce"
+    },
+    {
+      "path": "data/annotations-2026-10-25/splits/evaluation-split-v1.json",
+      "bytes": 286401,
+      "sha256": "44ad1bee6b3e8480a52a0b978f1d49cefc0c0186d9c07256f3a7f0988229c9e4"
+    },
+    {
+      "path": "data/community-2026-10-24/predictions.jsonl",
+      "bytes": 296474,
+      "sha256": "1c2089da0bed53c6bd28c81ef9d68bdc31f126207b8aaf09e26d18cf06c628a3"
+    },
+    {
+      "path": "data/community-2026-10-24-batch02/predictions.jsonl",
+      "bytes": 245694,
+      "sha256": "5bd92f9e3f076f400cfa5b0cb17d615592d75c2a1c8089fb57063b73fb438c38"
+    },
+    {
+      "path": "data/community-2026-10-24-batch03/predictions.jsonl",
+      "bytes": 43578,
+      "sha256": "527386733d3bead5342fe1dc6c132f27ba6a78056398b15de032bd191a308a56"
+    },
+    {
+      "path": "data/community-2026-10-24-batch04/predictions.jsonl",
+      "bytes": 56846,
+      "sha256": "f7cf449a97efd09e705706ff1745633ee3f3a78f60128edf2c1319098d5efe79"
+    },
+    {
+      "path": "data/community-2026-10-25-batch05/predictions.jsonl",
+      "bytes": 42855,
+      "sha256": "9d9eea30cbb3ae768765d96a78a974b62f12bb199195de82320c00bec23ea643"
+    },
+    {
+      "path": "experiments/community-prelabel-2026-10-24/runtime-lock.json",
+      "bytes": 1017,
+      "sha256": "491f6ce130daebdd0e650f298afe14c82691abf810504713b638b0f969e262df"
+    },
+    {
+      "path": "experiments/community-prelabel-2026-10-24-batch02/runtime-lock.json",
+      "bytes": 1762,
+      "sha256": "e3ef65961634f3c964a3eab87b9598ffdce0febb1870e7de9f0f698ee649d95d"
+    },
+    {
+      "path": "experiments/community-prelabel-2026-10-24-batch03/runtime-lock.json",
+      "bytes": 1939,
+      "sha256": "8cda4949daf1334306535b4be24dfcdb7fafcab4cc55dddf92dd081e0cfc1222"
+    },
+    {
+      "path": "experiments/community-prelabel-2026-10-24-batch04/runtime-lock.json",
+      "bytes": 1940,
+      "sha256": "6f7d09ae226d7c13d0707e47b55379694b325fbb358512acc45e55b9a8b31477"
+    },
+    {
+      "path": "experiments/community-prelabel-2026-10-25-batch05/runtime-lock.json",
+      "bytes": 916,
+      "sha256": "5f7ce37f9fdbfa952472d248ddeb3da183c0d297186556344f338dbc42f3e157"
+    },
+    {
+      "path": "benchmark/1000/lock.json",
+      "bytes": 1229,
+      "sha256": "bd4c900da27a3da9787793a4ad15bd34889b4b7eabc052e126dac0807d0d9052"
+    },
+    {
+      "path": "benchmark/1000/ordinary-labels.jsonl",
+      "bytes": 158946,
+      "sha256": "26c6eec25eebe276241bff54a74c8212b583b8a2cb39d01363b885721dc5fdb2"
+    },
+    {
+      "path": "benchmark/1000/ordinary-firmware.jsonl",
+      "bytes": 153244,
+      "sha256": "5b9e8eaf4366082abf523d88681145ded9c90dc5892b4c802a65ddff442861b0"
+    },
+    {
+      "path": "benchmark/1000/ordinary-manifest.jsonl",
+      "bytes": 168024,
+      "sha256": "cf85f351cf2151538a689a7e4e5d712df345f04a92cffedac52d579e5a769f33"
+    },
+    {
+      "path": "benchmark/1000/firmware-composite-af-v3.json",
+      "bytes": 16173,
+      "sha256": "579397689c4161c77c7b9ce898fc1049d9f294930e5b4b3e64c5bc53137eef07"
+    }
+  ]
+}

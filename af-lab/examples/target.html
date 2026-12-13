@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>对焦测试靶 · A4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eeeff1;color:#202327;font:15px/1.7 "Microsoft YaHei",sans-serif}
+header,main{width:min(210mm,100%);margin:auto}
+header{padding:20px 16px 16px}
+h1{font-size:22px;margin:0 0 9px}
+p{margin:4px 0}
+button{float:right;background:#163f36;color:white;font:inherit;font-weight:600;border:0;padding:7px 18px;border-radius:6px;cursor:pointer}
+main{background:white;box-shadow:0 2px 16px #0001;margin-bottom:20px}
+svg{display:block;width:100%;height:auto;font-family:Arial,"Microsoft YaHei",sans-serif;fill:black}
+@page{size:A4 portrait;margin:0}
+@media print{
+  header{display:none}
+  body,main{width:210mm;margin:0;background:white;box-shadow:none}
+  svg{width:210mm;height:296.9mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+<header>
+  <button type="button" onclick="window.print()">打印 A4</button>
+  <h1>对焦测试靶</h1>
+  <p>选 A4 纵向、边距无、缩放 100%，关闭页眉页脚。打印后量底部两条长刻线中心的间距，应为 50 mm。</p>
+  <p>平整固定纸张，保持纸面与相机传感器平行，使用均匀照明。把单点对准正中的黑白交界，放大原片对照周围的细线。平面靶能帮助比较清晰度，无法单独判断焦点偏前还是偏后。</p>
+</header>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 210 297" preserveAspectRatio="xMidYMid slice" role="img" aria-label="黑白平面对焦测试靶，中央为不对称纹理，四边为多方向条纹，底部有五十毫米校验尺">
+<defs>
+  <g id="cross" fill="none" stroke="black">
+    <circle r="3.5" stroke-width=".45"/>
+    <path d="M-6 0H6M0-6V6" stroke-width=".65"/>
+  </g>
+  <g id="bars">
+    <path stroke="black" stroke-width="3" d="M1.5 0v21M7.5 0v21M13.5 0v21M19.5 0v21"/>
+    <path stroke="black" stroke-width="1.5" d="M27 0v21M30 0v21M33 0v21M36 0v21M39 0v21M42 0v21M45 0v21"/>
+    <path stroke="black" stroke-width=".75" d="M51 0v21M52.5 0v21M54 0v21M55.5 0v21M57 0v21M58.5 0v21M60 0v21M61.5 0v21M63 0v21M64.5 0v21M66 0v21M67.5 0v21M69 0v21M70.5 0v21"/>
+  </g>
+  <g id="stripe">
+    <path d="M0 0V18M1 0V18M2 0V18M3 0V18M4 0V18M5 0V18M6 0V18M7 0V18M8 0V18M9 0V18M10 0V18M11 0V18M12 0V18M13 0V18M14 0V18M15 0V18M16 0V18M17 0V18M18 0V18" stroke="black" stroke-width=".5"/>
+  </g>
+  <path id="arrow" d="M-3 -9H3V-5H6L0 0L-6-5H-3Z"/>
+</defs>
+<rect width="210" height="297" fill="white"/>
+<text x="14" y="20" font-size="6" font-weight="bold" letter-spacing=".4">AF　对焦测试靶</text>
+<text x="196" y="20" text-anchor="end" font-size="3.6" letter-spacing=".6">A4　/　01</text>
+<path d="M14 25H196" stroke="black" stroke-width=".65"/>
+<g transform="translate(105 148.5)">
+  <use xlink:href="#cross" x="-85" y="-109"/><use xlink:href="#cross" x="85" y="-109"/>
+  <use xlink:href="#cross" x="-85" y="109"/><use xlink:href="#cross" x="85" y="109"/>
+  <use xlink:href="#bars" x="-35.5" y="-110"/>
+  <use xlink:href="#bars" transform="rotate(180) translate(-35.5 -110)"/>
+  <use xlink:href="#bars" transform="rotate(90) translate(-35.5 -90)"/>
+  <use xlink:href="#bars" transform="rotate(-90) translate(-35.5 -90)"/>
+  <use xlink:href="#stripe" transform="translate(-74 -66) rotate(45) translate(-9 -9)"/>
+  <use xlink:href="#stripe" transform="translate(74 -66) rotate(-45) translate(-9 -9)"/>
+  <use xlink:href="#stripe" transform="translate(-74 66) rotate(-45) translate(-9 -9)"/>
+  <use xlink:href="#stripe" transform="translate(74 66) rotate(45) translate(-9 -9)"/>
+  <use xlink:href="#arrow" y="-54"/><use xlink:href="#arrow" transform="rotate(90) translate(0 -54)"/>
+  <use xlink:href="#arrow" transform="rotate(180) translate(0 -54)"/><use xlink:href="#arrow" transform="rotate(270) translate(0 -54)"/>
+  <path fill="none" stroke="black" stroke-width="1.6" d="M-50-35V-50H-35M35-50H50V-35M50 35V50H35M-35 50H-50V35"/>
+  <g transform="scale(5)">
+    <path d="M-9-9H-3V-7H-6V-4H-9Z M-2-9H1V-6H-2Z M3-9H9V-6H6V-7H3Z
+    M-5-6H-3V-5H-5Z M2-6H4V-4H2Z M6-5H9V-2H8V-3H6Z
+    M-9-3H-6V-2H-9Z M-5-4H-1V-3H0V0H-3V-1H-5Z M1-3H3V-1H1Z M4-3H5V0H4Z
+    M-9-1H-7V1H-5V3H-9Z M-5 0H-4V1H-5Z M-2 1H-1V3H-2Z M0 0H2V1H3V4H0Z
+    M6-1H9V3H7V1H6Z M4 2H6V3H4Z M-7 4H-4V6H-7Z M-3 3H-2V5H-3Z M-9 5H-8V9H-9Z
+    M-7 7H-3V9H-7Z M-2 6H1V8H0V9H-2Z M2 5H4V9H3V7H2Z M5 4H9V6H5Z M6 7H9V9H6Z"/>
+  </g>
+</g>
+<path d="M14 269H196" stroke="black" stroke-width=".4"/>
+<text x="14" y="280" font-size="3.8">打印校验</text>
+<path stroke="black" stroke-width=".4" d="M80 279H130M80 275V283M90 277V281M100 277V281M110 277V281M120 277V281M130 275V283"/>
+<text x="196" y="280" text-anchor="end" font-size="4.1" font-weight="bold">50 mm</text>
+</svg>
+</main>
+</html>

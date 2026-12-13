@@ -1,0 +1,7 @@
+protocol,pair,arm,frames,strict,soft,fail,unknown,strict_all,strict_judged,usable_all,longest_non_strict,bins,empty,selected_unknown,selected_strict,yield_low,yield_high
+SYNTHETIC,1,A,12,12,0,0,0,1.0,1.0,1.0,0,6,0,0,6,1.0,1.0
+SYNTHETIC,1,B,2,1,0,1,0,0.5,0.5,0.5,1,6,4,0,1,0.166667,0.166667
+SYNTHETIC,2,A,3,1,0,1,1,0.333333,0.5,0.333333,1,6,3,1,1,0.166667,0.333333
+SYNTHETIC,2,B,12,8,0,4,0,0.666667,0.666667,0.666667,4,6,0,0,4,0.666667,0.666667
+SYNTHETIC,3,A,3,1,1,1,0,0.333333,0.333333,0.666667,2,6,3,0,1,0.166667,0.166667
+SYNTHETIC,3,B,12,8,0,4,0,0.666667,0.666667,0.666667,1,6,0,0,4,0.666667,0.666667

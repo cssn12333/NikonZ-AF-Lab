@@ -1,0 +1,29 @@
+{
+  "acceleration": 0.12,
+  "first_shot_equal_counts": {
+    "fit4_vs_ramp": 384,
+    "iid_vs_ar85": 640,
+    "lead4_vs_lead2": 384
+  },
+  "independent_windows": 131072,
+  "input_sha256_lf": {
+    "lead/plan.json": "5c32bc5fdcd99c7531b1e194642ace3dc6eee02ef4938718b5536b6c34bd8b98",
+    "transfer/coverage.csv": "fc5b2113dc8b83407e073164183616d3d90c210ee35a003215fabdb7a62c1e7f",
+    "transfer/grid.csv": "6f382eb7e8d430b72975b9d19184fdf1726a81fa2d18d133f68a0a58b7ceeb37",
+    "transfer/plan.json": "80393b084f73db1c24bcf08c200d4e402a996e9fbd4dec2485abb85bbe4a60c8"
+  },
+  "period_s": 0.0625,
+  "seed": 305731,
+  "sigma": 0.0015,
+  "simulation_max_se": 5,
+  "table_sha256_lf": {
+    "comparison.csv": "acb343a56a62af8cf3ddc17b5332a7ef90609b3730c264c25661aa37ff86c696",
+    "opening.csv": "679ccdf3ee467960ae5d8ea27e26be29e68ebd6efd0fc8ada96ec8ebb514e6ae",
+    "simulation.csv": "69a7d742749dc74246536393062dfdaea75e1f0ab7bbedb31093aa8e551644d7",
+    "startup.csv": "b4cd831123fabf276d10d9bf4e00fd90bc848ce13fba5a5fa1d48d4e243dbdff",
+    "stop.csv": "a0b6a025ff41b9a0263b6feda8a856128a88113b09eb469910b1c99c757f644f",
+    "transfer.csv": "940f10cb9c3384d7cf047262fea1b75b8ccd52b1f19297d650a31f8266fd36b6",
+    "variance.csv": "14541aff5d5e0adebfcc46726e31d39b89f4c38335b93d2df731657bf277c7db",
+    "weights.csv": "cde582bef4d87f4d6595e57d57e752047f8396cd61eddf3c18a70e0ce30a8f46"
+  }
+}

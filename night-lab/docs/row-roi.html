@@ -1,0 +1,280 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z5II 原片的小窗口移两行，清晰度排名会怎样 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="row-roi.md">Markdown</a></div></nav><article><h1 id="z5ii-原片的小窗口移两行清晰度排名会怎样">Z5II 原片的小窗口移两行，清晰度排名会怎样</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#为什么把移位和删行分开">为什么把移位和删行分开</a></li>
+<li><a href="#主检验移位时余-9-的风险有没有增加">主检验，移位时余 9 的风险有没有增加</a></li>
+<li><a href="#固定边界时哪一端略去弱行很重要">固定边界时，哪一端略去弱行很重要</a></li>
+<li><a href="#其他评分和尺寸">其他评分和尺寸</a></li>
+<li><a href="#复核边界与用法">复核边界与用法</a></li>
+<li><a href="#数据与复算">数据与复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>小窗口换两行，原始数据和它的轻微模糊版本就可能排反。换到蓝位残差较低的那组行时，没看到额外的高风险。</strong> 在四张复核图上，24 × 24 原始采样窗口的蓝位梯度评分反转率为 2.29% 至 22.05%，其他行的对照为 5.34% 至 22.11%。逐张相减，四张都小于零。预设的「额外增加至少 2 个百分点」条件 <strong>0/4 达到</strong>。</p>
+<p>这对比较两张眼部小裁切有一个提醒。先确认窗口里包含的是同一段睫毛、虹膜和背景，再看清晰度分数。即使原片内容完全相同，软件在两边选取的行不同，分数也可能改变。以下只测试一种可重现的数字评分情形，无法据此估计真实照片的失焦率、眼部 AF 命中率或机身测距范围。</p>
+<p><a href="../examples/row-roi/protocol.html">已冻结的方案</a> · <a href="rows.html">七份原片的行残差</a> · <a href="row-coordinates.html">文件行与相位坐标</a> · <a href="../afnight/row_roi.py">复算程序</a> · <a href="../tests/test_row_roi.py">软件对照</a></p>
+<h2 id="为什么把移位和删行分开">为什么把移位和删行分开</h2>
+<p>假设一类行的纹理响应始终较低。拿一个正好包含整周期的窗口向下移一格，离开的那行与新进来的一行属于<strong>同一类</strong>。每类在窗口内出现的次数相同。如果整幅图除了固定周期的差异，其他内容完全一样，这样移动不会改变分数。实际照片换进来的也许恰好是一道高对比边缘。为把这两种影响区分开，做两种比较。</p>
+<ol>
+<li><strong>按边缘所属的类比较移位。</strong> 未旋转的 RGGB 原始数组每 2 × 2 个采样组成一格。蓝位在奇数行，行号从 0 起，除以 12 的余数有 1、3、5、7、9、11。每块取七个起点，相邻相差一格即两条原始行。前后位置互换原值端与模糊端各比较一次，六步刚好让每一类各当一次边缘。把余 9 的两次与其余五类的十次对照。窗口始终包含每一类，余 9 仅指进出的边缘。其余五类也会换内容，提供普通移位的参照。不同步骤换掉的具体纹理仍有差异。</li>
+<li><strong>固定窗口，只改计分时选哪些行。</strong> 在首个起点分别略去六类中的一类，保留相等的 5/6 行。两端各略去不同类共有 30 种有序组合。其中 10 种有一端略去余 9，另 20 种两端都略去其他类。两端的外部边界完全一致，内部入选的像素仍有差别。这个对照检验两套取样规则不一致的后果。它一次略去了整类行，与换一条边缘的扰动大小不同，不能把两种反转率相减当作某个硬件因素的贡献。</li>
+</ol>
+<p>软件对照把六类行的响应设为相同，再让其中一类固定变弱并循环移动。两种情况下，覆盖整周期的窗口移两行都没有反转。在余 9 变弱的例子中，涉及余 9 的十种错配有五种反转，方向都在模糊端略去弱行时。这个例子验证了算法可以同时得到「整周期窗口移两行不受影响」和「单侧选行影响排名」。</p>
+<h2 id="主检验移位时余-9-的风险有没有增加">主检验，移位时余 9 的风险有没有增加</h2>
+<p>每张图内部用原值与其轻微水平模糊版本比较。模糊在同一色位上按左右权重 <code>[1, 30, 1] / 32</code> 计算。主评分 <code>B_grad</code> 取每个蓝位左右同色邻居的差的平方，在窗口内求平均。先在两端使用相同的位置和取样规则，只有原值在各项评分中始终严格排在前面的块才参加比较。错位后原值端严格低于模糊端，记为反转。平手另列。基准间隔是首个位置未删行时 <code>100 × (1 − 模糊分 / 原分)</code> 的块间中位数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段与文件</th>
+<th style="text-align: right;">合格块 / 有效块行</th>
+<th style="text-align: right;">基准间隔 %</th>
+<th style="text-align: right;">余 9 反转 %</th>
+<th style="text-align: right;">其他五类 %</th>
+<th style="text-align: right;">差值，百分点</th>
+<th style="text-align: right;">图内重抽区间，百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先导 7745</td>
+<td style="text-align: right;">20,897 / 83</td>
+<td style="text-align: right;">11.22</td>
+<td style="text-align: right;">7.69</td>
+<td style="text-align: right;">8.97</td>
+<td style="text-align: right;">−1.28</td>
+<td style="text-align: right;">[−1.63, −0.91]</td>
+</tr>
+<tr>
+<td>先导 7744</td>
+<td style="text-align: right;">13,927 / 83</td>
+<td style="text-align: right;">11.20</td>
+<td style="text-align: right;">7.88</td>
+<td style="text-align: right;">8.96</td>
+<td style="text-align: right;">−1.08</td>
+<td style="text-align: right;">[−1.51, −0.59]</td>
+</tr>
+<tr>
+<td>先导 7746</td>
+<td style="text-align: right;">9,116 / 55</td>
+<td style="text-align: right;">11.10</td>
+<td style="text-align: right;">8.90</td>
+<td style="text-align: right;">9.89</td>
+<td style="text-align: right;">−0.99</td>
+<td style="text-align: right;">[−1.62, −0.29]</td>
+</tr>
+<tr>
+<td>复核 DK-04</td>
+<td style="text-align: right;">20,628 / 83</td>
+<td style="text-align: right;">9.68</td>
+<td style="text-align: right;">13.86</td>
+<td style="text-align: right;">14.38</td>
+<td style="text-align: right;">−0.52</td>
+<td style="text-align: right;">[−0.83, −0.20]</td>
+</tr>
+<tr>
+<td>复核 DK-06</td>
+<td style="text-align: right;">15,172 / 83</td>
+<td style="text-align: right;">11.32</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">5.34</td>
+<td style="text-align: right;">−3.04</td>
+<td style="text-align: right;">[−3.38, −2.71]</td>
+</tr>
+<tr>
+<td>复核 PB-01</td>
+<td style="text-align: right;">14,885 / 83</td>
+<td style="text-align: right;">6.91</td>
+<td style="text-align: right;">22.05</td>
+<td style="text-align: right;">22.11</td>
+<td style="text-align: right;">−0.06</td>
+<td style="text-align: right;">[−0.44, +0.35]</td>
+</tr>
+<tr>
+<td>复核 PB-02</td>
+<td style="text-align: right;">17,518 / 83</td>
+<td style="text-align: right;">7.32</td>
+<td style="text-align: right;">17.83</td>
+<td style="text-align: right;">19.19</td>
+<td style="text-align: right;">−1.36</td>
+<td style="text-align: right;">[−1.68, −1.03]</td>
+</tr>
+</tbody>
+</table></div>
+<p>差值按未舍入的比例算。例如 PB-01 两边都约有五分之一的比较排反，额外差异只有 −0.06 个百分点。DK-06 的额外差异更大，方向却与预设的增加相反。不能由此建议刻意把窗口边界对准某一行。</p>
+<p>各图按合格块等权。将同一块行中的所有合格块一起有放回重抽，保留每行实际块数，重复 2,000 次，取差值的 2.5% 与 97.5% 分位数。这只反映画面内部的行间稳定性。相邻块仍可能拍到同一物体，整张照片也可能有长距离纹理。不能把上万块当作独立照片。主检验要求四份复核图各有至少 100 块、10 个有效块行、差值至少 +2 个百分点且区间下端大于 0。前两项均满足。2 个百分点是本次约定的关注量级。</p>
+<h2 id="固定边界时哪一端略去弱行很重要">固定边界时，哪一端略去弱行很重要</h2>
+<p>下表仍用同一批小窗口。第一列数值为原值端略去余 9 后的平均分数变化，计算时已按保留行数归一。后两列是涉及余 9 的两种方向，每种都在另一端轮流略去其他五类中的一类。两列的平均值减去 20 种对照的反转率，得到最后两列所报的差值和范围。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th style="text-align: right;">原分变化 %</th>
+<th style="text-align: right;">原值端略去余 9，反转 %</th>
+<th style="text-align: right;">模糊端略去余 9，反转 %</th>
+<th style="text-align: right;">对照反转 %</th>
+<th style="text-align: right;">差值，百分点</th>
+<th style="text-align: right;">图内重抽区间，百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7745</td>
+<td style="text-align: right;">+5.21</td>
+<td style="text-align: right;">9.37</td>
+<td style="text-align: right;">31.04</td>
+<td style="text-align: right;">16.66</td>
+<td style="text-align: right;">+3.55</td>
+<td style="text-align: right;">[+2.74, +4.37]</td>
+</tr>
+<tr>
+<td>7744</td>
+<td style="text-align: right;">+5.07</td>
+<td style="text-align: right;">9.10</td>
+<td style="text-align: right;">30.23</td>
+<td style="text-align: right;">16.16</td>
+<td style="text-align: right;">+3.51</td>
+<td style="text-align: right;">[+2.70, +4.31]</td>
+</tr>
+<tr>
+<td>7746</td>
+<td style="text-align: right;">+5.02</td>
+<td style="text-align: right;">10.34</td>
+<td style="text-align: right;">30.92</td>
+<td style="text-align: right;">17.28</td>
+<td style="text-align: right;">+3.35</td>
+<td style="text-align: right;">[+2.45, +4.22]</td>
+</tr>
+<tr>
+<td>DK-04</td>
+<td style="text-align: right;">+2.75</td>
+<td style="text-align: right;">16.52</td>
+<td style="text-align: right;">28.16</td>
+<td style="text-align: right;">20.24</td>
+<td style="text-align: right;">+2.10</td>
+<td style="text-align: right;">[+1.75, +2.46]</td>
+</tr>
+<tr>
+<td>DK-06</td>
+<td style="text-align: right;">+7.33</td>
+<td style="text-align: right;">2.09</td>
+<td style="text-align: right;">33.21</td>
+<td style="text-align: right;">14.24</td>
+<td style="text-align: right;">+3.41</td>
+<td style="text-align: right;">[+3.05, +3.79]</td>
+</tr>
+<tr>
+<td>PB-01</td>
+<td style="text-align: right;">+0.76</td>
+<td style="text-align: right;">24.63</td>
+<td style="text-align: right;">28.60</td>
+<td style="text-align: right;">26.65</td>
+<td style="text-align: right;">−0.03</td>
+<td style="text-align: right;">[−0.32, +0.24]</td>
+</tr>
+<tr>
+<td>PB-02</td>
+<td style="text-align: right;">+1.74</td>
+<td style="text-align: right;">17.12</td>
+<td style="text-align: right;">27.82</td>
+<td style="text-align: right;">23.52</td>
+<td style="text-align: right;">−1.05</td>
+<td style="text-align: right;">[−1.29, −0.81]</td>
+</tr>
+</tbody>
+</table></div>
+<p>七张图略去余 9 后，蓝位原分平均都上升。DK-06 中，把这一类留在原值端、从模糊端略去，反转率为 33.21%，把两端的规则对调则为 2.09%。PB-02 也有方向差异，但两个方向平均后比对照低 1.05 个百分点。<strong>分数偏移、两端互换后的差异和平均反转风险回答三个不同的问题。</strong></p>
+<h2 id="其他评分和尺寸">其他评分和尺寸</h2>
+<p>以下均为辅助对照，不据此更换主判据。</p>
+<ul>
+<li><code>G2_grad</code> 取与蓝位同一原始行的绿色位置。<code>M_grad</code> 取每格 R、G1、G2、B 的等权平均后再算平方差分，未经白平衡和颜色校准。七张小窗口的移位差值分别在 −0.40 至 +0.30 和 −0.53 至 +0.01 个百分点之间。多色平均仍会受普通移位影响，PB-01 的两组反转率为 25.71% 与 25.89%。</li>
+<li><code>B_second</code> 取蓝位的 <code>|2 × 中心 − 左邻 − 右邻|</code>。它与<a href="rows.html">原行残差</a>用同一逐点公式，这里改用小窗口均值和不同筛选。四张复核图的移位差值依次为 +1.01、−0.39、+0.77、−0.45 个百分点。固定边界错配删行的差值则在七张都为正，范围 +0.44 至 +7.59 个百分点。结论会随评分和选行方式变化。</li>
+<li>换成 48 × 48 原始采样窗口后，四张复核图蓝位梯度的余 9 边缘反转率依次为 8.38%、0.44%、14.58%、8.52%，与其他五类相差 +0.22、−0.26、+0.19、−0.43 个百分点。窗口网格与通过筛选的内容都变了，不能把降幅全归因于扩大窗口。</li>
+</ul>
+<h2 id="复核边界与用法">复核边界与用法</h2>
+<p>本次模拟只做横向平滑，纹理和噪声都会变弱。没有光学离焦量、真实眼部清晰度标签、主体运动、去马赛克或成片锐化。每个窗口的高度正好是原始 12 行的整数倍，测的位移只有两行，同一张图内移动取样框也不同于两次曝光之间主体移动。其他窗口高度、单行位移、不同取景和相机内部 AF 运算均未检验。</p>
+<p>实际做成片评分时，可先配准同一目标，用共同的有效区域，在两端采用一致的色位和删行规则。再轻微平移窗口、扩大范围或换用其他色位检查排名是否稳定。若排名很容易翻转，保留原片并回到相同显示倍率核对细节，避免只凭这一项判定跑焦。没有证据支持把余 9 这组像素从一侧照片中直接剔除。</p>
+<h2 id="数据与复算">数据与复算</h2>
+<p>写下<a href="../examples/row-roi/protocol.html">方案</a>时，七张的行残差已知，尚未计算本页的评分和反转率。先算三份同一归档的 <a href="../../af-lab/examples/z5/fixtures.json">CC0 样本</a>，随后按相同代码及方案单独算 <a href="gallery.html">dkamera 与 Photography Blog 的四份样本</a>。后四份的<a href="../examples/rows/checked.csv">完整文件摘要</a>和<a href="../examples/rows/holdout.csv">原行残差</a>可核对。这里沿用原有七次拍摄，未新增拍摄或盲抽样，也没有用户本人的样片。仅提供汇总，不分发原片、图片裁切或原始元数据。</p>
+<p>每格对应未旋转数组中的 2 × 2 个采样。为公平计算，左右各留两格给模糊与差分，纵向留六格容纳全部移位。在这一共同范围内，每个值均须低于白位的 95%，两绿的总平均须高于黑位加 64。随后检验全部四种评分在七个位置、六种相同删行比较中的基准次序。过滤会排除部分很亮、很暗或评分本来就不稳定的区域，因此表中比例仅适用于留下的块。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>逐步筛选</th>
+<th>反转、平手与区间</th>
+<th>六类逐项结果</th>
+<th>版本和摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先导</td>
+<td><a href="../examples/row-roi/pilot/coverage.csv">覆盖</a></td>
+<td><a href="../examples/row-roi/pilot/scores.csv">评分</a></td>
+<td><a href="../examples/row-roi/pilot/classes.csv">行类</a></td>
+<td><a href="../examples/row-roi/pilot/summary.json">记录</a></td>
+</tr>
+<tr>
+<td>复核</td>
+<td><a href="../examples/row-roi/media/coverage.csv">覆盖</a></td>
+<td><a href="../examples/row-roi/media/scores.csv">评分</a></td>
+<td><a href="../examples/row-roi/media/classes.csv">行类</a></td>
+<td><a href="../examples/row-roi/media/summary.json">记录</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <code>night-lab</code> 目录下，Python 3.11 及以上和 NumPy 可核对方案、清单、代码、汇总表摘要并重算门槛。输出中的 <code>false</code> 表示单图未达到主条件。测试另核查合成对照、逐项标量算式、六类均值与反转分母。只用汇总表无法重新估计图内重抽区间。</p>
+<pre><code class="language-powershell">python -B -m afnight.row_roi
+python -B -m unittest discover -s tests -p test_row_roi.py -v
+</code></pre>
+<p>有合法取得且名称和 SHA-256 都相符的原片时，可以在本地另建输出目录重算。下列输入目录仅为示例，输出目录需尚未存在。本次用 Python 3.13.7、NumPy 2.5.1、rawpy 0.28.0、LibRaw 0.22.2。两阶段分别从原片重复运行后，八份输出逐字节相同。</p>
+<pre><code class="language-powershell">$env:OMP_NUM_THREADS = '1'
+$env:OPENBLAS_NUM_THREADS = '1'
+python -B -m afnight.row_roi --stage pilot --inputs ./inputs/cc0 --out ./pilot-replay
+python -B -m afnight.row_roi --stage media --inputs ./inputs/dk ./inputs/pb --out ./media-replay
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,80 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>未判照片能让两组的优劣翻转吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="bounds.md">Markdown</a></div></nav><article><h1 id="未判照片能让两组的优劣翻转吗">未判照片能让两组的优劣翻转吗？</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#实拍后双击哪一个">实拍后双击哪一个</a></li>
+<li><a href="#为什么两端都能达到">为什么两端都能达到</a></li>
+<li><a href="#另外两个容易忽略的分母">另外两个容易忽略的分母</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/bounds/index.html">看合成复核报告</a>　·　<a href="../../af-lab/docs/field-guide.html">先完成盲评</a>　·　<a href="../../af-lab/docs/score.html">原版计分定义</a>　·　<a href="power.html">配对数量</a></p>
+<p><strong>先看第二对。</strong> 合成练习 A02 在 6 张里有 2 张严格清晰、2 张无法判断。B02 有 1 张严格清晰、2 张无法判断。只看可判帧，A 为 2/4，B 为 1/4，A 高 25 个百分点。假如 A 的两张未知都不清晰、B 的两张都清晰，差值就是 2/6 − 3/6，反过来 B 高 16.67 个百分点。评分人无需为了给出方向而硬判这四张。</p>
+<h2 id="实拍后双击哪一个">实拍后双击哪一个</h2>
+<ol>
+<li>用 <a href="../preflight.cmd">preflight.cmd</a> 查分组和缺片，再用 <a href="../../af-lab/start.cmd">start.cmd</a> 完成盲评。点“完成并揭示分组”，保存评分 JSON。保留盲评网页同目录的 <code>manifest.json</code>。中途保存和揭盲后保存的建议文件名相同。请把最终记录单独放好。若误选了 <code>finished=false</code> 的进度文件，回到原来同一份 <code>review.html</code>，点“载入记录”，补齐剩余评分，揭盲后再点“保存记录 JSON”。不必重拍。</li>
+<li>双击 <a href="../review.cmd">review.cmd</a>。第一步选择 <code>manifest.json</code>，第二步选刚保存的评分 JSON。两份必须来自同一场。程序调用第一版评分器核对会话、打分与 A/B 趟次。若有问题先查原报告。评分缺项不能替代“无法判断”。</li>
+<li>浏览器自动打开新报告。默认保存在两个项目旁的 <code>private/outputs/bounds</code>，不改照片，不传文件。输出不带文件名、会话编号和相机原始元数据。报告内有输入散列、趟次与分数，请在本机保存。</li>
+</ol>
+<p>双击入口只需 Python 3.13 和 Tk。命令行无需 Tk。在 night-lab 下复核附带的同一组演示可运行下列命令，输出目录须为新目录。</p>
+<pre><code class="language-powershell">python -B -m afnight.bounds --manifest ../af-lab/examples/blind/manifest.json --labels ../af-lab/examples/blind/labels.json --out ../private/review-example
+python -B -m unittest discover -s tests -p test_bounds.py -v
+</code></pre>
+<h2 id="为什么两端都能达到">为什么两端都能达到</h2>
+<p>固定每趟已经记录的 n 张照片，s 表示符合标准，u 表示无法判断。补判后，符合的张数可以是 s 到 s+u 的任一整数。已判结果不许变，分母不减。A 持续按 AF-ON，B 预对焦后松开。逐对以 A 减 B，乘 100 得百分点。</p>
+<pre><code class="language-text">下端 = sA/nA − (sB+uB)/nB
+上端 = (sA+uA)/nA − sB/nB
+</code></pre>
+<p>每对等权。因为一对的补判不占用另一对的照片，且任一单对的差值上升不会让中位数下降，<strong>把所有下端取中位数、所有上端取中位数</strong>就能得到全组的两个极端。两对合成练习里，可判帧差值中位数为 29.17 个百分点。若按全部已拍照片补判，差值中位数可低至 0、高至 50。第一对无论怎样补都仍然 A 高。</p>
+<p>跨过零时，未必刚好能判平。例如 A 有 1 张清晰、1 张未判、1 张不清晰，B 有 1 张清晰、1 张不清晰。若按全部照片补判，A 只能取 1/3 或 2/3，B 固定在 1/2。程序用两分母的最大公约数检查可能的共同分数，再检验两边是否同时取得。这个判断只针对单对。范围内部并非每一个小数都能达到。</p>
+<h2 id="另外两个容易忽略的分母">另外两个容易忽略的分母</h2>
+<ul>
+<li>若一整趟都无法判断，第一版“仅可判帧”会少算这一对，补判范围仍包含它。两个中位数涉及的配对集合会变，不能用一个去检验另一个。</li>
+<li>报告的主表只认严格清晰。附表把轻微发软也计作可用，是对标准变化的敏感性检查。最长连续未达标帧数的下限把未知当中断，上限把未知当未达标。已知断点始终切开。若预检顺序与盲评不一致，按<a href="preflight.html">预检说明</a>先核实，再决定能否引用连续数。</li>
+</ul>
+<p>计算只涵盖输入里的照片。目标出画、被遮住或拍摄根本没有发生时，清晰度可能没有定义。此时端点只展示补判假设的影响。这里没有估计抽样误差、校正漏拍和删片，也不提供统计置信区间或真实机身增益。</p>
+<p><a href="../afnight/bounds.py">程序</a>使用精确分数比较。测试把每组 1 到 5 张的 55 种计数组合两两配对，穷举 3,025 对的未知分配，另按两对和三对小样本遍历所有逐张补判，核对中位数、平手、断点、输入拒绝及示例逐字节复现。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

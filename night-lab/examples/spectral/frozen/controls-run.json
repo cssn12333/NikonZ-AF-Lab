@@ -1,0 +1,37 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "rawpy": "0.28.0",
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "OMP_NUM_THREADS": "1",
+  "adapter_sha256": "12db2ba7029b525d0a5faac62f4299a474034b5b9cab44a1ae0440079516f6d4",
+  "cohort": "controls",
+  "input_sha256": {
+    "898": "f90deb2819863f5a6ca9913c255fdd83a94963f4284eb88df9d389da7a6c7665",
+    "3582": "c079345fc93f53a4f0d322f8ddaae505f920c36015f25b58befccaa61db1af31",
+    "4160": "1b67d15817dbd4143a1f1089e2f09e319a2a2327c124e2643284509dd7621030",
+    "6885": "83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15"
+  },
+  "files": {
+    "replication/3582.json": "0d4228268a8fba499fccf4d52db2e6e9e5807dac94ea0fe605214b4adfed1084",
+    "replication/3582_120.csv": "18b896e5410f8ccd3febf9433b871eb1658b3dc5e62a99dcf8d8c58b7618b66f",
+    "replication/3582_96.csv": "3855ae52284e5b378c398bc5de0f3e7bf8a47dded9b8bef77697c5d291e70fe8",
+    "replication/4160.json": "e77a232df12fd13bfde8d420942d1d2a33957c9998788e84b637e53a41da9ddc",
+    "replication/4160_120.csv": "c97d8216acbf5db3d0a67bbfe9d52568103b18fb7c96692e0c891ff364c0847a",
+    "replication/4160_96.csv": "842f7025fde6350aa4f64afb8e51dc64f7a44cd9b4f94a9011f2fdde143c6553",
+    "replication/6885.json": "2eee37b9980181df92d0588a6bace27e724fb9fbfcd2f6b4d3f9890f61d0a20d",
+    "replication/6885_120.csv": "d6b05a0db83d10f61b20f13433a811d8e1fcbed1b55d7c7526607f858aae9244",
+    "replication/6885_96.csv": "ed530b6e6f9177cf6b51f108063e0178691aa3a11a5bff7992f929a1e7cf1462",
+    "replication/898.json": "2c5026fe247317a2a69ed0e9bc356cabbcd39a380c5be6268b938cb18ba13a9b",
+    "replication/898_120.csv": "00c84d7b7c27e1fedb561ebed4971efd6895691894436d22c260fc2dc663c1a8",
+    "replication/898_96.csv": "5d763ab8187f0423a73f5743127316f3f1a37d6f8ad14ca5aa7e065ab8a286d7",
+    "replication/controls.json": "e2605d0b5943457bc0237e68935c415a87b5e6a830c349d8787faecc88a706c8",
+    "replication/negative.csv": "577ff660163552631bdab8ce1d4c9d7ecc04d5d83b2eda07a1551a7fbc228dc5",
+    "replication/positive.csv": "5bec18e06fd878b5175f1b2dcdd987eb3667719d08698c581cb1780b1b0e6ab3",
+    "replication/summary.json": "d69c1abfa437975492116120effee0a94844167d892bdd729980f2d62e3870c3"
+  }
+}

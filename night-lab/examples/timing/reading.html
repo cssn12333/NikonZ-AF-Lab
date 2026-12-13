@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>照片清晰时间记录 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="example/report.md">Markdown</a></div></nav><article><h1 id="照片清晰时间记录">照片清晰时间记录</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#近到远-独立参照">近到远 · 独立参照</a></li>
+<li><a href="#远到近-独立参照">远到近 · 独立参照</a></li>
+<li><a href="#远到近-无起点">远到近 · 无起点</a></li>
+</ul>
+</div>
+</details>
+<p>所有时间均为毫秒。基准是所填的可观察起点，无法拆出机身和马达延迟。有界计时误差采用外扩区间工作似然。支持格不是置信区间，未见清晰不作删行处理。</p>
+<h2 id="近到远-独立参照">近到远 · 独立参照</h2>
+<p>共 6 趟，见清晰 5 趟，未见 1 趟。不确定 1 帧，序号缺口 1 帧。
+连续两张可确认清晰 2 趟。首次清晰后还有可判照片 2 趟，其中再次失焦 1 趟，又恢复 1 趟。
+只在见过清晰的趟中，首次清晰帧号的下中位数为 2，距首张保留照片的表面时间中位数 150.0。</p>
+<p><strong>检测到清晰后又失焦。</strong> 下列拟合只作为首次可见过渡的假设性结果，不能报告为持续合焦时间或已经确定的首次物理合焦时间。</p>
+<p>不要求单调时，样本中位首次进入时间只能保守限制为 (0, 235.0]。
+假定每趟只有一次从不清晰转到清晰，样本中位可行界 (55.0, 235.0]。若另满足独立同分布与误差包络假设，总体中位保守 95% 秩区间 (0.0, 无上界]。
+工作似然中位支持格 (105.0, 115.0]。</p>
+<h2 id="远到近-独立参照">远到近 · 独立参照</h2>
+<p>共 2 趟，见清晰 2 趟，未见 0 趟。不确定 0 帧，序号缺口 0 帧。
+连续两张可确认清晰 0 趟。首次清晰后还有可判照片 0 趟，其中再次失焦 0 趟，又恢复 0 趟。
+只在见过清晰的趟中，首次清晰帧号的下中位数为 3，距首张保留照片的表面时间中位数 290.0。</p>
+<p>不要求单调时，样本中位首次进入时间只能保守限制为 (0, 345.0]。
+假定每趟只有一次从不清晰转到清晰，样本中位可行界 (165.0, 345.0]。若另满足独立同分布与误差包络假设，总体中位保守 95% 秩区间 (0.0, 无上界]。
+工作似然中位支持格 (255.0, 345.0]。</p>
+<h2 id="远到近-无起点">远到近 · 无起点</h2>
+<p>共 1 趟，见清晰 1 趟，未见 0 趟。不确定 0 帧，序号缺口 0 帧。
+连续两张可确认清晰 1 趟。首次清晰后还有可判照片 1 趟，其中再次失焦 0 趟，又恢复 0 趟。
+只在见过清晰的趟中，首次清晰帧号的下中位数为 2，距首张保留照片的表面时间中位数 140.0。</p>
+<p><strong>起点未知，不能拟合绝对响应时间。</strong> 首张保留照片不能代替 AF 启动。</p></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

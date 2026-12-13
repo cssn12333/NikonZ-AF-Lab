@@ -1,0 +1,3 @@
+orientation,n,correct_train,correct_held,correct_fitted,better_than_zero,calibrated_cv,unblurred_cv,in_sample,nearest_other_cv
+convolution,32,21,20,20,32,0.0319688,0.189906,0.0319688,0.0219314
+reflected,32,32,32,32,32,0.0025583,0.189906,0.0025583,0.0189368

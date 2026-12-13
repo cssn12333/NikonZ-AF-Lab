@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';connect-src 'none';form-action 'none';base-uri 'none'">
+<title>转动纸靶 · AF LAB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f0;color:#173b3b;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+nav,main{width:min(890px,92%);margin:auto}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:18px 0;border-bottom:1px solid #c6d4d0}
+nav b{font:700 14px Consolas,monospace;letter-spacing:.08em}
+a{color:#00685a;text-underline-offset:4px}
+main{padding:24px 0 65px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.3}
+h2{font-size:20px}
+p{margin:7px 0;color:#466260}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
+label{font-size:14px}
+button,select{font:inherit;font-size:16px;min-height:44px;background:#fff;color:inherit;border:1px solid #a0b9b2;border-radius:6px;padding:8px 13px;cursor:pointer}
+select{display:block;margin-top:4px}
+button:hover:not(:disabled),button:focus-visible,select:focus-visible{outline:2px solid #007667;outline-offset:2px}
+button:disabled{opacity:.52;cursor:default}
+#fresh{margin-left:auto}
+section,details{background:white;border:1px solid #d5dfda;border-radius:12px;padding:19px 23px;margin:14px 0}
+.active{background:#123d3d;color:white;border:0}
+.active p{color:#cce1da}
+#count,#status{font-weight:600;color:#ffdc9a}
+#count{font-variant-numeric:tabular-nums}
+progress{display:block;accent-color:#a7e6c7;width:100%;height:9px;margin:12px auto 18px}
+.focus{display:grid;grid-template-columns:128px auto;align-items:center;gap:21px}
+#card{background:white;color:#121d20;position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:3px}
+#symbol{font-size:54px;font-family:system-ui;font-weight:bold}
+#arrow{position:absolute;top:-1px;left:42%;font-size:20px;font-weight:bold}
+#card.right{transform:rotate(90deg)}
+#card.right #symbol{transform:rotate(-90deg)}
+#instruction{font-size:clamp(22px,4vw,29px);line-height:1.35}
+#cue{background:transparent;color:#fff;border-color:#85bcae;white-space:nowrap}
+#tone{margin:10px 0}
+.small{font-size:14px}
+.answers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:15px 0}
+.answers button{font-size:18px;font-weight:650;border:0;color:#173b3b;padding:11px 4px}
+.answers button[aria-pressed=true]{outline:3px solid #ffcf6a;outline-offset:2px}
+#yes{background:#a8e8ce}
+#no{background:#ffe3b6}
+#unclear{background:#ecf0ee}
+.pager{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pager button{background:#285354;color:white;border-color:#698b87}
+#export{background:#007261;color:white;border:0;font-weight:650}
+summary{cursor:pointer;font-weight:650}
+table{font-size:15px;border-collapse:collapse;width:100%;text-align:left;margin-top:10px}
+th,td{padding:7px 4px;border-bottom:1px solid #dfebe5;font-variant-numeric:tabular-nums}
+tr.current{background:#e3f5ef}
+td button{min-height:38px;font-size:14px;padding:4px 9px}
+#notice{line-height:1.55;color:#8a4210}
+#result{color:#134641;font-weight:650}
+@media(max-width:610px){
+nav{padding:12px 0;font-size:14px}
+main{padding-top:16px}
+section,details{padding:14px}
+.focus{grid-template-columns:76px auto;gap:12px}
+#symbol{font-size:32px}#arrow{font-size:15px}
+.active p{font-size:14px}
+#instruction{font-size:21px}
+.controls{margin:15px 0;gap:7px}
+button,select{font-size:15px;padding:7px}
+.answers{gap:7px}.answers button{font-size:16px}
+#fresh{margin-left:0}
+table{font-size:13px}
+th,td{padding:5px 2px}
+td button{font-size:13px;padding:4px}
+}
+@media(max-width:360px){.controls{display:grid;grid-template-columns:1fr 1fr}.controls select{width:100%}}
+</style></head>
+<body>
+<nav><b>AF LAB　/　方向</b><a href="print.html" target="_blank" rel="noopener">打开单页 A4 打印靶 ↗</a></nav>
+<main>
+<h1>转动纸靶，绿框会变吗？</h1>
+<p>静物、AF-S、中央单点。每次先对准同一个近处物体，再松开按键、移走物体。转纸靶时保持机身和卡片中心不动。</p>
+<div class="controls">
+<label>轮次<select id="mode"><option value="pilot">试拍 4 次</option><option value="formal">正式 16 次</option></select></label>
+<label>机身方向<select id="body"><option>横机</option><option>竖机</option></select></label>
+<button id="fresh" type="button">另开一轮</button>
+</div>
+<section class="active">
+<div class="row"><span id="batch"></span><span id="count"></span></div>
+<progress id="bar" aria-label="已记录次数"></progress>
+<div class="focus" aria-live="polite">
+<div id="card" aria-hidden="true"><span id="arrow">▲</span><span id="symbol"></span></div>
+<div><p id="pair"></p><h2 id="instruction"></h2><p id="detail"></p></div>
+</div>
+<p id="tone" class="small">可选提示音。点按后约 1 秒响第一声，按住对焦。再过 2 秒响第二声，看绿框再松手。</p>
+<div class="row"><button id="cue" type="button">播放两声</button><span role="status" id="status"></span></div>
+<div class="answers" aria-label="第二声时的状态">
+<button id="yes" type="button">已绿</button><button id="no" type="button">未绿</button><button id="unclear" type="button">存疑</button>
+</div>
+<div class="row"><div class="pager"><button id="prev" type="button">上一次</button><button id="next" type="button">下一次</button></div><span id="hint" class="small"></span></div>
+</section>
+<section>
+<div class="row"><h2>本轮记录</h2><button id="export" type="button">导出本地 CSV</button></div>
+<p id="result" role="status"></p><p id="numbers"></p>
+<p class="small">不读取图片，不上传。只在当前页暂存，离开页面前请导出。CSV 含匿名编号、条件与观察结果，不含时间或设备身份。</p>
+<p class="small" id="notice" role="status"></p>
+</section>
+<details id="schedule"><summary>核对全部顺序与记录</summary>
+<table><thead><tr><th>序号</th><th>匿名号</th><th>配对</th><th>纸靶</th><th>结果</th><th>定位</th></tr></thead><tbody id="list"></tbody></table>
+</details>
+<details><summary>什么时候算有方向线索？</summary>
+<p>0° 箭头朝上，90° 箭头朝右，均按房间方向。T 用同一张条纹卡，C 用同一张不规则方块卡。不用屏幕图标代替纸靶。</p>
+<p>试拍只查能否执行。正式轮要求全部 16 次都确定、4 次 C 都绿。6 对 T 至少 4 对只有同一方向绿，且没有反例，才记为值得复测。其余不作方向判断。</p>
+<p>按键失误、起点没对好、纸卡移位、端点看不清均记存疑。没绿也要登记。只改正抄录错误，原定次序不补拍。绿框不能代替清晰度，也无法定位相位行。</p>
+</details>
+</main>
+<script id="logic">
+"use strict";
+const words={yes:"已绿",no:"未绿",unclear:"存疑",pending:"待记"};
+function plan(mode,seed){
+ if(!["pilot","formal"].includes(mode))throw Error("未知轮次");
+ let state=seed;
+ const rand=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296};
+ function mix(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+ let start=rand()<.5?0:90;
+ let pairs=[];
+ if(mode==="pilot")pairs=mix([["T",start],["C",90-start]]);
+ else for(let h=0;h<2;h++){
+   const c=h?90-start:start;
+   pairs.push(...mix([["C",c],["T",c],["T",90-c],["T",90-c]]))
+ }
+ const ids=mix(Array.from({length:pairs.length*2},(_,i)=>101+i));
+ return pairs.flatMap(([card,a],k)=>[a,90-a].map((angle,i)=>({
+   id:"Q"+ids[2*k+i],pair:k+1,card,angle,mark:"pending"
+ })))
+}
+function summarize(rows,mode){
+ const n=rows.filter(r=>r.mark!=="pending").length;
+ if(n!==rows.length)return ["待完成，还剩 "+(rows.length-n)+" 次。",""];
+ let a=0,b=0,both=0,neither=0,u=0,c=0;
+ for(let i=0;i<rows.length;i+=2){
+   const pair=rows.slice(i,i+2);
+   if(pair[0].card==="C"){c+=pair.filter(r=>r.mark==="yes").length;continue}
+   if(pair.some(r=>r.mark==="unclear")){u++;continue}
+   const green=pair.filter(r=>r.mark==="yes");
+   if(green.length===2)both++;else if(!green.length)neither++;else if(green[0].angle===0)a++;else b++
+ }
+ const k=mode==="pilot"?2:4;
+ const counts="T 配对中，仅竖纹绿 "+a+" 对，仅横纹绿 "+b+" 对，两向都绿 "+both+" 对，都未绿 "+neither+" 对，含存疑 "+u+" 对。C 已绿 "+c+"/"+k+" 次。";
+ let msg;
+ if(rows.some(r=>r.mark==="unclear"))msg="有存疑记录，本轮无结论。请先核对操作。";
+ else if(c!==k)msg="宽频对照未全部确认，本轮无结论。先查起点、光线与构图。";
+ else if(mode==="pilot")msg="试拍流程通过。试拍不判断方向，正式记录须另开一轮。";
+ else if(Math.max(a,b)>=4&&Math.min(a,b)===0)msg="出现方向线索，"+(a>b?"竖纹":"横纹")+"较常显示绿框。建议另日复测。";
+ else if(both===6)msg="本轮两向全绿，未见方向差。不能证明两向等效。";
+ else msg="未满足方向判据，本轮无结论。";
+ return [msg,counts]
+}
+function csv(rows,mode,body,seed){
+ const lines=[["版本","批次","轮次","机身方向","序号","匿名号","配对","对内先后","纸靶","房间角度","绿框观察"]];
+ rows.forEach((r,i)=>lines.push(["OF1","R"+seed,mode==="pilot"?"试拍":"正式",body,i+1,r.id,r.pair,i%2+1,r.card,r.angle,words[r.mark]]));
+ return "\ufeff"+lines.map(row=>row.join(",")).join("\r\n")+"\r\n"
+}
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let rows,idx,mode,body,seed,busy=false,dirty=false,ctx;
+function openRound(){
+ if(dirty&&!confirm("未导出的记录会丢失。仍要另开一轮吗？")){$("mode").value=mode;$("body").value=body;return}
+ mode=$("mode").value;body=$("body").value;
+ seed=crypto.getRandomValues(new Uint32Array(1))[0];
+ rows=plan(mode,seed);idx=0;dirty=false;$("notice").textContent="";draw()
+}
+function go(i){if(!busy&&i>=0&&i<rows.length){idx=i;draw()}}
+function draw(){
+ const r=rows[idx],n=rows.filter(x=>x.mark!=="pending").length,up=r.angle===0;
+ $("batch").textContent="R"+seed+" · "+body;
+ $("count").textContent="已记 "+n+" / "+rows.length;
+ $("bar").max=rows.length;$("bar").value=n;
+ $("symbol").textContent=r.card;$("card").className=up?"":"right";
+ $("pair").textContent="第 "+(idx+1)+" 次　/　第 "+r.pair+" 对　·　"+r.id;
+ $("instruction").textContent=(r.card==="T"?"条纹主靶":"宽频对照")+" · "+r.angle+"°";
+ $("detail").textContent=(up?"箭头朝上":"箭头朝右")+(r.card==="T"?(up?"，竖纹":"，横纹"):"，不规则方块")+"。先做近处预对焦。";
+ $("status").textContent=n===rows.length?"已完成，可导出":"当前记录　"+words[r.mark];
+ $("hint").textContent=r.mark==="pending"?"记录后自动前进":"已记，勿重拍。仅修正误记。";
+ for(const k of ["yes","no","unclear"])$(k).setAttribute("aria-pressed",String(k===r.mark));
+ $("prev").disabled=idx===0;$("next").disabled=idx===rows.length-1;
+ [$("result").textContent,$("numbers").textContent]=summarize(rows,mode);
+ const list=$("list");list.replaceChildren();
+ rows.forEach((row,i)=>{
+   const tr=list.insertRow();tr.className=i===idx?"current":"";
+   [i+1,row.id,row.pair,row.card+" "+row.angle+"°",words[row.mark]].forEach(v=>tr.insertCell().textContent=v);
+   const btn=document.createElement("button");btn.textContent="查看";btn.onclick=()=>{if(!busy){go(i);$("card").closest("section").scrollIntoView({block:"start"})}};
+   tr.insertCell().append(btn)
+ })
+}
+function record(mark){
+ if(busy)return;
+ if(rows[idx].mark!=="pending"&&(rows[idx].mark===mark||!confirm("只可更正抄录错误。确定更正本次记录吗？")))return;
+ rows[idx].mark=mark;dirty=true;$("notice").textContent="";
+ let next=rows.findIndex((r,i)=>r.mark==="pending"&&i>idx);
+ if(next<0)next=rows.findIndex(r=>r.mark==="pending");
+ if(next>=0)idx=next;
+ draw()
+}
+async function cues(){
+ if(busy)return;
+ busy=true;
+ document.querySelectorAll("button,select").forEach(el=>el.disabled=true);
+ let completed=false;
+ try{
+   ctx=ctx||new AudioContext();await ctx.resume();
+   const base=ctx.currentTime+1;
+   for(const t of [base,base+2]){
+     const osc=ctx.createOscillator(),gain=ctx.createGain();
+     osc.frequency.value=720;gain.gain.value=.075;gain.gain.setTargetAtTime(0,t+.08,.012);
+     osc.connect(gain).connect(ctx.destination);osc.start(t);osc.stop(t+.15)
+   }
+   $("status").textContent="第一声按住，第二声看绿框";
+   await new Promise(resolve=>setTimeout(resolve,3220));completed=true
+ }catch(e){$("status").textContent="提示音不可用，可另用固定节拍计时。"}
+ finally{
+   busy=false;document.querySelectorAll("button,select").forEach(el=>el.disabled=false);
+   $("prev").disabled=idx===0;$("next").disabled=idx===rows.length-1;
+   if(completed)$("status").textContent="请记第二声时的观察"
+ }
+}
+$("export").onclick=()=>{
+ const file=new Blob([csv(rows,mode,body,seed)],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(file),a=document.createElement("a");a.href=url;a.download="orient-"+mode+"-R"+seed+".csv";
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+ $("notice").textContent="已请求下载，请在下载目录核对 CSV。";dirty=false
+};
+for(const id of ["yes","no","unclear"])$(id).onclick=()=>record(id);
+$("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1);
+$("fresh").onclick=openRound;$("body").onchange=openRound;$("mode").onchange=openRound;$("cue").onclick=cues;
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+openRound()
+</script></body></html>

@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>尼康 Z5II 动态追焦，外部实测能回答什么？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="external-afc.md">Markdown</a></div></nav><article><h1 id="尼康-z5ii-动态追焦外部实测能回答什么">尼康 Z5II 动态追焦，外部实测能回答什么？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#直接核实过的测试">直接核实过的测试</a></li>
+<li><a href="#复现实验要核对的三个细节">复现实验要核对的三个细节</a></li>
+<li><a href="#建议的室外配对方法">建议的室外配对方法</a></li>
+<li><a href="#为什么只给一个汇总命中率会误导">为什么只给一个汇总命中率会误导</a></li>
+</ul>
+</div>
+</details>
+<p><strong>可以核实 Z5II 的照片连续追焦实拍。</strong> Optyczne 拍了骑行者，RTINGS 拍了有干扰物的人体运动，DPReview 展示了两组跟踪序列。它们的运动、判分部位、相机支撑和计分单位不同。此次没有找到既可按原始趟次复算、又明确允许再分发的 Z5II 动态逐帧判分表。下文把评测证据和自行构造的统计示例分开。</p>
+<p>核对日期为 2026-12-13。以下链接指向原始报告和厂商说明。没有下载视频、抓取逐帧图片或读取受限区域，没有把样张库当成动态序列。本文不提供新的真机命中率。</p>
+<h2 id="直接核实过的测试">直接核实过的测试</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>实际任务与可核查的证据</th>
+<th>不能从中推算的量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.optyczne.pl/513.3-Test_aparatu-Nikon_Z5_II_U%C5%BCytkowanie_i_ergonomia.html">Optyczne，测试 513 第 3 节</a>，2025-07-08</td>
+<td>在页内搜索“Test dynamiczny”。Z5 II 使用 Nikkor Z 70–180 mm f/2.8，光圈全开，以 14 fps 档拍摄骑行者。连续对焦、释放优先、自动区域 AF 加人脸侦测。作者报告脸部大体跟住，少数照片偏软，未见明显跳到背景。文章附<a href="https://www.youtube.com/watch?v=eqBklTrwXp4">演示视频入口</a>。</td>
+<td>正文没有给出按趟的有效帧分母、判分表或轨迹速度。焦段标在视频里，此次没有逐帧核验。前面的 40 张测试是对静态分辨率板逐次重新对焦，以序列最佳 MTF50 为参照作直方图。该图不提供骑行连续追焦的漏拍或连续失焦次数。</td>
+</tr>
+<tr>
+<td><a href="https://www.rtings.com/camera/reviews/nikon/z-5ii">RTINGS，Z 5II 机身页</a>，2026-09-04 评测，11-30 更新文字</td>
+<td>机身页标为 v0.13.2，照片部分有自动跟踪与中心单点两个独立的逐帧浏览入口。对照<a href="https://www.rtings.com/camera/tests/photo-quality/autofocus">通用方法</a>，前者固定机位、识别人脸、跑跳接近干扰人头，后者手持、中心点跟胸部、快走不跳。按照片分严格、稍软可用、不可用，可用含严格。</td>
+<td>两组同时改变路线、对焦部位、操作者参与和干扰布局。两组分差无法单独估计自动跟踪的收益。原站按帧汇总的比例也不能恢复每趟方差、连续失败长度或配对差。方法页的通用设置不能直接写成该机每趟实际参数。</td>
+</tr>
+<tr>
+<td><a href="https://www.dpreview.com/reviews/nikon-z5ii-review/">DPReview，Z5II 深度评测</a>，2025-08-12</td>
+<td>Autofocus 小节可见通用跟踪和人脸识别两个可切换序列，各有 1–16 的展示编号。作者观察到关闭识别时偶尔丢失，开启识别后更稳，接近速度改变时仍有局限。</td>
+<td>展示位置并不保证是未删帧的完整连拍。两个“第 8 张”也未必处于相同距离或相同运动阶段。未见各帧清晰标签、重复次数和起始时刻，不能假定为 16 对配对实验。</td>
+</tr>
+<tr>
+<td><a href="https://www.tomsguide.com/cameras-photography/mirrorless-cameras/nikon-z5ii-review">Tom’s Guide，High speed detection</a>，2025-06-30</td>
+<td>Z5II 高速连拍配合连续对焦，拍摄快速移动的狗和鸟。作者展示了部分回放画面，报告快速目标难以持续跟住，静止或慢速主体相对容易。</td>
+<td>回放焦点标记可以提示选点偏离，不能直接给出曝光时的焦平面。选取的错例不代表整段失败率。</td>
+</tr>
+<tr>
+<td><a href="https://phototrend.fr/2025/04/test-nikon-z5-ii/">Phototrend，实拍 AF 段</a>与<a href="https://www.frandroid.com/marques/nikon/2758589_test-du-nikon-z5-ii-la-nouvelle-reference-des-appareils-full-frame-a-prix-accessible">Frandroid，实拍 AF 段</a></td>
+<td>前者在车辆、人和动物等多类场景观察到较快响应，后者同时提到运动犬和鸟会偶尔脱离跟踪。都是 Z5 II 的现场观察。</td>
+<td>没有统一的逐趟分母和盲评规则。与前一行感受不同，首先应核查主体速度、角尺寸、遮挡、镜头和判分部位，无法把文字好评折成百分数。</td>
+</tr>
+</tbody>
+</table></div>
+<p>RTINGS 站内材料归 RTINGS 所有。按其<a href="https://www.rtings.com/company/terms-of-use">使用条款第 3、5 节</a>限定，本地笔记只给核查入口及方法差异，不复制分数表、逐帧序列或图片。Optyczne 的材料归原出版方所有，页脚有使用限制，本文没有重发原图、图表或样片。各站材料不随本项目代码授权。以上是查阅范围说明。</p>
+<p>还有一种容易被搜成 Z5II 数据的资料。Uwe Artmann 的 <a href="https://doi.org/10.2352/ISSN.2470-1173.2017.12.IQSP-246">2017 年 AF 性能论文</a>在<a href="https://library.imaging.org/admin/apis/public/api/ist/website/downloadArticle/ei/29/12/art00032#page=7">图 14、15</a>展示了移动测试卡和逐帧相对 MTF50，连拍时测试卡以 1 m/s 从约 5 m 接近至 2 m，各条件分别取中间位置的参考值。受测尼康机是 D7200。曲线纵轴是分辨率测量比值，80% 的比值既不代表 80% 照片合焦，也不能代替人眼盲评。能借鉴的是可重复路线、按照度分层和独立参考。</p>
+<h2 id="复现实验要核对的三个细节">复现实验要核对的三个细节</h2>
+<ol>
+<li><strong>把菜单值和实际响应分列。</strong> Optyczne 文字称关闭锁定跟踪，但未提供菜单截图。按尼康 <a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn/csma_focus_tracking_with_lock-on_209.html">a3 锁定跟踪对焦</a>，3D 跟踪的遮挡响应固定按 3 工作，自动区域 AF 选 1 或 2 也按 3 工作。不能把该表述转换成已验证的“反应最快”设置，也不能用 3D 下的 1 与 5 测量遮挡响应差异。</li>
+<li><strong>固定区域模式，再改变识别类别。</strong> 根据尼康<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn/focus_37.html">对焦说明</a>，3D、自动区域和指定的宽区域支持拍摄对象侦测。若要问人脸识别是否有帮助，可固定 3D 跟踪和初始对焦点，只改变“人物”和“拍摄对象侦测关闭”。把单点对胸与自动区域对眼放在不同试验中。</li>
+<li><strong>同步统计每趟拍到了多少张。</strong> 尼康 <a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn/csma_af-c_priority_selection_207.html">a1 AF-C 优先选择</a>会影响何时允许曝光，尤其要单独记录第一张。按<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn/release_mode_39.html">释放模式表</a>，高速连拍延长的标称上限依赖图像格式和快门，常规 JPEG 可约 14 fps，NEF 约 11 fps。“14 fps 档”本身无法证明实际帧距或文件类型。不能按标称速度补造曝光时间，也不能仅删除未释放的时间段后比较剩余成片。</li>
+</ol>
+<h2 id="建议的室外配对方法">建议的室外配对方法</h2>
+<p>这是可执行的新方案，尚未用用户相机验证。主问题限定为同一位运动者、同一机位和相同 3D 取景条件下，开启人物侦测是否提高指定眼部的清晰产出。可另开一套试验比较 a1，其他项目保持不动。两项试验分表。</p>
+<ol>
+<li><strong>锁定路线和匹配标准。</strong> 事先选择无遮挡、轴向接近的一条直线，标出入口、中点和出口。相机固定，运动者按可重复的速度通过。拍摄前规定同一对的运动者、路线、距离范围、三个位置的通过时差容限及光线容限。由独立记录核对这些条件。变向、横穿、遮挡、骑行和跑跳各另开方案。未匹配或时钟失效的趟保留失败原因，不依清晰分数重配。</li>
+<li><strong>每次完整通过算一趟。</strong> 相邻两趟一对，在每对内预先随机 AB 或 BA，记录顺序，组间尽量平衡。锁定机身和固件、镜头和固件、焦距、光圈、快门、ISO、VR、释放模式、格式和起始对焦状态。AF 启动相对过线的提前量、是否先锁定和快门按下时刻都保持一致。初始未识别也保留，另记失败发生在起始还是跟踪中。不要把不同评测或不同日期未经配对的趟拼成一对。</li>
+<li><strong>独立确定共同观察窗。</strong> 用可对时的外部过线记录和能与照片对应的时间参考，把入口设为零。窗口长度事前固定，保留所有曝光及首帧延迟。过线到最后曝光之前未按下快门、文件丢失、计时失败和整趟确认没有曝光须分开。只有最后一种可记零拍摄。无法可靠对时就只做逐趟帧统计，不把第一张曝光擅自当入口。实际前进轨迹不一致时，相同时间段也未必对应同一距离。</li>
+<li><strong>盲评同一解剖部位。</strong> 从画面独立定位同一目标眼部，按主体位置跟随裁切，统一显示比例与处理，隐藏分组、时间、对焦框、梯度和机身判定。预设距离分层的清晰参考和档位，先独立判分，再复评分歧。明确拍到错目标且预定目标可判时按预定目标判低分。遮挡、出画或无法区分明显运动拖影时记录原因与无法判级。焦点标记、检测框和镜位码只用于解盲后解释。</li>
+<li><strong>明确统计单位。</strong> 每趟报告拍摄张数、严格清晰数、可判分母、可用数、最长连续未严格清晰帧数及无法判断数。先算每对 A−B，再报告可比对数、等权均值、中位数和各对方向。按整对重采样才保留趟内依赖。同人同日的多次通过也可能相关，分天或分主体复验。帧率不同时，连续帧数不能直接折成失焦时长。</li>
+</ol>
+<h2 id="为什么只给一个汇总命中率会误导">为什么只给一个汇总命中率会误导</h2>
+<p><a href="../afnight/external_afc.py">程序</a>和<a href="../examples/external-afc/synthetic.csv">示例标签</a>仅使用<strong>自造序列</strong>，未从任何网站拟合。三个 A/B 配对的观察窗各 1,200 ms。每帧严格清晰记 S，稍软可用记 U，不可用记 F，无法判断记 ?。先按全部拍到的帧算严格清晰，再把每对赋予同一权重。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>合成配对</th>
+<th style="text-align: right;">A 严格 / 全部</th>
+<th style="text-align: right;">B 严格 / 全部</th>
+<th style="text-align: right;">A−B（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">12/12</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">+50.00</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">8/12</td>
+<td style="text-align: right;">−33.33</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">1/3</td>
+<td style="text-align: right;">8/12</td>
+<td style="text-align: right;">−33.33</td>
+</tr>
+</tbody>
+</table></div>
+<p>直接把照片合并，A 为 14/18，B 为 17/26，A 高 <strong>12.39 个百分点</strong>。改用逐对等权，均差为 <strong>−5.56 个百分点</strong>，中位数为 −33.33 个百分点。原因是两种设置在各趟贡献的张数不同。B 的第 2 和 3 趟分数分布完全相同，最长连续未严格清晰却分别为 4 帧与 1 帧。</p>
+<p><strong>额外算固定时段内能拿到多少清晰照片。</strong> 把每趟划成同样多的等时段，每段选离中点最近的曝光，同距选较早一张，选取不看分数。空段不给清晰计数。分母固定为预定时段数。这个量描述指定时间附近的清晰产出，同时受释放时机和成片质量影响。它与从一堆照片里挑最清晰的一张、只按已拍照片计算命中率都不同。</p>
+<p>示例分 6 段，已确认的严格清晰段占比按对平均 A−B 为 −5.56 个百分点。将入选的未知帧分别按最有利与最不利方向处理，差值范围为 −5.56 到 0。改成 3 段，范围变成 0 到 +11.11。这里的界限只反映判分缺失，未包含路线误差、时钟误差或抽样不确定性。试验前应固定主分段数并选定相邻替代值，时间量化粗于段宽时停用分段结果。</p>
+<h3 id="离线复算和输入约定">离线复算和输入约定</h3>
+<p>在 <code>night-lab</code> 目录运行。仅需 Python 标准库，更新输出目录的三份同名结果。</p>
+<pre><code class="language-powershell">python -m afnight.external_afc --input examples/external-afc/synthetic.csv --duration-ms 1200 --bins 6 --out ../private/night/external/results
+python -m unittest discover -s tests -p test_external_afc.py -v
+</code></pre>
+<ul>
+<li>每个 CSV 只放一个已审核过的拍摄方案。列为 <code>protocol,pair,arm,frame,t_ms,grade</code>。方案和配对编号以英文字母或数字开头，可含点、横线和下划线，最长 64 字符。每对各一趟 A 和 B。程序只检查结构，无法从编号证明路线已经匹配。</li>
+<li>在已核实完整的观察窗内，按拍摄顺序从 1 连续编号。不能用重新编号掩盖文件缺口。<code>t_ms</code> 是相对入口的整数毫秒，非递减，范围为左闭右开 [0, duration)。每行只填 S、U、F 或 ?。确认零曝光的一趟使用一行，例如 <code>P,1,A,,,NONE</code>。欠缺整趟记录会报错。</li>
+<li><a href="../examples/external-afc/run.csv">逐趟表</a>中 <code>strict_all</code> 是 S / 全部，<code>strict_judged</code> 排除 ?，<code>usable_all</code> 是 (S+U) / 全部。连续 U 或 F 累计，S 或 ? 断开。空分母留空。零曝光趟参与时间产出，无法参与按帧清晰率配对。</li>
+<li><a href="../examples/external-afc/pair.csv">配对表</a>和<a href="../examples/external-afc/summary.json">汇总</a>的 <code>_pp</code> 为百分点。时间产出下界只数 S，上界再加被选中的 ?。差值最坏为 A 下界减 B 上界，最好反过来用 A 上界减 B 下界。汇总的 <code>pooled_pp</code> 仍按全部照片，若有零曝光趟，和可比配对的样本范围也会不同。</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

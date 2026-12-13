@@ -1,0 +1,21 @@
+{
+  "name": "raw-row-12-v1",
+  "stage": "Selected from published Z6 reports; inspected file metadata and mosaic shapes only. All 11 CC0 Z5II files checked, 8 HE or HE* not usable by this rawpy build. No thumbnails. Before scoring or seeing independent results.",
+  "files": [
+    7745,
+    7744,
+    7746
+  ],
+  "exploratory": [
+    898,
+    3582,
+    4160,
+    6885
+  ],
+  "target": "Is there an aligned drop in blue horizontal interpolation residual energy at 12-row intervals? Does the same modulo-12 phase replicate in 1:1 and DX? CFA is observed, not inferred from JPEG coordinates.",
+  "population": "The three lossless files from one archive set only. Physical row numbering is unknown. Use zero-based index in raw_image plus in-image CropHiSpeed top offset for Z5II, with no EXIF rotation. Full image and visible arrays checked. Other models use their own raw_image coordinates. A new run must verify hashes and may not substitute a preview.",
+  "local": "Bayer 2x2, analyze phases separately. Ignore 24 same-color pixels at each array boundary; use only complete aligned 48x48 same-color tiles starting at (24,24), stride 48. For each pixel let H = abs(2*x - left - right), same-color lag 1 (mosaic 2 px). Within each tile, all three raw values must exceed black + 32 and be below 0.95 white; require >=192/384 valid for each of six row groups and positive median of six group medians >=2. For each phase take tile median H, add 0.5 to stabilize zero, use log. Per-tile contrast = log median for this phase minus mean of five other log medians. Average all retained tiles equally. Negatives indicate a smaller interpolation residual. Convert to percent reduction with 100*(1-exp(mean)).",
+  "primary": "Lock the most negative of 6 blue phases on FX 7745, carry that raw mosaic y mod 12 unchanged to 7744 and 7746. Require all three files >=100 eligible tiles, same phase strict minimum, >=10% reduction, >60% of tiles with negative contrast and conditional rotation tail <=.01 on each. If the primary fails, count that failure. No positive physical attribution even if it passes.",
+  "rotation": "Rotate all six phases per 96-mosaic-row band by a shared random amount, independently across bands, 8192 draws from seed 24613+file id. Preserve correlation across columns. Recompute minimum over all six phases for FX, locked phase in the other two. Tail includes observed with plus-one correction. Descriptive phase-consistency check, not independent camera inference.",
+  "sensitivity": "Show all four CFA positions at horizontal lags 1 and 2, and vertical lag 1 as descriptive probes. Neighboring row statistics contaminate vertical comparisons. Include relative reductions versus other five phases, exact equality rate, and valid tile counts. D750, Z6, Z6II and Zf single files separately, never pooled, never used to choose thresholds. No claim about hidden masks, actual PDAF operation, sensor pitch, focus performance or causal origin."
+}

@@ -1,0 +1,8 @@
+fault,motion,seeds,positive,equal,negative,delta_pp,lower_pp,upper_pp
+missing,continue,24,18,3,3,2.12674,1.25868,2.99479
+missing,stop,24,1,3,20,-2.12674,-2.95139,-1.34549
+missing,reverse,24,4,8,12,-0.91146,-1.5191,-0.30382
+background,continue,24,2,11,11,-0.69444,-1.17188,-0.21701
+background,stop,24,16,3,5,0.99826,0.17361,1.82292
+background,reverse,24,12,5,7,0.17361,-0.47743,0.78125
+macro,all,24,9,1,14,-0.07234,-0.39062,0.26765

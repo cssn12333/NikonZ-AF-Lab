@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Review request for Nikon Z5II multi-point boxes entirely outside a square image · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="upstream.md">Markdown</a></div></nav><article><h1 id="review-request-for-nikon-z5ii-multi-point-boxes-entirely-outside-a-square-image">Review request for Nikon Z5II multi-point boxes entirely outside a square image</h1>
+<p>Unsent draft. Static analysis of the Nikon extractor and public NEF metadata only. No digiKam or NX Studio GUI comparison has been made.</p>
+<h2 id="reproduction">Reproduction</h2>
+<p>Use the <a href="https://raw.pixls.us/getfile.php/7740/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">CC0 NEF 7740 from raw.pixls.us</a>. The camera is NIKON Z5_2 with orientation 1 and a square crop. ExifTool 13.68 and an independent decode of the 80-byte AFInfo2 0402 block give 39 active points, including L10–L16 and M10–M13. The embedded JpgFromRaw measures 4032 × 4032. The RAW subimage is 4048 × 4040.</p>
+<pre><code class="language-text">exiftool -Model -Orientation# -AFInfo2Version -AFAreaMode -AFCoordinatesAvailable# -AFPointsUsed -CropHiSpeed# -CropArea# -SubIFD1:ImageWidth -SubIFD1:ImageHeight 7740.NEF
+</code></pre>
+<p>The <a href="https://invent.kde.org/graphics/digikam/-/blob/f0da8c84a1812e213d5850f8d4a530df0940de4c/core/libs/metadataengine/focuspoint/focuspoints_extractor_nikon.cpp#L93-151">Nikon extraction path</a> and <a href="https://invent.kde.org/graphics/digikam/-/blob/f0da8c84a1812e213d5850f8d4a530df0940de4c/core/libs/metadataengine/focuspoint/focuspoint.cpp#L131-175">FocusPoint geometry</a> match the corresponding files in v9.2.0.</p>
+<p>For zero-based row r and extractor input height H, the normalized center is r/9.3 − 1/7. The normalized height is 1/9.3 − 30/H. Therefore the top edge is (r − 0.5)/9.3 − 1/7 + 15/H. With r = 12 for row M, the top exceeds 1.0937 even before the positive 15/H term. The entire box lies below the image for any valid H. For H = 4040 its top maps to y ≈ 4424.78 on the 4032-pixel preview. Row L is a useful control. Its center is outside but its top is at y ≈ 3991.23, so part of the box overlaps the image.</p>
+<h2 id="suggested-regression-check">Suggested regression check</h2>
+<ol>
+<li>Feed the unedited metadata for this file through the same Z5II multi-point branch. Record parsed labels and normalized rectangles before any subsequent transforms.</li>
+<li>Check whether the final overlay reprojects these rectangles. If an on-screen reference is available, compare 7740 and <a href="https://raw.pixls.us/getfile.php/7744/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">another square frame, 7744</a> using the same image boundaries and crop. For 7744 expect five row-L points and no row-M points in the bitmap.</li>
+<li>Check the normalization separately in FX and DX. Only 135 of the full 299 candidate centers land inside the unit square. Nikon <a href="https://onlinemanual.nikonimglib.com/z5II/en/specifications_379.html">specifies 299 auto-area points in FX photo mode</a>. The specification alone does not establish the position of each encoded point.</li>
+</ol>
+<p>Would a later rendering step compensate for the out-of-range boxes, or should the normalization for <a href="https://bugs.kde.org/show_bug.cgi?id=511622#c6">the existing Z5II implementation</a> depend on the image area? No replacement constants are proposed. The evidence concerns AFPointsUsed only. It does not concern the direct-coordinate path or photograph sharpness.</p></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

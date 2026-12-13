@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "session": "tri-join-synthetic-v1",
+  "demo": true,
+  "records": [
+    {
+      "run": "B01",
+      "frame": 9,
+      "file": "SYN_27.png",
+      "id": "F0018",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 8,
+      "file": "SYN_26.png",
+      "id": "F0017",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 7,
+      "file": "SYN_25.png",
+      "id": "F0016",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 6,
+      "file": "SYN_24.png",
+      "id": "F0015",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 5,
+      "file": "SYN_23.png",
+      "id": "F0014",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 4,
+      "file": "SYN_22.png",
+      "id": "F0013",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 3,
+      "file": "SYN_21.png",
+      "id": "F0012",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "B01",
+      "frame": 2,
+      "file": "SYN_20.png",
+      "id": "F0011"
+    },
+    {
+      "run": "B01",
+      "frame": 1,
+      "file": "SYN_19.png",
+      "id": "F0010",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 9,
+      "file": "SYN_18.png",
+      "id": "F0009",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 8,
+      "file": "SYN_17.png",
+      "id": "F0008",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 7,
+      "file": "SYN_16.png",
+      "id": "F0007",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 6,
+      "file": "SYN_15.png",
+      "id": "F0006",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 5,
+      "file": "SYN_14.png",
+      "id": "F0005",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 4,
+      "file": "SYN_13.png",
+      "id": "F0004",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 3,
+      "file": "SYN_12.png",
+      "id": "F0003",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 1,
+      "file": "SYN_11.png",
+      "id": "F0002",
+      "pairVerified": true,
+      "breakBefore": false
+    },
+    {
+      "run": "A01",
+      "frame": 2,
+      "file": "SYN_10.png",
+      "id": "F0001",
+      "pairVerified": true,
+      "breakBefore": false
+    }
+  ],
+  "refs": [
+    {
+      "run": "MF",
+      "frame": 1,
+      "file": "SYN_04.png"
+    },
+    {
+      "run": "MF",
+      "frame": 2,
+      "file": "SYN_05.png"
+    },
+    {
+      "run": "MF",
+      "frame": 3,
+      "file": "SYN_06.png"
+    }
+  ],
+  "warnings": [
+    "教学示例。主卡分数、顺序和缺失标记由程序填写，没有人给照片打分。"
+  ]
+}

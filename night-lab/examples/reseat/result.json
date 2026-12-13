@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "rigs": 512,
+  "renders": 29184,
+  "evaluations": 51200,
+  "choices": {
+    "0": 32,
+    "1": 82,
+    "2": 69,
+    "3": 53,
+    "4": 37,
+    "5": 48,
+    "6": 66,
+    "7": 66,
+    "8": 59
+  },
+  "selected_boundary": 91,
+  "selected_distance": {
+    "n": 512,
+    "median": 0.13527617949999998,
+    "mean": 0.1409150797207031,
+    "p90": 0.2655383157,
+    "max": 0.453577828
+  },
+  "held_out_score_loss": {
+    "n": 512,
+    "median": 0.0,
+    "mean": 0.0007643155664062499,
+    "p90": 0.0033409879000000026,
+    "max": 0.017017181
+  },
+  "minimum_flux": 0.968921631,
+  "calibrated": {
+    "nominal": 512,
+    "biased": 512,
+    "mixed": 184,
+    "locked": 512,
+    "returned": 512
+  },
+  "failures": [
+    {
+      "arm": "mixed",
+      "reason": "中卡参考波动过大。",
+      "n": 328
+    }
+  ],
+  "criteria": {
+    "calibration": true,
+    "gain": true,
+    "hit": true,
+    "opposite": true,
+    "false_zero": false,
+    "unknown_zero": true
+  },
+  "passed": 5
+}

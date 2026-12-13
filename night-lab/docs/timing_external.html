@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>连续两次达标，能断定焦点已经稳定吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="timing_external.md">Markdown</a></div></nav><article><h1 id="连续两次达标能断定焦点已经稳定吗">连续两次达标，能断定焦点已经稳定吗？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#数据从哪里来">数据从哪里来</a></li>
+<li><a href="#事先约定的检验">事先约定的检验</a></li>
+<li><a href="#图线粗细会不会改变结论">图线粗细会不会改变结论？</a></li>
+<li><a href="#事后检查首次进入能否被两帧夹住">事后检查首次进入能否被两帧夹住</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>不能。</strong> 在一条公开的实测调焦曲线上，从 2.25 ms 开始每隔 4 ms 取一点，五个点全部达标。第二点在 6.25 ms，可是 7.50 ms 又越界了。换到 3.50 ms 开始取点，前两点都越界，到 11.50 ms 才看到达标，反而漏掉了早先的短暂达标。两次读取用的是同一条曲线。</p>
+<p>这是对<a href="timing.html">照片计时方法</a>的一项外部检验。它说明<strong>稀疏采样既可能把稳定时间报早，也可能把首次进入时间报晚</strong>。图示相位为事后挑选，所有相位的统计见下表。论文测量的是受电流控制的液态透镜光焦度。这里的毫秒数、容差和失误比例都不能移植到尼康相机。没有测量 Z5II，也没有用这些数据校准相机模型。</p>
+<p><img alt="同一条曲线在两个采样相位下的读数和六条曲线汇总" src="../examples/timing_external/results.svg" /></p>
+<h2 id="数据从哪里来">数据从哪里来</h2>
+<p>Iwai 等的<a href="https://doi.org/10.1038/s41598-019-48900-z">原论文</a>第一个实验使用 Optotune EL-10-30-VIS-LD，以光电二极管间接测量光焦度，采样率为 36 kHz。作者对信号做了七点滑动平均和线性化。<a href="https://www.nature.com/articles/s41598-019-48900-z.pdf#page=3">第 3 页图 1b</a>画出六个电流阶跃的响应。这里只读直接施加阶跃的六条蓝线。红线属于另一种控制方法。论文第二个实验的 300 fps 相机也没有参与这次计算。<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6710262.1/41598_2019_48900_MOESM1_ESM.pdf">补充材料</a>是一页放大器电路图，未提供逐点记录。</p>
+<p>本页把<strong>作者测得的曲线</strong>和<strong>我们重新选取的采样时刻</strong>分开。数据独立于<a href="timing.html">原先的模拟试验</a>。这里只能复核已处理的图线，无法还原传感器原始读数。图上时间从电流阶跃的零点开始算。原文的稳定耗时从离开初始容差带算起，因此不能直接对照图 1c 的均值。</p>
+<h2 id="事先约定的检验">事先约定的检验</h2>
+<p>先阅读论文，再在本地写下<a href="../examples/timing_external/protocol.json">检验口径</a>。查看版面后、计分前记录<a href="../examples/timing_external/calibration.json">坐标和取色规则</a>。没有公开预注册，也没有盲测。下表保留全部六条曲线和全部相位。</p>
+<ul>
+<li>每条曲线从 0 到 19.75 ms 每隔 0.25 ms 读一点。光焦度距终值不超过整次阶跃幅度的 10% 记为 H，其余记为 M。图中最后一串连续 H 的起点记为 S。末点为 M 时，S 记为右删失。这里的 S 只涵盖观察窗内的读图点，点与点之间仍可能越界。</li>
+<li>再每隔 1、2、4、8 ms 取点，起始相位以 0.25 ms 遍历一个间隔。首次 H 早于 S 记为「首次偏早」。首次连续两个 H 的第二点早于 S 记为「两次偏早」。若未观察到连续两次，就单列未见，不能视作判断正确。</li>
+<li>「漏看越界」指首次 H 早于 S，随后稀疏点却再没出现 M。它与「看见越界」相加等于首次偏早数。同一条曲线的多个相位相互依赖。表中的组合数不能当成独立实验次数。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">间隔 / ms</th>
+<th style="text-align: right;">曲线与相位组合</th>
+<th style="text-align: right;">首次偏早</th>
+<th style="text-align: right;">两次偏早</th>
+<th style="text-align: right;">未见连续两次</th>
+<th style="text-align: right;">看见越界</th>
+<th style="text-align: right;">漏看越界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">47</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">71</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">99</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">82</td>
+</tr>
+</tbody>
+</table></div>
+<p>六条曲线在密集读图中都出现过 H 后又 M。所有主分析组合都能读到 S 和至少一个 H。间隔增至 8 ms 时，仅 101 组出现连续两次 H，另有 91 组在窗口结束前没见到，其中 74 组首次 H 就在末点。只看「偏早 1 次」容易误判长间隔更可靠。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>电流变化 / mA</th>
+<th style="text-align: right;">密集首次 H / ms</th>
+<th style="text-align: right;">密集 S / ms</th>
+<th style="text-align: right;">4 ms 采样首次偏早 / 16</th>
+<th style="text-align: right;">4 ms 采样两次偏早 / 16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70 → 130</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">10.75</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>70 → 190</td>
+<td style="text-align: right;">1.50</td>
+<td style="text-align: right;">10.25</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>130 → 70</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">11.00</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>130 → 190</td>
+<td style="text-align: right;">1.75</td>
+<td style="text-align: right;">10.25</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>190 → 70</td>
+<td style="text-align: right;">2.50</td>
+<td style="text-align: right;">11.75</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>190 → 130</td>
+<td style="text-align: right;">2.25</td>
+<td style="text-align: right;">11.00</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>电流上升、下降各有 48 组，首次偏早分别为 36、35 组，两次偏早分别为 16、12 组，两边都漏看了 25 次越界。方向只表示电流变化。调整容差至 ±8%、±12% 后，4 ms 下两次偏早分别为 14、36 组。不能从这些数值判定相机由近到远和由远到近哪一向更快。</p>
+<p><a href="../examples/timing_external/dense.csv">密集读图统计</a> · <a href="../examples/timing_external/phases.csv">各相位明细</a> · <a href="../examples/timing_external/summary.csv">分方向与容差汇总</a></p>
+<h2 id="图线粗细会不会改变结论">图线粗细会不会改变结论？</h2>
+<p><a href="../examples/timing_external/samples.csv">读数表</a>包含六条曲线、三个水平位置、每条 80 个时点。原图每毫秒约 13 列像素，两个目标值相距约 181.5 行。主分析取蓝色曲线在每列的中位行，排除箭头。中心列的 480 个读数中，28 处曲线超出图框，按越界计，未补造光焦度。另有 45 处墨迹跨过 ±10% 边界。读图间距和表中小数位都不代表测量精度。</p>
+<p>在 ±10% 容差、4 ms 间隔下，把读图位置向左或向右移一列，并分别取最接近终值、行中位和最远离终值的墨迹。九种读法中，两次偏早为 14–43 组，漏看越界为 42–59 组。<strong>具体次数对读图方式敏感，反例始终存在。</strong> 这些范围只描述九种读法的差异。</p>
+<h2 id="事后检查首次进入能否被两帧夹住">事后检查首次进入能否被两帧夹住</h2>
+<p>另按<a href="../afnight/timing.py">原计时程序</a>的单次过渡假设，用首次 H 之前最后一个 M 的时刻 L 和首次 H 的时刻 U 给出 (L,U]。没有先前 M 就取 L = 0。这里固定使用图示时刻，不再引入时钟误差。测试逐一核对了 ±10% 下 360 个相位组合的区间。</p>
+<p>4 ms 的 96 组中，55 个区间漏掉了密集读图的首次 H。即使只看首次 H 后还有采样、且未再看到 M 的 75 组，也有 54 个区间漏掉了首次 H。这些结果检验的是「单次过渡」假设，无法检验多次独立拍摄的总体中位数、拟合分布或置信区间覆盖率。</p>
+<p>再把裁切处和三列像素中判断不一致的点全部改为「?」。只保留稀疏样点全部可判、首次 H 后还有观察且未再看到 M 的组合。4 ms 下剩 12 组，其中 5 组在 L 之前能找到明确的 H，7 组在连续两次 H 后仍能找到明确的 M。开头的两组就是这种情况。查原图上排中间面板，2.25、6.25 ms 的绝对偏差即使取三列中最大值也只有约 5.0%、8.3%，7.50 ms 取最小值仍有约 14.3%。这三个判断不靠裁切点。</p>
+<p><a href="../examples/timing_external/posthoc.csv">事后统计</a> · <a href="../examples/timing_external/posthoc_cases.csv">各组标签及区间</a> · <a href="../afnight/timing_external_audit.py">事后检查代码</a></p>
+<p><strong>对拍摄记录的建议</strong>是分别报告首次拍到清晰、连续两张清晰和之后是否再次失焦。若没有独立依据支持单次过渡，最后一张不清晰的时间不能用作首次进入的下限。只有可靠起点和一张确认清晰的照片时，可以报告最迟在该张曝光时已经进入过清晰范围。</p>
+<h2 id="复算">复算</h2>
+<p>从 <code>night-lab</code> 运行。离线重算表格只用 Python 标准库，测试另需 NumPy。原图复读可选，另需 PyMuPDF 和 Pillow。核对环境为 Python 3.13.7、PyMuPDF 1.27.2.3、Pillow 12.3.0。</p>
+<pre><code class="language-powershell">$env:OMP_NUM_THREADS = '1'
+python -B -m afnight.timing_external --out ../private/night/timing-ext/replay
+python -B -m unittest discover -s tests -p test_timing_external.py -v
+</code></pre>
+<p>要从图重新提取，可在上述第一条 Python 命令后加 <code>--pdf ../private/night/timing-ext/PMC6710262.1.pdf</code>，使用<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6710262.1/PMC6710262.1.pdf">PMC 存档原件</a>。<a href="../afnight/timing_external.py">程序</a>先按协议核对 PDF 的 SHA-256，再读取第 3 页图像对象 54。重读所得 <code>samples.csv</code> 与附表逐字节一致。代码不会联网、连接相机或写入示例目录。</p>
+<p>原作 © The Author(s) 2019，Daisuke Iwai、Hidetoshi Izawa、Kenji Kashima、Tatsuyuki Ueda、Kosuke Sato，<a href="https://doi.org/10.1038/s41598-019-48900-z">Speeded-Up Focus Control of Electrically Tunable Lens by Sparse Optimization</a>，Scientific Reports 9, 12365，图 1b。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。本页和示例目录中据其改编的读数、重采样统计及新绘图沿用该许可。未附原图和原文。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

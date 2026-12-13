@@ -1,0 +1,9 @@
+# Complete Python environment for the extended offline experiments (tested on Python 3.13.7).
+numpy==2.5.1
+Pillow==12.3.0
+opencv-python-headless==5.1.0.95
+scipy==1.18.1
+rawpy==0.28.0
+Markdown==3.9
+PyMuPDF==1.27.2.3
+scikit-learn==1.9.1

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>同一串对焦点，每行放几个？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1c3436;background:#f5f4ee;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1080px,94%);margin:30px auto 56px}h1,h2,p{margin:0}h1{font-size:clamp(1.55rem,4.1vw,2.65rem);line-height:1.35;margin:8px 0 10px;letter-spacing:-.025em}h2{font-size:1.12rem}.kicker{letter-spacing:2px;color:#006151;font-size:.8rem;font-weight:700}.small,small{font-size:.88rem;color:#44605e}.intro{max-width:46em}.barline{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.box{border:1px solid #cbd7cf;background:#fffefa;padding:18px;border-radius:14px;margin-top:14px;min-width:0}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.box.dark{color:#fbfbf5;background:#112f31;border-color:#112f31}.dark small{color:#c3dcd7}.dark b{font-size:1.35rem;color:#7de1c7}.dark.orange b{color:#ffc380}.dark svg{display:block;width:100%;max-height:265px;margin:10px 0 6px}.controls{margin-top:20px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}button,select,input{font:inherit;color:inherit;accent-color:#006a5b}button,select{padding:8px 12px;background:#fffefa;border:1px solid #bac9c0;border-radius:7px;cursor:pointer;max-width:100%}button:hover,button:focus-visible,select:focus-visible{outline:2px solid #038071;outline-offset:2px}select{font-weight:700;min-width:0}button.main{background:#006455;color:white;border-color:#006455}.chart{display:grid;gap:3px;height:145px;grid-template-columns:repeat(29,minmax(0,1fr));margin-top:8px;padding-bottom:2px}.chart button{display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;padding:0;background:transparent;border:none;font-size:.74rem;border-radius:2px}.chart i{background:#a7bdb5;width:83%;border-radius:3px 3px 1px 1px;min-height:2px}.chart button.a i{background:#007564}.chart button.b i{background:#d47b28}.chart button.top i{border-top:3px solid #102d31}.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}.legend span{display:flex;align-items:center;gap:6px}.swatch{height:10px;width:10px;display:inline-block;background:#007564}.swatch.b{background:#d47b28}.swatch.c{background:#102d31;height:3px}.note{background:#e5f1e9;border-left:4px solid #007564;color:#123b33;padding:13px 15px;margin:14px 0 8px}.slider{display:flex;gap:10px;align-items:center;margin:10px 0 2px}.slider input{flex:auto;min-width:60px}.slider output{min-width:3em;font-weight:700}#bits{word-wrap:break-word;font-family:Consolas,monospace;margin:8px 0 0}.detail{margin-top:14px}a{color:#005c55}summary{cursor:pointer}strong{font-weight:700}
+@media(max-width:660px){main{margin-top:18px}.box{padding:13px}.pair{grid-template-columns:1fr;gap:0}.dark svg{max-height:185px}.controls select{width:100%}.chart{gap:1px}.chart button:nth-child(even) span{visibility:hidden}.chart button{font-size:.61rem}.small{font-size:.84rem}.legend{gap:8px}.slider label{font-size:.9rem}.barline{gap:3px}}
+</style>
+<main>
+<div class="kicker">NIKON Z　/　AFInfo2　0402</div>
+<h1>同一串对焦点，每行放几个？</h1>
+<p class="intro">从文件里取出相同的一串置位。每行放 21 个和 23 个，点群会排成什么样？试着找出让上下左右最紧密的排法，再看它在哪些例子上会猜错。</p>
+<div class="controls">
+<select aria-label="选择样本" id="sample"></select>
+<button id="prev">上一份</button><button id="next">下一份</button>
+<button class="main" id="reset">比较 21 和 23 列</button>
+<button id="diagonal">看斜线反例</button></div>
+<p class="small" style="margin-top:8px" id="status"></p>
+<div class="pair">
+<section class="box dark" id="left"></section>
+<section class="box dark orange" id="right"></section>
+</div>
+<section class="box">
+<div class="barline"><h2>相邻边数随列数的变化</h2><small>横轴为每行格数，柱高为相邻边数</small></div>
+<div class="legend small"><span><i class="swatch"></i>固定排法</span><span><i class="swatch b"></i>试排</span><span><i class="swatch c"></i>最高值</span></div>
+<div class="chart" id="chart" aria-label="选择任一试排列数"></div>
+<div class="slider"><label for="width">试排列数</label><input type="range" min="11" max="39" id="width" value="23"><output id="out" for="width"></output></div>
+<div id="result" class="note" aria-live="polite"></div>
+<p class="small">一条相邻边只算一次。只算右边和下边，不跨越行末，不计对角。图中暗点表示未置位。为便于比较，两图用相同的最少显示行数，必要时增加行数。底边未标定。</p>
+<details class="detail"><summary>看置位索引和计算方式</summary><div id="bits"></div><p class="small">从 0402 块偏移 10 的最低位开始编号，第一位记 0。用索引除以每行格数，商的整数部分给出行，余数给出列。这里只比较排列，不画照片里的实际位置。</p></details>
+</section>
+<section class="box">
+<h2>这能证明什么？</h2>
+<p id="evidence"></p>
+<p class="small" style="margin-top:8px">素材来自文件中的对焦点位图，未放入照片。排列紧密不能证明点名、主对焦点、主体识别、框的实际位置或合焦情况。合成示例专门用来检验这个方法的局限。</p>
+</section>
+</main>
+<script>
+'use strict';
+const R=@@RECORDS@@;
+const $=s=>document.getElementById(s);
+function model(r){return r.model==='Z5_2'?'Z5II':r.model==='Z50_2'?'Z50II':'合成'}
+function calc(bits,c){
+ const set=new Set(bits);let h=0,v=0,g=0;
+ for(const i of bits){h+=Number(i%c<c-1&&set.has(i+1));v+=Number(set.has(i+c))}
+ while(set.size){let q=[set.values().next().value];set.delete(q[0]);g++;
+  while(q.length){let i=q.pop(), ns=[i+c,i-c];if(i%c>0)ns.push(i-1);if(i%c<c-1)ns.push(i+1);for(const k of ns)if(set.delete(k))q.push(k)}
+ }
+ return {c,h,v,e:h+v,g}
+}
+function panel(id,bits,m,n){
+ const w=m.c,paint=id==='left'?'#7de1c7':'#ffc380',on=new Set(bits);
+ let data='<svg role="img" aria-label="'+w+' 列，'+m.e+' 条相邻边" viewBox="0 0 '+w*14+' '+n*14+'">';
+ for(let i=0;i<n*w;i++){let x=(i%w)*14,y=Math.floor(i/w)*14;
+ data+=on.has(i)?'<rect x="'+(x+1.3)+'" y="'+(y+1.3)+'" width="11.4" height="11.4" fill="'+paint+'" rx="2.1"><title>索引 '+i+'</title></rect>':'<circle cx="'+(x+7)+'" cy="'+(y+7)+'" r="1.6" fill="#476866"/>'}
+ $(''+id).innerHTML='<div class="barline"><h2>'+w+' 列</h2><span><b>'+m.e+'</b> 条相邻边</span></div>'+data+'</svg><small>横向 '+m.h+'　纵向 '+m.v+'　连通点群 '+m.g+' 个</small>';
+}
+R.forEach((r,i)=>$('sample').add(new Option(model(r)+'　'+r.id,i)));
+function show(){
+ let r=R[+$('sample').value],c=+$('width').value,a=21;
+ let vals=Array.from({length:29},(_,i)=>calc(r.bits,i+11)),hi=Math.max(...vals.map(x=>x.e)),best=vals.filter(x=>x.e===hi).map(x=>x.c);
+ let n=Math.max(13,1+Math.floor(Math.max(...r.bits)/Math.min(a,c)));
+ $('status').textContent=model(r)+'　·　'+r.id+'　·　'+r.bits.length+' 个置位　·　'+(r.model==='合成'?'人为构造':'样本中的位图');
+ $('out').textContent=c+' 列';$('bits').textContent=r.bits.join(' ');
+ panel('left',r.bits,vals[a-11],n);panel('right',r.bits,vals[c-11],n);
+ let text=best.length===29?'所有列数都打平。':('最高值为 '+hi+' 条，出现在 '+best.join('、')+' 列。');
+ if(r.id==='斜线') text+=' 构造时每行放 21 个点位，置位沿右下方斜行。22 列却会把它排成直线，紧密程度在这里猜错了。';
+ else if(r.id==='单点')text+=' 只有一个点，任何排法都没有相邻边。';
+ else text+=' ExifTool 给这台机身的列数是 '+(r.model==='Z5_2'?23:21)+'。';
+ $('result').textContent=text;
+ for(const v of vals){
+ let b=$('chart').children[v.c-11];
+ if(!b){b=document.createElement('button');b.innerHTML='<i></i><span>'+v.c+'</span>';b.onclick=()=>{$('width').value=v.c;show()};$('chart').appendChild(b)}
+ b.title=v.c+' 列，'+v.e+' 条相邻边';b.setAttribute('aria-label',b.title);b.setAttribute('aria-pressed',v.c===c?'true':'false');
+ b.className=(v.c===c?'b':v.c===a?'a':'')+(v.e===hi?' top':'');b.firstElementChild.style.height=(hi?82*v.e/hi:0)+'%';
+ }
+}
+function pick(i){$('sample').value=(i+R.length)%R.length;$('width').value=23;show()}
+$('prev').onclick=()=>pick(+$('sample').value-1);$('next').onclick=()=>pick(+$('sample').value+1);
+$('diagonal').onclick=()=>{pick(R.length-1);$('width').value=22;show()};
+$('sample').onchange=()=>pick(+$('sample').value);$('width').oninput=show;$('reset').onclick=()=>{$('width').value=23;show()};
+$('evidence').textContent=['Z5_2','Z50_2'].map(body=>{let rows=R.filter(x=>x.model===body),count=rows.filter(r=>{let expected=body==='Z5_2'?23:21,target=calc(r.bits,expected).e;return Array.from({length:29},(_,i)=>i+11).every(w=>w===expected||calc(r.bits,w).e<target)}).length;return model(rows[0])+' 的 '+rows.length+' 份文件中，'+count+' 份在 '+(body==='Z5_2'?23:21)+' 列时单独达到最高值。'}).join('')+' 同批照片可能相似，不宜外推到其他主体或机身。';
+pick(R.findIndex(r=>r.id==='OP-073'));
+</script>
+</html>

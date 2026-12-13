@@ -1,0 +1,14 @@
+{
+  "phase": 9,
+  "passes": 3,
+  "required": 3,
+  "rawpy": "0.28.0",
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "plan": "f77b99e63a1d4ec6eac11b69d6e0c29763fb11add29f6dabcc285e7bcaf3d208",
+  "code": "c4a6f535fbe6527b55bd0df4de64e69ec664181f9cec9ff02b31365c678a029b"
+}

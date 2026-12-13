@@ -1,0 +1,41 @@
+{
+  "commit": "3e77842768520eded453d0a0907fa7e2c874fd68",
+  "source_sha256": {
+    "frames_cleaned.csv": "17b688cef43c42ff916a208699e66d8d46c3e67df321ed5c1813b9cce3336401",
+    "bursts_cleaned.csv": "37f8624014e07ddb4c683b04a78cd1f2c2e8524cba62be3214afcdfff756b736",
+    "cleaning_manifest.json": "777f56671ca5e6699b57d0bdb086ebebdace2125660c05ff63e23afdd59d7663"
+  },
+  "plan_sha256": "2c73ccdcfa5d839c35d483e9bad3f9f442491981d4b636f6693822c2cab0d869",
+  "previous_plan_sha256": "15216b4b174a3dd4faed73b73ea70b1238901ee006c7d67b82d2fbeb291ff35e",
+  "groups": 12,
+  "positive_groups": 0,
+  "zero_groups": 0,
+  "equal_group_U1_100": -3.3474974250000002,
+  "without_group_U1_100": [
+    -3.24074074,
+    -2.56410256
+  ],
+  "random_controls": {
+    "U1_100": {
+      "n": 499,
+      "median": -4.10958904,
+      "p95": -3.22320709,
+      "at_least_observed": 6
+    },
+    "V_rate": {
+      "n": 499,
+      "median": 0.01030928,
+      "p95": 0.024764793999999996,
+      "at_least_observed": 1
+    }
+  },
+  "gates": {
+    "positive": false,
+    "groups": false,
+    "beat_both": true,
+    "same_box": false,
+    "forward": false,
+    "above_placebo": true
+  },
+  "all_pass": false
+}

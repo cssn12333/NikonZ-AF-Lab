@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" role="img">
+<title>Z5II 单点坐标样本的相对格号和照片计数</title>
+<style>text{font:16px "Segoe UI","Microsoft YaHei",sans-serif;fill:#213c40}.title{font-size:27px;font-weight:bold}.label{font-size:14px;fill:#45676d}.ink{font-size:18px;font-weight:bold}.num{font-weight:bold;fill:white}</style>
+<rect width="1100" height="660" fill="#f1f6f4"/>
+<rect x="26" y="98" width="675" height="501" fill="white" rx="10"/>
+<rect x="720" y="98" width="354" height="501" fill="white" rx="10"/>
+<text x="32" y="47" class="title">Z5II　单点坐标与相邻间距</text>
+<text x="34" y="78" class="label">FX　/　AF-S　/　Single　　　　63 张　·　18 个位置　·　圆内为样本数</text>
+<path d="M113.0 157V552" stroke="#dce6e5"/><text x="113.0" y="136" text-anchor="middle">-4</text>
+<path d="M179.555 157V552" stroke="#dce6e5"/><text x="179.555" y="136" text-anchor="middle">-3</text>
+<path d="M246.11 157V552" stroke="#dce6e5"/><text x="246.11" y="136" text-anchor="middle">-2</text>
+<path d="M312.665 157V552" stroke="#dce6e5"/><text x="312.665" y="136" text-anchor="middle">-1</text>
+<path d="M379.22 157V552" stroke="#dce6e5"/><text x="379.22" y="136" text-anchor="middle">0</text>
+<path d="M445.77500000000003 157V552" stroke="#dce6e5"/><text x="445.77500000000003" y="136" text-anchor="middle">1</text>
+<path d="M512.33 157V552" stroke="#dce6e5"/><text x="512.33" y="136" text-anchor="middle">2</text>
+<path d="M578.885 157V552" stroke="#dce6e5"/><text x="578.885" y="136" text-anchor="middle">3</text>
+<path d="M645.44 157V552" stroke="#dce6e5"/><text x="645.44" y="136" text-anchor="middle">4</text>
+<path d="M95 171.0H664" stroke="#dce6e5"/><text x="65" y="176.0" text-anchor="middle">-3</text>
+<path d="M95 243.42000000000002H664" stroke="#dce6e5"/><text x="65" y="248.42000000000002" text-anchor="middle">-2</text>
+<path d="M95 315.84000000000003H664" stroke="#dce6e5"/><text x="65" y="320.84000000000003" text-anchor="middle">-1</text>
+<path d="M95 388.26H664" stroke="#dce6e5"/><text x="65" y="393.26" text-anchor="middle">0</text>
+<path d="M95 460.68H664" stroke="#dce6e5"/><text x="65" y="465.68" text-anchor="middle">1</text>
+<path d="M95 533.1H664" stroke="#dce6e5"/><text x="65" y="538.1" text-anchor="middle">2</text>
+<circle cx="113.0" cy="460.68" r="21" fill="#08685f"><title>x=1979, y=2300</title></circle><text x="113.0" y="466.68" text-anchor="middle" class="num">2</text>
+<circle cx="113.0" cy="533.1" r="21" fill="#08685f"><title>x=1979, y=2584</title></circle><text x="113.0" y="539.1" text-anchor="middle" class="num">1</text>
+<circle cx="246.11" cy="388.26" r="21" fill="#08685f"><title>x=2501, y=2016</title></circle><text x="246.11" y="394.26" text-anchor="middle" class="num">3</text>
+<circle cx="246.11" cy="533.1" r="21" fill="#08685f"><title>x=2501, y=2584</title></circle><text x="246.11" y="539.1" text-anchor="middle" class="num">1</text>
+<circle cx="312.665" cy="243.42000000000002" r="21" fill="#08685f"><title>x=2762, y=1448</title></circle><text x="312.665" y="249.42000000000002" text-anchor="middle" class="num">1</text>
+<circle cx="312.665" cy="388.26" r="21" fill="#08685f"><title>x=2762, y=2016</title></circle><text x="312.665" y="394.26" text-anchor="middle" class="num">2</text>
+<circle cx="379.22" cy="171.0" r="21" fill="#08685f"><title>x=3023, y=1164</title></circle><text x="379.22" y="177.0" text-anchor="middle" class="num">2</text>
+<circle cx="379.22" cy="315.84000000000003" r="21" fill="#08685f"><title>x=3023, y=1732</title></circle><text x="379.22" y="321.84000000000003" text-anchor="middle" class="num">6</text>
+<circle cx="379.22" cy="388.26" r="27" fill="none" stroke="#177b77" stroke-width="2"/>
+<circle cx="379.22" cy="388.26" r="21" fill="#08685f"><title>x=3023, y=2016</title></circle><text x="379.22" y="394.26" text-anchor="middle" class="num">13</text>
+<circle cx="379.22" cy="460.68" r="21" fill="#08685f"><title>x=3023, y=2300</title></circle><text x="379.22" y="466.68" text-anchor="middle" class="num">2</text>
+<circle cx="379.22" cy="533.1" r="21" fill="#08685f"><title>x=3023, y=2584</title></circle><text x="379.22" y="539.1" text-anchor="middle" class="num">1</text>
+<circle cx="445.77500000000003" cy="388.26" r="21" fill="#9d4f1f"><title>x=3284, y=2016</title></circle><text x="445.77500000000003" y="394.26" text-anchor="middle" class="num">9</text>
+<circle cx="445.77500000000003" cy="460.68" r="21" fill="#08685f"><title>x=3284, y=2300</title></circle><text x="445.77500000000003" y="466.68" text-anchor="middle" class="num">7</text>
+<circle cx="445.77500000000003" cy="533.1" r="21" fill="#08685f"><title>x=3284, y=2584</title></circle><text x="445.77500000000003" y="539.1" text-anchor="middle" class="num">1</text>
+<circle cx="512.33" cy="388.26" r="21" fill="#08685f"><title>x=3545, y=2016</title></circle><text x="512.33" y="394.26" text-anchor="middle" class="num">1</text>
+<circle cx="512.33" cy="460.68" r="21" fill="#08685f"><title>x=3545, y=2300</title></circle><text x="512.33" y="466.68" text-anchor="middle" class="num">9</text>
+<circle cx="512.33" cy="533.1" r="21" fill="#08685f"><title>x=3545, y=2584</title></circle><text x="512.33" y="539.1" text-anchor="middle" class="num">1</text>
+<circle cx="645.44" cy="460.68" r="21" fill="#08685f"><title>x=4067, y=2300</title></circle><text x="645.44" y="466.68" text-anchor="middle" class="num">1</text>
+<text x="56" y="581" class="label">列 i 向右，行 j 向下。仅显示实测覆盖的行列范围，空白表示未采到。</text>
+<text x="744" y="140" class="ink">以最近画面中心的记录为原点</text>
+<text x="744" y="186">x = 3023 + 261 i</text><text x="744" y="223">y = 2016 + 284 j</text>
+<text x="744" y="263" class="label">坐标单位为 6048 × 4032 画幅像素。</text>
+<path d="M744 290H1042M744 455H1042" stroke="#dce6e5"/>
+<text x="744" y="331" class="ink">来源之间的交叉检查</text>
+<circle cx="753" cy="370" r="8" fill="#08685f"/><text x="771" y="376">Optyczne 已出现的位置</text>
+<circle cx="753" cy="406" r="8" fill="#9d4f1f"/><text x="771" y="412">仅在 dkamera 出现的位置</text>
+<text x="744" y="497" class="ink">两种模式分开看</text>
+<text x="744" y="534" class="label">这里用的是文件直接记录的单点坐标。</text>
+<text x="744" y="561" class="label">自动区域的 299 格仍需独立校准。</text>
+<text x="31" y="637" class="label">公开样本的 AFInfo2 0402 几何统计　·　不含照片　·　不衡量合焦率</text>
+</svg>

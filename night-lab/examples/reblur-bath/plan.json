@@ -1,0 +1,70 @@
+{
+  "name": "reblur-bath-v1",
+  "status": "Post hoc optical external check. Prior Bath stack analysis and the chart-level range were already known. Local plan written before running read() on these crops. No tuning.",
+  "source": {
+    "archive": "USAF.zip",
+    "doi": "10.15125/BATH-01063",
+    "sha256": "5b326c44144075c48e165566602ef2e12f8c8ae1f1df467f9b0ff2f9dfb7991c",
+    "range_z": [
+      1784,
+      1884
+    ],
+    "reference_level": 15,
+    "reference_z": 1834
+  },
+  "groups": {
+    "near": [
+      14,
+      16
+    ],
+    "shoulder": [
+      12,
+      13,
+      17,
+      18
+    ],
+    "far": [
+      10,
+      11,
+      19,
+      20
+    ],
+    "tail": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "scales": {
+    "SD": 1,
+    "HD": 1,
+    "HD2": 2,
+    "HD4": 4
+  },
+  "resampling": "L from stack_source.gray, HD block means from origin by integer factor, rounded nearest even uint8 once. Each scale has its own reference image. Exclude level 15 as observation in every stratum.",
+  "grid": {
+    "columns": 23,
+    "rows": 17,
+    "margin": 34,
+    "base_width": 820,
+    "base_height": 616,
+    "description": "Linearly spaced centers, each axis from 34 to length-34 inclusive on HD4, round ties even. Multiply centers by 2 or 4 for HD2 or HD. Map SD by normalized width and height, rounding once. Use all 68x68 pairs at same nominal center, with no pre-alignment."
+  },
+  "denominator": "Primary is the shared set of centers where the SD reference central 32x32 population gray SD >= 8. Report all centers too, no dropping unknowns or rejecting probes by measured results. Empty primary set means unevaluable. Keep groups and scales separate.",
+  "outcomes": "Use unmodified reblur.read with all reasons. Count round, line, none, unknown by level and group. Record matched HD vs HD4 transitions. Report translation estimate magnitudes if present. T is unregistered stack_metric.tenengrad on central 32x32. Drop if Tref > 0 and 2*Tobs <= Tref. Zero reference counts as T unknown. No extra processing.",
+  "question": "For each scale, are both round fraction strictly higher in far than near, and none fraction strictly higher in near than far? A tie or reversal fails this directional check. All four scales must pass to claim consistency. No accuracy or physical labels. Compare T-drop fractions descriptively.",
+  "failure": "Stop on source or dependency hash mismatch, malformed input, unexpected read errors or missing rows. Preserve read() abstentions and T unknowns in every denominator. The chart range is independent of this model, not a kernel or patch label. Same target and repeated crops do not give independent trials.",
+  "frozen_lf_sha256": {
+    "reblur.py": "637301c577cea82260ab31ef5238c747380eee577eac007a0e654ecda18622ac",
+    "tri_read.py": "e6142773970e8681180512379d68b506d3deacde02eae19a913770fb81263f77",
+    "tri_optics.py": "e8f0ace85a435745a19850f9bee3cc64b49341cee962eb617b91cb3db74319d3",
+    "stack_source.py": "8081e344add52a15a78c05292cc3a06b24bf95b8deec0720fb0640f3a35b5e93",
+    "stack_metric.py": "1272970fc47e24542673b4247c43cbc45fde803c07ca9ff784f41f0351c5c468"
+  }
+}

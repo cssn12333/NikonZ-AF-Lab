@@ -1,0 +1,13 @@
+profile,method,changed,total,pct_changed
+aberration,display,1,528,0.18939
+aberration,guarded,1,528,0.18939
+aberration,raw,0,528,0
+field,display,2,528,0.37879
+field,guarded,2,528,0.37879
+field,raw,0,528,0
+ideal,display,0,528,0
+ideal,guarded,0,528,0
+ideal,raw,5,528,0.94697
+missed_ref,display,4,528,0.75758
+missed_ref,guarded,4,528,0.75758
+missed_ref,raw,0,528,0

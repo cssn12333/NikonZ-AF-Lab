@@ -1,0 +1,15 @@
+{
+  "stage": "chart coordinate specification after inspecting the embedded figure, before scoring",
+  "image": "PMC6710262.1.pdf object 54, page 3, 1900 x 774 RGB",
+  "panels": [
+    [70,130,663,269.5,88,34,324,804,109,824,124],
+    [70,190,1144,269.5,88,34,324,1278,109,1299,124],
+    [130,70,1625,88,269.5,34,324,1771,234,1792,250],
+    [130,190,663,630.5,449,395,686,799,470,820,485],
+    [190,70,1144,449,630.5,395,686,1299,595,1319,611],
+    [190,130,1625,449,630.5,395,686,1772,595,1792,611]
+  ],
+  "columns": ["initial_mA","final_mA","x0","initial_row","final_row","top","bottom_exclusive","arrow_x0","arrow_y0","arrow_x1_exclusive","arrow_y1_exclusive"],
+  "scale": "13 pixel columns per ms. Round nearest on original resolution. Sample center is median of blue ink rows satisfying B-R>=18 and B-G>=8, excluding 6 discrete arrow components by bbox. Preserve min/max distances for threshold uncertainty. No color signal allowed only where curve clips outside visible panel between 0 and 0.50 or 3.75 and 5.25 ms. Count clipped as definitely outside all tested bands without assigning an optical power.",
+  "checks": "Repeat with +/-1 pixel horizontal offset and nearest/farthest ink relative to threshold; do not change central calibration. Distinguish approximate raster reference from true sensor timing."
+}

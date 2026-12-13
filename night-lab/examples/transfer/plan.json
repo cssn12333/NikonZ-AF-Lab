@@ -1,0 +1,17 @@
+{
+  "id": "transfer-v1",
+  "when": "Created after the four within-run batches and before acquiring/processing the rest of the source archive in this extension. The run list, nominal counts and corridor widths were already available. This is a new-run validation with reused facilities, not a blind replication by a third party.",
+  "source": "https://doi.org/10.34735/ped.2009.14",
+  "scope": "All 28 other runs in the source metadata of the 2009 Hermes unidirectional open archive. Exclude the original 3 runs and the pilot run (plan.json from reachable-data). Include every track that passes the same two gate, gap, jump and duration checks. Report discrepancies and all exclusions. Do not use coordinates, IDs, or context outside the valid segment in the controller. Set horizontal camera position to half the recorded corridor width. Preserve axial camera position and framing rule.",
+  "primary": "Preserve lead-v1 settings, 85 mm f/1.8, 7 fps, delay 30 ms, response tau 31.25 ms, noise SD .0015 m^-1, 64 matched Gaussian noise replicates. Contrast 0.28 lead4 with 0.56 secant and with 0.56 lead4, also report 0.28 secant. Score all valid exposures, exposure-weighted and by run, by trajectory, and inside horizontal field of view. Require a negative baseline and positive improved difference in overall counts vs fast secant, positive average of per-segment percentage-point differences, positive visible difference, and reversal by pooled counts in a strict majority of all 28 runs to describe consistent conditional reversal.",
+  "secondary": "Zero noise and stationary Gaussian AR(1) coefficient 0.85 at the same marginal SD, paired innovations with independent setting, known initial reading and random second noise. No retuning lead. Every cap and policy from lead.py, 4 optical settings, 7 and 8 fps, 30 and 80 ms read delay, tau 0/15.625/31.25/62.5 ms. No repeated-phase sweep or tuning. Keep first-exposure and subsequent totals, ablation, unknowns and losses. Count runs and segments separately, never claim 64x the number of participants. Independent people not assumed.",
+  "seed": 77103259,
+  "order": "Metadata order starting with 0 for runs and ascending ID order starting with 0 within each run, including excluded rows in indexing. Independent noise seed uses these two ordinal keys, never source IDs.",
+  "rho": 0.85,
+  "sd": 0.0015,
+  "replicates": 64,
+  "archive": "2009unidirectional_open_trajectories_txt.zip",
+  "bytes": 17837801,
+  "source_controls": "Read only local inputs. Record the archive and decompressed member hashes in the source manifest. Fail on different metadata. Store no subject-level outputs outside private storage. Summaries and source hashes only.",
+  "checks": "Run-level conservation of counts, matching masks, matched noise arm schedules, true initial focus, comparison with preceding implementation, no input-dependent parameter selection, reject unexpected numeric boundary cases or missing files."
+}

@@ -1,0 +1,184 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>提前跟踪半秒，首张差距会怎样？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="warmup.md">Markdown</a></div></nav><article><h1 id="提前跟踪半秒首张差距会怎样">提前跟踪半秒，首张差距会怎样？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#把每组的快门放在同一时刻">把每组的快门放在同一时刻</a></li>
+<li><a href="#先有读数和先移动可以分开看吗">先有读数和先移动可以分开看吗？</a></li>
+<li><a href="#首拍前后移动约半个读数周期">首拍前后移动约半个读数周期</a></li>
+<li><a href="#约束与复算">约束与复算</a></li>
+</ul>
+</div>
+</details>
+<p>在相同曝光时刻，慢侧四点提前预测的首张命中率从 <strong>24.42% 提高到 74.44%</strong>。给较快的一侧也用四点提前预测、也提前半秒开始，其首张为 <strong>74.51%</strong>。这两种限速在这个设定下很接近。把第一张换到其他时刻，结论会变。这里的半秒是模拟条件，不能据此指定实机需要半秒预热。</p>
+<p>这是<a href="transfer.html">跨场复核</a>的事后检查。已经看到<a href="transfer-prefix.html">短连拍的首张劣势</a>，再<a href="../examples/warmup/plan.html">固定预热方案</a>，随后才计算下面的窗口。轨迹来自 BMBF 项目 Hermes 的<a href="https://doi.org/10.34735/ped.2009.14">开边界行人实验</a>，来源与轨迹说明见<a href="reachable-data.html">首次重放</a>。相机位置、光学参数、距离噪声、读数时钟和跟踪响应均为假设。未测眼睛或镜头马达。</p>
+<p><a href="../examples/warmup/index.html">切换首拍时刻和预热时长</a>　·　<a href="../examples/warmup/summary.csv">34 行汇总表</a>　·　<a href="../examples/warmup/by-run.csv">850 行逐场表</a>　·　<a href="../afnight/warmup.py">复算程序</a></p>
+<h2 id="把每组的快门放在同一时刻">把每组的快门放在同一时刻</h2>
+<p>原实验从段首开始，约 143 ms 就拍第一张，之前没有足够的段内历史。此处把临场启动时刻 A 固定在段首后 <strong>500 ms</strong>。主条件的三次曝光都固定在段首后约 643、786、929 ms。每组拍到的目标位置完全相同，只改变从何时开始跟踪。因此本页临场启动的首张 24.42% 和原实验首张 29.51% 对应不同的目标时刻。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>提前多久开始</th>
+<th style="text-align: right;">从段首算起何时启动</th>
+<th style="text-align: right;">首拍前到达的读数</th>
+<th style="text-align: right;">慢侧 lead4 首张</th>
+<th style="text-align: right;">快侧 secant 首张</th>
+<th style="text-align: right;">快侧 lead4 首张</th>
+<th style="text-align: right;">慢侧 lead4 前三张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align: right;">500 ms</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">24.42%</td>
+<td style="text-align: right;">37.98%</td>
+<td style="text-align: right;">25.48%</td>
+<td style="text-align: right;">51.59%</td>
+</tr>
+<tr>
+<td>125 ms</td>
+<td style="text-align: right;">375 ms</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">68.71%</td>
+<td style="text-align: right;">63.02%</td>
+<td style="text-align: right;">73.67%</td>
+<td style="text-align: right;">67.72%</td>
+</tr>
+<tr>
+<td>250 ms</td>
+<td style="text-align: right;">250 ms</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">74.40%</td>
+<td style="text-align: right;">63.44%</td>
+<td style="text-align: right;">74.58%</td>
+<td style="text-align: right;">69.69%</td>
+</tr>
+<tr>
+<td>500 ms</td>
+<td style="text-align: right;">0 ms</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">74.44%</td>
+<td style="text-align: right;">63.45%</td>
+<td style="text-align: right;">74.51%</td>
+<td style="text-align: right;">69.71%</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>慢侧自身变化。</strong> 慢侧 <code>lead4</code> 从临场启动改成提前 500 ms，首张由 78,306 次命中增至 238,671 次，分母均为 5,010 × 64。提高 50.01 个百分点。逐段合计 64 轮后，4,825 段增加、64 段持平、121 段减少。前三张累计提高 18.12 个百分点。提前 250 ms 与 500 ms 的首张只差 120 次，即 0.037 个百分点，不能定位最短有效预热时间。</li>
+<li><strong>两侧都提前 500 ms。</strong> 慢侧 <code>lead4</code> 相对快侧旧两点方法 <code>secant</code> 的首张高 10.99 个百分点，25 场都正。快侧也采用 <code>lead4</code> 后，慢侧反而少中 229 次，低 0.071 个百分点。此时 19 段多中、4,857 段持平、134 段少中。前三张合计 670,528 对 673,910，慢侧低 0.352 个百分点。不能只给慢侧预热或升级算法，再将差距解释成速度效应。</li>
+<li><strong>画幅内单列。</strong> 主条件首张 3,263 个水平入画时点，前三张合计 9,445 个，每个时点模拟 64 轮。只取这些时点，慢侧 <code>lead4</code> 提前半秒相对自身临场启动，首张提高 49.47 个百分点，前三张提高 18.37 个百分点。模型在画幅外仍可得到读数。画幅筛选只影响计分。</li>
+</ul>
+<h2 id="先有读数和先移动可以分开看吗">先有读数和先移动可以分开看吗？</h2>
+<p>四组都在各自启动时得到准确初焦，第一条读数也准确。临场组在 A 获得这个理想条件，已提前跟踪的组则沿用此前形成的状态，经过 A 时没有再次校正。预热差值包含初焦时刻、测量历史和运动状态的共同影响。</p>
+<p>另做一组人为对照。在 A 同样重置到准确焦位，之前禁止移动，只保留前三次已到达、带噪的读数。A 的准确读数到达后才能利用这些历史。此时慢侧 <code>lead4</code> 的首张为 <strong>76.58%</strong>，前三张为 <strong>71.00%</strong>。相对同样重置、但无历史的临场组，首张提高 52.15 个百分点。这里的完美重置是假设。不能拿它与持续跟踪的差直接估算机械迟滞。</p>
+<h2 id="首拍前后移动约半个读数周期">首拍前后移动约半个读数周期</h2>
+<p>下表是同一行、同一预热时长的<strong>慢侧 lead4 减快侧 secant</strong>，单位为百分点。其余两次曝光仍各间隔 1/7 秒。每行的目标时刻不同，首拍相位和被摄物位置会一起变。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">首拍在 A 后</th>
+<th style="text-align: right;">临场首张</th>
+<th style="text-align: right;">提前 125 ms 首张</th>
+<th style="text-align: right;">提前 250 ms 首张</th>
+<th style="text-align: right;">提前 500 ms 首张</th>
+<th style="text-align: right;">临场前三张</th>
+<th style="text-align: right;">提前 500 ms 前三张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">80 ms</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">−12.66</td>
+<td style="text-align: right;">+11.68</td>
+<td style="text-align: right;">+11.00</td>
+<td style="text-align: right;">+1.57</td>
+<td style="text-align: right;">+11.21</td>
+</tr>
+<tr>
+<td style="text-align: right;">111.61 ms</td>
+<td style="text-align: right;">−9.25</td>
+<td style="text-align: right;">−4.06</td>
+<td style="text-align: right;">+6.98</td>
+<td style="text-align: right;">+6.99</td>
+<td style="text-align: right;">−1.32</td>
+<td style="text-align: right;">+7.44</td>
+</tr>
+<tr>
+<td style="text-align: right;">142.86 ms</td>
+<td style="text-align: right;">−13.56</td>
+<td style="text-align: right;">+5.70</td>
+<td style="text-align: right;">+10.96</td>
+<td style="text-align: right;">+10.99</td>
+<td style="text-align: right;">+1.37</td>
+<td style="text-align: right;">+10.93</td>
+</tr>
+<tr>
+<td style="text-align: right;">174.11 ms</td>
+<td style="text-align: right;">−21.46</td>
+<td style="text-align: right;">+6.40</td>
+<td style="text-align: right;">+6.88</td>
+<td style="text-align: right;">+6.91</td>
+<td style="text-align: right;">−2.65</td>
+<td style="text-align: right;">+7.26</td>
+</tr>
+</tbody>
+</table></div>
+<p>首拍推后时，提前 125 ms 的相对优势由负转正。80 ms 首拍时，慢侧自身提前 500 ms 的命中率（75.84%）略低于提前 250 ms（76.47%）。四个离散时刻无法确定稳定的切换点。原设定中的 31.25 ms 提前量始终固定，没有按结果重调。</p>
+<p><strong>80 ms 是负对照。</strong> 临场组只收到第一读。第二读需等到 A 后 92.5 ms 才到达。首张时四种组合都必须停在初始位置，实际命中率均为 23.21%，每段全部持平。它们只是尚未开始移动，不能据此断言方法一样好。</p>
+<h2 id="约束与复算">约束与复算</h2>
+<p>使用与主文相同的 25 场，5,014 段筛出 5,010 段，全部有足够的段内读数容纳四种首拍时刻和前三张。原清单缺失的三场仍未知。按段长做完整窗口筛选，短段会记为缺失，不补零。只用门内目标读数，曝光打分依据平面坐标的插值。插值和未来的测量值不输给预测方法。</p>
+<p>假想 85 mm f/1.8、12 µm 判界，倒数物距限速为慢 0.28、快 0.56 m⁻¹/s。16 Hz 采样，读数延迟 30 ms，使用<a href="lag.html">一阶跟随模型</a>，时间常数 31.25 ms。每次到达后 <code>secant</code> 用最近两读外推，<code>lead4</code> 用最近至多四读拟合，再额外提前 31.25 ms，详见<a href="lead.html">方法对照</a>。后续读数加标准差 0.0015 m⁻¹ 的独立高斯噪声，截到非负。64 轮按原始段内时钟配对，改变启动时刻时不把同一段噪声重新从头播放。只有各自启动读数替换为真值。重复模拟没有增加独立样本。</p>
+<p>表中 <code>mode</code> 为提前的读数周期数 0、2、4、8，<code>history</code> 是保留历史并重置的对照。<code>phase</code> 的 early、minus、nominal、plus 对应上表各行。<code>k</code> 为 1 或 3，计首张或累计前三张。<code>shots</code>、<code>visible</code> 为每轮时点数，命中数为 64 轮之和。<code>cross</code>、<code>same</code>、<code>own</code> 分别用慢 lead4 减快 secant、快 lead4、同相位临场慢 lead4。<code>baseline_pp</code> 为慢 secant 减快 secant。尾缀 <code>_in</code> 对应水平画幅内，<code>_pp</code> 为百分点。段和场按各自累计差的符号计胜平负。</p>
+<p>从 night-lab 目录运行。前两条只用随包表格与合成信号。第三条用<a href="reachable-data.html">本地原始 JSON 与 ZIP</a>，默认不联网。省略 <code>--out</code> 可只在内存中比对。</p>
+<pre><code class="language-powershell">python -B -m afnight.warmup
+python -B -m unittest discover -s tests -p test_warmup.py
+python -B -m afnight.warmup --source ../private/inputs/hermes --out ../private/outputs/warmup
+</code></pre>
+<p>运行核对使用 Python 3.13.7、NumPy 2.5.1。另以每秒 28,000 个整数刻度排程，重用原控制器逐段推进一阶状态，核对 850 行计数、分母和胜负，均与本页的速度脉冲叠加结果一致。<a href="../examples/warmup/plan.html">固定方案</a>的 UTF-8、LF 文本 SHA-256 为 <code>e0fd0397352db704a0b3c5e1234ca6f6134fe62dcc2da1739febcdbb0db1e337</code>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

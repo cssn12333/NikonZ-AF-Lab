@@ -1,0 +1,277 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>AFInfo2 偏移 8、76 能否指明主对焦点 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="word.md">Markdown</a></div></nav><article><h1 id="afinfo2-偏移-876-能否指明主对焦点">AFInfo2 偏移 8、76 能否指明主对焦点</h1><details><summary>本页目录 · 7 节</summary><div class="toc">
+<ul>
+<li><a href="#两个可以推翻强假设的例子">两个可以推翻强假设的例子</a></li>
+<li><a href="#样本如何计数">样本如何计数</a></li>
+<li><a href="#预先固定的读法与事后检查">预先固定的读法与事后检查</a></li>
+<li><a href="#大面积位图使巧合很常见">大面积位图使巧合很常见</a></li>
+<li><a href="#其他机型只作旁证">其他机型只作旁证</a></li>
+<li><a href="#下一轮怎样区分这些解释">下一轮怎样区分这些解释</a></li>
+<li><a href="#本地复算">本地复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>不能据这两处数值给照片补上“主点”。</strong> 它们和自动区域的置位分布有明显的空间对应，但“始终是一个置位点”和“始终是 7×7 覆盖窗口中心”各有一张明确反例。两个反例来自不同照片。现有数据也分不清每处究竟是一个字节加保留位，还是两字节整数。</p>
+<p><a href="../examples/word/plan.html">检查顺序</a> · <a href="../examples/word/summary.json">汇总及反例</a> · <a href="../examples/word/transforms.csv">64 种读取方案</a> · <a href="../examples/word/groups.csv">分组</a> · <a href="../examples/word/baseline.csv">重排对照</a> · <a href="../examples/word/transfer.csv">跨来源复核</a> · <a href="../examples/word/direct.csv">直接坐标对照</a></p>
+<h2 id="两个可以推翻强假设的例子">两个可以推翻强假设的例子</h2>
+<p><strong>7742，候选并未置位。</strong> <a href="https://raw.pixls.us/getfile.php/7742/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%283%3A2%29.NEF">这份 CC0 NEF</a> 的两处小端读数都是 149。若把它当作 23 列行优先、从零开始的点号，149 = 6 × 23 + 11，对应 G12。下表只展示局部，18 个置位点全在表内。● 代表置位，× 是候选 G12，· 代表其余未置位点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>行／列</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+</tr>
+<tr>
+<td>G</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>×</td>
+<td>·</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>H</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>·</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>I</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>J</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+</tbody>
+</table></div>
+<p>G12 位于置位点最小外接矩形的上边，距最近的 G14 和 I12 各两格。换用下述 64 种方案，合法候选去重只剩 F12、G11、G12、G13、H12，全部未置位。即使允许为这张照片单独选择最有利的读法，也找不到一个置位候选。这个检验针对列出的编码族，不排除其他编码或某个状态下该值无效。</p>
+<p><strong>OP-39，完整窗口也能偏心。</strong> OP-39、OP-40 和 PB-18 具有相同的 49 位掩码，恰为一个填满的 7×7 方块。后两张读数为 173，对应几何中心 H13。OP-39 为 148，对应 G11，向左偏两列、向上偏一行。它仍在掩码中，但相对 G11，最右置位点相隔五列，最下相隔四行。这同时排除了“总能从位图本身唯一推回数值”和“总是完整方块中心”。反方向也不唯一，16 个不同读数中有 9 个各自出现过多种掩码。</p>
+<h2 id="样本如何计数">样本如何计数</h2>
+<ul>
+<li>沿用<a href="../examples/gallery/headers.csv">固定媒体索引</a>与<a href="gallery.html">配对审计</a>。核验 154 个 JPEG / NEF 前缀的 SHA-256，复读 Nikon Type 3 MakerNote 的 AFInfo2 和连拍等字段，逐对确认 35 个配对载体相同，只计 119 次拍摄。配对关系来自已有的快门计数、时刻和镜头等核查，本程序复用对应前缀摘要，再核对解析结果。媒体数据只验证文件头，来源为 <a href="https://www.photographyblog.com/reviews/nikon_z5_ii_review">Photography Blog</a>、<a href="https://www.optyczne.pl/513.10-Test_aparatu-Nikon_Z5_II.html">Optyczne</a> 和 <a href="https://www.dkamera.de/testbericht/nikon-z5ii/beispielaufnahmen.html">dkamera</a>。</li>
+<li>另取 <a href="../../af-lab/examples/z5/fixtures.json">raw.pixls.us 的 11 个 CC0 样本</a>。对每份完整 NEF 核验整文件 SHA-256 和 AFInfo2 摘要，并把完整文件中的块与夹具逐字节比较。全部通过。未从网络新增拍摄或照片。</li>
+<li>总共 130 次 Z5II 拍摄，均为 80 字节 <code>0402</code>。其中 43 张自动区域位图，包括 PB 的 28 张 AF-S、OP 的 4 张 AF-S 和 CC0 的 11 张 AF-A。另 87 张带直接坐标。来源、对焦模式和场景相关，不能把它们看成随机独立试验。</li>
+<li>复用 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L4923-L5070">ExifTool Nikon 040x 分支</a>和<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1652-L1692">点阵表</a>。从 AFInfo2 开头按零基计，偏移 7 为直接坐标标志，10–47 为 Z5II 的 38 字节位图，字节内低位优先。末尾 5 个填充位非零会拒绝。这里没有给偏移 8、76 赋官方字段名。</li>
+</ul>
+<p>两处各取两个字节，130 张均相同，第二个字节即 9、77 全为零。43 张位图的低位数值为 124–219，偏移 6 均为 11。87 张直接坐标的两处、位图区和偏移 6 全零，其中包括 1 张自动区域。AF-S 单点 63 张有 18 个不同位置，按<a href="lattice.html">单点格距</a>和居中对齐的 21 或 23 列试算，都没有一张能从这两个零值复原。当前不能把直接坐标模式的零读成 A1，也不能仅凭这些样本规定零一定是哨兵。</p>
+<h2 id="预先固定的读法与事后检查">预先固定的读法与事后检查</h2>
+<p>固定方案前已经知道 CC0 组的 10/11 和 7742 反例，也知道媒体组数量。这里是探索性跨来源复核。两处偏移分别组合大端或小端、零基或一基、行优先或列优先、左右翻转或不翻、上下翻转或不翻，共 64 个方案。将候选点与位图在原始网格上比较，方向 8 的竖拍也不单独旋转其中一方。位图和候选一起施加同一旋转不会改变是否置位。超界计为未命中，距离类统计只用合法点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>读法，每一处偏移结果相同</th>
+<th style="text-align: right;">候选位置合法</th>
+<th style="text-align: right;">候选置位</th>
+<th style="text-align: right;">到质心平均格距</th>
+<th style="text-align: right;">全部点能被候选 ±3 行列覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小端零基，行优先，不翻转</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0.715</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td>小端一基，行优先，不翻转</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1.337</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>小端零基，行优先，左右翻转</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">1.871</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td>小端零基，行优先，上下翻转</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2.193</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>小端零基，列优先，不翻转</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">4.330</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>任一大端方案</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">无合法点</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>两处重复读数不能算作两份独立证据。全部方案按输出向量去重后有 17 种，包括一组全越界。以下采用小端零基、行优先、不翻转。候选到活动点算术质心的欧氏格距中位数为 0.447，43 个全部在最小轴对齐外接框内，其中 11 个在框边。若改用实际置位掩码的边缘，即四邻域有任一未置位或越界的活动点，12 个候选在边缘，平均到边缘距离 1.633 格。格距只按行列索引计算，未换算成照片像素或传感器实际距离。</p>
+<p><strong>7×7 是看过掩码后的附加假设。</strong> 43 张置位分布各自都能装入某个 7×7 窗口。检验要求所有活动点相对候选的行差、列差绝对值都不超过 3，允许窗口包含未置位点。中心必须在 23×13 网格内，窗口本身可伸出边界。27 张只有一个可行中心，其中 26 张与候选相同。余下 16 张有多个可行中心。7742 满足覆盖条件但候选未置位，OP-39 刚好相反。</p>
+<p>如果要求整个窗口都在网格内，零基中心须满足 3 ≤ 列 ≤ 19、3 ≤ 行 ≤ 9。此时 28 张只有一个可行中心，其中 27 张与候选相同。唯一性变化来自 7740，原先的 (12,9) 和 (12,10) 只剩前者，后者的窗口会延伸到第 13 行，超过零基末行 12。两个反例都不变。窗口现象值得在新样本上优先复核，不能直接推断固件算法。</p>
+<h2 id="大面积位图使巧合很常见">大面积位图使巧合很常见</h2>
+<p>表中列的是次数或期望次数。实际对应固定，打乱时只在同来源内随机重排候选，保留读数重复、位图大小以及点位偏向画面中央等分布。允许原始配对恰好保留的随机重排取精确期望，另算每个候选都配给其他拍摄时的期望。这里比较的是逻辑规则，未将对焦成功码、画面清晰度或回放当作主点真值。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th style="text-align: right;">张数</th>
+<th style="text-align: right;">候选置位</th>
+<th style="text-align: right;">固定选 G12</th>
+<th style="text-align: right;">同源打乱后置位</th>
+<th style="text-align: right;">全错配后置位</th>
+<th style="text-align: right;">实测 ±3 覆盖</th>
+<th style="text-align: right;">打乱后 ±3 覆盖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PB</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">24.64</td>
+<td style="text-align: right;">24.52</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">4.39</td>
+</tr>
+<tr>
+<td>OP</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">4.00</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+<tr>
+<td>CC0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">7.00</td>
+<td style="text-align: right;">6.70</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">1.82</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">35.64</td>
+<td style="text-align: right;">35.22</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">7.21</td>
+</tr>
+</tbody>
+</table></div>
+<p>若每张都在 299 格均匀盲猜，置位期望只有 5.37 次，远低于保留实际构图偏好的 35.64 次。OP 的四张无论怎样互换，都会命中四次。按位图大小事后分层，少于 20 位只有 5 张，命中 4 张。20–39 位的 15 张和至少 40 位的 23 张全部命中。最小一张也有 12 个活动点，缺少只置一格或两格的强检验。</p>
+<ul>
+<li>每一来源内将相同掩码合并，合并组内部平均候选得分，得到 39 个单位。置位为 38，同源打乱期望 31.76。±3 覆盖为 38.5，期望 6.77。跨来源完全相同的掩码再合并，只剩 37 个，置位为 36，±3 覆盖为 36.67。相同掩码不必然来自相同场景，这是一种降低重复权重的敏感性分析。</li>
+<li>每次留出一个来源，在另外两者内按置位数给 32 种读法排序。两处偏移分别检查。各轮在各自偏移内都只有小端零基行优先不翻转排第一，留出 PB、OP、CC0 各命中 28/28、4/4、10/11。OP 本身分辨力很低。这个重算没有增加新样本。</li>
+<li>对每来源的 n 个单位，构造矩阵 M，行是目标掩码，列是候选。元素为匹配得分。均匀重排总分期望为元素总和除以 n，完全错配期望为对角线外之和除以 n−1。重排方差用矩阵减去行均值与列均值、加回总均值后，平方和除以 n−1。来源间独立重排，方差相加。单个单位没有错配参照。小样本和场景相关使这些数值不适合推断总体显著性。</li>
+</ul>
+<h2 id="其他机型只作旁证">其他机型只作旁证</h2>
+<p>从<a href="../examples/shift/catalog.csv">既有 CC0 前缀目录</a>核验 45 个摘要，跳过 11 个重复 Z5II，排除 4 个 60 字节的旧版布局。在余下 30 个 80 字节记录里，Z9、Zf、Z50II、Z6III 的 27 个直接坐标样本两处和相应位图区都为零。Z50II 也使用 0402，但自动区域网格为 21×11，不能只依据版本选取 23×13。</p>
+<p>Z8 的 0400 按 27×15 的 405 点表检查。<a href="https://raw.pixls.us/getfile.php/6616/nice/Nikon%20-%20Z%208%20-%208bit%208bit%20compressed%20%283%3A2%29.NEF">6616</a> 与 <a href="https://raw.pixls.us/getfile.php/6618/nice/Nikon%20-%20Z%208%20-%208bit%208bit%20compressed%20%283%3A2%29.NEF">6618</a> 各有 49 个置位点，读数分别为 231、202。候选都置位，也都无法以自身为中心覆盖全部 ±3 范围。<a href="https://raw.pixls.us/getfile.php/6617/nice/Nikon%20-%20Z%208%20-%208bit%208bit%20compressed%20%283%3A2%29.NEF">6617</a> 的直接坐标标志为 0，但两处为零且位图为空。此时保留未知，不能补出 A1。三张都不计入 Z5II 的 43 张。</p>
+<h2 id="下一轮怎样区分这些解释">下一轮怎样区分这些解释</h2>
+<ol>
+<li>用同一台 Z5II 固定构图、FX、横向，关闭主体识别，自动区域下用小型高反差孤立目标系统移动到左上、右下及四边。保留每个位置的所有尝试，区分直接坐标、空位图、有位图。优先寻找稀疏掩码和编号 255 以上的预期位置，观察 9、77 是否随跨越 255 同步变化。编号从零起时 L4 为 256。</li>
+<li>单次寻找目标后保持机位，分别改变初始选区、遮住已有目标一瞬、增加另一个同等目标。保存连续编号原片和同步取景器记录。若相同掩码下读数反复随初始目标变化，且不随最终显示变化，便可检验“初始锚点”解释。若显示只给出一组点，不能强行指定主点。</li>
+<li>同一设置分开采 AF-S、AF-C、AF-A 和 3D，单独标注横竖拍与裁切。记录曾经锁定、失锁和稳定跟踪时刻。用同步回放检查候选、置位及时间先后。若出现两处不等、非零高字节、单点掩码与候选分离，保留原始字节和最小条件，先报告反例。</li>
+</ol>
+<h2 id="本地复算">本地复算</h2>
+<p>在 <code>night-lab</code> 目录运行，使用 Python 标准库。默认只用相邻 <code>af-lab</code> 中的 11 个开放夹具，能复现 7742。最后一条使用研究工作区已有的头部与完整文件，复算本文全表。输出目录须未存在，以防混用上次结果。只写汇总和少量反例，未打包第三方媒体图像、原始头、拍摄时间或序列号。</p>
+<pre><code class="language-powershell">python -m unittest discover -s tests -p &quot;test_word*.py&quot; -v
+python -m afnight.word --out ../private/night/word/cc0-replay
+python -m afnight.word --source-dir ../private/night/gallery/long --raw-dir ../private/work/rawcheck --other-dir ../private/night/shift/headers --out ../private/night/word/full-replay
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

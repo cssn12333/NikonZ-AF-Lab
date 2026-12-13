@@ -1,0 +1,6 @@
+case,phone_fps,camera_code_center_ms,phone_offset_ms,direct_ms,lcd_relative_ms,interruption,start_relative_ms,end_relative_ms,LCD,first,guard,midpoint,whole
+first_only,50,40,0,-11 9 29 49 69,-51 -31 -11 9 29,R,-10,1000,GGGRR,G,change,R,R
+invisible_red,25,29,0,-31 9 49 89,-60 -20 20 60,R,-8,8,GGGG,G,G,R,R
+invisible_black,25,29,0,-31 9 49 89,-60 -20 20 60,U,-8,8,GGGG,G,G,U,U
+skew_change,50,46,-14,-6 14 34 54,-66 -46 -26 -6,R,-2,1000,GGGG,G,G,R,R
+window_edge,25,29,0,-31 9 49 89,-60 -20 20 60,R,1,8,GGGG,G,G,G,U

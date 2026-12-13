@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "a0df69fceb60e2c313d0670a004f5b77bb34a4e246f6efc00711877867e067c1",
+  "model_lf_sha256": "84cc5cb5ec5980c22383bfd85ce9a6db5030c3f826c2820736f53e8dc3dea350",
+  "code_lf_sha256": "7a3a9a85ff5a79ad2ce28efba039ef2ec9f093a48df76cb029fa67aaaafe26e8",
+  "train_sha256": "eea6fc0220e9cf86420eddc67b8ef9bffc84da05e9598b644c61f50a34f917bb",
+  "choice": "short_2.0",
+  "train_eligible": true
+}

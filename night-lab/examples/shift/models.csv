@@ -1,0 +1,11 @@
+model,n,absent,byte12_0,byte12_1,packed_nonzero,shooting_bit0,menu_off,burst_missing
+NIKON Z 6,1,1,0,0,0,0,0,0
+NIKON Z 5,1,1,0,0,0,0,0,0
+NIKON Z 6_2,1,1,0,0,0,0,0,0
+NIKON Z 7_2,1,1,0,0,0,0,0,0
+NIKON Z 9,3,0,0,3,3,3,0,1
+NIKON Z 8,3,0,3,0,0,0,0,0
+NIKON Z f,3,0,0,3,3,3,0,1
+NIKON Z5_2,11,0,11,0,0,0,0,0
+NIKON Z50_2,9,0,0,9,9,9,0,0
+NIKON Z6_3,12,0,12,0,0,0,12,0

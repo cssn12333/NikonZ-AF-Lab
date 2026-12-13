@@ -1,0 +1,5 @@
+file,phase,n,original,strict,ties,positive,excess,original_pct,strict_pct,delta_pp,original_pass,strict_pass
+DK-04.nef,9,2515,1663,1662,1,852,1,66.12326,66.083499,-0.039761,True,True
+DK-06.nef,9,1601,1577,1577,0,24,0,98.500937,98.500937,0.0,True,True
+PB-01.nef,9,1695,1046,1039,9,647,7,61.710914,61.297935,-0.412979,False,False
+PB-02.nef,9,2360,2181,2181,0,179,0,92.415254,92.415254,0.0,True,True

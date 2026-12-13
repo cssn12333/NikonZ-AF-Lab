@@ -1,0 +1,13 @@
+arm,stride,central,n,none,round,line,unknown,ten_half,ten_unavailable,round_ok,line_ok,unknown_ok
+measured,1,0,288,0,114,61,113,259,0,False,False,False
+measured,1,1,32,0,12,6,14,32,0,False,False,False
+measured,2,1,32,0,6,21,5,22,0,False,True,True
+measured,3,1,32,0,1,27,4,18,0,True,True,True
+reconvolved,1,0,288,1,115,60,112,262,0,,,
+reconvolved,1,1,32,0,14,6,12,32,0,,,
+reconvolved,2,1,32,0,4,20,8,24,0,,,
+reconvolved,3,1,32,0,1,27,4,19,0,,,
+identity,1,0,288,288,0,0,0,0,0,,,
+identity,1,1,32,32,0,0,0,0,0,,,
+identity,2,1,32,32,0,0,0,0,0,,,
+identity,3,1,32,32,0,0,0,0,0,,,

@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>NFView 滑动比较时，对焦框属于哪张照片？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="overlay-audit.md">Markdown</a></div></nav><article><h1 id="nfview-滑动比较时对焦框属于哪张照片">NFView 滑动比较时，对焦框属于哪张照片？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#这次实际核了什么">这次实际核了什么</a></li>
+<li><a href="#一个不依赖-af-格距真值的对照">一个不依赖 AF 格距真值的对照</a></li>
+<li><a href="#方图还存在一个方向歧义">方图还存在一个方向歧义</a></li>
+<li><a href="#复算与许可">复算与许可</a></li>
+</ul>
+</div>
+</details>
+<p><strong>按受测网页源码，分界线改变底图，整套 AF 框仍来自当前图 B。</strong> 用 7744 作参考图 A、7740 作当前图 B，分界居中时，B 有 12 个框完整落在 A 一侧。其中 M10、M11 在 A 的记录里根本没有。反过来，A 记录了 G10、G11，B 没有，左侧也就看不到这两个对应框。</p>
+<p><a href="../examples/overlay-audit/swipe.html">拖动分界线试一试</a>　·　<a href="../examples/overlay-audit/layers.csv">逐格坐标</a>　·　<a href="../examples/overlay-audit/swipe.csv">交换照片与同图对照</a>　·　<a href="../examples/overlay-audit/rotation.csv">方图旋转</a>　·　<a href="../afnight/overlay_audit.py">复算脚本</a>　·　<a href="../examples/overlay-audit/upstream.html">英文复核草稿，未发送</a></p>
+<p>若要按记录框看哪张照片的眼睛最清楚，先关闭比较，让每张照片独立显示，等它自己的详情加载后再看框。比较模式下可以先关掉 AF 叠加，按同一解剖部位盲评。工具中的<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/README.md#L101-L104">框线颜色可以设置</a>，不能用来重建<a href="sync.html">机身显示的绿框</a>。</p>
+<h2 id="这次实际核了什么">这次实际核了什么</h2>
+<p><a href="../../af-lab/docs/z5-metadata.html">原来的三种投影</a>比较格点落在哪个坐标。本次检查两层信息能否归给同一张照片。核查时 <a href="https://github.com/harrymings/NFView/commit/332209d8bdc03e64fa86305ed67d57761ce2e012">NFView 主线提交</a>仍为 <code>332209d8bdc03e64fa86305ed67d57761ce2e012</code>。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/README.md#L48-L56">项目说明</a>列出 Z5II 的 0402 和网页比较功能，<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/REVIEW_GUIDE.md#L17-L23">使用指南</a>说明 A 是固定参考，B 可以切换，多点位置为近似值。</p>
+<ul>
+<li><strong>实际执行了两个上游 Python 函数。</strong> 用 <a href="../../af-lab/examples/z5/fixtures.json">11 份 CC0 数值夹具</a>中的 80 字节 AFInfo2、机型、字节序和方向，配合<a href="../examples/geometry/photos.csv">实读内嵌 JPEG 尺寸</a>，调用完整的 <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L280-L435"><code>recorded_focus_boxes</code> 与 <code>_apply_dx_crop</code></a>。按点名顺序核对每个归一化框的四条边，287 个框全部与独立算法相符，逐坐标容差 10⁻¹²。<a href="../examples/overlay-audit/verified.json">核对记录</a></li>
+<li><strong>前端是源码复算。</strong> 查阅 React 源文件，并核对同一提交<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/web_dist/index.html#L9-L10">随附网页入口</a>所指的 <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/web_dist/assets/index-C1-hjZRZ.js">JS 文本</a>和 <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/web_dist/assets/index-D2F2riTL.css">CSS</a>。没有运行第三方应用、网页、RAW 解码器或安装包，没有截图。结论以这版源码、所列预览尺寸、两张图片及当前图详情均已加载为条件。没有检验其他界面、缓存切换瞬间或打包版本。</li>
+</ul>
+<p>这 11 份都是旧样本，方向 1、AF-A、自动区域、无直接坐标。只复用了公开字段及尺寸。这里的 287 个框是跨文件重复计入的置位记录，不代表 287 个独立场景。核对通过说明算术能重现工具输出，真实 AF 格距和回放位置仍需<a href="geometry.html">另行标定</a>。</p>
+<h2 id="一个不依赖-af-格距真值的对照">一个不依赖 AF 格距真值的对照</h2>
+<p><a href="https://raw.pixls.us/getfile.php/7744/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">7744</a> 和 <a href="https://raw.pixls.us/getfile.php/7740/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">7740</a> 的输出均为 4032 × 4032。前者记录 35 点，后者 39 点，交集 32 点。选同尺寸同方向，排除图像长宽变化对两层位置的影响。无需假设两张样片对准同一地物。</p>
+<ol>
+<li><a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/web_server.py#L615-L654">后端</a>按单张预览尺寸解出框，和它自己的文件键放进同一份详情。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/App.tsx#L175-L188">比较操作</a>保留 A 的键，分界设为 0.5，再选 B。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/hooks/useStudioState.ts#L77-L110">详情读取</a>使用当前选中键。</li>
+<li><a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/App.tsx#L312-L349">组件输入</a>有两张照片、一个详情对象和独立的 AF 开关。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/components/ViewportCanvas.tsx#L678-L752">图层顺序</a>为 B 底图、覆盖左侧的 A 图，再画取自当前详情的 SVG 框。裁切只在 A 图的容器上，框是其后的同级元素。<a href="https://www.w3.org/TR/css-masking-1/#propdef-clip-path">CSS 裁切</a>不会顺带裁掉同级元素，定位层在这里按<a href="https://www.w3.org/TR/CSS22/zindex.html">绘制顺序</a>叠加。</li>
+<li>取 <strong>1600 × 1172 CSS 像素</strong>的假设视口，两侧面板关闭，底部胶片条显示，适合窗口、无平移。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/components/ViewportCanvas.tsx#L162-L182">源码算得</a>可用宽高为 1576 × 1008，方图显示边长 1008，左上角 (296, 76)。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/components/ViewportCanvas.tsx#L474-L477">分界比例</a>乘以视口宽度 1600，而非图宽 1008。</li>
+</ol>
+<p>用第 10 列、M 行举例。按<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L12-L21">机型表</a>，M10 在 6048 × 4032 网格上的中心为 (2504, 3732)。方图不触发该版 DX 判定。换算到假设视口，横坐标为 <code>296 + 1008 × 2504 / 6048</code>，纵坐标为 <code>76 + 1008 × 3732 / 4032</code>。格宽 43.33、高 71.50，均超过前端最小边长 8。M10 的边界为 (691.67, 973.25)–(735.00, 1044.75)，M11 的右边为 778.33，都在中线 800 左侧。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>分界</th>
+<th style="text-align: right;">视口坐标 x</th>
+<th style="text-align: right;">完整落在 A 侧的 B 框</th>
+<th style="text-align: right;">跨线</th>
+<th style="text-align: right;">完整落在 B 侧的 B 框</th>
+<th>左侧完整框中仅 B 有的点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3%</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">39</td>
+<td>无</td>
+</tr>
+<tr>
+<td>50%</td>
+<td style="text-align: right;">800</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">21</td>
+<td>M10、M11</td>
+</tr>
+<tr>
+<td>97%</td>
+<td style="text-align: right;">1552</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>K16、L15、L16、M10–M13</td>
+</tr>
+</tbody>
+</table></div>
+<p>分界到 97% 时已越过照片右缘 x = 1304，画面内的照片像素全来自 A。这时即使改变格距公式，只要 B 的框仍在照片内，它们就都在 A 上。统计的是矩形路径的位置，忽略描边粗细、像素取整、分界手柄和其他控件遮挡。两图互换后，50% 时左侧独有点换成 G10、G11。同图自比没有独有点。</p>
+<p>这也可能是让用户把 B 的位置当作跨图参考的设计。风险在于把左侧框误归给 A。离线图附了一个对照开关，让两边只画属于自己的框。该选项仅供对比，受测代码未提供这一开关。</p>
+<h2 id="方图还存在一个方向歧义">方图还存在一个方向歧义</h2>
+<p><a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/imaging.py#L63-L95">RAW 像素路径</a>可能选择内嵌 JPEG，并对该 JPEG 执行 <a href="https://pillow.readthedocs.io/en/stable/reference/ImageOps.html#PIL.ImageOps.exif_transpose">Pillow 的方向处理</a>，也可能解码 RAW。<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L408-L433">框的方向</a>取外层方向。RAW 的方向为 5–8 时，若预览与 AF 画布的“宽大于高”判定相同，函数把方向改成 1，否则保留外层方向。</p>
+<p>保留 7740 的位图，只把外层方向改为 6，假设用 NEF 路径。4032 × 4032 不论像素是否已经顺时针转过 90°，尺寸都一样。该函数两次都把 M12 从 (2016, 3732) 转到 (300, 2016)。若像素也已旋转，两者匹配。若像素保持原方向，中心相差约 2426.79 个输出像素。<strong>这两个方向 6 的条件均为构造，没有发现这样的实拍错位。</strong> 对照用 7745 的 H8，横向 6048 × 4032 和旋转后的 4032 × 6048 可按尺寸区分，结果分别为 (1984, 2302) 和 (1730, 1984)。对方图需要知道实际应用过什么像素变换，尺寸本身给不出这一信息。</p>
+<h2 id="复算与许可">复算与许可</h2>
+<p>并列保留 <code>af-lab</code> 和 <code>night-lab</code>。在后者目录用 Python 3.10 及以上标准库运行。默认离线核对输入摘要、位图和三份 CSV。可另加 <code>--out ./overlay-replay</code> 写到新目录。若有按字节保存的<a href="https://raw.githubusercontent.com/harrymings/NFView/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py">固定版 metadata.py</a>，第三条命令还会调用上游原函数。</p>
+<pre><code class="language-powershell">python -B -m afnight.overlay_audit
+python -B -m unittest discover -s tests -p test_overlay_audit.py -v
+python -B -m afnight.overlay_audit --metadata ./metadata.py
+</code></pre>
+<p>可选输入只接受 SHA-256 为 <code>eefbab6875ccb0f86283d601be8e5c8e25c0330f7b2a3bc945254ec4bcd708c5</code> 的原文件，换行也须一致。通过后由语法树取原样的两个函数定义和机型表，只提供所需内置对象、标准库及 <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/resources.py#L8-L12"><code>.nef</code> 后缀</a>。直接传入元数据字典，模拟路径不会被打开。未调用读图、元数据提取、回退或服务器。没有上游源文件时，<a href="../tests/test_overlay_audit.py">单元测试</a>仍可核对示意页点集、表格、换位和方向。缺相邻夹具时会跳过全样本项。</p>
+<p>NFView 的<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/LICENSE">许可证为 MIT</a>。本附录未附第三方源程序、构建产物或截图。图中点名来自 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a> 数值，原片及字段摘要见前述夹具。没有新增照片或对上游发出消息。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

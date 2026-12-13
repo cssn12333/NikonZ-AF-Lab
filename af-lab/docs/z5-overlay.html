@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>把三套候选对焦点叠到同一张 Z5II 照片上 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../index.html">← AF LAB</a><a href="../README.html">使用说明</a><a href="z5-overlay.md">Markdown</a></div></nav>
+<article><h1>把三套候选对焦点叠到同一张 Z5II 照片上</h1>
+<p>离线页从 <strong>7740 的 M12</strong> 开始。选择图片后，可分别勾选三层标记，或选择“仅看选中点”。圆圈、加号和菱形分别对应 Focus Points、NFView 和 digiKam 的候选中心。标记大小只帮助辨认。图下的斜线带显示画外位置，未移动这些中心来迁就边界。</p>
+<h2>生成和打开</h2>
+<p>本机研究目录已生成 <code>private/outputs/z5-overlay/index.html</code>，可直接双击。页面包含公开照片的缩略图和校验信息，全部资源内嵌。公开项目仅提供生成器、测试及<a href="../examples/z5/fixtures.json">无像素的字段夹具</a>。原片链接、ID 和整文件 SHA-256 见夹具。来源为 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> 样本。</p>
+<p>要重新生成，在 <code>af-lab</code> 下运行以下命令。使用 Python 3.13、Pillow、NumPy 和 ExifTool 13.68。脚本沿用连拍工具查找 ExifTool，也可追加 <code>--exiftool ../private/tools/Image-ExifTool-13.68/exiftool</code>，Perl 版需要本机安装 Perl。已有页面时换一个输出目录，不会覆盖已有的 <code>index.html</code>。</p>
+<pre><code class="language-powershell"># 如缺少原片，可先执行 python -m aflab.z5_fetch --out ../private/work/rawcheck --fetch 补取
+python -m aflab.z5_overlay --source-dir ../private/work/rawcheck --out ../private/outputs/z5-overlay
+python -m unittest discover -s tests -p &quot;test_z5_overlay.py&quot; -v
+</code></pre>
+<p>生成器只读取 11 个指定的完整文件，按 ID 命名，如 <code>7740.NEF</code>。顺序检查整文件 SHA-256、MakerNote 和 ExifTool 字段（含版本），随后调用 <code>burst.read_image</code> 解码。只接受 <code>JpgFromRaw</code>，尺寸须与<a href="z5-metadata.html">坐标模型</a>一致。文件头、低分辨率 <code>PreviewImage</code>、版本不一致或校验失败都会停止。生成器不联网，拒绝把含图页面写进公开项目目录。</p>
+<h2>本次实读结果</h2>
+<p>11 份完整 NEF 的 SHA-256 均与清单一致。ExifTool 13.68，机身固件记录 01.00.d1，AFInfo2 0402，方向均为 1。JpgFromRaw 实际尺寸与先前采用的 L 尺寸全部一致。总计 287 条点记录。缩略图按下表等比缩小，只重新编码 RGB 像素，未附原图的 EXIF 或拍摄位置。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>画幅</th>
+<th>样本 ID</th>
+<th>内嵌 JPEG 尺寸</th>
+<th>页面缩略图尺寸</th>
+<th>画外中心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FX</td>
+<td>7738、7743、7745</td>
+<td>6048 × 4032</td>
+<td>1512 × 1008</td>
+<td>0</td>
+</tr>
+<tr>
+<td>DX</td>
+<td>7737、7742、7746</td>
+<td>3984 × 2656</td>
+<td>1512 × 1008</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1:1</td>
+<td>7735、7740、7744</td>
+<td>4032 × 4032</td>
+<td>1512 × 1512</td>
+<td>7740 有 11 个，7744 有 5 个</td>
+</tr>
+<tr>
+<td>16:9</td>
+<td>7736、7741</td>
+<td>6048 × 3400</td>
+<td>1512 × 850</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中越界均来自 digiKam 多点公式，集中于 L、M 两行。7740 的 M12 在两种模型下接近图底，第三个候选中心低于底边约 595 像素。可再查看 7744 的 L12，或在 FX 7745 与 DX 7737 间切换 H8。每一张都有独立的拍摄位置和裁切，逐张核对即可。</p>
+<h2>怎样与回放画面对照</h2>
+<ol>
+<li>对照同一份原片，记录软件、版本、缩放和是否确有多点显示。先对齐四边和可见地物，确认没有旋转、局部放大或额外裁边。点名按位图编码，默认选中项仅为演示，不能当成机身指定的主点。</li>
+<li>首次标记前可隐藏三层，降低已知候选位置对判断的影响。点击照片可粗略放置白色参照十字。若有清晰截图，展开“按参照截图的像素换算”，量出可见整幅图像的宽高 W、H，扣除黑边后录入中心相对左上角的 x、y。请在同一坐标单位下测量四个量。</li>
+<li>页面换算为 <code>(x/W × 原宽, y/H × 原高)</code>，表格给出每个候选中心到参照的欧氏距离。坐标以内嵌 JPEG 的左上边界为原点，向右、向下为正。若显示宽高比相对原图偏差超过 1%，页面暂不换算。这是防误填提示，无法排除同比例裁切或镜头校正差异。切换照片会清空参照，需自行保留原始测量。</li>
+<li>不确定同名点时记录整组框、行列数及缺失情况。不能用离某模型最近的框反过来验证该模型。显示一位小数只便于计算，若截图宽 1000 像素、原图宽 4032 像素，则横向量取 1 个显示像素就约合 4 个原图像素。</li>
+</ol>
+<p>本次只验证文件、实读尺寸和叠加页交互，未用 NX Studio 或相机回放取得参照真值。Focus Points 采用完整画布输入假设，NFView 按实读预览尺寸计算，digiKam 使用裁边前中心。预览尺寸吻合不能证明三款工具最终使用同样的画布或边界策略。原片均为 AF-A 自动区域，未记录主体直接坐标，不能据缩略图和位图推断实际焦平面或 AF-C 命中率。</p></article></html>

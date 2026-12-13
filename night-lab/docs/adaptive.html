@@ -1,0 +1,279 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>急停与反向时，缩短预测窗口有多大用？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="adaptive.md">Markdown</a></div></nav><article><h1 id="急停与反向时缩短预测窗口有多大用">急停与反向时，缩短预测窗口有多大用？</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#留出结果">留出结果</a></li>
+<li><a href="#首张是否来得及响应">首张是否来得及响应？</a></li>
+<li><a href="#策略与观测模型">策略与观测模型</a></li>
+<li><a href="#预先固定的训练和留出设计">预先固定的训练和留出设计</a></li>
+<li><a href="#为什么偏近异常代价很大">为什么偏近异常代价很大？</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>合成仿真，不能据此推断尼康相机的跟焦命中率。</strong> 在这套模型和留出参数中，改用短窗口比五点外推多命中 63 张急停首帧、47 张反向首帧，各自分母都是 3,402。反向第 2–3 张合计少命中 78 张。若将前三张等权合并，反向反而少命中 31 张。这项策略只部分减轻首张过冲，无法稳定解决问题。</p>
+<p>一次偏近的异常读数暴露了更大风险。它使短窗口在三张计分窗口内的命中率比五点外推低 <strong>19.65 个百分点</strong>。下一步值得区分「真的转向」与「一个异常点之后的恢复」，并单独验证能否少付出一帧的确认延迟。</p>
+<p><img alt="留出集配对结果和异常读数算例" src="../examples/adaptive/effects.svg" /></p>
+<h2 id="留出结果">留出结果</h2>
+<p>表中数字为命中率（%）。最后一列是选中的 short_2.0 减 cv5，单位为百分点。hold 保持最新观测，cv5 用最近五点做直线外推。once 只在触发当次缩短窗口，half 始终将 cv5 的提前量减半。两者均为预设对照，不参加选型。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>计分窗口</th>
+<th style="text-align: right;">曝光数</th>
+<th style="text-align: right;">hold</th>
+<th style="text-align: right;">cv5</th>
+<th style="text-align: right;">short_2.0</th>
+<th style="text-align: right;">once</th>
+<th style="text-align: right;">half</th>
+<th style="text-align: right;">相对 cv5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急停首张</td>
+<td style="text-align: right;">3,402</td>
+<td style="text-align: right;">76.95</td>
+<td style="text-align: right;">53.47</td>
+<td style="text-align: right;">55.32</td>
+<td style="text-align: right;">55.29</td>
+<td style="text-align: right;">71.78</td>
+<td style="text-align: right;">+1.85</td>
+</tr>
+<tr>
+<td>反向首张</td>
+<td style="text-align: right;">3,402</td>
+<td style="text-align: right;">42.77</td>
+<td style="text-align: right;">30.78</td>
+<td style="text-align: right;">32.16</td>
+<td style="text-align: right;">32.28</td>
+<td style="text-align: right;">38.54</td>
+<td style="text-align: right;">+1.38</td>
+</tr>
+<tr>
+<td>急停第 2–3 张</td>
+<td style="text-align: right;">6,804</td>
+<td style="text-align: right;">94.39</td>
+<td style="text-align: right;">80.85</td>
+<td style="text-align: right;">81.82</td>
+<td style="text-align: right;">81.60</td>
+<td style="text-align: right;">88.39</td>
+<td style="text-align: right;">+0.97</td>
+</tr>
+<tr>
+<td>反向第 2–3 张</td>
+<td style="text-align: right;">6,804</td>
+<td style="text-align: right;">32.23</td>
+<td style="text-align: right;">63.73</td>
+<td style="text-align: right;">62.58</td>
+<td style="text-align: right;">63.08</td>
+<td style="text-align: right;">58.11</td>
+<td style="text-align: right;">−1.15</td>
+</tr>
+<tr>
+<td>连续迎面，从 400 ms 起</td>
+<td style="text-align: right;">12,798</td>
+<td style="text-align: right;">26.64</td>
+<td style="text-align: right;">73.53</td>
+<td style="text-align: right;">72.84</td>
+<td style="text-align: right;">73.11</td>
+<td style="text-align: right;">46.82</td>
+<td style="text-align: right;">−0.69</td>
+</tr>
+<tr>
+<td>静止，全程</td>
+<td style="text-align: right;">5,292</td>
+<td style="text-align: right;">96.83</td>
+<td style="text-align: right;">87.51</td>
+<td style="text-align: right;">87.64</td>
+<td style="text-align: right;">87.70</td>
+<td style="text-align: right;">92.20</td>
+<td style="text-align: right;">+0.13</td>
+</tr>
+<tr>
+<td>偏远异常，从该样本起三张</td>
+<td style="text-align: right;">10,206</td>
+<td style="text-align: right;">22.67</td>
+<td style="text-align: right;">51.40</td>
+<td style="text-align: right;">52.86</td>
+<td style="text-align: right;">61.18</td>
+<td style="text-align: right;">31.89</td>
+<td style="text-align: right;">+1.46</td>
+</tr>
+<tr>
+<td>偏近异常，从该样本起三张</td>
+<td style="text-align: right;">10,206</td>
+<td style="text-align: right;">26.49</td>
+<td style="text-align: right;">64.63</td>
+<td style="text-align: right;">44.98</td>
+<td style="text-align: right;">60.70</td>
+<td style="text-align: right;">43.67</td>
+<td style="text-align: right;">−19.65</td>
+</tr>
+<tr>
+<td>反向且缺测 100 ms，首张</td>
+<td style="text-align: right;">3,402</td>
+<td style="text-align: right;">38.15</td>
+<td style="text-align: right;">24.34</td>
+<td style="text-align: right;">24.40</td>
+<td style="text-align: right;">24.84</td>
+<td style="text-align: right;">31.60</td>
+<td style="text-align: right;">+0.06</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>过冲确实减少，但有代价。</strong> 急停首张偏近失误由 1,482 降至 1,397，偏远失误由 101 增至 123。相同曝光逐张配对，挽回 108 次、丢失 45 次。反向首张挽回 81 次、丢失 34 次。急停首张绝对误差均值从 0.004819 降至 0.004669 m⁻¹，反向从 0.010501 降至 0.010281 m⁻¹。</li>
+<li><strong>改善集中在部分组合。</strong> 每组由速度、转向时刻、时延对、噪声决定。急停首张 81 组中 30 组改善，37 组持平，14 组变差。反向分别是 22、48、11 组。两者的组间改善中位数均为 0。以 1.35 m/s 反向的子集平均下降 0.44 个百分点。连续迎面 27 组中 16 组变差。偏近异常 81 组中 72 组变差。</li>
+<li><strong>单看首张会选错目标。</strong> half 在急停和反向首张分别多命中 18.31、7.76 个百分点，但连续迎面损失 26.71 个百分点。hold 在急停首张表现最好，连续迎面只命中 26.64%。若要求持续跟焦，首张和后续的相对权重必须事先明确。</li>
+<li><strong>短窗口持续三次的额外价值很小。</strong> once 与 short_2.0 的急停首张只差 0.03 个百分点，在偏近异常中相对 cv5 的损失缩小到 3.93 个百分点。once 是消融结果，未用此次留出数据重新选型。</li>
+</ul>
+<h2 id="首张是否来得及响应">首张是否来得及响应？</h2>
+<p>设事件时刻为 T。运动连续，恰好落在 T 的位置观测仍与继续前进相同。取严格大于 T 的首个有效样本 s，考虑测量延迟、命令延迟与执行器先读后步进的顺序，最早可能影响曝光的时刻为 s + 测量延迟 + 命令延迟 + 1 ms。这是必要条件，不能保证检测到转向或已经完成制动。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">来不及响应的曝光数</th>
+<th style="text-align: right;">此组变化（百分点）</th>
+<th style="text-align: right;">可能响应的曝光数</th>
+<th style="text-align: right;">此组变化（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>急停首张</td>
+<td style="text-align: right;">1,260</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">2,142</td>
+<td style="text-align: right;">+2.94</td>
+</tr>
+<tr>
+<td>反向首张</td>
+<td style="text-align: right;">1,260</td>
+<td style="text-align: right;">+0.16</td>
+<td style="text-align: right;">2,142</td>
+<td style="text-align: right;">+2.10</td>
+</tr>
+<tr>
+<td>缺测反向首张</td>
+<td style="text-align: right;">3,294</td>
+<td style="text-align: right;">+0.06</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>普通急停与反向各有 37.0% 的首张不可能利用新方向的观测。此时两种策略可能已因先前噪声产生不同指令，反向组净多命中的 2 张不能归功于转向检测。缺测时 3,294 张也来不及响应，全部净收益均来自这一组。</p>
+<h2 id="策略与观测模型">策略与观测模型</h2>
+<p>复用相邻目录 <code>af-lab/aflab/sim_model.py</code> 的 Config、Plant、commands、predict 与曝光时刻生成器。测试已核对原始急停轨迹的观测、hold 和 cv5 曝光位置逐项一致。未修改原模型。</p>
+<ol>
+<li>用 q = 1 / 距离（m⁻¹）表示目标与焦面位置。初始距离 3.8 m，前 200 ms 静止，之后匀速迎面，到事件时刻瞬停或同速折返。静止场景不启动。每 20 ms 采样，叠加独立高斯噪声。异常场景在持续迎面时只把事件起首个采样改动 ±0.030 m⁻¹。缺测反向在 [T, T+100 ms) 没有读数，曝光仍按真实目标计分。</li>
+<li>cv5 在最近五个连续读数上拟合直线，提前量为测量延迟 + 命令延迟 + 20 ms 时间常数 + 10 ms 半采样期。数据不足时用已有读数，单点保持。缺测沿用 cv5 最长 120 ms 的续推，恢复时从一个点重新开始。</li>
+<li>检测器用<strong>当前点之前</strong>的五个等间隔读数 a,b,c,d,e，估计每采样间隔的斜率 m = [2(e−a) + d−b] / 10。下一点预测值为五点平均值 + 3m。若 |m| ≥ 0.8σ，且当前残差沿原运动反方向的分量大于 k × √2.1 × σ，触发减速处理。独立等方差读数在线性模型下的一步残差方差为 σ² × (1 + 1/5 + 3²/10)，用于尺度归一化。门限没有被解释为误报概率。</li>
+<li>short 触发当次用最新两点，随后两次用最新三、四点，再恢复 cv5。brake 触发后连续三次保持各自最新值。三次处理期间不重复触发，遇到缺测即清除状态。命令生成器只收到按时序送达的读数与常量，场景、真实位置、曝光时刻和事件标签只用于造数与事后计分。它假设已知噪声尺度与固定延迟。</li>
+<li>执行器每 1 ms 更新，速度上限 0.28 m⁻¹/s，加速度上限 6 m⁻¹/s²，换向前制动并停顿 6 ms。2 s 内按 7 张/s 采样曝光，焦面 q 减真实 q 的绝对值 ≤ 0.004 m⁻¹ 算命中，超限时正值偏近、负值偏远。阈值未标定为景深、相片清晰度或实际机身判据。</li>
+</ol>
+<h2 id="预先固定的训练和留出设计">预先固定的训练和留出设计</h2>
+<p>先保存 <a href="../examples/adaptive/protocol.json">协议</a>，只跑训练生成 <a href="../examples/adaptive/frozen.json">冻结记录</a>，然后才运行留出。原模型文件有混合行尾，协议内保留最初原始字节的 SHA-256。复算时统一换行符为 LF，再核对代码、协议、模型与训练表指纹。文件指纹用于检测版本变化，不能独立证明冻结时间。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>训练</th>
+<th>留出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>速度（m/s）</td>
+<td>0.75、1.10</td>
+<td>0.50、0.95、1.35</td>
+</tr>
+<tr>
+<td>测量 / 命令延迟（ms）</td>
+<td>10 / 8、30 / 16</td>
+<td>7 / 6、21 / 12、38 / 19</td>
+</tr>
+<tr>
+<td>噪声 σ（m⁻¹）</td>
+<td>0.00075、0.0020</td>
+<td>0.0004、0.0014、0.0035</td>
+</tr>
+<tr>
+<td>事件时刻（ms）</td>
+<td>940、1080</td>
+<td>847、1043、1217</td>
+</tr>
+<tr>
+<td>种子与 AF 相位（ms），依次配对</td>
+<td>6111–6113 对应 0、5、11</td>
+<td>7201–7206 对应 2、3、7、12、15、18</td>
+</tr>
+<tr>
+<td>曝光相位（ms）</td>
+<td>12、42、69、99、129</td>
+<td>3、26、51、75、97、119、141</td>
+</tr>
+</tbody>
+</table></div>
+<p>训练比较 brake 和 short 各三个 k（1.5、2.0、2.8）。急停首张、反向首张、连续迎面、静止按 35%、35%、20%、10% 加权。前两项不得低于 cv5，后两项最多损失 1.5 和 1 个百分点。short_1.5 加权得分 56.97，迎面损失 3.125 个百分点而出局。通过约束的候选中 short_2.0 得分 56.82，优于 short_2.8 的 55.56。保留 <a href="../examples/adaptive/train.csv">全部候选与两项基准</a>。</p>
+<p>留出共 441 组条件，每组 6 条配对轨迹，每条从 7 个相位读取曝光。每项策略输入同一份已生成的观测，各相位共享执行轨迹。不同条件复用随机种子，AF 相位与种子配对，无法从这些结果分离二者效应。曝光并非独立试验，未做显著性推断。异常场景额外考察失败路径，权重未按现实发生频率校准。</p>
+<h2 id="为什么偏近异常代价很大">为什么偏近异常代价很大？</h2>
+<p>另造一个便于手算的线性 q 序列，与上述留出分开。每 20 ms 增加 0.002 m⁻¹，提前量 63 ms。在 100 ms 把 0.300 加到 0.330。120 ms 恢复到 0.302，检测器将这次回落判为减速。两点外推给出 0.302 + (0.302 − 0.330) × 63 / 20 = <strong>0.2138</strong>，而沿原趋势只需 0.3083。接下来两次三点、四点拟合仍包含异常点。once 已在 140 ms 恢复五点外推，恰好在此算例回到理想值。<a href="../examples/adaptive/example.csv">逐步指令</a> 展示的是发送给执行器的目标，不能直接当作曝光时的实际焦面。</p>
+<p>此外，本实验没有图像识别、测量置信度、镜头位置反馈、真实执行器标定、渐进减速或时变延迟。高速度下还会碰到执行器限速。无法由此辨识任何厂商的算法，也不能直接推荐相机设置。</p>
+<h2 id="复算">复算</h2>
+<p>需同级放置 <code>night-lab</code> 与 <code>af-lab</code>，后者提供冻结版本的模型。使用 Python 3.13 标准库，在 <code>night-lab</code> 执行。完整复算在本次环境约 27 秒，单独训练约 2 秒。第二条命令从复算结果更新图和算例表。</p>
+<pre><code class="language-powershell">python -B -m afnight.adaptive --out ../private/night/adaptive/replay
+python -B examples/adaptive/plot.py --data ../private/night/adaptive/replay
+python -B -m unittest discover -s tests -p test_adaptive.py -v
+</code></pre>
+<p>仅检查选型可给第一条命令添加 <code>--train-only</code>。默认会先复算训练并比对存档，任一对应指纹不一致就停止，避免改动策略后误称为原留出结果。输出目录请与样例目录分开。</p>
+<ul>
+<li><a href="../examples/adaptive/summary.csv">summary.csv</a> 按场景、曝光窗口、策略统计。primary 为主窗口，too_early 与 can_respond 是首张互斥分组，next_two 单独统计第 2–3 张，不能混加分母。</li>
+<li><a href="../examples/adaptive/cells.csv">cells.csv</a> 按完整参数组合给出主窗口的配对计数。wins_vs_cv5、losses_vs_cv5 分别计基准未中而本策略命中、基准命中而本策略未中。两者相减后除以 n，再乘 100 得 delta_pp。mae_q 为所有计分曝光的绝对误差均值（m⁻¹）。</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

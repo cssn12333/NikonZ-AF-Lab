@@ -1,0 +1,390 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>AF-ON 静态试拍，五对能看出什么 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="power.md">Markdown</a></div></nav><article><h1 id="af-on-静态试拍五对能看出什么">AF-ON 静态试拍，五对能看出什么</h1><details><summary>本页目录 · 9 节</summary><div class="toc">
+<ul>
+<li><a href="#到现场怎么分配">到现场怎么分配</a></li>
+<li><a href="#检验什么">检验什么</a></li>
+<li><a href="#模拟与独立校验">模拟与独立校验</a></li>
+<li><a href="#基准概率和相关性会改变结论">基准概率和相关性会改变结论</a></li>
+<li><a href="#同样张数多重置几次有用吗">同样张数，多重置几次有用吗</a></li>
+<li><a href="#顺序漏判和同日重复">顺序、漏判和同日重复</a></li>
+<li><a href="#独立留出">独立留出</a></li>
+<li><a href="#输入自己的试拍计数">输入自己的试拍计数</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/power/plan.html">打开离线规划页</a>　·　<a href="../examples/power/design.json">冻结假设</a>　·　<a href="../examples/power/summary.json">模拟环境</a>　·　<a href="../examples/power/pilot.csv">合成输入</a></p>
+<p><strong>五对适合检查流程。即使五对全部指向同一侧，双侧精确符号检验的最小 p 值仍为 0.0625。</strong> 每趟多拍几十张也改变不了这个限制。把连拍的每张照片当独立试验则容易误报。在一组有中等相关的无差异模拟里，五对 140 帧的误报率达到 24.1%。</p>
+<p>本报告的数字来自数学推导、假设场景或合成试拍。没有输入机身实测，无法据此判断持续按住 AF-ON 是否会降低清晰率。</p>
+<h2 id="到现场怎么分配">到现场怎么分配</h2>
+<ol>
+<li><strong>第一批先拍五对。</strong> 照片 AF-C，中央单点，关闭主体侦测，确认松开后半按快门不会重新驱动对焦。每趟都从同侧、相近离焦量重新获取目标，预对焦约 1 秒。A 全程按住，B 在第一张前松开，各拍约 2 秒。按现有场地指南交替 AB、BA、AB、BA、AB，按 7 fps 约 140 张。保留实际时长、帧数、操作异常、拍摄顺序、参考照及盲评结果。</li>
+<li><strong>若关心后半段，保留每趟两秒。</strong> 560 张可分为 20 对、每趟 14 张。按文中假设，重置、拍摄与盲评约 13.9 分钟，另计搭台、参考照和休息。这个预算更适合描述方向与波动。即使 A 平均低 10 个百分点，中等相关的示例下检出概率也只有约 20%。</li>
+<li><strong>验证前单独定方案。</strong> 预先规定什么差距会影响自己的选择、总预算、主终点和排除条件。每对独立掷公平硬币决定 AB 或 BA，存下顺序，每趟彻底重置。先导批次只用于修正流程，正式批次重新开始，固定数量拍完再做一次主检验。记录日期、镜头、起焦方向和拍摄者。不同条件分别报告。若同日多对共享扰动，需以独立场次复核。</li>
+<li><strong>保留全部失败。</strong> 缺分母、两组不可判率明显不同、持平过多或拍摄时长不一致时，先排查判读和操作差异。报告逐对原值、两种分母、差值中位数和方向计数。时长不等时按独立计时另报每秒清晰张数。</li>
+</ol>
+<h2 id="检验什么">检验什么</h2>
+<p>沿用 AF Lab 的逐趟严格清晰率。分子是严格清晰张数，主分母是可判张数。每对差值为 A 减 B，单位为百分点。任一趟无可判帧则该对缺失。持平用分数交叉相乘精确判断，差值零参与中位数。补充分母用全部照片，无法判断的照片也留在分母中，不能据此把它们归为失焦。</p>
+<p>另考察<strong>方向问题</strong>。若两组可交换且各对独立，有方向的 m 对中，A 较高的数量服从 Bin(m, 0.5)。按 <a href="https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm">NIST 配对符号检验</a>，排除持平，双侧 p 为较小尾概率乘二并截为 1。m=0 不拒绝。m&gt;0 时最小 p 为 2^(1−m)。六对全同向才第一次低于 5%，一对持平便又失去这个可能。该检验问的是有方向时两侧是否均衡，不能直接检验平均差或中位数是否超过实用门槛。</p>
+<p><strong>暂把 10 个百分点当成值得改变操作习惯的假设差距</strong>，相当于平均每 100 张可判照片少 10 张严格清晰。用户可在实拍前按实际代价另定。功效是固定备择场景下拒绝无方向差异假设的概率。检出差异不能证明差距超过 10 个百分点。未显著也不能证明等价。</p>
+<h2 id="模拟与独立校验">模拟与独立校验</h2>
+<p>运行前冻结的设计记录原始 SHA-256 为 <code>661fa35be5b61da85e132f0a29757f11a8c712532c5c41d907d168dca7f8bbf7</code>。每个组合重复 8,192 次，主种子 811273。误差汇报参考 <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/sim.8086">Morris 等的模拟研究方法</a>。</p>
+<ul>
+<li>B 的基准严格清晰概率 b 取 55%、80%、90%。同一对共同加减 3 个百分点，每趟各自再加减 2 个百分点。A 另减 δ 的 0.5 或 1.5 倍，δ 从 0 到 25 个百分点，步长 5。正负选择各半且独立。每对随机选 AB 或 BA，平稳模型内先后无影响。</li>
+<li>每趟独立起始，第一帧按该趟概率 p 抽取清晰状态。后续每帧以 ρ 的概率沿用前一帧，否则以 p 重新抽取。给定该趟 p，间隔 j 帧的相关是 ρ^j。每帧另有 5% 概率随机记为不可判。没有用实拍估计 ρ。</li>
+<li>每趟 14 张。无遮蔽、给定 p 时，按平均值方差折算的独立帧数为 n² / [n + 2Σ(n−j)ρ^j]，j 从 1 到 n−1。ρ 为 0、0.5、0.85 时分别相当于 14、5.16、1.87 张。此折算不能代替独立配对数。</li>
+<li>对照误用把可判帧合并，套用<a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc33.htm">独立两比例的合并方差 z 统计量</a>，双侧阈值约 1.96，零方差不拒绝。它忽略了相关性和配对，并给可判张数多的趟更高权重。</li>
+</ul>
+<p><a href="../examples/power/grid.csv">主模拟表</a>有 594 个组合。平稳主表不同总对数共享模拟前缀，各行不能当独立重复。单行拒绝率的蒙特卡洛标准误为 √[r(1−r)/8192]，最大约 0.55 个百分点。它不包含模型与实际相机的差距。</p>
+<p>看到模拟后，又独立递推平稳模型的计数分布。按上一帧真实状态、累计清晰数和累计可判数推进概率，不可判帧仍推进真实状态。每种潜在条件下，将 A 和 B 的计数分布相乘，比较分数，再等权混合 16 种条件。由此得到有方向的概率 h 和其中 A 较低的概率 q。再按下文二项分布公式求精确功效，使用浮点数计算。</p>
+<p><a href="../examples/power/exact.csv">精确表</a>与主模拟 594 点最大绝对差 1.85 个百分点，所有点对是否达到 80% 门槛判断一致。递推与模拟共用了符号检验临界值，测试另用二项检验和短序列全枚举复核。以下平稳功效优先引用精确表，漂移和预算对照采用模拟。</p>
+<h2 id="基准概率和相关性会改变结论">基准概率和相关性会改变结论</h2>
+<p>A 平均低 10 个百分点，每趟 14 张。最后一列只列<strong>预先检查的离散网格</strong>中首次达到 80% 的对数，无插值。四舍五入到 100% 也不保证检出。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">B 基准</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">20 对</th>
+<th style="text-align: right;">60 对</th>
+<th style="text-align: right;">120 对</th>
+<th style="text-align: right;">160 对</th>
+<th style="text-align: right;">首次达到 80% 的网格点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">34.8%</td>
+<td style="text-align: right;">85.3%</td>
+<td style="text-align: right;">99.2%</td>
+<td style="text-align: right;">99.9%</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">46.4%</td>
+<td style="text-align: right;">77.3%</td>
+<td style="text-align: right;">88.5%</td>
+<td style="text-align: right;">160</td>
+</tr>
+<tr>
+<td style="text-align: right;">55%</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">7.7%</td>
+<td style="text-align: right;">20.7%</td>
+<td style="text-align: right;">40.0%</td>
+<td style="text-align: right;">51.6%</td>
+<td style="text-align: right;">未到</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">43.7%</td>
+<td style="text-align: right;">92.9%</td>
+<td style="text-align: right;">99.9%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">20.1%</td>
+<td style="text-align: right;">59.9%</td>
+<td style="text-align: right;">89.6%</td>
+<td style="text-align: right;">96.2%</td>
+<td style="text-align: right;">120</td>
+</tr>
+<tr>
+<td style="text-align: right;">80%</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">10.1%</td>
+<td style="text-align: right;">30.8%</td>
+<td style="text-align: right;">58.0%</td>
+<td style="text-align: right;">71.2%</td>
+<td style="text-align: right;">未到</td>
+</tr>
+<tr>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">60.0%</td>
+<td style="text-align: right;">98.5%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">100.0%</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">33.0%</td>
+<td style="text-align: right;">82.4%</td>
+<td style="text-align: right;">98.7%</td>
+<td style="text-align: right;">99.8%</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">14.5%</td>
+<td style="text-align: right;">49.9%</td>
+<td style="text-align: right;">83.3%</td>
+<td style="text-align: right;">92.7%</td>
+<td style="text-align: right;">120</td>
+</tr>
+</tbody>
+</table></div>
+<p>反过来问，给定预算能发现多大的差距。若 b=80%、ρ=0.5，20 对即使差 25 个百分点也只到 74.5%。40、60、120 对分别在 20、15、10 个百分点首次达标。120 对若差 5 个百分点，仍只有 38.5%。120 对意味着 3,360 张、约 83 分钟。<a href="../examples/power/thresholds.csv">网格查找结果</a>保留未达标空格。</p>
+<p>五对仍有描述价值。例如 b=80%、ρ=0.5、δ=10 个百分点，模拟中 70.8% 的五对实验得到负的差值中位数，另外约三成会持平或反向。</p>
+<h2 id="同样张数多重置几次有用吗">同样张数，多重置几次有用吗</h2>
+<p><a href="../examples/power/budget.csv">照片预算对照</a>取 b=80%、ρ=0.5、δ=10 个百分点。第一种模型从首张起有差异。另一种在前 7 帧无处理差，第 8 帧两臂均重新抽取独立状态，此后 A 才降低。这是人为设置的边界反例。后者全程平均差为 δ × max(n−7,0)/n，缩短一趟也改变了观察目标。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">总张数</th>
+<th style="text-align: right;">对数 × 每趟张数</th>
+<th style="text-align: right;">预计分钟</th>
+<th style="text-align: right;">全程差异的拒绝率</th>
+<th style="text-align: right;">第 8 帧起差异的拒绝率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">5 × 14</td>
+<td style="text-align: right;">3.47</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">14 × 5</td>
+<td style="text-align: right;">6.17</td>
+<td style="text-align: right;">7.2%</td>
+<td style="text-align: right;">2.4%</td>
+</tr>
+<tr>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">5 × 56</td>
+<td style="text-align: right;">9.37</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">0%</td>
+</tr>
+<tr>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">10 × 28</td>
+<td style="text-align: right;">10.87</td>
+<td style="text-align: right;">14.0%</td>
+<td style="text-align: right;">9.6%</td>
+</tr>
+<tr>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">20 × 14</td>
+<td style="text-align: right;">13.87</td>
+<td style="text-align: right;">19.1%</td>
+<td style="text-align: right;">7.3%</td>
+</tr>
+<tr>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">40 × 7</td>
+<td style="text-align: right;">19.87</td>
+<td style="text-align: right;">26.2%</td>
+<td style="text-align: right;">3.4%</td>
+</tr>
+<tr>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">70 × 4</td>
+<td style="text-align: right;">28.87</td>
+<td style="text-align: right;">37.6%</td>
+<td style="text-align: right;">3.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p>预算对照另抽随机数，20 × 14 的 19.1% 与精确的 20.1% 有抽样误差。每趟不超过 7 张时没有拍到人为设定的后半段，最右列只剩无差异时的拒绝率。多重置适合从首帧就有差异的假设，代价是耗时、观察窗口短和持平增多。70 × 4 全程有差异时，尽管符号检验有 37.6% 拒绝率，只有 14.0% 的实验得到负的差值中位数。两个统计量回答的问题不同。</p>
+<p>时间按每趟重置与记录 8 秒、预对焦 1 秒、拍摄 n/7 秒、每张盲评 0.7 秒相加。建议用实际计时替换可变输入。</p>
+<h2 id="顺序漏判和同日重复">顺序、漏判和同日重复</h2>
+<p><a href="../examples/power/stress.csv">压力测试</a>未设定 A 降低时给出下表。除第一行外，b=80%、ρ=0.5、每趟 14 张且有配对与趟间异质性。默认随机不可判 5%。前两行可直接讨论无差异时的误报。其余场景可能破坏独立性或使方向确实偏斜，统一写为拒绝率。差值列是所有有效配对的<strong>平均</strong>差。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>机制</th>
+<th style="text-align: right;">5 对误用逐帧 z</th>
+<th style="text-align: right;">60 对误用逐帧 z</th>
+<th style="text-align: right;">60 对按配对检验</th>
+<th style="text-align: right;">60 对平均差，百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>理想独立帧、无遮蔽、无异质性</td>
+<td style="text-align: right;">5.1%</td>
+<td style="text-align: right;">5.0%</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">−0.01</td>
+</tr>
+<tr>
+<td>平稳交替 AB、BA</td>
+<td style="text-align: right;">24.1%</td>
+<td style="text-align: right;">22.8%</td>
+<td style="text-align: right;">3.4%</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr>
+<td>漂移，逐对随机 AB 或 BA</td>
+<td style="text-align: right;">24.2%</td>
+<td style="text-align: right;">23.9%</td>
+<td style="text-align: right;">4.1%</td>
+<td style="text-align: right;">+0.08</td>
+</tr>
+<tr>
+<td>漂移，固定交替</td>
+<td style="text-align: right;">24.0%</td>
+<td style="text-align: right;">22.8%</td>
+<td style="text-align: right;">3.3%</td>
+<td style="text-align: right;">+0.04</td>
+</tr>
+<tr>
+<td>漂移，一律 AB</td>
+<td style="text-align: right;">28.2%</td>
+<td style="text-align: right;">64.3%</td>
+<td style="text-align: right;">22.4%</td>
+<td style="text-align: right;">−5.04</td>
+</tr>
+<tr>
+<td>随机 20% 不可判</td>
+<td style="text-align: right;">20.8%</td>
+<td style="text-align: right;">19.3%</td>
+<td style="text-align: right;">3.7%</td>
+<td style="text-align: right;">+0.06</td>
+</tr>
+<tr>
+<td>A 非清晰帧更容易被排除</td>
+<td style="text-align: right;">30.5%</td>
+<td style="text-align: right;">89.3%</td>
+<td style="text-align: right;">34.0%</td>
+<td style="text-align: right;">+6.55</td>
+</tr>
+<tr>
+<td>同一批所有 A 共用一项随机偏差</td>
+<td style="text-align: right;">26.7%</td>
+<td style="text-align: right;">52.3%</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">+0.09</td>
+</tr>
+</tbody>
+</table></div>
+<p>漂移从全场第一趟 −2.5 个百分点线性增加到最后一趟 +2.5 个百分点，另给每对第二趟 5 个百分点的相对优势。五对固定交替多一次 AB，模拟平均差 −1.09 个百分点，逐对随机时 +0.10 个百分点。偶数对固定交替在规则漂移下表现好，仍不能保证抵消周期扰动或残留影响。</p>
+<p>选择偏差情形把 A 非清晰帧的不可判概率从 5% 提到 45%。没有处理差时，改用全部照片作分母，60 对拒绝率从 34.0% 降至 3.6%。若 A 实际低 10 个百分点，可判分母下平均只见到约 −1.05 个百分点，拒绝率 5.6%，全部照片分母下为 57.7%。此处刻意只多遮掉 A 的非清晰帧。若漏掉清晰帧，换分母也可能无济于事。</p>
+<p>同日情形给全批 A 共用一次 ±4 个百分点的偏移。跨批平均接近零，单批内方向却相互依赖。只重复重置镜头无法消除这种影响。</p>
+<h2 id="独立留出">独立留出</h2>
+<p><a href="../examples/power/holdout.csv">留出场景</a>使用预留种子 771591 和新参数，主表之后单独运行。逐对随机先后，同时施加上述漂移和第二趟优势，随机不可判增加到 12%。未按结果调整规则。这些仍是同一模型族中的人工场景。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">B 基准</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">零效应，20 对逐帧误报</th>
+<th style="text-align: right;">零效应，20 对配对误报</th>
+<th style="text-align: right;">差 10 个百分点，20 对功效</th>
+<th style="text-align: right;">同差距，120 对功效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">15.4%</td>
+<td style="text-align: right;">3.0%</td>
+<td style="text-align: right;">19.9%</td>
+<td style="text-align: right;">87.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">38.4%</td>
+<td style="text-align: right;">2.9%</td>
+<td style="text-align: right;">9.9%</td>
+<td style="text-align: right;">50.9%</td>
+</tr>
+<tr>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">16.1%</td>
+<td style="text-align: right;">3.2%</td>
+<td style="text-align: right;">27.9%</td>
+<td style="text-align: right;">97.4%</td>
+</tr>
+<tr>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">38.1%</td>
+<td style="text-align: right;">2.6%</td>
+<td style="text-align: right;">15.6%</td>
+<td style="text-align: right;">78.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>误用逐帧独立检验在新场景中仍明显高估证据。即使有 120 对，功效也从约一半到几乎全部。某个网格点不能直接作为所有相机的建议样本量。</p>
+<h2 id="输入自己的试拍计数">输入自己的试拍计数</h2>
+<p>在 <code>night-lab</code> 目录下运行。只读取 AF Lab 的逐趟 <code>run.csv</code>，无需照片、文件名或逐帧评分。用自己的数据时，将演示命令中 <code>--input</code> 换成相应文件，每次使用一个新输出目录。双击输出的 <code>plan.html</code> 即可查看。</p>
+<pre><code class="language-powershell">python -m afnight.power_plan --input examples/power/pilot.csv --out ../private/night/power/mine --fps 7 --reset-s 8 --review-s 0.7
+</code></pre>
+<p>文件须有 <code>demo,run,total,judgeable,sharp</code>。程序读取整数计数，核对可用的其余计数。遇到缺趟、重复编号、计数矛盾或混用演示标记会停止。请事先确认每个已分配的配对均有记录，整对未记录、同日依赖和选择性补拍无法由汇总表识别。</p>
+<p>h 表示全体配对中有方向的比例。缺分母和持平均留在总配对数里。用 m/K 估计 h，另给独立同分布假设下的 <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats._result_classes.BinomTestResult.proportion_ci.html">Clopper–Pearson 双侧 95% 区间</a>。示例 5 对中有方向 3 对，持平 1 对，缺分母 1 对，故 h=60%，区间从 14.7% 到 94.7%。端点只作替代场景，不能当成功效置信区间。</p>
+<p>未来每对以 h 的概率有方向，其中以 q 的概率偏向指定一侧。q 分别假设为 60%、70%、80%、90%，<strong>不从试拍胜负比例拟合</strong>。对于未来 K 对，枚举 M~Bin(K,h)，条件于 M 再对 Bin(M,q) 求进入精确双侧 5% 拒绝域的概率，再加权求和。示例 h=60%、q=70% 时，20 对功效为 18.9%，在 1–200 对内首次跨过 80% 是 86 对。取 h 的下端时，200 对内未达到。离散检验会回落，例如无持平且两侧等可能，6 对拒绝率 3.125%，7 对为 1.5625%。<a href="../examples/power/planning.csv">规划表</a>逐点保留。</p>
+<p>工具不会从逐趟汇总推测帧间相关、时间漂移或真实处理效应。改变拍摄时长、判读标准或目标后，h 与 q 都可能改变。</p>
+<h2 id="复算">复算</h2>
+<p>需 Python、NumPy 和 SciPy，参考运行用 NumPy 2.5.1 与 SciPy 1.18.1。模拟输出目录中文件会更新。</p>
+<pre><code class="language-powershell">python -m afnight.power --stage main --out ../private/night/power/recheck
+python -m afnight.power --stage holdout --out ../private/night/power/recheck
+python -m afnight.power_exact --out ../private/night/power/recheck
+python -m unittest discover -s tests -p &quot;test_power*.py&quot; -v
+</code></pre>
+<p>模拟表中 <code>sign</code> 为可判分母下的拒绝率，<code>sign_all</code> 用全部照片，<code>frame_z</code> 是对照误用，<code>valid</code> 是两趟均有分母的配对比例，<code>informative</code> 再扣掉持平。<code>observed_mean_pp</code> 汇总所有有效对，<code>median_of_medians_pp</code> 先求各批配对差中位数再取各批的中位数，<code>negative_median</code> 为有中位数的批次中该值小于零的占比。精确表的 <code>q_A_lower</code> 表示给定不持平且都有分母时 A 较低的概率。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

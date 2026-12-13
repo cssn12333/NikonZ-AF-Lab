@@ -1,0 +1,20 @@
+{
+  "headers": 96,
+  "paired_nefs": 6,
+  "retained": 90,
+  "direct": 86,
+  "direct_zero_words_and_mask": 86,
+  "single_afs": 63,
+  "single_positions": 18,
+  "training_images": 40,
+  "training_positions": 17,
+  "held_images": 23,
+  "held_positions": 3,
+  "held_on_lattice": 23,
+  "center_x": 3023,
+  "step_x": 261,
+  "center_y": 2016,
+  "step_y": 284,
+  "both_method_codes_at": 3,
+  "et_position_bins_match": 63
+}

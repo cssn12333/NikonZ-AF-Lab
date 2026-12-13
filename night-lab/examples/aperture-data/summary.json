@@ -1,0 +1,29 @@
+{
+  "by_layout": {
+    "0800": 1,
+    "0801": 20,
+    "0802": 175
+  },
+  "cohort_sha256_lf": "68a57d810120cb052858c9e59ea9fd58c93d0d880d5be48ce58fd51182d76dd5",
+  "exiftool_13_68_sha256_lf": {
+    "Exif.pm": "0ec2b1b90823485f01c1655c6e2ffb5c86cb078a72dd5e671b72270dc09915b7",
+    "Nikon.pm": "1f3c4fcfb4898e331a113bb8a6b320c93e727a6b9572cdb6a367e648c7eb28ce"
+  },
+  "table_sha256_lf": {
+    "codes.csv": "e02854b3c324aab2372f16d7bf0959d810ad77fb93bd833d90eccc0fe85f5615",
+    "groups.csv": "2331dce570cfcea7c38e87fc0cde6314509558f24c340b4a2003ad334f8f5a94",
+    "records.csv": "978157209ad046d426eb5c1a6e0bc7df61bd965ccaed74639afdb7830ad03f6a",
+    "settings.csv": "dd28f882361e7c8ed8f20c9fd916a4e49986bc2ec81684d20a418c1db8ac06eb"
+  },
+  "z5ii_cc0": 11,
+  "z5ii_fixed_spec": 138,
+  "z5ii_gt56_settings": 16,
+  "z5ii_gt56_settings_all1344": 14,
+  "z5ii_matching_max_and_shot16": 32,
+  "z5ii_max_near_spec16": 138,
+  "z5ii_multiple_codes": 1,
+  "z5ii_repeated_settings": 18,
+  "z5ii_settings": 49,
+  "z5ii_settings_mixed_modes": 1,
+  "z5ii_settings_without_mode": 48
+}

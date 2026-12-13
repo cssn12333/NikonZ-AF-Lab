@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "when": "After official metadata, ZIP index and pilot inspection. Before reading any of the three selected trajectory members or computing scores.",
+  "source": "https://doi.org/10.34735/ped.2009.14",
+  "metadata_sha256": "34b4992ff11c631da957ff97215b1247912d2cbeb98097c325c7e8124a09b781",
+  "pilot_excluded": "uo-050-180-180",
+  "runs": [
+    "uo-060-180-180",
+    "uo-180-180-180",
+    "uo-180-180-095"
+  ],
+  "sample": "12 IDs per run, sorted numerically, zero-based rank floor((2j+1)N/24) for j=0..11. Do not replace failures.",
+  "hz": 16,
+  "coordinates": "cm, XY only; assume proxy height and a virtual +Y axis. No occlusion model.",
+  "camera_m": [
+    "0.90",
+    "-2.50"
+  ],
+  "gates_y_m": [
+    "1.50",
+    "-1.50"
+  ],
+  "crop": "First raw point at or below upper gate after a point above it, through last raw point before first arrival at or below lower gate. Exact initial focus. One preceding and one succeeding gate point included only for gap/jump checks.",
+  "exclude": "No gate pair, duplicate or skipped frame in check span, XY step >0.25 m, cropped duration outside [0.5,20] s. Count positive dy reversals, don't discard them.",
+  "conditions": [
+    "measured",
+    "chord"
+  ],
+  "chord": "Same XY endpoints and raw schedule. Uniform speed. Feed causal policies the generated samples only as they arrive.",
+  "fps": [
+    7,
+    8
+  ],
+  "labels": "Exposures i/fps, i >= 1 through last cropped sample. Piecewise-linear XY only for scoring. 8 fps is a sensitivity check at exact measured times.",
+  "focal_mm": [
+    35,
+    85
+  ],
+  "apertures": [
+    "4",
+    "1.8"
+  ],
+  "diameter_um": 12,
+  "cap": "0.28",
+  "lag_ms": [
+    30,
+    80
+  ],
+  "methods": "Exact single-path offline reachable upper bound and longest all-hit prefix. Hold and inverse-depth secant with 16 Hz reads, first command holds, later targets extrapolated by lag + one sample.",
+  "frame_check": "Count |X-0.90| <= depth*(18/focal_mm) at exposures, no exclusions.",
+  "report": "By run and pooled counts for every condition, shot-weighted totals plus paired counts of wins/ties/losses per segment. No significance test."
+}

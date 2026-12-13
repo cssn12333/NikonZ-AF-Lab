@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>比较视图中的对焦框来自哪张照片？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#142c37;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1000px;padding:26px 24px 20px;margin:auto}
+header{display:flex;align-items:center;gap:16px;justify-content:space-between}
+.tag{font-size:13px;font-weight:700;letter-spacing:.06em;color:#426974}
+h1{font-size:clamp(25px,4vw,35px);line-height:1.3;margin:.18em 0 .38em}p{margin:0 0 12px}
+small,.note{color:#50636b;font-size:14px}a{color:#136268;text-decoration-thickness:1px;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns: minmax(340px,415px) 1fr;gap:30px;margin-top:20px;align-items:start}
+figure{margin:0}svg{display:block;width:100%;height:auto;border-radius:12px}
+svg text{font:14px system-ui,"Microsoft YaHei",sans-serif;fill:#e5f1f2;text-anchor:middle}
+svg text.mark{font:700 14px system-ui}figcaption{margin-top:9px}
+fieldset{padding:0;border:none;margin:0}button{font:inherit;font-size:14px;line-height:1.25;background:white;border:1px solid #b1bfbd;border-radius:8px;padding:9px 13px;color:#0d3945;cursor:pointer}
+button:hover{background:#daebe9}button:focus-visible,input:focus-visible{outline:3px solid #0d7885;outline-offset:4px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.sources{color:white;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:10px;margin:0 0 16px}
+.sources div{background:#174657;padding:10px 14px}.sources div+div{background:#50405f}
+.sources b{display:block;font-weight:650;font-size:20px}.sources span{display:block;color:#f2f5f5;font-size:14px}
+input[type=range]{width:100%;margin:14px 0 10px;accent-color:#0b6474;cursor:ew-resize}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 6px 3px 0;accent-color:#0b6474}
+.range-label{font-weight:700}.counts{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0 16px;padding:12px 0;border-block:1px solid #b7c6c2}
+.counts div{text-align:center;color:#455761;font-size:14px}.counts div+div{border-left:1px solid #b7c6c2}
+.counts strong{display:block;font-size:28px;line-height:1.25;color:#173f4f;font-variant-numeric:tabular-nums}
+.item{font-size:15px;margin-bottom:10px}.item b{display:block;line-height:1.4;font-size:18px;overflow-wrap:anywhere}
+.option{margin-top:18px;background:#fff;padding:13px 15px;border-radius:10px}
+.option label{font-weight:650;cursor:pointer}.option p{margin:4px 0 0}footer{margin-top:20px}
+@media(max-width:740px){main{padding:14px}.grid{grid-template-columns:1fr;gap:16px;margin-top:12px}
+svg{max-height:46vh;max-width:100%}figure{max-width:100%;margin:auto}
+header{display:block}.sources{margin-bottom:12px}button{padding:9px 11px}figcaption{text-align:center}}
+</style>
+<main>
+<header><span class="tag">NIKON Z5II　/　NFView 332209d8</span><small>离线几何示意 · 无原图</small></header>
+<h1>比较视图中的对焦框来自哪张照片？</h1>
+<p>试着把分界线移到最右。底图会全部换成 A，源码里的对焦框仍取自 B。</p>
+<div class="grid">
+<figure>
+<svg viewBox="607 490 457 600" role="img" aria-label="比较视图中自动区域 G 到 M 行、10 到 16 列的局部放大图">
+<defs>
+<clipPath id="left"><rect id="clipA" width="800" height="1172"/></clipPath>
+<clipPath id="right"><rect id="clipB" x="800" width="800" height="1172"/></clipPath>
+</defs>
+<rect width="1600" height="1172" fill="#50405f"/>
+<rect width="1600" height="1172" fill="#174657" clip-path="url(#left)"/>
+<g id="grid"></g><g id="marks"></g>
+<path id="divider" d="M800 490V1090" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/>
+</svg>
+<figcaption class="note">色块表示照片来源，白线为分界。仅放大两张照片有记录的行列，分界可移出这片区域。浅色框为记录，橙色标出完全在 A 侧的 B 独有点。</figcaption>
+</figure>
+<section>
+<div class="sources"><div>A　参考图<b id="ref"></b><span id="na"></span></div><div>B　当前图<b id="cur"></b><span id="nb"></span></div></div>
+<fieldset>
+<div class="row"><label for="split" class="range-label">分界占视口宽度 <output id="value"></output></label><button id="swap">互换 A 和 B</button></div>
+<input id="split" type="range" min="3" max="97" step="1" value="50">
+<div class="row"><button data-p="3">最左 3%</button><button data-p="50">居中 50%</button><button data-p="97">最右 97%</button></div>
+</fieldset>
+<div aria-live="polite">
+<div class="counts"><div>完整在 A 侧<strong id="leftCount"></strong></div><div>跨过分界<strong id="middleCount"></strong></div><div>完整在 B 侧<strong id="rightCount"></strong></div></div>
+<p class="item">左侧完整框中，只有 B 记录了<b id="extra"></b></p>
+<p class="item">同一范围内，只有 A 记录了<b id="missing"></b></p>
+<p class="note">三项计数始终按源码的整套 B 框计算。点名只统计几何边框完全落在左侧的格子。</p>
+</div>
+<div class="option">
+<label><input type="checkbox" id="own">假设按像素来源分别裁框</label>
+<p class="note" id="mode"></p>
+</div>
+</section>
+</div>
+<footer class="note">采用两份 1∶1、方向 1 的 CC0 数值。颜色、线宽和点名为讲解所加。图中不含相机回放、实拍画面或软件截图。<a href="../../docs/overlay-audit.md">方法与限定</a> · <a href="layers.csv">逐格坐标</a></footer>
+</main>
+<script type="application/json" id="fixture">{"7744":"G10 G11 G12 H10 H11 H12 H13 H14 H15 H16 I10 I11 I12 I13 I14 I15 I16 J10 J11 J12 J13 J14 J15 J16 K10 K11 K12 K13 K14 K15 L10 L11 L12 L13 L14","7740":"H10 H11 H12 H13 H14 H15 H16 I10 I11 I12 I13 I14 I15 I16 J10 J11 J12 J13 J14 J15 J16 K10 K11 K12 K13 K14 K15 K16 L10 L11 L12 L13 L14 L15 L16 M10 M11 M12 M13"}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const sets = JSON.parse(el("fixture").textContent);
+let A = "7744", B = "7740";
+const paint = (parent,tag,attributes,text="") => {
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [key,value] of Object.entries(attributes))e.setAttribute(key,value);
+ e.textContent=text; parent.append(e); return e;
+};
+const cells = {};
+for(let i=0;i<7;i++) {
+ const letter="GHIJKLM"[i], y=580+i*71.5;
+ paint(el("grid"),"text",{x:652,y:y+5},letter);
+ for(let col=10;col<=16;col++){
+  const cx=800+(col-12)*130/3;
+  const cell={x:cx-65/3,y:y-35.75,width:130/3,height:71.5};
+  cells[letter+col]=cell;
+  paint(el("grid"),"rect",{...cell,fill:"none",stroke:"#ffffff26"});
+  if(i===0)paint(el("grid"),"text",{x:cx,y:526},col);
+ }
+}
+function redraw(){
+ const a=sets[A].split(" "),b=sets[B].split(" ");
+ const p=Number(el("split").value), s=p*16, own=el("own").checked;
+ const left=n=>cells[n].x+cells[n].width<=s;
+ const right=n=>cells[n].x>=s;
+ const extra=b.filter(n=>left(n)&&!a.includes(n));
+ const missing=a.filter(n=>left(n)&&!b.includes(n));
+ const nl=b.filter(left).length, nr=b.filter(right).length;
+ const values={ref:A,cur:B,na:a.length+" 个记录点",nb:b.length+" 个记录点",value:p+"%",
+ leftCount:nl,rightCount:nr,middleCount:b.length-nl-nr,extra:extra.join("  ")||"无",missing:missing.join("  ")||"无",
+ mode:own?"图中左侧只画 A 的框，右侧只画 B 的框。此项用来比较，未见于受测源码。":"图中按受测代码画 B 的全部框。勾选后可看两张照片各画各自框的效果。"};
+ for(const [k,v] of Object.entries(values))el(k).textContent=v;
+ el("clipA").setAttribute("width",s);
+ el("clipB").setAttribute("x",s);
+ el("clipB").setAttribute("width",1600-s);
+ el("divider").setAttribute("d","M"+s+" 490V1090");
+ const group=el("marks");group.replaceChildren();
+ function draw(points,mask){
+  const g=paint(group,"g",mask?{"clip-path":"url(#"+mask+")"}:{});
+  for(const n of points){
+   const cell=cells[n], hi=!own&&extra.includes(n);
+   const ink=hi?"#ffcb73":"#ebfff6";
+   paint(g,"rect",{...cell,fill:hi?"#cc792f50":"none",stroke:ink,"stroke-width":hi?3:1.7});
+   if((left(n)||right(n))&&(!a.includes(n)||!b.includes(n)))paint(g,"text",{x:cell.x+65/3,y:cell.y+41,class:"mark",style:"fill:"+ink},n);
+  }
+ }
+ if(own){draw(a,"left");draw(b,"right")}else draw(b);
+}
+el("split").oninput=el("own").onchange=redraw;
+el("swap").onclick=()=>{[A,B]=[B,A];redraw()};
+for(const btn of document.querySelectorAll("[data-p]"))btn.onclick=()=>{el("split").value=btn.dataset.p;redraw()};
+redraw();
+</script>
+</html>

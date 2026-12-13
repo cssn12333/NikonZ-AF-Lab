@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>同一张有点软，两个人会把结论判反吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="raters.md">Markdown</a></div></nav><article><h1 id="同一张有点软两个人会把结论判反吗">同一张有点软，两个人会把结论判反吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#实拍时怎样判轻微发软">实拍时怎样判“轻微发软”</a></li>
+<li><a href="#三次选文件">三次选文件</a></li>
+<li><a href="#怎样读结果">怎样读结果</a></li>
+<li><a href="#本地复算">本地复算</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/raters/index.html">看合成复核报告</a>　·　<a href="../raters.cmd">双击复核</a>　·　<a href="../../af-lab/docs/field-guide.html">静态盲评指南</a>　·　<a href="bounds.html">单人未知范围</a>　·　<a href="tri-join.html">三卡联表</a></p>
+<p><strong>先看两张。</strong> <a href="../../af-lab/examples/blind.html">合成练习</a>中的 24 张，甲乙有 21 张完全同判。A01 的第 2 张 <code>F0024</code>，甲判严格清晰，乙判轻微发软。B01 的第 2 张 <code>F0011</code>，两人正好对调。这一对两边各有 5 张双方可判，严格清晰率之差就从甲的 +20 变为乙的 −20 个百分点。两份评分是为演示分歧特意编排的，不能据此评价器材或人的水平。</p>
+<h2 id="实拍时怎样判轻微发软">实拍时怎样判“轻微发软”</h2>
+<ol>
+<li>按<a href="../../af-lab/docs/field-guide.html">原指南</a>拍好手动精确合焦的 MF 参考，再另拍几张略微前、后偏焦的练习片。正式评分前选定同一条细缝或一组细线，写下参考上哪些边界能分开，约定显示倍率与参考切换规则。两人可先在练习片上讨论。若连参考都时清时糊，先查照明、固定和预览分辨率。</li>
+<li>用 <a href="../../af-lab/start.cmd">start.cmd</a> <strong>只生成一次</strong>盲评页。甲乙在各自独立的本地浏览器配置里打开同一份 <code>review.html</code> 或其原样副本。先确认从空白评分开始，互不看屏幕、源码、清单和答案。中断时只载入自己的进度。两人会看见相同的随机顺序。</li>
+<li>各自按下表判分。两人都评完再分别点“完成并揭示分组”，各点一次“保存记录 JSON”。建议同时“导出逐帧 CSV”备用。盲评页按同一会话起文件名，<strong>另存到甲、乙两个文件夹</strong>，避免覆盖或错拿。先留好两份最终记录，再讨论分歧。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>网页按键</th>
+<th>JSON 码</th>
+<th>观察到的情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>严格清晰。约好的细缝能分开，边缘与 MF 参考相当</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>轻微发软。还能认出这组线，局部本可区分的细缝已并在一起</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>明显模糊。约定细节大面积丢失</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>无法判断。目标偏出、被遮挡或抖动等混杂使原判据失效</td>
+</tr>
+</tbody>
+</table></div>
+<p>一人点了“无法判断”也要保留这张。若分歧集中在同一条缝，先检查两人看的位置、倍率和参考是否一致。回看原因另记，保留最初的两套分数。想改判据时另做一轮。固定裁片只能比较选定纹理的表现，单凭发软不能分辨离焦、抖动、图像处理等原因。</p>
+<h2 id="三次选文件">三次选文件</h2>
+<p>双击 <a href="../raters.cmd">raters.cmd</a>，依次选原盲评页旁的 <code>manifest.json</code>、甲的最终评分 JSON、乙的最终评分 JSON。程序在项目旁的 <code>private/outputs/raters/时间戳</code> 新建报告并尝试打开本地 <code>index.html</code>。无需导入照片。实拍报告仍有逐帧分数、盲评编号、趟次和输入文件散列，留在本机。</p>
+<ul>
+<li>调用 <a href="../../af-lab/docs/score.html">v0.1.0 计分器</a>分别核对会话、完成标记、全部盲评编号、四档整数、趟内帧号和 A/B 配对。缺项、重复键、会话不符、误选同一个文件都会停止。两个不同文件逐张给分相同会提醒核对，保留完全同判的可能。各自严格清晰的逐对差值、有效对数和中位数也与原计分器逐项核对。</li>
+<li>有同目录 <code>review.html</code> 时，程序只读取原数据块，按<a href="../../af-lab/aflab/burst.py">原生成方法</a>去掉会话号、规范化 JSON，重算 SHA-256 前 24 个十六进制字符，再核实去掉裁片的内容与清单完全一致。校验不符会停止。缺原页时清单没有裁片，无法重算指纹，报告明确提示只核对会话和编号等结构。</li>
+<li>输入文件的 SHA-256 记在 <code>report.json</code>，便于复算时核对版本。原评分文件没有数字签名。这些检查能发现错配，无法证明评分人身份、未看过答案、未改分或两人统计独立，也不验证网页脚本。原页可能含裁片和文件名，只使用自己生成的可信页面。</li>
+</ul>
+<h2 id="怎样读结果">怎样读结果</h2>
+<p>A 表示预对焦后持续按住 AF-ON，B 表示预对焦后松开。甲、乙专指人。以下数字都来自<a href="../examples/raters/labels-1.json">第一份合成评分</a>和<a href="../examples/raters/labels-2.json">第二份合成评分</a>。</p>
+<ul>
+<li><strong>先数照片。</strong> 四档同判 21/24，含两人都无法判断的 2 张。双方可判也恰好有 21/24，构成不同。这 21 张中三档同判 19 张，严格清晰二分类分歧 2 张，都在“严格清晰”和“轻微发软”之间。另有 1 张只有甲能判，即 A02 第 6 张 <code>F0020</code>。</li>
+<li><strong>再按趟配对。</strong> 每趟算达标张数除以相应分母。同编号 A 率减 B 率，乘 100 得百分点。逐对等权取中位数。任一边分母为零就不计这一对，保留在逐对表中。不同分母可能使用不同配对，须连同有效对数一起读。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>两对差值的中位数，单位为百分点</th>
+<th style="text-align: right;">甲按自己可判</th>
+<th style="text-align: right;">乙按自己可判</th>
+<th style="text-align: right;">甲在双方可判上</th>
+<th style="text-align: right;">乙在双方可判上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>严格清晰</td>
+<td style="text-align: right;">+10.00</td>
+<td style="text-align: right;">−8.33</td>
+<td style="text-align: right;">+11.67</td>
+<td style="text-align: right;">−8.33</td>
+</tr>
+<tr>
+<td>把轻微发软也算可用</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">+5.00</td>
+<td style="text-align: right;">+5.00</td>
+<td style="text-align: right;">+5.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>双方可判时第二对两人均为 1/5 − 1/6，即 +3.33 个百分点。严格标准下，换成完全相同的照片仍然判反。把“轻微发软”也算可用后，双方可判的照片上两人已无二分类冲突。这项对照用来识别门槛的影响，主判据仍按拍前约定执行。</p>
+<p><strong>如果冲突没有裁判怎么办？</strong> 固定二分类同判。对每一张冲突照片允许任选一方，用最有利于 B 和最有利于 A 的分配各算一次。仅双方可判时，严格清晰差的中位数可从 −8.33 到 +11.67。再把至少一人无法判断的照片也视作可任意补判，分母改为清单全部照片，范围变为 −16.67 到 +25.00。后一种假设连单方给出的判断也开放改判。</p>
+<p>各对用不同的照片，可以同时达到各自的下端，也能同时达到各自的上端，中位数对单个差值单调，所以分别取所有下端和所有上端的中位数即可。端点能达到，中间的小数不一定都能达到。范围只反映这些改判假设，不能当置信区间。目标出画时补判可能没有物理含义。它不覆盖未拍、漏导照片或两人共同看错的情况。相邻帧和同看一份参考的两人均不能直接当独立重复。</p>
+<h2 id="本地复算">本地复算</h2>
+<p><a href="../afnight/raters.py">程序</a>只用 Python 标准库和同级的 <code>af-lab</code>。双击还需 Tk。在 <code>night-lab</code> 内运行以下命令。指定输出时须用新目录。</p>
+<pre><code class="language-powershell">python -B -m afnight.raters --demo
+python -B -m unittest discover -s tests -p test_raters.py -v
+</code></pre>
+<p>实拍命令行使用 <code>--manifest 清单路径 --first 甲评分路径 --second 乙评分路径</code>。原页放在别处时加 <code>--page 网页路径</code>。可分别加 <code>--first-csv 甲原逐帧表</code>、<code>--second-csv 乙原逐帧表</code>，与原版浏览器导出的会话、帧号、盲评编号、评分和配对、断点标志交叉核对。可用 <code>--out 新目录</code> 另选输出位置。</p>
+<p><a href="../examples/raters/frames.csv">逐帧表</a>中 <code>one</code> 是甲，<code>two</code> 是乙，<code>strict_diff</code>、<code>usable_diff</code> 为 1 表示冲突、0 表示同判、空白表示至少一方无法判断。另有<a href="../examples/raters/matrix.csv">四档交叉表</a>、<a href="../examples/raters/runs.csv">逐趟计数</a>、<a href="../examples/raters/pairs.csv">逐对差值</a>与<a href="../examples/raters/report.json">摘要</a>。<a href="../tests/test_raters.py">测试</a>遍历两趟各一张时的 256 种双人评分，另穷举多对小样本的冲突与未知分配，核对空分母、错配拒绝、原网页指纹和六个输出文件的逐字节复现。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

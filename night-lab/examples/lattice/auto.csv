@@ -1,0 +1,5 @@
+name,mask_group,count,first,last,word8,word76,as_grid_id,in_mask,mean_index
+OP-37.jpg,1,47,C12,I16,127,127,F13,1,130.0426
+OP-38.jpg,2,49,E8,K14,171,171,H11,1,171.0
+OP-39.jpg,3,49,E10,K16,148,148,G11,1,173.0
+OP-40.jpg,3,49,E10,K16,173,173,H13,1,173.0

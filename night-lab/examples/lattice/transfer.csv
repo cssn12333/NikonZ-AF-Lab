@@ -1,0 +1,7 @@
+subset,model,n,median_px,max_px
+observed_offsets,fp_full,18,9.4244,22.4722
+observed_offsets,nfview,18,3.3028,6.4031
+observed_offsets,digikam,18,309.8203,593.9749
+extrapolated,fp_full,273,30.6105,56.3649
+extrapolated,nfview,273,9.2195,16.2788
+extrapolated,digikam,273,911.4831,1585.7671

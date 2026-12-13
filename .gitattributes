@@ -1,0 +1,4 @@
+# Preserve the byte-level fixtures and their published SHA-256 sums on Windows.
+* -text
+*.zip binary
+*.gz binary

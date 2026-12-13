@@ -1,0 +1,11 @@
+{
+  "opencv": "5.1.0",
+  "numpy": "2.5.1",
+  "pillow": "12.3.0",
+  "verified_nefs": 11,
+  "pairs": 55,
+  "registered": 55,
+  "permuted_accepted": 0,
+  "offscreen_centers": 16,
+  "wholly_outside": 4
+}

@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Does Nikon FocusDistance intentionally change with -u? · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="report.md">Markdown</a></div></nav><article><h1 id="does-nikon-focusdistance-intentionally-change-with-u">Does Nikon FocusDistance intentionally change with -u?</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#minimal-reproduction">Minimal reproduction</a></li>
+<li><a href="#controls">Controls</a></li>
+<li><a href="#where-it-happens">Where it happens</a></li>
+<li><a href="#table-only-reproduction-without-a-photograph">Table-only reproduction without a photograph</a></li>
+</ul>
+</div>
+</details>
+<p>Draft for ExifTool maintainers, prepared 2026-12-13. Unsent.</p>
+<p>I get <code>26002 m</code> and <code>Inf</code> for the same Nikon FocusDistance tag when I toggle extraction of unknown tags. Could you confirm whether this dependence is intended? If so, a note next to LensData0800 FocusDistance would help people comparing output from different invocations.</p>
+<h2 id="minimal-reproduction">Minimal reproduction</h2>
+<p>Use one unmodified <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> file from <a href="https://raw.pixls.us/getfile.php/6885/nice/Nikon%20-%20Z%20f%20-%2014bit%2014bit%20compressed%20%283%3A2%29.NEF">raw.pixls.us, entry 6885</a>. Save it locally as <code>6885.NEF</code>. The <a href="https://raw.pixls.us/json/getrepository.php?set=all">archive index</a> gives the whole-file SHA-256. This report includes no photo or camera identifiers.</p>
+<ul>
+<li>31,109,991 bytes</li>
+<li>SHA-256 <code>83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15</code></li>
+</ul>
+<p>From the root of an unpacked stock Perl distribution, with the sample in the current directory, run these read-only commands. They disable user configuration and request one tag.</p>
+<pre><code class="language-powershell">perl exiftool -config '' -s3 -Nikon:FocusDistance 6885.NEF
+perl exiftool -config '' -s3 -u -Nikon:FocusDistance 6885.NEF
+perl exiftool -config '' -s3 -n -Nikon:FocusDistance 6885.NEF
+perl exiftool -config '' -s3 -u -n -Nikon:FocusDistance 6885.NEF
+</code></pre>
+<p>The four lines of output on 13.68 are</p>
+<pre><code class="language-text">26002 m
+Inf
+26002.1112170994
+26002.1112170994
+</code></pre>
+<h2 id="controls">Controls</h2>
+<p>On CPAN releases 13.50, 13.55, 13.65, 13.66 and 13.68, the same results were obtained with an expanded field list including tag IDs. All returned Nikon FocusDistance at decimal ID 78, LensDataVersion 0802 and LensPositionAbsolute 18. The <a href="cli.csv">CLI table</a> records nine invocations per version. The <a href="api.csv">API table</a> contains six reads of the sample and twelve table-only controls per version. <a href="versions.csv">Version manifest</a> includes archive URLs, SHA-256 values and source revisions.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Additional CLI options</th>
+<th>FocusDistance</th>
+<th>FocusStepsFromInfinity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>none</td>
+<td>26002 m</td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>-u</code>, <code>-U</code>, <code>-api Unknown=1</code> or <code>-u -e</code></td>
+<td>Inf</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>-u --FocusStepsFromInfinity</code></td>
+<td>Inf</td>
+<td>excluded</td>
+</tr>
+<tr>
+<td><code>-n</code></td>
+<td>26002.1112170994</td>
+<td>absent</td>
+</tr>
+<tr>
+<td><code>-u -n</code> or <code>-U -n</code></td>
+<td>26002.1112170994</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>In particular, hiding the helper from output leaves the change in effect. Disabling Composite tags also leaves it in effect. The Perl API reproduces the CLI result with <code>Unknown</code> equal to 0, 1 or 2 and <code>PrintConv</code> equal to 1 or 0. A fresh object is used for every read.</p>
+<h2 id="where-it-happens">Where it happens</h2>
+<ol>
+<li>The <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/TagNames.pod#L31-L36">tag-name documentation</a> describes the question mark on <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/TagNames.pod#L17230-L17236">FocusStepsFromInfinity?</a>. Extraction of that field is opt-in. The public FocusDistance field has no such marker.</li>
+<li>With ordinary reading options, <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool.pm#L9237-L9245">GetTagInfo</a> and the <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool.pm#L9985-L10009">binary-data reader</a> skip unknown entries at level 0. At level 1 the named entry at offset 0x58 becomes available. Its <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5943-L5949">RawConv</a> stores the step value.</li>
+<li><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5925-L5935">FocusDistance at 0x4e</a> tests that state in PrintConv. A defined zero selects <code>Inf</code>. Without that state it formats the converted number. For 6885, Perl Raw is 255.99609375 after RawConv, corresponding to code 65535. ValueConv is <code>2^((Raw − 80)/12)</code> and stays the same in all reads.</li>
+</ol>
+<h2 id="table-only-reproduction-without-a-photograph">Table-only reproduction without a photograph</h2>
+<p>Place <a href="probe.pl">probe.pl</a> next to the Perl entry point. Run <code>perl -Ilib probe.pl</code>. To include the CC0 sample, run <code>perl -Ilib probe.pl 6885.NEF</code>. The second form verifies the sample with Digest::SHA. The first uses internal tag-table APIs and generates no files.</p>
+<p>The probe passes a synthetic 108-byte buffer directly to LensData0800. It fixes the distance code at 20480 and position at 1234. Under <code>Unknown=1</code> or 2, changing only offset 0x58 from 0 to 1 changes FocusDistance from <code>Inf</code> to <code>1.00 m</code>. This holds at both width values tested, 0 and 8. With <code>Unknown=0</code>, all four combinations print <code>1.00 m</code>. The artificial cases isolate the formatter and make no claim about physically attainable lens states.</p>
+<p>I can verify the dependency and the unchanged numeric conversion. I have no independent measurement of subject distance, and the published tag list does not establish which presentation should be canonical for these inputs. If consistent display across extraction levels is desired, should the helper be consulted internally regardless of visibility, or should the public tag always display its numeric conversion? No source changes are proposed here.</p></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

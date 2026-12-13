@@ -1,0 +1,12 @@
+{
+  "scope": "retrospective geometry only",
+  "commit": "e448bc11ad3d65b71c721482e33cc94fafb5ab5b",
+  "source_images_read": 0,
+  "verified_integer_fields": {
+    "hard": 23,
+    "ordinary": 23
+  },
+  "hashes_verified": 20,
+  "frame_count": 1000,
+  "hard_groups": 66
+}

@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "demo": true,
+  "identical_marks": false,
+  "input_warning_count": 1,
+  "unverified": 0,
+  "missing_pair_flag": 0,
+  "missing_break_flag": 0,
+  "counts": {
+    "n": 24,
+    "one_sharp": 5,
+    "one_soft": 9,
+    "one_blur": 8,
+    "one_unknown": 2,
+    "two_sharp": 5,
+    "two_soft": 9,
+    "two_blur": 7,
+    "two_unknown": 3,
+    "both": 21,
+    "only_one": 1,
+    "only_two": 0,
+    "neither": 2,
+    "same_all": 21,
+    "same_known": 19,
+    "sharp_soft": 2,
+    "sharp_blur": 0,
+    "soft_blur": 0,
+    "strict_diff": 2,
+    "usable_diff": 0
+  },
+  "criteria": {
+    "strict": {
+      "total_pairs": 2,
+      "one": {
+        "valid": 2,
+        "median_pp": 10.0,
+        "a_higher": 1,
+        "tied": 1,
+        "b_higher": 0
+      },
+      "two": {
+        "valid": 2,
+        "median_pp": -8.333333333333334,
+        "a_higher": 1,
+        "tied": 0,
+        "b_higher": 1
+      },
+      "one_common": {
+        "valid": 2,
+        "median_pp": 11.666666666666666,
+        "a_higher": 2,
+        "tied": 0,
+        "b_higher": 0
+      },
+      "two_common": {
+        "valid": 2,
+        "median_pp": -8.333333333333334,
+        "a_higher": 1,
+        "tied": 0,
+        "b_higher": 1
+      },
+      "common": {
+        "valid": 2,
+        "lo_pp": -8.333333333333334,
+        "hi_pp": 11.666666666666666,
+        "direction": "可反转"
+      },
+      "full": {
+        "valid": 2,
+        "lo_pp": -16.666666666666668,
+        "hi_pp": 25.0,
+        "direction": "可反转"
+      }
+    },
+    "usable": {
+      "total_pairs": 2,
+      "one": {
+        "valid": 2,
+        "median_pp": 0.0,
+        "a_higher": 0,
+        "tied": 2,
+        "b_higher": 0
+      },
+      "two": {
+        "valid": 2,
+        "median_pp": 5.0,
+        "a_higher": 1,
+        "tied": 1,
+        "b_higher": 0
+      },
+      "one_common": {
+        "valid": 2,
+        "median_pp": 5.0,
+        "a_higher": 1,
+        "tied": 1,
+        "b_higher": 0
+      },
+      "two_common": {
+        "valid": 2,
+        "median_pp": 5.0,
+        "a_higher": 1,
+        "tied": 1,
+        "b_higher": 0
+      },
+      "common": {
+        "valid": 2,
+        "lo_pp": 5.0,
+        "hi_pp": 5.0,
+        "direction": "A 高"
+      },
+      "full": {
+        "valid": 2,
+        "lo_pp": -8.333333333333334,
+        "hi_pp": 16.666666666666668,
+        "direction": "可反转"
+      }
+    }
+  },
+  "payload_verified": true,
+  "sha256": {
+    "manifest": "936ad9fe7b3c6dc1fa5d6d72a393f805948ffb847e1db4912170c11f1c1bc9e4",
+    "one": "b490db497c4c1a86c693fd65bf784e2302b3a02ba561ba0273f1241705b66b47",
+    "two": "3e1779970bf444a73737ad54cdc8a5a1f09a9c1db46e9f274c898dffb731c03d",
+    "review": "cf9923032df7d88d0dbe23611d0e36b36a37375c45974dfd49b34b0d9c904aec"
+  }
+}

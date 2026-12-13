@@ -1,0 +1,328 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>短时遮挡后，还应沿原方向外推吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="dropout.md">Markdown</a></div></nav><article><h1 id="短时遮挡后还应沿原方向外推吗">短时遮挡后，还应沿原方向外推吗？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#干扰结束后的前两张">干扰结束后的前两张</a></li>
+<li><a href="#同样的读数最少也要漏掉两种运动">同样的读数，最少也要漏掉两种运动</a></li>
+<li><a href="#哪些情形伤得最重">哪些情形伤得最重</a></li>
+<li><a href="#如何冻结计分与否决">如何冻结、计分与否决</a></li>
+<li><a href="#复算">复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>看遮挡时主体还在不在靠近。</strong> 在纯缺测的合成留出试验里，主体维持原速度迎面靠近时，继续外推比保持上次指令多命中 34.90 个百分点。如果它在失测时急停，外推会少中 24.39 个百分点。原速反向时少中 14.24 个百分点。只看此前距离，控制器分不清这三种未来。</p>
+<p><strong>按缺测时间和速度估计误差逐渐减少续推量，未通过。</strong> 训练中 12 个候选全部未达标。按预设规则选出的一个候选在留出试验只通过 13 项中的 8 项。建议保留原基线供继续研究。没有证据支持把以下参数设为尼康机身的跟踪延迟，也无法由此判断某张糊片的原因。</p>
+<p><a href="../examples/dropout/index.html">打开离线交互图</a> 可改变三种运动的假设比例，单独看不同遮挡时间和背景干扰。下载后双击即可，无需联网。</p>
+<h2 id="干扰结束后的前两张">干扰结束后的前两张</h2>
+<p>每格 2,304 次合成曝光，表内为命中百分比。保持指令会保留原有的提前量，退回测距会让镜头对准最后接受的那次读数。两者都不会让运动中的镜头瞬间停住。持续外推、上限、渐减三类方法只改变读数缺失或被拒收时的额外提前量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>干扰</th>
+<th>原主体运动</th>
+<th style="text-align: right;">退回测距</th>
+<th style="text-align: right;">保持指令</th>
+<th style="text-align: right;">持续外推</th>
+<th style="text-align: right;">上限 120 ms</th>
+<th style="text-align: right;">只按时长渐减</th>
+<th style="text-align: right;">时长和误差渐减</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺测</td>
+<td>继续迎面</td>
+<td style="text-align: right;">31.94</td>
+<td style="text-align: right;">44.57</td>
+<td style="text-align: right;">79.47</td>
+<td style="text-align: right;">66.84</td>
+<td style="text-align: right;">72.35</td>
+<td style="text-align: right;">68.97</td>
+</tr>
+<tr>
+<td>缺测</td>
+<td>急停</td>
+<td style="text-align: right;">87.15</td>
+<td style="text-align: right;">73.91</td>
+<td style="text-align: right;">49.52</td>
+<td style="text-align: right;">56.34</td>
+<td style="text-align: right;">52.47</td>
+<td style="text-align: right;">54.21</td>
+</tr>
+<tr>
+<td>缺测</td>
+<td>反向</td>
+<td style="text-align: right;">43.23</td>
+<td style="text-align: right;">32.86</td>
+<td style="text-align: right;">18.62</td>
+<td style="text-align: right;">21.66</td>
+<td style="text-align: right;">20.27</td>
+<td style="text-align: right;">20.75</td>
+</tr>
+<tr>
+<td>跳背景</td>
+<td>继续迎面</td>
+<td style="text-align: right;">19.49</td>
+<td style="text-align: right;">28.04</td>
+<td style="text-align: right;">41.19</td>
+<td style="text-align: right;">39.80</td>
+<td style="text-align: right;">40.06</td>
+<td style="text-align: right;">39.11</td>
+</tr>
+<tr>
+<td>跳背景</td>
+<td>急停</td>
+<td style="text-align: right;">43.53</td>
+<td style="text-align: right;">39.28</td>
+<td style="text-align: right;">31.68</td>
+<td style="text-align: right;">31.81</td>
+<td style="text-align: right;">32.29</td>
+<td style="text-align: right;">32.81</td>
+</tr>
+<tr>
+<td>跳背景</td>
+<td>反向</td>
+<td style="text-align: right;">36.37</td>
+<td style="text-align: right;">27.56</td>
+<td style="text-align: right;">19.53</td>
+<td style="text-align: right;">20.40</td>
+<td style="text-align: right;">20.44</td>
+<td style="text-align: right;">20.57</td>
+</tr>
+</tbody>
+</table></div>
+<p>只看缺测，把急停和反向在剩余情况中各占一半，设继续迎面的比例为 p。持续外推相对保持指令的加权命中率差为 <code>[804p − 445(1−p)] / 2304</code>，约在 <strong>35.6%</strong> 处变号。这是事后用表内原始计数算出的两种方法的平衡点。改变各类运动比例、时间分布或漏拍代价，平衡点也会变。现场真实比例未知。</p>
+<h2 id="同样的读数最少也要漏掉两种运动">同样的读数，最少也要漏掉两种运动</h2>
+<p><a href="../examples/dropout/clear_example.csv">三条配对记录</a> 是事后从主窗口按固定遍历顺序找到的第一组长缺测反例。种子 519701、配置 1，884 ms 开始失测，1144 ms 设为遮挡结束，<strong>1155 ms 曝光</strong>。三种运动首次给出不同测距后，能体现差别的指令最早在 1202 ms 到达。下面各数为倒数距离 q，单位 m⁻¹，命中容差 ±0.004。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>原主体运动</th>
+<th style="text-align: right;">真实 q</th>
+<th style="text-align: right;">保持指令后实际 q</th>
+<th style="text-align: right;">持续外推后实际 q</th>
+<th style="text-align: right;">上限后实际 q</th>
+<th style="text-align: right;">渐减后实际 q</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>继续迎面</td>
+<td style="text-align: right;">0.364874</td>
+<td style="text-align: right;">0.332889</td>
+<td style="text-align: right;">0.355705</td>
+<td style="text-align: right;">0.345341</td>
+<td style="text-align: right;">0.349285</td>
+</tr>
+<tr>
+<td>急停</td>
+<td style="text-align: right;">0.328809</td>
+<td style="text-align: right;">0.332889</td>
+<td style="text-align: right;">0.355705</td>
+<td style="text-align: right;">0.345341</td>
+<td style="text-align: right;">0.349285</td>
+</tr>
+<tr>
+<td>反向</td>
+<td style="text-align: right;">0.299233</td>
+<td style="text-align: right;">0.332889</td>
+<td style="text-align: right;">0.355705</td>
+<td style="text-align: right;">0.345341</td>
+<td style="text-align: right;">0.349285</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一个策略在三种情形下都走到同一位置。三个容差区间互不相交，任何只见过相同输入的确定性控制器至多命中一个，这里列的四种全都错过。另有<a href="../examples/dropout/witness.csv">预设的干扰内反例</a>，997 ms 的曝光中持续迎面与急停分别由渐减与保持指令命中。遮挡内只计镜头位置，无法判断照片中主体是否可见。</p>
+<p>进一步考虑镜头限速。设 A 是能体现不同读数的指令最早到达时刻。在 t 毫秒曝光，三条已执行轨迹中任意两条的间距至多为 <code>2 × vmax × max(0,t−A)/1000</code>。再加两倍容差得 W。三条真实 q 从小到大排列，若首尾相差超过 W，至少漏一条。若两个相邻间距都超过 W，至少漏两条。这只是必要条件，忽略了加速、制动与反向停顿。</p>
+<p>260 ms 干扰结束后的主窗口，每种干扰各 576 组配对曝光，共 1,728 次。按上述<a href="../examples/dropout/bounds.csv">限速下界</a>，每种都至少漏 <strong>567 次（32.81%）</strong>，其中在 A 时刻或更早的 82 组贡献 164 次，之后仍至少有 403 次。渐减实际在缺测时漏 1,133 次，跳背景时漏 1,578 次。下界不保证可达到，不能把超出部分全部归因于某个算法错误。</p>
+<h2 id="哪些情形伤得最重">哪些情形伤得最重</h2>
+<p>下表只看缺测，给出时长和误差渐减（fade）相对 120 ms 上限（cap）的命中率变化，单位为百分点。每格 576 次曝光。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>缺测时间</th>
+<th style="text-align: right;">继续迎面</th>
+<th style="text-align: right;">急停</th>
+<th style="text-align: right;">反向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40 ms</td>
+<td style="text-align: right;">−0.17</td>
+<td style="text-align: right;">+0.17</td>
+<td style="text-align: right;">+0.52</td>
+</tr>
+<tr>
+<td>100 ms</td>
+<td style="text-align: right;">−5.03</td>
+<td style="text-align: right;">+2.60</td>
+<td style="text-align: right;">+1.56</td>
+</tr>
+<tr>
+<td>180 ms</td>
+<td style="text-align: right;">+4.17</td>
+<td style="text-align: right;">−3.65</td>
+<td style="text-align: right;">−2.60</td>
+</tr>
+<tr>
+<td>260 ms</td>
+<td style="text-align: right;">+9.55</td>
+<td style="text-align: right;">−7.64</td>
+<td style="text-align: right;">−3.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>渐减让每多等一毫秒所追加的提前量越来越少。长时间没收到新读数时，累计值仍可能超过固定的 120 ms 上限。260 ms 缺测且急停时，fade 命中 279 次，cap 命中 323 次。逐次配对后，fade 单独挽回 3 次，又丢掉 47 次。最差配置 0 中从 135/192 降至 109/192，少了 13.54 个百分点。</p>
+<p><a href="../examples/dropout/worst.csv">单条净损失最差的轨迹</a> 取并列首条，种子 519711、配置 0。842 ms 急停，1102 ms 干扰结束，1115 ms 采到的新读数要到 1128 ms 才能改变指令。1125 ms 曝光两者都偏近。1230 ms 真实 q 仍为 0.338805，cap 已回到 0.340915，fade 还在 0.352682。合并四种曝光相位，cap 中 5/8，fade 中 2/8。</p>
+<p><strong>有背景读数时还要看接收了谁的距离。</strong> 事后<a href="../examples/dropout/gate.csv">追查接收记录</a>，40、100、180、260 ms 内至少接受过一次背景读数的轨迹分别为 0、33、56、72，分母各 72（24 个种子 × 3 个配置）。拒收后等待越久，允许的位置跳变越大。一旦接受背景，续推的起点也跟着改变。260 ms 跳背景且持续迎面，cap 和 fade 各 0/576，全部偏远。取消跳变保护后，四档时长合计只中 207/2,304，cap 为 917。沿用<a href="robust.html">上一轮完整策略</a>则为 798，急停和反向分别为 1,107、934，另有确认和返回原轨迹的逻辑。这两项对照改变了测距接收方式，不能只用续推时长解释。对主体身份和真的换人的研究见<a href="identity.html">身份实验</a>。</p>
+<h2 id="如何冻结计分与否决">如何冻结、计分与否决</h2>
+<p><a href="../examples/dropout/protocol.json">事前方案</a> → <a href="../examples/dropout/train.csv">训练表</a> → <a href="../examples/dropout/frozen.json">冻结参数与源码摘要</a> → <a href="../examples/dropout/scores.csv">留出判定</a>。本地先定规则、仅训练并保存摘要，再重新算训练，摘要与参数一致才启动留出。此顺序没有外部时间戳认证。交互加权、背景接收计数和恢复可见后的单次示例均为事后解释，未改变判定。</p>
+<ul>
+<li>主体初始距离为 3.8 m，前 200 ms 静止，随后以固定米每秒速度靠近。在 T 时继续、瞬停或立刻原速反向。期望拍清的始终是原主体。区间 [T,T+D) 内直接缺测，或改读比事件时距离更远的静止背景。另有 D=0 对照，各组都保留随机丢点。同一种子共用运动前史、相位、标准化噪声、丢点随机数及曝光抖动。</li>
+<li>训练为 8 个种子 × 2 套配置 × 3 种运动 × (1 个对照 + 2 类干扰 × 3 档时长) = 336 条轨迹。时长 60、140、220 ms，速度 0.66–1.24 m/s。留出用 24 个新种子、3 个新配置、4 档未见时长，计 1,944 条。速度 0.53–1.40 m/s，T 在 780–1110 ms，背景 q 比事件时低 0.026–0.085 m⁻¹。三套配置按测量延迟、指令延迟、噪声标准差、随机丢点概率、快门延迟排列，时间均为毫秒。</li>
+</ul>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th style="text-align: right;">测量</th>
+<th style="text-align: right;">指令</th>
+<th style="text-align: right;">噪声 σ（m⁻¹）</th>
+<th style="text-align: right;">丢点</th>
+<th style="text-align: right;">快门</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.0006</td>
+<td style="text-align: right;">0.8%</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0.0015</td>
+<td style="text-align: right;">3.5%</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">0.0032</td>
+<td style="text-align: right;">11.7%</td>
+<td style="text-align: right;">47</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>每 20 ms 采样。由<a href="../afnight/robust_model.py">稳健拟合</a>用最近 440 ms 内最多 12 个接受点估计 q 和斜率 v，转折参数 2.4。相对最后接受点的变化超过 <code>0.34 × 间隔秒数 + max(0.006,5σ)</code> 即拒收。plain 取消此检查，legacy 直接沿用旧策略 H12 Z2.4 C60。</li>
+<li>有效读数时，提前 h = 测量延迟 + 指令延迟 + 30 ms。失测时，除 last 直接请求最后读数，其余同门控策略请求 <code>max(0, q估计 + v × (h+额外提前量)/1000)</code>。额外提前量由距最后接受点的采样间隔 a（ms）计算。hold 取 0，linear 取 a，cap 取 min(a,120)，fade 取 <code>τ × (1−exp(−a/τ))</code>，其中 <code>τ = τ₀ / (1+(s/r)²)</code>。age 固定 τ = τ₀。s 为 <code>σ / √Σ(t−平均时刻)²</code>，时间用秒，单点斜率为零。这个线性拟合误差代理没有对分段估计校准，也不能预告主体何时停步。</li>
+<li>算法只见按时送达的采样时间、读数或缺测标记及配置。运动真值、T、干扰类别、D 和曝光时刻均不输入控制器。测量与指令分别延迟，按 1 ms 步进相邻 af-lab 的合成执行器，时间常数 20 ms、限速 0.28 m⁻¹/s、限加速度 6 m⁻¹/s²，反向停顿 6 ms。每毫秒先读取实际位置，到达的命令只影响随后一毫秒。留出逐组检查首次不同指令可能送达前和送达当刻三条轨迹完全相同。</li>
+<li>每秒 7 张，在随机相位基础上平移 0、36、72、108 ms（按 143 ms 折回），加快门延迟和逐张 ±3 ms 整数抖动。每个相位取 T+D 起前两张，以曝光瞬间<strong>已达到的位置</strong>同原主体比，绝对误差 ≤0.004 m⁻¹（数值余量 10⁻¹²）记命中，缺测和失败全部保留。每种干扰和运动 24 × 3 × 4 × 8 = 2,304 次，对照每种运动 576 次。相位复用同一轨迹，彼此有关联。副窗口首张、干扰内、事件起前三张互有重叠，不能相加。缺测迎面时，事件起前三张的 fade 相对 cap 为 −0.52 个百分点，换到恢复后的前两张为 +2.13。</li>
+</ul>
+<p>训练遍历 τ₀ 取 40、100、220、500 ms 和 r 取 0.008、0.020、0.050 m⁻¹/s 的组合。最严重门槛缺口最小者优先，平手看六格平均收益，再按原顺序。冻结的是 500 和 0.008。以下 13 项须全部达标，表内为 fade 的相对变化，单位为百分点。粗体标出未通过项。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>与谁比、在哪些曝光比</th>
+<th>要求至少达到</th>
+<th>留出实际结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>cap，缺测迎面、急停、反向</td>
+<td>−2、0、+1</td>
+<td>+2.13、<strong>−2.13</strong>、<strong>−0.91</strong></td>
+</tr>
+<tr>
+<td>cap，跳背景迎面、急停、反向</td>
+<td>−2、0、+1</td>
+<td>−0.69、+1.00、<strong>+0.17</strong></td>
+</tr>
+<tr>
+<td>cap，无额外干扰三种运动</td>
+<td>各 −1</td>
+<td>0、+0.35、0</td>
+</tr>
+<tr>
+<td>cap，干扰 × 运动 × 时长中最差一格</td>
+<td>−6</td>
+<td><strong>−7.64</strong></td>
+</tr>
+<tr>
+<td>hold，两类干扰下迎面</td>
+<td>+3</td>
+<td>+17.73</td>
+</tr>
+<tr>
+<td>linear，两类干扰下急停和反向</td>
+<td>+2</td>
+<td>+2.25</td>
+</tr>
+<tr>
+<td>age，六格等权</td>
+<td>+0.5</td>
+<td><strong>−0.25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>相对 cap 六格净少中 10/13,824 次，变化 −0.072 个百分点。整组重抽 24 个配对种子 4,096 次，<a href="../examples/dropout/intervals.csv">2.5% 至 97.5% 分位区间</a>为 −0.391 至 +0.268。按种子汇总有 9 正、1 平、14 负。区间只描述本模拟的抽样变化，不能当作相机实测误差范围。</p>
+<p>这个模型假定测距噪声和丢失不受镜头位置影响，运动和遮挡恰好同时变化，急停与反向没有缓冲。实际机身的采样、置信度、跟踪记忆、快门时序、镜头响应和景深容差均未测得。没有使用图像、主体身份线索或摄影者意图。结果只适合比较这些假设下的控制规则。</p>
+<h2 id="复算">复算</h2>
+<p>在 night-lab 目录使用 Python 标准库，保留同级 af-lab。原运行用 Python 3.13.7。第一条命令要求新目录，复跑请换目录名。若只查训练，可在第一条加 <code>--train-only</code>，此时无需第二条。</p>
+<pre><code class="language-powershell">python -B -m afnight.dropout_run --out ../private/night/dropout/replay
+python -B -m afnight.dropout_view --data ../private/night/dropout/replay
+python -B -m unittest discover -s tests -p test_dropout.py -v
+</code></pre>
+<p><a href="../examples/dropout/summary.csv">汇总表</a>的 profile = −1 合并配置，duration = 0 对有干扰的组表示合并时长。wins、losses 按同一次曝光与 cap 成对比，near、far 为未中时偏近、偏远。判定表的 margin_pp 是结果减门槛。<a href="../examples/dropout/trials.csv.gz">逐轨迹压缩表</a>中每种方法的十进制整数按最低位起依次编码 times 的八次命中，按相位分组，未按时间排序。源码见<a href="../afnight/dropout.py">模型</a>、<a href="../afnight/dropout_run.py">冻结与评分</a>、<a href="../afnight/dropout_view.py">事后解释</a>及<a href="../tests/test_dropout.py">测试</a>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

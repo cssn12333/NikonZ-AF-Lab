@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>清晰度分数会在什么情况下排错顺序？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../index.html">← AF LAB</a><a href="../README.html">使用说明</a><a href="metric-check.md">Markdown</a></div></nav>
+<article><h1>清晰度分数会在什么情况下排错顺序？</h1>
+<p>在一张合成测试卡上，目标变糊、背景变清后，整图 Tenengrad 升到参考图的 <strong>8.80 倍</strong>，中心裁片却只剩 <strong>6.09%</strong>。同样两张图即使都用固定裁片，选区带入足够多的背景也会把顺序排反。</p>
+<h2>先把目标和背景分开</h2>
+<p><a href="../aflab/burst.py">演示图生成器</a>的 MF 第 1 张和 A01 第 3 张共用同一幅纹理。取出横坐标 251 至 613、纵坐标 107 至 469 的目标区，分别与两张图的背景组合，得到四个无噪声条件。下表的模糊半径是 Pillow 高斯滤波参数，单位为像素。分数是 8 位灰度图上两个方向的 3×3 Sobel 梯度平方和的均值，剔除一圈边缘，表内四舍五入到整数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">目标半径</th>
+<th style="text-align: right;">背景半径</th>
+<th style="text-align: right;">整图</th>
+<th style="text-align: right;">中心裁片</th>
+<th style="text-align: right;">右移 80 px</th>
+<th style="text-align: right;">右移 160 px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">40,993</td>
+<td style="text-align: right;">152,860</td>
+<td style="text-align: right;">125,353</td>
+<td style="text-align: right;">87,318</td>
+</tr>
+<tr>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">399,106</td>
+<td style="text-align: right;">152,860</td>
+<td style="text-align: right;">212,050</td>
+<td style="text-align: right;">297,297</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">2.4</td>
+<td style="text-align: right;">2,525</td>
+<td style="text-align: right;">9,315</td>
+<td style="text-align: right;">7,744</td>
+<td style="text-align: right;">5,351</td>
+</tr>
+<tr>
+<td style="text-align: right;">2.6</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">360,639</td>
+<td style="text-align: right;">9,315</td>
+<td style="text-align: right;">94,437</td>
+<td style="text-align: right;">215,325</td>
+</tr>
+</tbody>
+</table></div>
+<p>固定任一种背景，只增大目标模糊半径，整图和中心分数都下降。固定目标，只让背景变清，中心分数完全不变，整图分数却大幅提高。第一行与末行直接比较就会出现开头的反转。</p>
+<p>默认裁片为 320×320，左上角在 (272, 128)。每一列对所有图使用同一裁片。向右移动 20 像素时仍完全落在目标内。移动 80 和 160 像素时，分别有 58 列和 138 列背景进入裁片。前者仍排对，后者已排错。具体位置取决于图案、对比度和边界，不能当作真机的偏移容差。</p>
+<h2>目标没变，噪声也会抬高分数</h2>
+<p>对第三行使用同一张标准正态噪声图，按不同倍数叠加后四舍五入并限制在 0 至 255。随机数来自 NumPy 的 <code>default_rng(812)</code>。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>叠加前噪声标准差（灰度级）</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">16</th>
+<th style="text-align: right;">32</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中心裁片</td>
+<td style="text-align: right;">9,315</td>
+<td style="text-align: right;">10,858</td>
+<td style="text-align: right;">15,465</td>
+<td style="text-align: right;">33,782</td>
+</tr>
+</tbody>
+</table></div>
+<p>模糊核保持不变，最高噪声条件的分数已是无噪声时的 <strong>3.63 倍</strong>。独立零均值白噪声在未取整、未限幅时，对两个 Sobel 核的期望增量合计为 24σ²，每个核的系数平方和均为 12。本例只用一次噪声实现，未模拟相机降噪、锐化、压缩或真实光学离焦。不能把两倍分差直接记为一次跑焦。</p>
+<h2>对盲评的用法</h2>
+<p>拍摄前选定有纹理的目标，让裁片留在目标内，统一图像来源与处理设置。先对照手动合焦参考，按目标细节盲评，遇到遮挡、抖动或拿不准时选「无法判断」。揭示分组后再查分数异常的帧，核对背景、噪声和构图。梯度只作复核线索，不自动改写盲评分级。以上均为合成图，没有相机对焦判定，也未检验真实评审者的准确率。</p>
+<h2>复算</h2>
+<p>在项目根目录执行以下命令。程序在临时目录生成演示图并自动清理，结果目录中同名的 <code>check.csv</code> 会更新。</p>
+<pre><code class="language-powershell">python -m aflab.metric_check --out ../private/outputs/metric
+python -m unittest discover -s tests -p test_metric_check.py -v
+</code></pre>
+<p><a href="../examples/metric/check.csv">完整七组结果</a> 中 <code>roi_dxN</code> 表示右移 N 像素，<code>full</code> 表示整图。<a href="../aflab/metric_check.py">复算程序</a> 和盲评共用同一个 <code>tenengrad</code> 函数。示例使用 NumPy 2.5.1、Pillow 12.3.0。</p></article></html>

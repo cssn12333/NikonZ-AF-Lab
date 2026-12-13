@@ -1,0 +1,110 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>联机画面能替 Z5II 记录 AF-C 绿框吗 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="live-status.md">Markdown</a></div></nav><article><h1 id="联机画面能替-z5ii-记录-af-c-绿框吗">联机画面能替 Z5II 记录 AF-C 绿框吗</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#软件画出绿框的条件">软件画出绿框的条件</a></li>
+<li><a href="#曝光参数拍摄进度和曝光时刻">曝光参数、拍摄进度和曝光时刻</a></li>
+<li><a href="#有没有更接近机身的记录">有没有更接近机身的记录</a></li>
+<li><a href="#最少怎样验证一次">最少怎样验证一次</a></li>
+<li><a href="#版本和复查范围">版本和复查范围</a></li>
+</ul>
+</div>
+</details>
+<p><strong>想判断“这张照片曝光附近，机身背屏是绿的吗”，先保留<a href="sync.html">拍屏和实体编号</a>。</strong> 现有公开材料支持在电脑上观察当前对焦点和曝光参数，也支持从部分预览数据中分开读出框、跟踪和对焦结果。没有找到把 Z5II 的背屏颜色、原片标识和该次曝光时刻同时交给用户的保证。只有联机录像时，可单独研究软件显示了什么。原配对表的背屏颜色保留未知。</p>
+<p>这是对<a href="../../af-lab/docs/landscape.html">联机工具清单</a>的只读复核。没有接相机、运行上游软件、登录或测试 USB、无线及 HDMI。以下把文档承诺、代码推演和待做的实拍检验分开。</p>
+<h2 id="软件画出绿框的条件">软件画出绿框的条件</h2>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/en/csma_focus_point_display_216.html">Z5II a10</a> 开启 AF-C 合焦显示时，绿色表示机身判断主体合焦。关闭后，即便机身判断合焦，活动点也不会依此变绿。<a href="https://onlinemanual.nikonimglib.com/z5II/en/focus_37.html">对焦说明</a>还提醒，无法合焦时也可能显示绿色。因此至少要分开记录框的位置、谁画的颜色、曝光附近的时间范围和最后照片的清晰度。</p>
+<p>开源例子可以检查到绘图这一步。<a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/README.md#L48-L57">OpenZCine d10c5cb6</a> 列出 Z5II 支持监看与控制，<a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/opencine-pins.txt#L1-L6">固定依赖</a>为 OpenCine 09ac86b4。后者的<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/PTPLiveViewObject.swift#L499-L514">扩展预览头说明</a>引用 ZR 原始记录，<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/PTPLiveViewObject.swift#L615-L682">解析器</a>分别解释对焦结果、镜头驱动、主体侦测、跟踪和框。尚未用 Z5II 实拍连拍验证这套解释。这里的对焦结果来自预览头，不能直接套用原片中同名字段的编码。</p>
+<p>沿 <a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/ios/Runner/NikonFocusMarks.swift#L57-L73">iOS 主框选择</a>、<a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/ios/Runner/NikonFocusMarks.swift#L98-L148">显示条件</a>和<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineCameraControls/Assists/MonitorOperatorFocusLayer.swift#L68-L124">着色</a>核对，再看 <a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/Apps/Android/app/src/main/kotlin/com/opencapture/openzcine/LiveFrameMetadataOverlays.kt#L237-L247">Android 显示入口</a>、<a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/Apps/Android/app/src/main/kotlin/com/opencapture/openzcine/NikonFocusOverlay.kt#L97-L159">状态合并</a>和<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Android/camera-controls/src/main/kotlin/com/opencapture/opencine/cameracontrols/MonitorOperatorFocusLayer.kt#L35-L91">着色</a>，两端都有同一条规则。列表第一框作为主框。只要对焦结果为合焦、跟踪已激活这两个条件满足任意一个，主框就使用确认色。其余有效框在这条绘图路径中统一使用确认色。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>解析出的对焦结果</th>
+<th>跟踪未激活时的主框</th>
+<th>跟踪激活时的主框</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>合焦</td>
+<td>绿</td>
+<td>绿</td>
+</tr>
+<tr>
+<td>未合焦</td>
+<td>非确认色</td>
+<td>绿</td>
+</tr>
+<tr>
+<td>未知</td>
+<td>非确认色</td>
+<td>绿</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表假设有效主框可见、没有其他颜色覆盖。这里只推演代码，不知道 Z5II 实际会给出哪些组合或频率。<strong>只看软件的绿色无法反推出是哪一行。</strong> 在原静态单点实验中，若已确认跟踪未激活，就只看中间一列。即使如此，非确认色仍合并了未合焦和未知。</p>
+<p><a href="https://github.com/erik-sutton95/OpenZCine/blob/d10c5cb63b23e2b678e35095eb376a96ce031f82/Tests/OpenZCineCoreTests/LiveViewFrameTests.swift#L117-L166">上游构造用例</a>中双框样例选中索引 1，按上述主框规则绘制的是索引 0。另一个跟踪用例没有有效尺寸的框，不能当成实拍绿框截图。若要研究眼点，保留原框列表、选择索引和各状态，不能按“哪个框是绿的”挑眼睛。</p>
+<h2 id="曝光参数拍摄进度和曝光时刻">曝光参数、拍摄进度和曝光时刻</h2>
+<ul>
+<li><strong>NX Tether</strong> 的<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/05_tether_profile_camera_compatibility_versions_27.html">兼容表</a>给出 Z5II 最低 2.3.0、Tether Profile 8。<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/03_liveview_window_15.html">实时取景说明</a>的第 4、19、22 项允许显示或隐藏当前对焦点和拍摄信息。<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/01_the_nx_tether_window_2.html">主窗口</a>有快门速度、光圈和 ISO。快门速度告诉你曝光多久，不能确定哪一刻开始。帮助未承诺取景框逐帧照搬 a10、可导出数值坐标或能对到原片。<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/03_notification_sounds_17.html">提示音</a>可表示下载完成，不能用来给曝光打点。</li>
+<li><strong>SnapBridge</strong> 的<a href="https://nikonimglib.com/snbr/onlinehelp/en/compatible_cameras_44.html">机型表</a>列有 Z5II。<a href="https://nikonimglib.com/snbr/onlinehelp/en/remote_photography_with_live_view_17.html">无线实时取景</a>可以点选位置，视设置可能自动对焦。<a href="https://nikonimglib.com/snbr/onlinehelp/en/remote_control_photography_21.html">蓝牙遥控</a>没有镜头画面。两种路径都缺少这里需要的逐张对应说明。</li>
+<li><strong>OpenCine</strong> 的<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/PTPLiveViewObject.swift#L24-L49">预览时间码</a>是视频时间码。<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/NikonLiveViewPump.swift#L168-L221">接收循环</a>按应用接纳的画面递增计数，也处理重复帧、只接收头信息和机身繁忙。<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/StillCapture.swift#L273-L281">拍摄进度</a>中的<a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/StillCapture.swift#L522-L535">完成状态</a>可以指整串结束。不能用第 n 个预览或一次完成通知去配第 n 张照片。</li>
+<li><strong>NICO v1.0.5</strong> 的<a href="https://github.com/haecksenwerk/nico/blob/1631a27815eeff0a95ed1ccc21e56cfc0d39e51a/app/src/main/java/com/haecksenwerk/nico/ptp/PtpSession.kt#L492-L518">预览解析</a>注释提及框中心，返回值仅带 JPEG 和坐标系宽高。<a href="https://github.com/haecksenwerk/nico/blob/1631a27815eeff0a95ed1ccc21e56cfc0d39e51a/app/src/main/java/com/haecksenwerk/nico/camera/CameraRepository.kt#L265-L292">主动请求 AF 后的轮询</a>产生一次操作结果。<a href="https://github.com/haecksenwerk/nico/blob/1631a27815eeff0a95ed1ccc21e56cfc0d39e51a/app/src/main/java/com/haecksenwerk/nico/camera/CameraViewModel.kt#L220-L254">界面状态</a>通常延迟两秒才恢复空闲，<a href="https://github.com/haecksenwerk/nico/blob/1631a27815eeff0a95ed1ccc21e56cfc0d39e51a/app/src/main/java/com/haecksenwerk/nico/ui/components/FocusButton.kt#L24-L47">可用按钮的绿色</a>在这期间可以保留。它无法连续报告每次曝光的 AF-C 结果。</li>
+<li><strong>libgphoto2 29e59e2d</strong> 的<a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/library.c#L3995-L4017">尼康预览分支</a>把数据交给 <a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/library.c#L3562-L3605">JPEG 提取函数</a>，后者给预览文件填入主机当前时间。<a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/library.c#L7226-L7236">新增文件</a>可以携带路径，<a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/library.c#L7286-L7294">拍摄完成事件</a>在该分支没有附带数据，还可能重新启动取景。这里没有把预览头状态和照片关联的键。</li>
+</ul>
+<h2 id="有没有更接近机身的记录">有没有更接近机身的记录</h2>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/en/pbm_playback_display_options_296.html">机内回放</a>可查拍摄所用对焦点位置和一串的首张、总张数，适合核对漏片。<a href="https://www.nikonimglib.com/nxstdo/onlinehelp/en/the_bottom_toolbar_11.html">NX Studio</a>说明对焦失败时可能不显示点，裁切、缩放等编辑也可让点消失。回放中看不到对焦点时记未知，不能补成曝光时红框。</p>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/en/recorders_89.html">HDMI 录制说明</a>允许把拍摄信息随外录画面保存，另一个选项控制机身显示屏是否保持点亮。手册这段讨论视频，没保证照片连拍时也能完整录到 a10 颜色，更没有给出传输延时。<a href="https://onlinemanual.nikonimglib.com/z5II/en/csmd_release_timing_indicator_243.html">d14 释放提示</a>只针对<a href="https://onlinemanual.nikonimglib.com/z5II/en/release_mode_39.html">高速画面捕捉＋</a>的 C15/C30，慢快门时不显示。这两档固定拍 JPEG，可能含预拍照片。普通连拍不能借用这个标记。</p>
+<h2 id="最少怎样验证一次">最少怎样验证一次</h2>
+<ol>
+<li>先做<a href="../../af-lab/docs/field-guide.html">不联机的静态对照</a>。若只关心机身显示，保留拍屏即可。已有 NX Tether 使用条件时，可另做以下对照。其帮助页注明需要 Nikon ID。记下软件和配置文件版本、连接方式及原片保存位置。<a href="https://onlinemanual.nikonimglib.com/z5II/en/uploading_pictures_102.html">相机控制模式</a>会改变待机行为，不能预设联机没有影响。</li>
+<li>联机时先确认<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/04_camera_menu_21.html">机身按键可用、背屏未关闭</a>、<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/04_tools_menu_22.html">点击取景画面不触发动作</a>、<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/02_choose_a_destination_7.html">卡上保留原片</a>及 <a href="https://onlinemanual.nikonimglib.com/z5II/en/csmd_view_all_in_continuous_mode_242.html">d13</a> 没有关掉连拍显示。沿用机身快门和 AF-ON。软件<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/02_enable_or_disable_autofocus_11.html">开启 AF</a>后点击快门会先对焦，帮助还写有未合焦限制，<a href="https://nikonimglib.com/nx_tether/onlinehelp/en/02_take_pictures_12.html">一次点击可拍多张</a>。与机身 <a href="https://onlinemanual.nikonimglib.com/z5II/en/csma_af-c_priority_selection_207.html">a1 释放优先</a>、a6 仅 AF-ON 下的松手对照分开。软件触发的照片不能混入原 A/B。</li>
+<li>先用纸靶、中央单点试 3–5 张。让手机同一帧看清背屏、电脑取景框及实体编号板。相机只拍纸靶和同一块编号板，避开电脑取景窗口。保留从离焦到稳定的变化。另做一次 a10 关闭的单点对照，再恢复原设置。若软件仍显示绿框，说明它在该条件下不能代替背屏。若整段恒绿、看不清变化或两路无法同录，也无法比较变色先后。试拍单列，不进正式分母。</li>
+<li>先盲评原片，再按<a href="sync.html">保护段</a>逐帧检查。配对页只录背屏，软件另表。分趟报总照片数、两路各自未知数、同号重复数以及双方都能判读时的一致和冲突数。重复预览、失去目标、黑屏、缺邻号或窗口内变色均让受影响的一路记未知。不能用取景画面中的号码、桌面录屏的换号时间或文件到达时间替代直接拍到的实体号码。短测试即使全部一致，也只能说明这个配置下观察到的几个窗口吻合，不能保证曝光瞬间的颜色。</li>
+</ol>
+<h2 id="版本和复查范围">版本和复查范围</h2>
+<p>2026-12-13 核对的英文帮助页标记为 Z5II 6MO17711-04、NX Tether 2.6.1、SnapBridge 2.14.0、NX Studio 1.11.0。<a href="../examples/live-status/sources.csv">来源与 SHA-256</a>记录 22 个官方 HTML 页面与 16 份公开源码或项目文档。官方页面可更新，散列针对当时取得的网页字节。开源链接固定到提交，可直接比较选框、着色与计时分支。未附第三方源码、照片或网页副本。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

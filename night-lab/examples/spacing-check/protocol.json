@@ -1,0 +1,85 @@
+{
+  "id": "spacing-support-v1",
+  "scope": "Post hoc numerical sensitivity after seeing the published spacing summaries and queries. Fix these variants before new renders. This neither amends any original run nor tests a real camera.",
+  "source": "examples/spacing/query.csv.gz and original spacing.schedule. Use exact original seed, placement and noise streams. No added motion (RMS=0). The path index identifies the block only. Do not load motion data.",
+  "setups": [
+    0,
+    2
+  ],
+  "paths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "gaps": [
+    4,
+    6
+  ],
+  "fixed_reps": [
+    3,
+    13
+  ],
+  "stress": "One distinct extra replicate for each setup/path. Among the other 18 take the lowest archived 6 px minimum retained energy, breaking ties by lower rep. Do not choose by direction labels or refusal. Report these 16 blocks separately from the fixed 32.",
+  "modes": {
+    "base": [
+      150,
+      256,
+      9
+    ],
+    "wide": [
+      150,
+      256,
+      18
+    ],
+    "padded": [
+      150,
+      512,
+      18
+    ],
+    "pupil": [
+      300,
+      512,
+      18
+    ],
+    "both": [
+      300,
+      1024,
+      18
+    ]
+  },
+  "numerics": "[pupil samples across diameter, DFT side, retained half-width in detector pixels]. Center zero-pad the same sampled pupil when requested. Keep SS=2, nearest half-pixel binning, three wavelength weights, per-wavelength normalization, synthetic print and readout fixed. Require extent + 0.25 to fit within both sides of DFT support on every wavelength. Do not apply the new tri_field guard.",
+  "blocks": "Per mode, block and gap render all nine reference exposures and all fourteen queries. Total 48 x 2 x 5 x 23 = 11040 renderings. Require agreement of regenerated base display, guarded, flags, reason and calibration with archived query rows, and retained energy within 1e-6. If violated, stop the comparison and diagnose instead of changing the sample.",
+  "comparisons": [
+    [
+      "base",
+      "wide"
+    ],
+    [
+      "wide",
+      "padded"
+    ],
+    [
+      "wide",
+      "pupil"
+    ],
+    [
+      "base",
+      "both"
+    ],
+    [
+      "padded",
+      "both"
+    ],
+    [
+      "pupil",
+      "both"
+    ]
+  ],
+  "metrics": "Show the old tri_session.display labels and counts of matched changes, refusal gained/lost, near vs far reversal, and the number of blocks affected. Any changed query label or changed fragile reference block is evidence of numerical sensitivity of that decision. Show guarded secondarily. Also report calibration success, per-reference flags/trigger and retained flux. Compute 0.5 sum of absolute differences of unit-mass three-band PSFs against the base on the same centered 0.5-pixel lattice. No claim of optical truth or convergence.",
+  "denominator": "Every query stays, including all unknowns. Per block, original strong=8 (+/-2,+/-4), small=4 (+/-1), zero=2. For fixed 32 only, describe the old four pooled tests separately at each gap, >=90% strong correct, <=1% strong opposite, <=5% zero false signs, <=10% zero unknown. No generalization beyond these restricted f/4 blocks."
+}

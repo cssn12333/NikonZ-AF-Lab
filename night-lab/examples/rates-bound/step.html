@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>同一条指令，两种走法</title>
+<style>
+*{box-sizing:border-box}
+body{font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;background:#f4f5f1;color:#183738;margin:0;font-variant-numeric:tabular-nums}
+main{width:min(1000px,94%);margin:22px auto}h1{font-size:clamp(22px,4vw,34px);line-height:1.35;margin:.3em 0}
+p{margin:.5em 0 1em}a{color:#11665b}small{color:#456364}
+section{background:white;border:1px solid #d4ded9;border-radius:12px;padding:clamp(10px,2vw,24px)}
+.controls{display:grid;grid-template-columns:1fr 2fr 2fr;gap:20px}
+label{display:block}select,input{display:block;margin:7px 0 0;width:100%;min-height:30px;font:inherit;color:#123337;accent-color:#11665b}
+select{background:white;border:1px solid #a5c1ba;border-radius:6px}
+output{display:block;font-weight:650}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kpi div{background:#eef3f4;border-radius:8px;padding:10px}
+.kpi div:first-child{background:#fbeeeb;color:#8d4015}
+.kpi div:nth-child(2){background:#e4f3ec;color:#085749}
+.kpi output{font-size:clamp(15px,2.6vw,22px)}
+svg{width:100%;display:block;height:auto;font-size:18px;max-height:440px}
+button{font:inherit;color:#085749;background:white;border:1px solid #769f97;border-radius:6px;padding:5px 12px;cursor:pointer}
+:focus-visible{outline:3px solid #3172b2;outline-offset:3px}
+.note{padding:10px;border-left:4px solid #ca802c;background:#fbf4e6}
+@media(max-width:620px){.controls{grid-template-columns:1fr;gap:9px}.kpi div{padding:6px}.kpi{gap:4px}svg{font-size:21px}small,.kpi{font-size:14px}label output{display:inline;margin-left:8px}}
+</style>
+</head>
+<body>
+<main>
+<a href="../rates/index.html">查看整段行走的命中数</a>
+<h1>同一条指令，两种走法</h1>
+<p>两次收到测距结果相隔 62.5 毫秒。把这一小段放大，看看相同起点、目标和限速下，曝光那一刻两种焦位相差多少。</p>
+<section>
+<div class="controls">
+<label>限速（m⁻¹/s）<select id="speed"><option>0.28</option><option selected>0.56</option></select></label>
+<label>目标移动量 <output id="requested" for="distance"></output><input id="distance" type="range" min="0" max="100" value="50"></label>
+<label>曝光落点 <output id="moment" for="phase"></output><input id="phase" type="range" min="0" max="100" value="50"></label>
+</div>
+<svg viewBox="0 0 730 376" role="img" aria-labelledby="graph-title graph-desc">
+<title id="graph-title">从收到指令到下一次收到指令的焦位移动量</title>
+<desc id="graph-desc">横轴为间隔进度，纵轴为倒数距离的移动量。橙色实线表示直奔，绿色虚线表示匀速。下方列出具体读数。</desc>
+<g fill="#385955">
+<text x="95" y="30">移动量（m⁻¹）</text>
+<text x="688" y="30" text-anchor="end">灰色点线为目标</text>
+<g stroke="#d4ded9"><path d="M95 60H680 M95 180H680 M95 300H680 M387.5 60V300 M680 60V300"/></g>
+<path d="M95 60V300H680" stroke="#698580" fill="none" stroke-width="1.5"/>
+<g text-anchor="end"><text x="84" y="67">0.035</text><text x="84" y="187">0.0175</text><text x="84" y="307">0</text></g>
+<g text-anchor="middle"><text x="95" y="331">0%</text><text x="387.5" y="331">50%</text><text x="680" y="331">100%</text><text x="388" y="362">间隔进度</text></g>
+</g>
+<path id="goal" stroke="#708680" fill="none" stroke-width="3" stroke-dasharray="3 6"/>
+<path id="mark" stroke="#395955" fill="none" stroke-width="2"/>
+<path id="direct-line" stroke="#b55823" fill="none" stroke-width="6" stroke-linejoin="round"/>
+<path id="ramp-line" stroke="#087456" fill="none" stroke-width="5" stroke-dasharray="12 6"/>
+<circle id="direct-dot" r="9" stroke="#b55823" stroke-width="4" fill="white"/>
+<circle id="ramp-dot" r="5" stroke="#087456" stroke-width="3" fill="white"/>
+</svg>
+<div class="kpi" aria-live="polite">
+<div>直奔 · 实线<output id="direct"></output></div>
+<div>匀速 · 虚线<output id="ramp"></output></div>
+<div>相差<output id="gap"></output></div>
+</div>
+<p id="detail"></p>
+<button id="reset" type="button">还原半程示例</button>
+</section>
+<p class="note">试试只把限速从 0.56 调到 0.28。初始示例的目标正好要用满整个间隔才能到达。这时两条线重合。再还原到 0.56，只把曝光移到间隔末端，两法读数也会相同。</p>
+<small>图中只模拟一条正向理想指令。m⁻¹ 表示用米计的距离的倒数。这里不含真实镜头惯性、加速度、回差和测距噪声，也没有目标的实际位置，不能从曲线判断哪张命中。读数四舍五入。</small>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+function update(){
+ const speed=+byId("speed").value,d=+byId("distance").value*.035/100,t=+byId("phase").value/100;
+ const u=speed/16,e=Math.min(u,d),s=Math.min(u*t,e),r=t*e;
+ const x=a=>95+585*a,y=b=>300-240*b/.035, fmt=v=>v.toFixed(6)+" m⁻¹";
+ const path=(id,p)=>byId(id).setAttribute("d",p);
+ function dot(id,v){byId(id).setAttribute("cx",x(t));byId(id).setAttribute("cy",y(v))}
+ byId("requested").textContent=fmt(d);
+ byId("moment").textContent=byId("phase").value+"% · "+(62.5*t).toFixed(3)+" ms";
+ path("goal","M95 "+y(d)+"H680");
+ path("mark","M"+x(t)+" 60V300");
+ path("direct-line","M95 300L"+x(e/u)+" "+y(e)+"H680");
+ path("ramp-line","M95 300L680 "+y(e));
+ dot("direct-dot",s);dot("ramp-dot",r);
+ byId("direct").textContent=fmt(s);
+ byId("ramp").textContent=fmt(r);
+ byId("gap").textContent=fmt(Math.abs(s-r));
+ byId("detail").textContent="这一步最多移动 "+fmt(u)+"。两种走法在步末都移动了 "+fmt(e)+"。固定这个曝光时刻，任意目标给出的最大差为 "+fmt(u*t*(1-t))+"。";
+}
+for(const key of ["speed","distance","phase"])byId(key).addEventListener("input",update);
+byId("reset").addEventListener("click",()=>{
+ byId("speed").value="0.56";byId("distance").value="50";byId("phase").value="50";update();
+});
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>尼康 Z 照片自动对焦的公开研究 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../index.html">← AF LAB</a><a href="../README.html">使用说明</a><a href="landscape.md">Markdown</a></div></nav>
+<article><h1>尼康 Z 照片自动对焦的公开研究</h1>
+<p>检索于 2026-12-13。资料包括开源项目、公开方法、限制许可项目及尚待验证的实验。部分项目提供的是观测或单项控制能力，实际增益须查对应机型、版本、原片和对照条件。所列实机结果除特别标明外均为项目方报告。文中相对日期或省略年份的月份均指 2026 年。引用项目未随包分发。</p>
+<h2>1　哪些问题还能继续做</h2>
+<ul>
+<li>对焦框相同时，距离码能否解释锐度变化？<a href="z8-audit.html">Z8 的 34 趟独立复算</a>和<a href="metric-check.html">梯度反例</a>给出可复核的边界。</li>
+<li>对焦点是否被叠加到了正确的像素位置？<a href="z5-metadata.html">Z5II 多点位图</a>比较三套公式的坐标差，仍欠官方回放对照。</li>
+<li>预判什么时候有用，什么时候会让主体切换更慢？<a href="simulation.html">虚拟执行器</a>把相同观测送进不同策略，在曝光时刻计分。</li>
+<li>原厂机身持续驱动会不会降低静止目标清晰率？<a href="field-guide.html">配对实验</a>提供可在原厂设置下执行的起点。本文检索未见目标组合上可重算的成对原始结果。</li>
+</ul>
+<h2>2　开源项目对照</h2>
+<h3>2.1　能改变照片 AF 行为或记录内部状态的项目</h3>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>项目、版本与许可</th>
+<th>已经展示的能力</th>
+<th>适用边界与可贡献处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization">Tony-Liu217 / Z8 AF</a>，04.24，12-12，GPL-3.0</td>
+<td>Z8 C3.11 静态靶、鸟靶、前景干扰的逐张位置、相位估计、指令状态和框内锐度</td>
+<td>已做<a href="z8-audit.html">分组审计与按趟评价</a>，仍待独立评分目标区域</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JKWTCN/z7ii-extensions/releases/tag/v0.34.0">JKWTCN / Z7II Extensions</a>，Z7II C1.70，12-12，MIT</td>
+<td><a href="https://github.com/JKWTCN/z7ii-extensions/blob/main/docs/enhanced-face-detection.md">256 张 USB 回放</a>中，至少一眼正确 194→197，双眼正确 171→180。<a href="https://github.com/JKWTCN/z7ii-extensions/blob/main/extensions/plugins/tracking_reacquire/reacquire.c">遮挡辅助</a>用最近可靠位置引导原厂匹配，<a href="https://github.com/JKWTCN/z7ii-extensions/blob/main/docs/focus-improvements.md">默认关闭、保留 400 ms</a></td>
+<td>最贴近“遮挡后回不来”。<a href="https://github.com/JKWTCN/z7ii-extensions/blob/main/docs/bird-af.md#L60-L66">鸟类 AF</a>提交的候选画面年龄中位数 365→101 ms，但恢复区域到首框 229→571 ms。应同时看首次捕获和连续跟随。尚缺同场照片清晰率</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z30/releases/tag/v0.8.0">WonderLantern / Z30</a>，C1.20，12-12 主线，原创部分 MIT，<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/THIRD_PARTY_NOTICES.md">部分另有条款</a></td>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/research/af/replay_handover.py">交接回放</a>、<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-tracker.md#L437-L483">AF-C 增强</a>、<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/lens-focus-lock.md#L238-L252">镜头限焦实机</a>。失跟时交回普通 AF-C，限制部分镜头搜索范围</td>
+<td>v93 有实机反馈，后续改动需分别核对。回放需特定日志，公开树未见完整原始输入。<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-tracking-research.md#L897-L902">框中心跳变显著减少</a>仍缺同拍成片验证</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z5/blob/main/docs/WIDE_AREA_AF.md">WonderLantern / Z5 一代</a>，C1.50，12-07，MIT</td>
+<td>B65 宽区域内选主体、跨帧保留 ID、候选送入原厂对焦。作者实机核过人物与动物，眼子框偏移另待核</td>
+<td>有价值的区域选择先例。Z5II 机型和处理器代际不同</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JevenShaw/nikon-z6-custom-wide-af">JevenShaw / Z6 一代</a>，C3.80，12-11，MIT</td>
+<td>宽区 L 启用人物/动物识别，可调区域大小。作者列实机和离线验证</td>
+<td>可研究缩小区域能否减轻背景吸附，缺逐张命中率</td>
+</tr>
+<tr>
+<td><a href="https://github.com/tylermcm/nikon-z7-extensions/blob/main/notes/SUBJECT_TRACKING.md">Z7 一代</a>，C3.80，12-10，多来源许可。<a href="https://github.com/WuYan-JH/Wonder-Lantern-Z-fc">Z fc</a>，C1.81，v2.7，12-10，按上游条款</td>
+<td>Z7 自动区域 AF-C 调用原厂跟踪，专题列离线及仿真检查。Z fc 有 Z30 跟踪及限焦移植</td>
+<td>前者相应实机验证待补。代码可移植与同镜头增益可复现要分开</td>
+</tr>
+<tr>
+<td><a href="https://github.com/South-Bridge/z8-single-point-subject-detection">South-Bridge / Z8 单点识别</a>，C3.11，v35/v36-lite，12-05，GPL-3.0，另见 <a href="https://github.com/South-Bridge/z8-single-point-subject-detection/blob/main/NOTICE">NOTICE</a></td>
+<td><a href="https://github.com/South-Bridge/z8-single-point-subject-detection/blob/main/docs/04-test-record.md">实机记录</a>有单点模式请求主体检测、双框共存、设置持久化。<a href="https://github.com/South-Bridge/z8-single-point-subject-detection/blob/main/docs/06-dynamic-area.md">动态区域</a>为分开的实验模块</td>
+<td>候选与双框能工作。指定点与识别目标深度不一致时，实际对在哪里仍须实拍</td>
+</tr>
+<tr>
+<td><a href="https://github.com/XinmiaoZhao/NikonFirmwarePatch/releases/tag/v0.5.1">XinmiaoZhao / NikonFirmwarePatch</a>，Z8 C3.11，11-23，GPL-3.0-only</td>
+<td><a href="https://github.com/XinmiaoZhao/NikonFirmwarePatch/blob/main/docs/validation.md#L9-L17">验证清单</a>涉及录像触控 AF 卡顿及裁切照片对焦框坐标</td>
+<td>直接价值在显示、交互和裁切。<a href="https://github.com/XinmiaoZhao/NikonFirmwarePatch/issues/99">合并模型请求 #99</a>单独看，未见照片追焦命中提升数据</td>
+</tr>
+<tr>
+<td><a href="https://github.com/RdWing/z63patch/releases/tag/v0.2.1-c201">RdWing / z63patch</a>，Z6III C2.01，12-08，主线 AGPL-3.0-only，部分 GPL-3.0-only</td>
+<td>发布时以仿真为主，后续主线记载实机启动。已有<a href="https://github.com/RdWing/z63patch/blob/main/native/arm_time/groups/open_gate_af.c#L14-L16">开放画幅 AF 坐标适配</a></td>
+<td><a href="https://github.com/RdWing/z63patch/blob/main/README.md#L122-L139">README 研究项</a>中眼部、追焦和 Z5II 支持还应按计划看待</td>
+</tr>
+<tr>
+<td><a href="https://github.com/He0xD4C0/Nikon_Z5_2-firmware-research">He0xD4C0 / Nikon_Z5_2</a>，C1.20，10-31，MIT。<a href="https://github.com/WonderLantern/Fenestra/issues/5">Fenestra #5</a></td>
+<td>有 Z5II 实机勘察、固件格式研究和离线模块加载实验</td>
+<td>未见可直接观测照片 AF、闭环追焦或测定成片收益的 Z5II 实现。<a href="https://downloadcenter.nikonimglib.com/zh-cn/products/648/Z5II.html">官方 C1.20</a>是公开发行版本，实装待核</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2　EXPEED 7 主体检测与仿真</h3>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>项目、活动与许可</th>
+<th>做到哪一层</th>
+<th>不能由此推出什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/WonderLantern/e7-bird-network">WonderLantern / e7-bird-network</a>，10-25，<a href="https://github.com/WonderLantern/e7-bird-network/blob/main/NOTICE.txt">许可说明</a></td>
+<td><a href="https://github.com/WonderLantern/e7-bird-network/blob/main/docs/01_SCOPE_AND_ACCEPTANCE.txt">验收边界</a>为 ZR C1.10 鸟类网络的 Windows CPU 复现。作者报告两种可公开合成输入与硬件输出逐位对齐，另六项图片未公开</td>
+<td>范围不含 ISP、跨帧跟踪和调焦。不能把所有模型看成可自由分发的开源权重</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aoyukkk/forest-bird-af/tree/main/benchmark/1000">aoyukkk / forest-bird-af</a>，12-11，代码 Apache-2.0，自制文档和元数据 CC BY 4.0</td>
+<td>Z8 C3.11 鸟类网络，困难和普通各 500 张。鸟、头、眼分层计分并罚背景误框。普通组只给标注、哈希和原预测，困难组有公开输入</td>
+<td>composite-af-v3 是单帧几何选择分。可以扩展到跨帧身份和遮挡，须另测实际焦平面</td>
+</tr>
+<tr>
+<td><a href="https://github.com/YCX81/expeed7-models">YCX81 / expeed7-models</a>，12-11，<a href="https://github.com/YCX81/expeed7-models/tree/main/measurement">measurement</a> 为 AGPL-3.0-only，其余单查</td>
+<td><a href="https://github.com/YCX81/expeed7-models/blob/main/benchmarks/ipu_pcnnp_benchmark.json">评测 JSON</a>中人物难例 mAP 0.1278→0.1540，干净样本 0.2884→0.2887。<a href="https://github.com/YCX81/expeed7-models/blob/main/measurement/host.py">主机阈值模拟</a>参考 Z6III C2.01</td>
+<td>这组指标看身体、脸和头，不能解读成人眼合焦率。模型实际部署、推理、跟踪和镜头控制须逐层验证</td>
+</tr>
+<tr>
+<td><a href="https://github.com/QHXWL/zf-afmodels">QHXWL / zf-afmodels</a>，Zf C3.01，12-12，CC BY-NC-SA 4.0 加例外</td>
+<td><a href="https://github.com/QHXWL/zf-afmodels/tree/main/benchmarks/2026-12-12-hw-first-run">第一轮实机记录</a>报告七组权重驻留，后续修自动模式卡死问题</td>
+<td>仅能验证写入和驻留的部分环节，不能假定处理器每次采用新权重或合焦率有增益</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WonderLantern/z63-qemu/blob/main/README.md#L48-L84">WonderLantern / z63-qemu</a>，11-29，按文件许可</td>
+<td>Z6III 合成 Bayer 取景、电子快门 JPEG、<a href="https://github.com/WonderLantern/z63-qemu/blob/main/patches/0057-Z-6III-a-synthetic-lens-on-the-mount-the-EXPEED-s-le.patch#L49-L60">合成镜头应答</a></td>
+<td>可以查事件与界面。不能用通用应答推导实际镜组运动、回差和曝光误差</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WonderLantern/z8-qemu">z8-qemu</a> 11-08、<a href="https://github.com/WonderLantern/z9-qemu">z9-qemu</a> 10-23、<a href="https://github.com/WonderLantern/zf-qemu/blob/main/qemu/hw/arm/nikon-zf-lens-profile.h#L55-L66">zf-qemu</a> 11-02、<a href="https://github.com/WonderLantern/z5-qemu">z5-qemu</a> 12-01，主要 GPL-2.0-or-later</td>
+<td>Z8 能模拟采集保存，<a href="https://github.com/YCX81/z8-qemu">YCX81 分支</a>有动态 Bayer 输入和虚拟镜头，见上游 <a href="https://github.com/WonderLantern/z8-qemu/pull/18">PR 18</a>。Z9 明列 AF/PDAF 在范围外，Zf 镜头资料不含电机，Z5 是一代</td>
+<td>注入视频或照片后能显示取景，离“镜头移一步，下次相位观测随之变化”还有关键一段。未见对本套器材验证的闭环</td>
+</tr>
+<tr>
+<td><a href="https://github.com/WonderLantern/Fenestra">WonderLantern / Fenestra</a> 12-05、<a href="https://github.com/YCX81/fenestra-z8">YCX81 / fenestra-z8</a> 12-08，CC BY-NC-SA 4.0 系，细看各仓例外</td>
+<td>前者主要 Z9/ZR，后者 Z8 C3.11 有实机取景、叠加处理耗时和拍摄事件记录，报告部分组合增加取景负载</td>
+<td>可借鉴测量工具自身扰动。取景掉帧不直接等于 AF 运算掉帧</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3　镜头控制和软件仿真</h3>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>项目、时间与许可</th>
+<th>已有实现或数据</th>
+<th>最值得复用的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/releases/tag/v2.1.2">Techart TZM-02 v2.1.2</a>，12-02，MIT</td>
+<td>作者用 Zf 与 Helios-44 58/2 报告照片 AF-C 人眼可用。机身定目标，转接环电机推动整支手动镜头。<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/src/servo.c#L350-L525">伺服</a>、<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/tools/hosttest/sim_motor.c">惯性摩擦噪声模拟</a>、<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/tools/hosttest/test_servo.c#L270-L418">换向等回归</a>均可看</td>
+<td>适合补“曝光发生在运动中途时误差多大”。<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/tools/hosttest/sim_motor.c#L94-L112">模拟时钟</a>每读一次会前进，新增记录应复用原时刻，并核对开关记录前后轨迹一致。电机参数不能移给原生 STM</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Konamill-bot/x2d-pdaf-sim">Konamill-bot / x2d-pdaf-sim</a>，12-04，MIT</td>
+<td><a href="https://github.com/Konamill-bot/x2d-pdaf-sim/tree/main/af_c">Python 与 C99 闭环</a>，含相位、置信度、多区、预测、遮挡、急停与反向。<a href="https://github.com/Konamill-bot/x2d-pdaf-sim/tree/main/out/rendered-subjects">渲染实验</a>有 384 组配对片段、4 策略、共 110,592 次模拟曝光，按指定主体几何弥散圆直径不超过两像素评分</td>
+<td>它已经做了按曝光打分。该实验用 30 Hz、每周期最多 0.18 mm 的简化执行器，<a href="https://github.com/Konamill-bot/x2d-pdaf-sim/blob/main/scripts/run_rendered_subjects.py#L124-L173">具体更新</a>。可补异步曝光、方向相关时延与按实拍留出验证。<a href="https://github.com/Konamill-bot/x2d-pdaf-sim/blob/main/DISCLAIMER.md">作者声明</a>说明参数为假设</td>
+</tr>
+<tr>
+<td><a href="https://github.com/raspberrypi/libcamera/blob/main/src/ipa/rpi/controller/rpi/af.cpp#L433-L470">Raspberry Pi / libcamera AF</a>，11-12 主线，该文件 BSD-2-Clause</td>
+<td>公开连续相位控制、微小误差抑制、置信度和移动限速，可参照代码理解如何减少微调</td>
+<td>可把误差抑制与预测作为两个独立变量，在相同噪声和轨迹上比较。与尼康机内算法无直接对应</td>
+</tr>
+<tr>
+<td><a href="https://github.com/anvcor/lens-bench/blob/main/js/app.js#L2713-L2734">anvcor / lens-bench</a>，12-12，GPL-3.0</td>
+<td>用光学处方和物距插值求合焦、分析像差</td>
+<td>能解释焦移与光学敏感性。未确认有三支具体镜头的匹配处方，不能提供马达响应</td>
+</tr>
+<tr>
+<td><a href="https://github.com/A2Sumie/NijiN.converters/releases/tag/v2.25R2">NijiN.converters</a> 12-03、<a href="https://github.com/whc1223/megadap-ETZ21pro-plus-lib">Megadap ETZ21 Pro Plus</a> 12-02</td>
+<td>两者均是 E 转 Z 方向的公开线索。前者报告 Z8 配适马的通信计数，后者列微颤、焦移补偿等改动</td>
+<td>所查发布内容以成品、说明为主，未见可按开源许可复查的完整控制源码。通信零丢包也不能代替连续合焦率</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.4　不改机身就能用的工具</h3>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>项目、版本与许可</th>
+<th>读到或能操作什么</th>
+<th>在本研究中的用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L4923-L5070">ExifTool 13.68</a>，12-10，Perl 同许可</td>
+<td>明列 Z5_2 的 0402。坐标有效时读框，无坐标时在适用的自动区域或 3D 模式读点阵。FocusResult 记录最近 AF 操作的判定。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5918-L5954">LensData</a>里距离及位置码有 LensID 条件</td>
+<td>首选批量读取。实测副厂镜头时要保留空值、镜头原名和版本，不能把空值当无限远或对焦成功</td>
+</tr>
+<tr>
+<td><a href="https://github.com/FocusPointsLrC/Focus-Points/releases/tag/v3.6">Focus Points v3.6</a>，12-09，Apache-2.0</td>
+<td><a href="https://github.com/FocusPointsLrC/Focus-Points/issues/286">#286</a> 已涉及 Z5II 支持。<a href="https://github.com/FocusPointsLrC/Focus-Points/issues/444">#444</a>取消特殊强调 PrimaryAFPoint，因为启用点可能与最终选点不同</td>
+<td>已用 Lightroom Classic 时适合核图。不能单凭标记还原整个眼睛识别与追焦过程</td>
+</tr>
+<tr>
+<td><a href="https://github.com/harrymings/NFView">NFView</a>，12-12，MIT</td>
+<td>Windows 本地看 NEF，提供 AF 框、放大比较、峰值。<a href="https://github.com/harrymings/NFView/blob/main/nfview/metadata.py#L310-L387">解析</a>区分 0402 框和点阵，<a href="https://github.com/harrymings/NFView/blob/main/tests/test_core.py#L166-L219">单测</a>覆盖 Z5II 单点、点阵与 DX</td>
+<td>适合初筛和盲评后揭示对焦框。现有 Z5II 单测用构造数据，可补真实脱敏样本</td>
+</tr>
+<tr>
+<td><a href="https://www.digikam.org/news/2026-11-29-9.2.0_release_announcement/">digiKam 9.2.0</a>，11-29，GPL-2.0-or-later</td>
+<td><a href="https://bugs.kde.org/show_bug.cgi?id=511622">#511622</a> 有 Z5II 机主 NEF/JPEG 反馈。该单已关闭，维护者曾希望见到极边缘多点与相机回放照片</td>
+<td>适合 Windows 无需订阅的交叉核对。可<a href="z5-metadata.html">对照三种公式的坐标差异</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Exiv2/exiv2/releases/tag/v0.28.9">Exiv2 v0.28.9</a>，08-30，GPL-2.0-or-later</td>
+<td><a href="https://github.com/Exiv2/exiv2/blob/v0.28.9/src/makernote_int.cpp#L912-L924">MakerNote 分派</a>中 0x00b7 列 0100/0101，所查<a href="https://github.com/Exiv2/exiv2/blob/main/src/makernote_int.cpp#L906-L918">主线</a>同一处未见 0402</td>
+<td>可提交最小回归输入、期望字段、与 ExifTool 的对照。先核对当前工具输出，不把老网站文本当新版错误</td>
+</tr>
+<tr>
+<td><a href="https://github.com/R4ksh4/AnicropStudio/releases/tag/v7.0.0-beta">Anicrop Studio 7.0.0 beta</a>，12-05 主线，Apache-2.0</td>
+<td><a href="https://github.com/R4ksh4/AnicropStudio/blob/66d9f8e3f70cb7daf02d2c9f3035a273605cba80/nikon_af.py#L36-L90">Nikon 解析代码</a>专门匹配 0400/0401，其他情况尝试扫描，找到几何框就返回 in_focus=True</td>
+<td>可补 0402、有框但判失焦、无框有点阵三类测试。这个返回值不适合直接算机身合焦率</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jamesphotography/SuperPicky">SuperPicky</a>，12-12。<a href="https://github.com/talonfab/burst-sharpness">Burst Ranker</a>，08-29，MIT</td>
+<td>前者按鸟头清晰度、美学等作批内排序，其 <a href="https://github.com/jamesphotography/SuperPicky/blob/master/LICENSE">LICENSE</a> 标为 AGPL-3.0，与 README 的 GPL-3.0 说法不一致。后者可读 NEF 内嵌图，按拉普拉斯方差排序</td>
+<td>可借鉴连拍分组和人工复核。整组全糊也会有第一名。排序与达到固定清晰门槛是两种问题</td>
+</tr>
+<tr>
+<td><a href="https://github.com/horshack-dpreview/AutofocusTester/blob/main/focustest.sh#L110-L213">AutofocusTester</a> 与 <a href="https://github.com/horshack-dpreview/ZFocusShift/blob/main/zfocusshift.sh">ZFocusShift</a>，2023-12，GPL-3.0</td>
+<td>前者用 gPhoto2、ExifTool、MTF Mapper 做近远重置、两块靶的清晰度与位置码统计。后者用相对步进与位置码做焦点包围</td>
+<td>有现成静态重复性先例。脚本依赖 Bash 和特定裁切坐标，不能直接当作 Z5II 的 Windows 连拍工具</td>
+</tr>
+<tr>
+<td><a href="https://sourceforge.net/projects/mtfmapper/">MTF Mapper</a>，<a href="https://sourceforge.net/projects/mtfmapper/files/windows/">Windows 0.7.40</a>，2024-11-27，BSD</td>
+<td>量化斜边清晰度，配套专用靶可估最佳焦点偏移</td>
+<td>可做光学对照。自制平面靶适合目视比细线，不能直接当它的专用标定靶</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.5　联机控制与实时观察</h3>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>项目与许可</th>
+<th>证据</th>
+<th>使用限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/gphoto/libgphoto2">libgphoto2</a>，2.5.34，05-30，LGPL-2.1</td>
+<td><a href="https://mail-archive.com/gphoto-devel@lists.sourceforge.net/msg01233.html">Z5II 实机邮件</a>记录 USB 0456、NEF 拍摄和调焦能力枚举。<a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/config.c#L8983-L9144">命令实现</a>含对焦、选点、手动驱动</td>
+<td>读到支持列表不保证每个组合可用。<a href="https://github.com/gphoto/libgphoto2/blob/29e59e2d03620cb65da0ebde4ea4113a697757ca/camlibs/ptp2/library.c#L1829-L1848">明确机型表</a>与通用 PTP 探测分开看</td>
+</tr>
+<tr>
+<td><a href="https://github.com/haecksenwerk/nico">NICO v1.0.5</a>，12-08，MIT</td>
+<td>Android USB，作者测过 Z5II。<a href="https://github.com/haecksenwerk/nico/blob/v1.0.5/app/src/main/java/com/haecksenwerk/nico/ptp/PtpSession.kt#L485-L518">取景实现</a>记录 384 字节头与 6048×4032 坐标系。当前主要输出图像与坐标系尺寸</td>
+<td><a href="https://github.com/haecksenwerk/nico/blob/v1.0.5/app/src/main/java/com/haecksenwerk/nico/camera/CameraRepository.kt#L259-L298">状态灯</a>涉及设备就绪推断，无法验证眼睛锐度</td>
+</tr>
+<tr>
+<td><a href="https://github.com/erik-sutton95/OpenZCine#supported-cameras">OpenZCine</a> / <a href="https://github.com/erik-sutton95/OpenCine/blob/09ac86b414547f952403ed582da468f0c2636f8a/Sources/OpenCineNikon/PTPLiveViewObject.swift#L617-L682">OpenCine</a>，12-12 主线，Apache-2.0</td>
+<td>前者列出 Z5II 监看/控制。后者从扩展预览头解析 AF 驱动、跟踪、框与脸眼信息，依据包含 ZR 原帧及<a href="https://github.com/erik-sutton95/OpenZCine/blob/main/Tests/OpenZCineCoreTests/LiveViewFrameTests.swift#L117-L183">构造测试</a></td>
+<td>预览头有多种格式，不与 NICO 直接套偏移。可贡献 Z5II 分模式实测、连拍有无中断、预览与曝光可否配对</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tauber01/ZENCHE">帧澈 ZENCHE</a>，v1.5.15，08-22，MIT</td>
+<td>Windows 中文界面，有<a href="https://github.com/Tauber01/ZENCHE/blob/main/docs/CAMERA_TEST_CHECKLIST.md">机型验收清单</a>。<a href="https://github.com/Tauber01/ZENCHE/blob/v1.5.15/native/windows/Services/PtpCamera.cs#L1300-L1370">Windows 对焦动作</a>会先尝试写设置，再请求 AF</td>
+<td>第一轮建议在机身上按快门，联机另做扰动对照。PTP 是电脑与机身的接口，不能当作卡口上每次电机指令的记录</td>
+</tr>
+<tr>
+<td><a href="https://sdk.nikonimaging.com/information/en/">尼康官方 SDK</a>，授权软件</td>
+<td>Remote Module SDK 2.0 已列 Z5II</td>
+<td>可作 Windows 联机备选，单独处理授权，未见能导出完整相位和电机时间序列的公开保证</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3　DonkeyKane 六期视频与原始证据如何对应</h2>
+<p>抽看了六期画面与字幕，重点复听了第三期 02:10–02:32，并把关键说法与所引项目逐项对照。视频最有用的思路是把“机器认出眼睛”拆成数个可分别检验的过程。</p>
+<div class="table"><table class="wide">
+<thead>
+<tr>
+<th>视频与时段</th>
+<th>可以带进研究的内容</th>
+<th>需要限定的部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1pvCezbEHL/?t=57">第 1 期</a> 00:57–02:52</td>
+<td>区分传感器、处理、通信和执行。<a href="https://www.nikon.com/company/technology/technology_fields/software_and_systems/af_system/">尼康 AF 系统</a>确认 Z9 每秒 120 次 AF 计算</td>
+<td>Z5II 速率待测。<a href="https://www.nikon.com/company/news/2023/0207_lens_01/">85/1.2 S</a> 用 STM，不能用作 SSVCM 标杆。<a href="https://www.nikon.com/company/news/2026/0224_imaging_01/">厂方速度口径</a>不能当通用加速度倍率</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1fMCBzYEjt/?t=49">第 2 期</a> 00:49–02:26</td>
+<td>光圈、光照和焦移都值得分别控制。查表范围也适合做边界检查</td>
+<td>取景时实际工作光圈、光信号与噪声都须验证。示意图中的误差倍率不能写入 Z5II 标定表。先同 f/4，再单独评价各镜头全开</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1tvC6zXETm/?t=19">第 3 期第一层</a> 00:19–00:59</td>
+<td>识别框、测距支撑区域和最后一张照片中的清晰平面可能不同。可用多深度目标或纹理方向检验</td>
+<td><a href="https://github.com/RawTherapee/RawTherapee/blob/dev/rtengine/camconst.json#L2111-L2132">RawTherapee 参数</a>和<a href="https://photonstophotos.net/GeneralTopics/Sensors_%26_Raw/Sensor_Analysis_Primer/Energy_Spectra_and_Repeating_Patterns.htm">频谱</a>是 Z6/Z7 等证据，不能锁定 Z5II 的相位行间距或窗口。<a href="https://blog.kasson.com/nikon-z6-7/z7-with-105-1-4-focus-shift-pinpoint-and-single-af-accuracy/">Kasson 的 Z7 静态试验</a>与<a href="https://www.fredmiranda.com/forum/topic/1609329/1">Z6 的取景观察</a>不足以排除所有机型的所有反差微调</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1tvC6zXETm/?t=59">第 3 期第二层</a> 00:59–01:48</td>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/subject-detect-research.md#L149-L208">Z30 检测缓冲记录</a>确有 320×228 的灰度有效区。<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-tracking-research.md#L140-L155">HO000093</a>出现检测计数 1/0 交替，导致要求连续命中的早期交接策略失败</td>
+<td>同文有其他有效尺寸。它描述检测输入，不能当相位传感器分辨率。日志采样交替也不能折算成每两张有一张脱焦</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1tvC6zXETm/?t=108">第 3 期第三层</a> 01:48–02:31</td>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-tracking-research.md#L44-L57">AF000118</a>和<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-tracking-research.md#L218-L225">AF000078</a>能支持特定 OK 追踪路径下的人脸交接问题。02:23 画面比较的是两个<strong>黄色</strong>主体框，<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/af-frame-colour.md#L26-L32">样式表</a>与此有关</td>
+<td>2013 字符串本身说明不了以后改过多少。Z30 的显示逻辑不能证明 Z5II 绿框如何触发。特别值得核对 <a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/csma_focus_point_display_216.html">Z5II 自定义 a10</a></td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1tvC6zXETm/?t=151">第 3 期结尾</a> 02:31–03:00</td>
+<td>EXPEED 7 已有独立鸟类检测网络的复现。可以把微点 AF 作为静态参考之一</td>
+<td><a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/focus_37.html">Z5II 手册</a>限定微点在照片 AF-S 使用，不能拿来跟拍运动。<a href="https://github.com/aoyukkk/forest-bird-af/blob/main/benchmark/1000/README.md">Z8 网络基准</a>也无法替代眼睛成片测试</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1MiCJzaEqr/?t=106">第 4 期</a> 01:46–03:22</td>
+<td><a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/lens-focus-lock.md#L92-L115">Z30 限焦研究</a>中，半按期间某类驱动命令平均约 15 条/秒，另一次动作内 2–6 条、间隔约 30 ms。<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/src/zmount.c#L513-L553">TZM-02</a>存在条件满足才发送的 1 ms 状态回报</td>
+<td>总线时钟、状态回报、平均发令数、动作中发令间隔和镜组响应是五个量。视频后段各机身延迟条为仿真示例，不能把 15 Hz 固定为 Z5II 的追焦上限</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1iCCnz1EGh/?t=34">第 5 期</a> 00:34–02:51</td>
+<td><a href="https://github.com/WonderLantern/z63-qemu/blob/main/patches/0055-docs-z63-tools-the-body-MCU-s-lens-side-recovered-fr.patch#L1277-L1330">Z6III 研究文档</a>给出了连接流程表和若干块长</td>
+<td>83 个表项有分支及收尾，见<a href="https://github.com/WonderLantern/z63-qemu/blob/main/patches/0055-docs-z63-tools-the-body-MCU-s-lens-side-recovered-fr.patch#L1399-L1409">模拟轨迹</a>。7,426 字节的长度不能确定每个字段用途。唯卓仕 9/2.8 的个例不能解释 85/1.8</td>
+</tr>
+<tr>
+<td><a href="https://www.bilibili.com/video/BV1v2CnzCEA5/?t=62">第 6 期</a> 01:02–03:10</td>
+<td>转接、区域选择、遮挡后恢复值得分别设对照。片末也明确保留未知量</td>
+<td>转接环、不同镜头、处理器一次换掉多个因素。先测原生 Z 组合，不拿动画中的成功率或延迟做基线</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Z5II 显示。</strong> Z5II 的 a10 开启 AF-C 完成对焦显示时，绿色表示相机作出了合焦判断。尼康在<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/focus_37.html">对焦注意事项</a>里也提醒，未能合焦时有时仍可能显示绿色。要研究“亲眼看见绿框，照片仍虚”，必须另有与曝光配对的屏幕记录。单份 NEF 的 FocusResult 不能重建当时显示颜色。若没有同步记录，报告名称应写“机身记录为合焦时的目标清晰率”。</p></article></html>

@@ -1,0 +1,41 @@
+{
+  "id": "fixed-reference-v1",
+  "design": "Prospective follow-up to the witness experiment after observing failures when mixing three focus settings. No re-estimation of the three-card classifier. New draws, geometry of the earlier four setups only. Simulation, no Nikon actuation parameters.",
+  "setups": [
+    [
+      35,
+      4,
+      1.8
+    ],
+    [
+      35,
+      1.8,
+      1.8
+    ],
+    [
+      85,
+      4,
+      3
+    ],
+    [
+      85,
+      1.8,
+      3
+    ]
+  ],
+  "rigs": 128,
+  "rep_offset": 1000,
+  "seed_new": 144370001,
+  "seed_probe": 154370001,
+  "focus": "Use the same field distributions, step units, jitter, initial offset and nine trial levels as witness.stimuli, with nonoverlapping seed blocks. Retain the three near, three far anchors. Compare nominal (three around geometric zero), biased (three around offset), mixed (three strongest central energies from separate trials), locked (select highest single central energy, then three new exposures holding that particular setting), returned (same, but a fixed return displacement sampled uniformly +/-0.20 step per rig). No use of known focus to rank trials. Failure to get valid frames counts. Fixed and returned use paired identical noise seeds. Ties go to first candidate.",
+  "queries": "Two fresh exposures at each of the nine witness steps, all shared between reference methods. An additional two nominally re-shot frames at exactly the selected setting, evaluated separately for all five calibrations. These assess repeatability relative to the selected setting, not accuracy at geometric zero. Independently resample all nine sweep positions plus the exact geometric center once with a second noise realization, estimate out-of-sample peak-energy regret from detected center scores.",
+  "methods": [
+    "nominal",
+    "biased",
+    "mixed",
+    "locked",
+    "returned"
+  ],
+  "primary": "Compare locked against mixed on original display. Success requires calibration rate >=95%, gain in strong-direction correctness >=30 percentage points, strong (absolute step >=.50) >=90% correct, <=1% opposite, exact geometric zero <=5% false sign, <=10% unknown. Include every strong and zero exposure. Report failures. Selected-setting retest and return error are secondary, separate from geometric zero. Keep +/-0.25 results.",
+  "secondary": "For all methods give setup-specific summaries. Compare locked vs mixed, locked vs biased, returned vs locked. 4096 bootstrap replicates re-sample complete rigs within each of four fixed setups with seed 667113. Report independent peak score loss, frequency of end selections, absolute chosen offset, cause of calibration failure. Do not estimate physical focus error or tune thresholds."
+}

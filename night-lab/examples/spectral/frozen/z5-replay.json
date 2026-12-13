@@ -1,0 +1,38 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "rawpy": "0.28.0",
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "OMP_NUM_THREADS": "1",
+  "adapter_sha256": "12db2ba7029b525d0a5faac62f4299a474034b5b9cab44a1ae0440079516f6d4",
+  "cohort": "z5ii",
+  "input_sha256": {
+    "7745": "387d613e1f81e43a704bc349d7c64ef297880a8f306b001baf8be39856c532de",
+    "7744": "133d8a624f2d39769dec3cb9e7b9ae81971ae8787b5e8d0675bc6ecd27ddef4b",
+    "7746": "ba6c66ece60b18eaf6a3461ecfbccd346af785a1db311b3e651ae0284232a1c8"
+  },
+  "files": {
+    "first/7744.json": "0deac6b69673cbba92acbccc11ae3716aa4aaf7786ee05b5056785c5d8538522",
+    "first/7744_120.csv": "38e610dff1dc858b6821f8dca39ca16d6d3911e13c3c39ece304add4d80e8ebe",
+    "first/7744_96.csv": "b0d1dd721644ca25b158a79a23380319038903a87d615f8201c9cb7f55ae950d",
+    "first/7745.json": "a23e2e70e644cf2f3f60ed3ec7f77ea07c81d672f217ff66a5c6b1d84b0da518",
+    "first/7745_120.csv": "cafa93f43c32241e66195e53fbf457a75e79d953f5b0911d122a60dda39df078",
+    "first/7745_96.csv": "239cee06b49c2e8b91ed60718ffee4250a33cbf4c65e6efe897796fa1c69bdba",
+    "first/7746.json": "8fada42c7f117810ec07c77165e9c2742a5101fcee31cfdc870d28266de0c667",
+    "first/7746_120.csv": "bf4738fed50e190f548d0493eb8c578c85d1a4511ee4174da17b218d488ed9c1",
+    "first/7746_96.csv": "62587d8de0a57e5344233b43b1353cc0b172fdd1fb991a1937a9e3d02341a010",
+    "first/controls.json": "e2605d0b5943457bc0237e68935c415a87b5e6a830c349d8787faecc88a706c8",
+    "first/negative.csv": "577ff660163552631bdab8ce1d4c9d7ecc04d5d83b2eda07a1551a7fbc228dc5",
+    "first/positive.csv": "5bec18e06fd878b5175f1b2dcdd987eb3667719d08698c581cb1780b1b0e6ab3",
+    "first/versions.json": "3ad442b3568f0bd9b872de11a962c1c791b43f17670fc44672cb1d833d26e97e",
+    "follow/brightness.csv": "5461a14519fb0ca06b2db2f3881bd9c070daad3e9eb0e66b5cec72a7e49a524c",
+    "follow/fold.csv": "e844942002afd0d581550f943a29f84a30d295e657f863fc892b4ab5371ffb2b",
+    "follow/shared.csv": "3b6bf8d5255a5eb0b575686d12dcbb023fc4b4af3f449baae4d75d652b74ddf5",
+    "follow/spatial.csv": "76ca7eea5220838b09ac7182834e4e78bced1f24dba34afe1a0d3c6fa9b5834a",
+    "follow/spectrum.csv": "a8eda7ad686286b1569b52f2caecb51e1cc39020fe59c1dd94d840b56119ac84"
+  }
+}

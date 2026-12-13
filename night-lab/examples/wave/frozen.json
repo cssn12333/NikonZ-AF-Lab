@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "protocol.json": "c470b87b749be36afcebdb899aae750ccd13d483ba3410145a1570f0b77f9cfb",
+    "tri_bench.py": "fee610f76a6cd64857101e68aaf34f1bc92b5778705575216aa376c54d31e1ee",
+    "tri_read.py": "e6142773970e8681180512379d68b506d3deacde02eae19a913770fb81263f77",
+    "tri_session.py": "f6c1b87acaa6901bbca0ccf65b84b81d759245ea6e0e08c11c81a60dda885d28",
+    "tri_target.py": "3176d024605620f9682b955b2467d262621eb587b11502790a09740e7b1ffae5",
+    "tri_vote.py": "445812b643777b59f79c7443b126a7a2cd48e2b611c3314922777591af77a650",
+    "wave.py": "e18350ff55c86d8c2a01ac541260363b1b4fe03d9ad9afeb17ac0125daffad0d",
+    "wave_run.py": "bb21abd798ff874cf9be8127667d695e010991785ae55cbd450c4658c1bc5c2c"
+  },
+  "quick": false
+}

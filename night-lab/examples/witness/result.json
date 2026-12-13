@@ -1,0 +1,45 @@
+{
+  "central": {
+    "biased": {
+      "calibrated": 256,
+      "full_triples": 256,
+      "median_absolute_step": 0.35195255000000003,
+      "sets": 256
+    },
+    "centered": {
+      "calibrated": 256,
+      "full_triples": 256,
+      "median_absolute_step": 0.015240199999999999,
+      "sets": 256
+    },
+    "sweep": {
+      "calibrated": 97,
+      "full_triples": 256,
+      "median_absolute_step": 0.1002778,
+      "sets": 256
+    }
+  },
+  "criteria": {
+    "reciprocal": {
+      "clean_loss": false,
+      "joint_loss": false,
+      "low_false": true,
+      "low_unknown": false,
+      "reduce_false": true
+    },
+    "sweep": {
+      "low_unknown": false,
+      "min_hit": false,
+      "raise_hit": false,
+      "rare_reverse": true,
+      "reduce_false": true
+    }
+  },
+  "jobs": 256,
+  "min_flux": 0.96499972,
+  "paired_rows": 69120,
+  "rendered_queries": 4608,
+  "rendered_references": 5376,
+  "synthetic": true,
+  "tested_images": 23040
+}

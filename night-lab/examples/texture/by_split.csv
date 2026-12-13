@@ -1,0 +1,7 @@
+outcome,split,images,groups,comparisons,events,unknown,percentage,equal_group_percentage
+drop,train,142,32,568,3,0,0.5282,0.0903
+drop,val,25,4,100,0,0,0.0,0.0
+drop,test,22,5,88,0,0,0.0,0.0
+either,train,142,32,568,5,0,0.8803,0.1155
+either,val,25,4,100,0,0,0.0,0.0
+either,test,22,5,88,0,0,0.0,0.0

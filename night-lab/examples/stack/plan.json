@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "date": "2026-12-13",
+  "scope": "先核对文件名、尺寸、位置标签及作者给出的手工区间。未检查像素分数或最优帧。以此冻结场景、测区、算法和评估。探索性研究，不是临床或相机性能认证。",
+  "files": {
+    "USAF.zip": {"bytes": 76165721, "sha256": "5b326c44144075c48e165566602ef2e12f8c8ae1f1df467f9b0ff2f9dfb7991c"},
+    "sony.zip": {"bytes": 17846633, "sha256": "7537ae59400a6116cdc84a914d7cb70f037a4fb692346fc59ae50d145d179910"}
+  },
+  "bath": {"labels": "11/{z}_{SD,HD}.jpeg. Compare stage z in EXIF. Same target at two resolutions, not independent.", "n": 20, "start": 1134, "step": 50, "reference_z_inclusive": [1784,1884], "reference_type": "Author manual whole-scene interval from comparison.ipynb cell 5. Use only on full-scene peaks, not as local truth.", "reference_sha256": "1ed216db286cb3081dc204a407bcb6848cc7b4163cbca712c45f751f41640be8"},
+  "sony": {"labels": "CVIA sony01..04 image{index}.jpg, focus.mat u in metres, sort by natural numeric frame, discard nonfinite u. No independent optimal label.", "development": ["sony01", "sony02"], "holdout": ["sony03", "sony04"]},
+  "analysis": {
+    "gray": "Pillow L. Native pixels. No registration, upsampling or additional JPEG.",
+    "areas": "One full frame per clean series and SD perturbations only for full-frame Bath check. For local tests center on Cartesian product of 0.2,0.5,0.8 by round-to-even, square side 96 Sony, 128 SD, 512 HD. Always perturb local crops. Full field is not a tenth ROI.",
+    "eligible": "Across clean stack require max within-ROI SD >=8 DN and median ROI mean >=8 DN. Show all counts and retained subset. Full frame reported separately.",
+    "metrics": ["T: mean squared Sobel gradients (valid 3x3)", "N: T / max(mean(Y),1)^2", "S: N numerator on separable [1,4,6,4,1]/16 valid smoothed image then valid Sobel. Denominator uses original Y mean.", "B: sum band energy of Hann-apodized, window-mean centered Y at 1/16 <= cycles/px < 1/4 normalized by squared mean, window energy and area. Radial rfft weighting."],
+    "cases": ["clean", "gain_up", "gain_down", "white8", "ramp_up", "ramp_down", "shift", "mixed"],
+    "perturb": "p=i/(n-1) from first retained frame. Monotone gain 0.7 to 1.3 or reverse on DN, additive iid Gaussian sigma 8 or 2 to 12 DN or reverse. Shift integer x,y uniform in [-2,2] before crop. Full frame shift uses mirrored borders. Mixed=gain_up+ramp_up+shift. Round to nearest and clip [0,255]. No source images saved.",
+    "seeds": [9021, 9022, 9023],
+    "random_design": "Independent pseudorandom fields per scene/frame/seed, same per-frame perturbation across metrics, all ROIs and relevant conditions. Gain cases deterministic, other cases repeat three times. No Monte Carlo independence claim.",
+    "peak": "First argmax. Compare each algorithm to its own clean peak: absolute retained frame shift, step <=1, clean score retained at perturbed peak, fraction losing >5% of clean score. Supplement with focus-label shift in native units. Report frequency across all crop-seed combinations, no independent-data claims.",
+    "clean_checks": "Report clean ROI cross-metric peak span, number of frames >=95% of peak by measure, boundary peaks, full field vs local peaks. Bath whole-image reference agreement is a separate descriptive check. Do not infer direction of physical lens motion. Do not optimize on held-out scenes."
+  }
+}

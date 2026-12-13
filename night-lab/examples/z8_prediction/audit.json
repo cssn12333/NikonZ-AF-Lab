@@ -1,0 +1,256 @@
+{
+  "rows": 1651,
+  "cohort": 1297,
+  "missing_start": [
+    [
+      "B18",
+      0
+    ],
+    [
+      "B18",
+      1
+    ],
+    [
+      "B18",
+      2
+    ],
+    [
+      "B18",
+      3
+    ],
+    [
+      "B18",
+      4
+    ],
+    [
+      "B18",
+      5
+    ]
+  ],
+  "clock_offset_s": 28800,
+  "time_grid_ms": 10,
+  "clock_by_fps": {
+    "20": {
+      "pairs": 1040,
+      "repeat_phase_triple": 0,
+      "repeat_phase_and_code": 0,
+      "age_above_cap_t": 0,
+      "travel_disagreement_t": 3
+    },
+    "10": {
+      "pairs": 63,
+      "repeat_phase_triple": 0,
+      "repeat_phase_and_code": 0,
+      "age_above_cap_t": 0,
+      "travel_disagreement_t": 0
+    },
+    "60": {
+      "pairs": 163,
+      "repeat_phase_triple": 81,
+      "repeat_phase_and_code": 63,
+      "age_above_cap_t": 147,
+      "travel_disagreement_t": 0
+    }
+  },
+  "sklearn": "1.9.1",
+  "features_checked": 27852,
+  "post_hoc": true,
+  "move10_delete_two": {
+    "n_pairs": 300,
+    "low": 0.00253683322267006,
+    "high": 0.005266041527641668,
+    "omitted_for_low": [
+      "B15",
+      "B24"
+    ],
+    "kept_n": 1168,
+    "kept_events": 292,
+    "refit_brier": {
+      "history": 0.15605215550232732,
+      "phase": 0.15336069263988736,
+      "full": 0.153222790374836
+    },
+    "refit_gain": 0.0028293651274913234
+  },
+  "drop20_delete_two": {
+    "n_pairs": 300,
+    "low": 1.2331916393069722e-05,
+    "high": 0.0045930550248490885,
+    "omitted_for_low": [
+      "B17",
+      "B24"
+    ],
+    "kept_n": 1157,
+    "kept_events": 60,
+    "refit_brier": {
+      "history": 0.047495191714843114,
+      "phase": 0.045763213712606526,
+      "full": 0.046969882017203785
+    },
+    "refit_gain": 0.0005253096976393298
+  },
+  "comparisons": [
+    {
+      "outcome": "move10",
+      "split": "group",
+      "model": "rate",
+      "n": 1266,
+      "max_probability_delta": 0.0,
+      "max_metric_delta": 4.888166260652582e-10
+    },
+    {
+      "outcome": "move10",
+      "split": "group",
+      "model": "history",
+      "n": 1266,
+      "max_probability_delta": 3.2520974418970283e-07,
+      "max_metric_delta": 4.880404691487428e-10
+    },
+    {
+      "outcome": "move10",
+      "split": "group",
+      "model": "phase",
+      "n": 1266,
+      "max_probability_delta": 3.6943199133165905e-07,
+      "max_metric_delta": 1.003194216586678e-08
+    },
+    {
+      "outcome": "move10",
+      "split": "group",
+      "model": "drive",
+      "n": 1266,
+      "max_probability_delta": 6.137035895581455e-07,
+      "max_metric_delta": 1.0472298361818844e-08
+    },
+    {
+      "outcome": "move10",
+      "split": "group",
+      "model": "full",
+      "n": 1266,
+      "max_probability_delta": 6.459337631437023e-07,
+      "max_metric_delta": 2.3160818485301604e-08
+    },
+    {
+      "outcome": "move10",
+      "split": "forward",
+      "model": "rate",
+      "n": 614,
+      "max_probability_delta": 0.0,
+      "max_metric_delta": 4.4062264947797303e-10
+    },
+    {
+      "outcome": "move10",
+      "split": "forward",
+      "model": "history",
+      "n": 614,
+      "max_probability_delta": 3.67642845056082e-08,
+      "max_metric_delta": 3.3988154513053814e-09
+    },
+    {
+      "outcome": "move10",
+      "split": "forward",
+      "model": "phase",
+      "n": 614,
+      "max_probability_delta": 7.879838870294975e-08,
+      "max_metric_delta": 1.1598647597921286e-09
+    },
+    {
+      "outcome": "move10",
+      "split": "forward",
+      "model": "drive",
+      "n": 614,
+      "max_probability_delta": 2.7831113702525556e-07,
+      "max_metric_delta": 3.839362933133472e-08
+    },
+    {
+      "outcome": "move10",
+      "split": "forward",
+      "model": "full",
+      "n": 614,
+      "max_probability_delta": 2.894087794413913e-07,
+      "max_metric_delta": 2.40646693128177e-08
+    },
+    {
+      "outcome": "drop20",
+      "split": "group",
+      "model": "rate",
+      "n": 1266,
+      "max_probability_delta": 0.0,
+      "max_metric_delta": 2.9931795930693283e-10
+    },
+    {
+      "outcome": "drop20",
+      "split": "group",
+      "model": "history",
+      "n": 1266,
+      "max_probability_delta": 1.1035112634782962e-07,
+      "max_metric_delta": 7.744693775180167e-10
+    },
+    {
+      "outcome": "drop20",
+      "split": "group",
+      "model": "phase",
+      "n": 1266,
+      "max_probability_delta": 3.128648431716119e-07,
+      "max_metric_delta": 4.066462361285161e-09
+    },
+    {
+      "outcome": "drop20",
+      "split": "group",
+      "model": "drive",
+      "n": 1266,
+      "max_probability_delta": 3.6343561476970265e-07,
+      "max_metric_delta": 9.16112974369554e-09
+    },
+    {
+      "outcome": "drop20",
+      "split": "group",
+      "model": "full",
+      "n": 1266,
+      "max_probability_delta": 2.4627280537092844e-07,
+      "max_metric_delta": 1.0681284384750356e-08
+    },
+    {
+      "outcome": "drop20",
+      "split": "forward",
+      "model": "rate",
+      "n": 614,
+      "max_probability_delta": 0.0,
+      "max_metric_delta": 3.094462602826198e-10
+    },
+    {
+      "outcome": "drop20",
+      "split": "forward",
+      "model": "history",
+      "n": 614,
+      "max_probability_delta": 1.0601352784522788e-07,
+      "max_metric_delta": 1.552898726275842e-09
+    },
+    {
+      "outcome": "drop20",
+      "split": "forward",
+      "model": "phase",
+      "n": 614,
+      "max_probability_delta": 4.7384583329312946e-07,
+      "max_metric_delta": 1.3306442836480414e-08
+    },
+    {
+      "outcome": "drop20",
+      "split": "forward",
+      "model": "drive",
+      "n": 614,
+      "max_probability_delta": 2.7721782813738827e-07,
+      "max_metric_delta": 1.4414142934793261e-09
+    },
+    {
+      "outcome": "drop20",
+      "split": "forward",
+      "model": "full",
+      "n": 614,
+      "max_probability_delta": 3.29938769749738e-07,
+      "max_metric_delta": 1.4966977351926758e-08
+    }
+  ],
+  "max_abs_probability_delta": 6.459337631437023e-07,
+  "max_abs_metric_delta": 3.839362933133472e-08
+}

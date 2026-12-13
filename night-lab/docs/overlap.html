@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>同一帧看不清，能把两张照片判成一绿一红吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="overlap.md">Markdown</a></div></nav><article><h1 id="同一帧看不清能把两张照片判成一绿一红吗">同一帧看不清，能把两张照片判成一绿一红吗？</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#一个只可能是-50-的例子">一个只可能是 50% 的例子</a></li>
+<li><a href="#计算和限制">计算和限制</a></li>
+<li><a href="#如何验证">如何验证</a></li>
+</ul>
+</div>
+</details>
+<p><strong>如果两张照片的判断只差同一帧手机画面，这一帧不能在一张里算绿，在另一张里又算非绿。</strong> <a href="../examples/sync/review.html">打开配对页</a>，点“试一个共用手机帧的例子”。六张均为合成记录，无须相机或安装软件。先看原始交叉表，再看下方的两个范围。</p>
+<h2 id="一个只可能是-50-的例子">一个只可能是 50% 的例子</h2>
+<p>在<a href="sync.html">原来的保护段规则</a>里，一张照片取前一个号码的最后一帧、本号的全部手机帧和后一个号码的第一帧。短例中每号仅有一帧。两张相邻照片 T01、T02 都用到了 002 号的同一个看不清的画面。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>照片</th>
+<th>盲评</th>
+<th>保护段，按时间顺序</th>
+<th>能否符合“所取画面全绿”</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td>清晰</td>
+<td>000 绿、001 绿、002 未知</td>
+<td>取决于 002</td>
+</tr>
+<tr>
+<td>T02</td>
+<td>发软</td>
+<td>001 绿、002 未知、003 绿</td>
+<td>同样取决于 002</td>
+</tr>
+<tr>
+<td>T03</td>
+<td>清晰</td>
+<td>004、005、006 均绿</td>
+<td>已经符合</td>
+</tr>
+<tr>
+<td>T04</td>
+<td>发软</td>
+<td>005、006、007 均绿</td>
+<td>已经符合</td>
+</tr>
+<tr>
+<td>T05</td>
+<td>发软</td>
+<td>008 绿、009 非绿、010 绿</td>
+<td>混色，不能全绿</td>
+</tr>
+<tr>
+<td>T06</td>
+<td>未知</td>
+<td>照片号码不明</td>
+<td>单列未配对</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整保护段共五张。其中两张观察到全绿，已有一张发软。把 002 设为非绿，发软比例为 <strong>1/2</strong>。设为绿，T01 和 T02 同时纳入，比例变成 <strong>2/4</strong>。两种假设都是 50%。如果逐张独立猜色，就会多出 1/3 或 2/3 两个根本无法实现的结果。</p>
+<p>再考虑缺号的 T06。对它不加任何共用约束，允许其不计入，或以清晰、发软之一计入全绿分母，则整批的保守范围变为 1/3 至 2/3。这个更宽的范围来自缺失配对。原始记录里只有 T03 和 T04 确实观察到附近全绿。</p>
+<h2 id="计算和限制">计算和限制</h2>
+<ol>
+<li>需要先勾选并实际确认配对条件。无法确认时，配对仍保留未知，不给补判范围。若录像中断或跳号，先按<a href="sync.html">配对说明</a>分段处理。</li>
+<li>问题限定为“假如可把无法判色的手机帧逐一补为绿或非绿，保护段全绿的照片中有多大比例发软”。已知非绿永远排除全绿。保护段混色在原三分类里归未知，在这道二选一问题里可以排除。无法判图的照片分别考虑清晰与发软。黑屏、遮挡、无框未必存在可确认的颜色，极端补判仅检查结论对假设的依赖。</li>
+<li>在有完整保护段的子集中，<a href="../examples/sync/overlap.js">计算程序</a>依次遍历号码。当前号的首帧影响上一号，末帧影响下一号，每帧还影响本号。某号只有一帧时，三个位置共享同一个选择。对于状态相同、所影响位置完全相同的未知帧，只需要考虑它们是否至少有一个非绿。</li>
+<li>每走一步便可确定前一号是否全绿。为下两号保留“已见非绿”两个标记，再按当前全绿张数保存最少与最多发软数。未来的步骤只依赖这两个标记，且每计入一组照片，发软数只做加法。所以同一状态和分母下的两个端点足够求比例极值。页面列出能同时成立的分母及其上、下限，不假设中间每个分母都可达。</li>
+<li>缺号或缺邻号照片不参加上面的精确复核。外围范围允许它们各自任意加入或排除。要降低比例可加入全部清晰和未知图，要提高比例则加入全部发软和未知图。没有全绿照片时比例没有定义，始终单列，不记成 0%。</li>
+<li>只对当次输入的一段记录计算。<strong>窗口全绿和曝光时全绿是两个问题。</strong> <a href="sync-limits.html">手机积分之间的空隙</a>会留下真实状态不明的时间，窗口全部可判也无法消除它。不要当成相机内部误判率、统计置信区间或因果估计。</li>
+</ol>
+<h2 id="如何验证">如何验证</h2>
+<p><a href="../tests/test_overlap.py">独立 Python 穷举</a>与浏览器使用的 JavaScript 对照。对五个单帧号码遍历全部 243 种颜色组合，另抽 400 组有重复号码拍摄、多手机帧、缺号和未知判图的输入，逐一枚举未知帧、判图和外圈纳入方式。校验每个可达分母下的极值及零分母标记。另查本页例子和 1,000 个编号、998 张照片的规模测试。</p>
+<pre><code class="language-powershell">python -B -m unittest discover -s tests -p test_overlap.py -v
+</code></pre>
+<p>自动对照需要 Node.js，日常使用只要浏览器。两层范围都是派生显示，CSV 仍保留原始标签、保护段和残缺原因。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

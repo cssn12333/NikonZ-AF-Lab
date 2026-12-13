@@ -1,0 +1,30 @@
+control,result,width_px,height_px,max_center_error_px,max_relative_side_error,score_left,score_center,score_right,min_edge,flags_or_reason
+baseline,measured,1260,459,0.0027,0.002821,0.167037,0.162844,0.153813,0.945,
+half_gain,warning,1260,459,0.0069,0.00276,0.167048,0.162954,0.153768,0.94,low_contrast
+dim_noisy,warning,1260,459,0.0303,0.002908,0.170079,0.166158,0.156105,0.9495,low_contrast|noise
+clipped,warning,1260,459,0.002,0.002832,0.1988,0.195909,0.184906,1.0,clipping_risk
+dark,rejected,1260,459,,,,,,,有效纸卡候选为 0，需恰好三张。
+busy_background,measured,1260,459,0.0103,0.002802,0.167908,0.163753,0.154736,0.9524,
+small_24mp,warning,6048,4032,0.006,0.007777,0.082576,0.068232,0.083278,0.8093,undersampled
+large_24mp,measured,6048,4032,0.0169,0.001242,0.185257,0.187933,0.185813,1.0,
+large_size_ratio,rejected,1485,540,,,,,,,三张纸卡的尺寸比例或高度差超限。
+large_y_offset,rejected,1260,459,,,,,,,三张纸卡的尺寸比例或高度差超限。
+large_rotation,rejected,1260,459,,,,,,,有效纸卡候选为 2，需恰好三张。
+missing_right,rejected,1260,459,,,,,,,有效纸卡候选为 2，需恰好三张。
+empty_frame,rejected,1260,459,,,,,,,有效纸卡候选为 2，需恰好三张。
+different_print,rejected,1260,459,,,,,,,候选纸卡的内部图案不一致。
+same_unrelated_print,measured,1260,459,0.002,0.002821,0.162247,0.159576,0.152254,0.945,
+four_prints,rejected,1320,360,,,,,,,有效纸卡候选为 4，需恰好三张。
+heavy_blur,warning,1260,459,0.0261,0.003018,0.009415,0.006439,0.00933,0.4565,low_contrast|weak_frame
+extreme_blur,rejected,1260,459,,,,,,,有效纸卡候选为 2，需恰好三张。
+sigma_0.5,measured,1260,459,0.0,0.00149,0.202991,0.205846,0.202924,0.995,
+sigma_1.0,measured,1260,459,0.0,0.001303,0.112224,0.113523,0.112087,0.935,
+sigma_1.5,measured,1260,459,0.0043,0.001382,0.067448,0.06883,0.067353,0.8469,
+sigma_2.0,measured,1260,459,0.0038,0.00138,0.040914,0.042126,0.040843,0.7713,
+sigma_2.5,measured,1260,459,0.0134,0.001373,0.025642,0.027017,0.025595,0.7079,
+sigma_3.0,measured,1260,459,0.002,0.001343,0.01725,0.01802,0.017217,0.6565,
+sigma_4.0,warning,1260,459,0.0057,0.001265,0.009415,0.009849,0.009414,0.5683,weak_frame
+sigma_5.0,warning,1260,459,0.0255,0.001323,0.006581,0.007045,0.006594,0.5164,weak_frame
+sigma_6.0,warning,1260,459,0.0371,0.001404,0.005974,0.006565,0.005997,0.481,weak_frame
+sigma_7.0,warning,1260,459,0.0154,0.0023,0.006674,0.007314,0.006707,0.4643,low_contrast|weak_frame
+sigma_8.0,warning,1260,459,0.0297,0.002706,0.00849,0.010152,0.008549,0.4507,low_contrast|weak_frame

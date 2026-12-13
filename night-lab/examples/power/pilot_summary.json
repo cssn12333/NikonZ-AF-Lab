@@ -1,0 +1,24 @@
+{
+  "pilot": {
+    "demo": true,
+    "pairs": 5,
+    "up": 1,
+    "down": 2,
+    "tie": 1,
+    "invalid": 1,
+    "informative": 3,
+    "h": 0.6,
+    "low": 0.14663279963467318,
+    "high": 0.9472550494736831,
+    "min_frames": 14,
+    "max_frames": 14,
+    "frames_per_run": 14.0,
+    "unknown": 17,
+    "exposures": 140
+  },
+  "fps": 7,
+  "reset": 8,
+  "review": 0.7,
+  "unit": 0.6933333333333332,
+  "limit": 200
+}

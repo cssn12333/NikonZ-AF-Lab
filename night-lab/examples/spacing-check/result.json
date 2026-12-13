@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "renderings": 11040,
+  "blocks": 48,
+  "base_queries": 1344,
+  "references": 4320,
+  "queries": 6720,
+  "psf_total": 33120,
+  "analysis_sha256": "01314b44b5a45e52ff7e40f12782e223e5fb63ff9bac59d9a4c76aaefe1f4087"
+}

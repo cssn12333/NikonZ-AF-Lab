@@ -1,0 +1,31 @@
+{
+  "protocol": "adaptive-v1",
+  "model_sha256": "55cd71bf91027769ae32ae720e0a4de545e8f8a183411b20eabec8919d435eb0",
+  "train": {
+    "speed_m_s": [0.75, 1.1], "delays_ms": [[10, 8], [30, 16]],
+    "sigma": [0.00075, 0.002], "event_ms": [940, 1080],
+    "seed_af_ms": [[6111, 0], [6112, 5], [6113, 11]], "shutter_ms": [12, 42, 69, 99, 129],
+    "scenes": ["stop", "reverse", "approach", "static"]
+  },
+  "test": {
+    "speed_m_s": [0.50, 0.95, 1.35], "delays_ms": [[7, 6], [21, 12], [38, 19]],
+    "sigma": [0.0004, 0.0014, 0.0035], "event_ms": [847, 1043, 1217],
+    "seed_af_ms": [[7201, 2], [7202, 3], [7203, 7], [7204, 12], [7205, 15], [7206, 18]],
+    "shutter_ms": [3, 26, 51, 75, 97, 119, 141],
+    "scenes": ["stop", "reverse", "approach", "static", "spike_far", "spike_near", "blind_reverse"]
+  },
+  "baselines": ["hold", "cv5"],
+  "gates": [1.5, 2.0, 2.8],
+  "actions": ["brake", "short"],
+  "selection": {
+    "weights": {"stop": 0.35, "reverse": 0.35, "approach": 0.20, "static": 0.10},
+    "minimum_delta_pp": {"stop": 0, "reverse": 0, "approach": -1.5, "static": -1.0},
+    "rule": "Maximize weighted hit rates among candidates satisfying floors against cv5. If none, report best weighted candidate and flag failure. Ties in listed action then gate order. Never reselect after test."
+  },
+  "model": "Same Config defaults except noise and two delays. Start at 3.8 m. Move at constant speed from 200 ms. Instant stop or symmetric reversal at event_ms. Static has no speed factor. Approach and static have no event factor.",
+  "detector": "Fit previous five contiguous observations. Require abs(slope per AF period) >= 0.8 sigma. Fire only if signed slowing innovation exceeds k sqrt(2.1) sigma. Override current and next two valid contiguous forecasts. Suppress retriggers within this span. Clear on gap.",
+  "actions_detail": "brake holds newest value. short extrapolates with last 2,3,4 observations. Outside override use cv5. During missing observations use original cv5 coast. Comparator half uses cv5 half lead everywhere. Ablation once fires for one observation, accepts retriggers.",
+  "abnormal": "First sample at or after event during approach shifted by -0.030 or +0.030 inverse m. Blind reverse hides samples in [event, event+100) with true target still scored.",
+  "windows": "First exposure at or after event for stop and reverse. Approach exposures from 400 ms. Static all. Spike three shots from first corrupted sample. Blind reverse first exposure. Also report next two turn shots, near misses, MAE, first-shot split by earliest possible informative motion, and matched wins/losses. No first-shot attribution to the detector if no changed input can yet move plant.",
+  "evaluation": "Same input stream per scenario and seed shared by policies. Multiple shutter phases are probes of a common trajectory. No significance or camera claim. Test once after freezing selection and code."
+}

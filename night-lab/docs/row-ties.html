@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>行残差勘误，打平的图块怎样计数 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="row-ties.md">Markdown</a></div></nav><article><h1 id="行残差勘误打平的图块怎样计数">行残差勘误，打平的图块怎样计数</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#哪些数改变了">哪些数改变了</a></li>
+<li><a href="#为什么能用整数比较">为什么能用整数比较</a></li>
+<li><a href="#什么保持不变">什么保持不变</a></li>
+<li><a href="#离线核对">离线核对</a></li>
+</ul>
+</div>
+</details>
+<p><strong>原分析有少数数学上打平的图块被算成了“同向”。</strong> 按精确整数重新比较，Z5II 的 DK-04 从 66.12% 改为 <strong>66.08%</strong>，PB-01 从 61.71% 改为 <strong>61.30%</strong>。三份 CC0 的 Z5II 统计不变。四份媒体图仍有三份通过，PB-01 的平均残差降幅仍为 4.86%，低于原设的 10% 条件。</p>
+<p>本页只更正<a href="rows.html">原行残差</a>和<a href="../examples/rows/dither.html">解码器对照</a>中蓝位水平方向、左右各隔一个蓝位的主比较 <code>B,h1</code>，每个文件沿用原来选定的余数。原始表和计算程序保持原样。</p>
+<h2 id="哪些数改变了">哪些数改变了</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>读数及文件</th>
+<th style="text-align: right;">原行号余数</th>
+<th style="text-align: right;">合格块</th>
+<th style="text-align: right;">原同向数</th>
+<th style="text-align: right;">严格同向数</th>
+<th style="text-align: right;">平手总数</th>
+<th style="text-align: right;">原比例 → 严格比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rawpy · Z5II DK-04</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2,515</td>
+<td style="text-align: right;">1,663</td>
+<td style="text-align: right;">1,662</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">66.12% → 66.08%</td>
+</tr>
+<tr>
+<td>rawpy · Z5II PB-01</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,695</td>
+<td style="text-align: right;">1,046</td>
+<td style="text-align: right;">1,039</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">61.71% → 61.30%</td>
+</tr>
+<tr>
+<td>rawpy · D750 898</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2,106</td>
+<td style="text-align: right;">1,022</td>
+<td style="text-align: right;">1,004</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">48.53% → 47.67%</td>
+</tr>
+<tr>
+<td>dnglab · Z5II PB-01</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1,659</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: right;">1,039</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">62.69% → 62.63%</td>
+</tr>
+<tr>
+<td>dnglab · D750 898</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2,082</td>
+<td style="text-align: right;">1,034</td>
+<td style="text-align: right;">1,020</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">49.66% → 48.99%</td>
+</tr>
+<tr>
+<td>dnglab · Z6 3582</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">2,472</td>
+<td style="text-align: right;">2,290</td>
+<td style="text-align: right;">2,289</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">92.64% → 92.60%</td>
+</tr>
+</tbody>
+</table></div>
+<p>11 份文件各由两个软件读一次，共 22 行统计，另 16 行计数一致。两个解码器处理同一张照片，不能合计拍摄次数。少量整数读数变化会使部分像素越过筛选界限，因而同一文件的合格块数也可以不同。表中每一行自己的分母不变，<strong>所有平手都留在分母里</strong>。</p>
+<p>例如 PB-01 用 rawpy 解码时，1,695 个合格块中，1,039 块严格低于对照，9 块打平，647 块高于对照。旧程序把 9 个平手中的 7 个计入同向。另两个平手原本就没算进去，不能直接从旧数中扣掉全部平手。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>原记录</th>
+<th>逐文件勘误</th>
+<th style="text-align: right;">同向数改变</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../examples/rows/primary.csv">主表</a></td>
+<td><a href="../examples/row-ties/primary.csv">主表核对</a></td>
+<td style="text-align: right;">1 / 7</td>
+</tr>
+<tr>
+<td><a href="../examples/rows/holdout.csv">外部复核</a></td>
+<td><a href="../examples/row-ties/holdout.csv">外部复核核对</a></td>
+<td style="text-align: right;">2 / 4</td>
+</tr>
+<tr>
+<td><a href="../examples/rows/decoder_change.csv">第二个解码器</a></td>
+<td><a href="../examples/row-ties/decoder_change.csv">解码器核对</a></td>
+<td style="text-align: right;">3 / 11</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="为什么能用整数比较">为什么能用整数比较</h2>
+<p>沿用<a href="../examples/rows/protocol.json">预设方案</a>的 48 × 48 蓝位块。每块按原始行号除以 12 的余数分成 1、3、5、7、9、11 六组。每组先筛除不合格的三点，再取 <code>|2 × 中心 − 左邻 − 右邻|</code> 的普通中位数 m。每组至少有 192 个有效位置，六个 m 的中位数至少为 2。分组、边界、筛选都保持不变。</p>
+<p>对某个目标组 j，原本要判断的是</p>
+<pre><code class="language-text">ln(mⱼ + 0.5) &lt; 其余五个 ln(mᵢ + 0.5) 的算术平均
+</code></pre>
+<p><a href="../afnight/rows.py">原程序</a>令 t = ln(m + 0.5)，按 <code>(6 × tⱼ − 六项 t 之和) / 5</code> 计算差值，再检查它是否小于零。两边非常接近时，浮点数乘法与逐项加法的舍入可能不同。以六个 m 都为 2.5 为例，精确差值为零。本机 NumPy 计算得到约 −1.78 × 10⁻¹⁶，其他运行环境的末位可能不同。</p>
+<p>这里的原始采样是整数，三点绝对差也是整数。中位数在样本数为奇数时取正中央的值，偶数时取中间两值的平均，因此 2m 一定是整数。定义 <strong>v = 2m + 1</strong>，刚好是 m + 0.5 的两倍，且总为正。利用对数的单调性，把两边乘 5、取指数，再同乘 2⁵，得到</p>
+<pre><code class="language-text">vⱼ⁵ &lt; 其余五个 vᵢ 的乘积     严格同向
+vⱼ⁵ = 其余五个 vᵢ 的乘积     平手
+vⱼ⁵ &gt; 其余五个 vᵢ 的乘积     反向
+</code></pre>
+<p>平手不要求六个中位数全一样。例如六个 v 按余数升序为 4、16、8、8、8、8，余 9 的 8⁵ 与 4 × 16 × 8³ 相等。程序直接把排好序的两个中间残差相加再加 1。奇数个样本时两个下标相同。比较乘积前转成 Python 任意精度整数，以免 64 位整数溢出。</p>
+<p>此等式依赖整数残差、普通中位数、加 0.5、其余五组等权的对数平均。它不能直接用于改变过权重、平滑常数或统计量的算法，也不用于<a href="spectral.html">频谱</a>、<a href="row-roi.html">小窗口排名</a>或绿框判别。其他色位、步长和辅助表的符号计数未在本次重算。</p>
+<h2 id="什么保持不变">什么保持不变</h2>
+<p>原门槛要求同向比例严格超过 60%，这里精确检查 <code>5 × 严格同向数 &gt; 3 × 合格块数</code>。其余四项沿用原表的合格块数、唯一最低点、平均对数差换算的降幅和随机轮换尾部比例。由于本次只改每块正负号的计数，不改用于求均值及轮换的连续差值，所以降幅、最低点、轮换结果均沿用原报告。Z5II 的逐份结论没有变化。其他机型原来仅供对照，判定栏仍然留空。</p>
+<h2 id="离线核对">离线核对</h2>
+<p>在 <code>night-lab</code> 下用 Python 3.11 或更高版本运行。<a href="../afnight/row_ties.py">独立程序</a>不调用原有分析模块。第一条只用标准库，检查七份来源表的摘要、每行分母、计数、百分比和门槛。它不能从旧汇总恢复每块的中位数。第二条运行<a href="../tests/test_row_ties.py">测试</a>，合成数组测试需要 NumPy。</p>
+<pre><code class="language-powershell">python -B -m afnight.row_ties
+python -B -m unittest discover -s tests -p test_row_ties.py -v
+</code></pre>
+<p>实际重算需要本地完整 NEF，文件名须与表中相同。七份 CC0 见<a href="../../af-lab/examples/z5/fixtures.json">三份 Z5II</a>与<a href="../examples/rows/refs.csv">四个对照机型</a>，四份评测图见<a href="../examples/gallery/headers.csv">来源索引</a>与<a href="../examples/rows/checked.csv">文件摘要</a>。还要核对<a href="../examples/rows/decoders.csv">解码后矩阵的尺寸与摘要</a>。程序不下载或输出图片。以下目录仅为示例，两个输出目录应尚不存在。</p>
+<pre><code class="language-powershell">python -B -m afnight.row_ties --inputs ./inputs/cc0 --out ./ties-cc0
+python -B -m afnight.row_ties --inputs ./inputs/cc0 ./inputs/dk ./inputs/pb --include-reviews --dnglab ./tools/dnglab.exe --out ./ties-all
+</code></pre>
+<p>第一条只生成七份 CC0 的 rawpy 主表。第二条生成全部三张表，缺文件、输入摘要不符或解码矩阵变化就停止。本次使用 Python 3.13.7、NumPy 2.5.1、rawpy 0.28.0、LibRaw 0.22.2 和 dnglab 0.8.0。另一次逐块核对确认，旧浮点法与精确判号的同向差异只出现在平手块。</p>
+<p>输出 <code>original</code> 由冻结表的同向百分比与分母还原，<code>strict</code>、<code>ties</code>、<code>positive</code> 相加等于合格块数 n。<code>excess</code> 是原同向数减严格同向数，<code>delta_pp</code> 是严格比例减原比例的百分点数。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

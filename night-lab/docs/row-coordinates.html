@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>从 Z6 的第 32 行到 Z5II 的蓝色采样行 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="row-coordinates.md">Markdown</a></div></nav><article><h1 id="从-z6-的第-32-行到-z5ii-的蓝色采样行">从 Z6 的第 32 行到 Z5II 的蓝色采样行</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#先把行号对齐">先把行号对齐</a></li>
+<li><a href="#rawtherapee-两项滤波各选哪些行">RawTherapee 两项滤波各选哪些行</a></li>
+<li><a href="#事后对照两组同为满权重的蓝位">事后对照两组同为满权重的蓝位</a></li>
+<li><a href="#哪些证据还缺失">哪些证据还缺失</a></li>
+<li><a href="#本地复算">本地复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>RawTherapee 的 Z6 参数以第 32 行为修正中心。三张 Z5II 无损 NEF 的蓝位残差低谷落在第 33 行所属的那一组。</strong> 两组只差一行，但软件也对另一边的第 31 行给了相同权重。比较这两边的蓝位，33 行那组的水平残差约低 27%。这个差异值得单独复核。它不足以给 Z5II 填入 32、33 或其他相位偏移。</p>
+<p><a href="rows.html">行残差</a> · <a href="spectral.html">独立频谱</a> · <a href="../examples/rows/coords.csv">按余数枚举</a> · <a href="../examples/rows/upstream.html">英文核查草稿，未发送</a></p>
+<h2 id="先把行号对齐">先把行号对齐</h2>
+<p>本文的“相位”指行号除以 12 的余数。这里没有提取相机用于测距的左右瞳图像，也没有测量两幅图像的相位差。行列均从 0 起，在旋转和去马赛克之前读数组。坐标写成 (x,y)，数组写成 [y,x]。</p>
+<p><a href="../examples/rows/files.csv">实测输入</a>与<a href="../afnight/rows.py">解码检查</a>使用完整单通道 RAW 数组。三张文件的色表均为 RGGB，左、上可见区边距均为 0。每个数组元素只有一个采样值，颜色由位置决定。偶数行为 R、G1，奇数行为 G2、B。蓝位取奇行奇列，蓝平面第 k 行对应文件数组第 2k+1 行。每隔 12 条文件行，相当于蓝平面每隔 6 行。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">零基文件行 y</th>
+<th style="text-align: right;">y 除以 12 的余数</th>
+<th>列 0、1 的颜色</th>
+<th style="text-align: right;">蓝平面行号</th>
+<th style="text-align: right;">Z6 行噪声混合权重</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">31</td>
+<td style="text-align: right;">7</td>
+<td>G2、B</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">8</td>
+<td>R、G1</td>
+<td style="text-align: right;">无</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">9</td>
+<td>G2、B</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表展示编号和权重。残差计算跳过边缘，比较的是整组行，未单独取第 33 行作证。蓝平面的 k 除以 6 余 4 时，文件行号除以 12 余 9。若只给出“每 6 行”而省略所在平面，就会与整幅 RAW 的单位混淆。</p>
+<h3 id="换成机内照片坐标会怎样">换成机内照片坐标会怎样</h3>
+<p><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1692-L1716">ExifTool 的 CropHiSpeed 转换</a>给出名义大画幅和文件窗口起点。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L2177-L2182">CropArea</a>另给出文件内的输出矩形。结合<a href="../examples/geometry/photos.csv">逐张裁切值</a>，令 Y0 为第一步的上偏移，T 为第二步的上偏移。若直接从完整数组读取第 y 行，在名义大画幅中为 Y0+y，在未缩放的输出窗口内为 y−T。此处只检查整数坐标，不模拟畸变校正、减震或显示器变换。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th style="text-align: right;">原始数组宽 × 高</th>
+<th style="text-align: right;">Y0</th>
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">输出宽 × 高</th>
+<th style="text-align: right;">大画幅余数 9 对应的输出余数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7745，FX</td>
+<td style="text-align: right;">6064 × 4040</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6048 × 4032</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>7744，1:1</td>
+<td style="text-align: right;">4048 × 4040</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4032 × 4032</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>7746，DX</td>
+<td style="text-align: right;">4000 × 2672</td>
+<td style="text-align: right;">684</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3984 × 2656</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这三张分不出周期锚定在文件起点还是名义大画幅起点。</strong> 684 恰好是 12 的 57 倍，所以加不加 Y0，余数都相同。去掉 4 或 8 行也不改变 Bayer 的奇偶，却会改变余数。要检验两种起点，需另找 Y0 不能被 12 整除且解码方式可比的原片。还需单独确认相机在该模式下是否沿用相同的采样方式。</p>
+<p><a href="../examples/rows/result.json">本次解码版本</a>中，rawpy 0.28.0 的 <a href="https://github.com/letmaik/rawpy/blob/2705f5b223c162c3cbc48474fe1a01c3cf09fa4f/rawpy/_rawpy.pyx#L623-L632">raw_image_visible</a>按可见区边距取切片，<a href="https://github.com/letmaik/rawpy/blob/2705f5b223c162c3cbc48474fe1a01c3cf09fa4f/rawpy/_rawpy.pyx#L699-L710">raw_color</a>接受完整数组的坐标。另列的 <a href="https://github.com/letmaik/rawpy/blob/2705f5b223c162c3cbc48474fe1a01c3cf09fa4f/rawpy/_rawpy.pyx#L659-L679">crop_top_margin</a>来自厂商内裁，丢失时偏移也可能显示为 0。LibRaw 0.22.2 分别读取 <a href="https://github.com/LibRaw/LibRaw/blob/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f/src/metadata/nikon.cpp#L462-L470">0x001B</a>和 <a href="https://github.com/LibRaw/LibRaw/blob/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f/src/metadata/nikon.cpp#L586-L592">0x0045</a>。不能把两种文件内边距重复相加。</p>
+<h2 id="rawtherapee-两项滤波各选哪些行">RawTherapee 两项滤波各选哪些行</h2>
+<p><a href="https://github.com/RawTherapee/RawTherapee/commit/26f8cde2f5e61bdc65e71bfe4e9a2fe816b94f97">首代 Z6 原始提交</a>和<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L2127-L2132">本次核查的内置参数</a>均写 <code>pdaf_pattern = [0,12]</code>、<code>pdaf_offset = 32</code>。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L103-L106">配置注释</a>从顶行 0 起算。实际计算用的是传入滤波器的数组行号。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/rawimage.cc#L1388-L1396">数组装载</a>可能已使用左、上边距。本文只在数组原点一致的假设下把修正范围投到同一张表中，未运行 RawTherapee 处理这三张原片。</p>
+<p><strong>暗部条带的行噪声滤波。</strong> <a href="https://rawpedia.pixls.us/preprocessing/">RawPedia 的 Nikon 段落</a>说的是行噪声滤波器的 PDAF 水平方向。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/rawimagesource.cc#L1738-L1754">入口</a>限 Bayer 且须启用行噪声修正。内核按<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/cfa_linedn_RT.cc#L157-L173">四个奇偶平面</a>分别运算，再按<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/cfa_linedn_RT.cc#L258-L271">原图行号混合</a>。对 Z6，<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/pdaflinesfilter.cc#L134-L162">权重函数</a>以 12 为周期。行号从 32 起的稳定部分如下。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>y 除以 12 的余数</th>
+<th style="text-align: right;">0</th>
+<th style="text-align: right;">1</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+<th style="text-align: right;">6</th>
+<th style="text-align: right;">7</th>
+<th style="text-align: right;">8</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">10</th>
+<th style="text-align: right;">11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行噪声混合权重</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">0.5</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">0.5</td>
+</tr>
+<tr>
+<td>另一项亮线检测会检查</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">是</td>
+<td style="text-align: right;">否</td>
+<td style="text-align: right;">否</td>
+</tr>
+</tbody>
+</table></div>
+<p>权重为 1 只表示取处理缓冲区的值。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/cfa_linedn_RT.cc#L231-L240">边缘和亮度保护</a>可能使它保持原值。顶部也有例外，C++ 的负数余数不等于 Python 的正模。第 8、20 行权重为 1，但第 9、21 行为 0。直接从后面的周期向前循环填充会算错。</p>
+<p><strong>亮线检测。</strong> <a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/rawimagesource.cc#L1654-L1678">PDAF lines filter 入口</a>走<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/pdaflinesfilter.cc#L261-L296">另一段循环</a>。从 32 起按 12 步进，每个中心另检查上下各一行，跳过最外缘。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/pdaflinesfilter.cc#L209-L258">像素判据</a>从绿色位置出发，与四个对角绿样本比较，满足成组异常条件才会标记邻域。被检查的行数与实际被改动的行数不同。</p>
+<h3 id="怎样核对枚举">怎样核对枚举</h3>
+<p>用固定提交的 <code>pdaflinesfilter.cc</code> 第 134–167 行和 261–303 行，在独立 C++17 小程序中保留原权重函数和标记循环。令 <code>markLine</code> 只记录收到的行号并返回 0，关闭详细打印，省去像素与阈值处理。分别以 2672、4040 为输入高度，按 y 递增逐行输出下列六个数，逗号分隔、无表头、LF 换行。保留源文件的 <code>[0,12]</code>，只有权重对照组尝试其他偏移。</p>
+<pre><code class="language-text">height,y,weight_at_32,weight_at_33,weight_at_34,markLine_calls_at_32
+</code></pre>
+<p><a href="../afnight/row_coords.py">独立 Python 枚举</a>与编译所得的 6712 行文本逐行一致。权重文本只用 0、0.2、0.5、0.8、1。整段 SHA-256 为 <code>53992a7efee69d098cf456e9bb394604dd0bd27fd7d2d8038d27fff083a1c278</code>。这两种高度是检查循环边界的输入。没有新增照片，也没有加载完整的 RawTherapee。</p>
+<p><a href="../examples/rows/coords.csv">结果表</a>中 <code>weight32</code>、<code>control33</code>、<code>control34</code> 是示例行的权重，<code>nonzero32</code>、<code>full32</code> 计入顶部例外，<code>mark_centers32</code> 和 <code>mark_visits32</code> 只计亮线检测路径。4040 行时有 334 个标记中心，访问 1002 行。2672 行时有 220 个中心，访问 660 行。<strong>把偏移假设为 32、33、34，三者对余数 9 的内部行都给满权重。</strong> 仅知道这一组有异常，无法选出唯一的修正偏移。</p>
+<h2 id="事后对照两组同为满权重的蓝位">事后对照两组同为满权重的蓝位</h2>
+<p><a href="../examples/rows/phases.csv">原始统计表</a>中，<code>B,h1</code> 使用同一蓝平面左右相邻样本，等价于文件数组横向各隔两列。对每个保留块，先求 <code>|2B − 左蓝 − 右蓝|</code> 的中位数，加 0.5 后取自然对数。下表“与其余五组相比”沿用<a href="../examples/rows/primary.csv">主分析</a>的口径。最后一列是看到结果后新增的同块比较。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>样本</th>
+<th style="text-align: right;">余数 9 与其余五组相比的降幅</th>
+<th style="text-align: right;">余数 9 直接与余数 7 相比的降幅</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z5II 7745，FX</td>
+<td style="text-align: right;">27.03%</td>
+<td style="text-align: right;">26.98%</td>
+</tr>
+<tr>
+<td>Z5II 7744，1:1</td>
+<td style="text-align: right;">26.73%</td>
+<td style="text-align: right;">26.74%</td>
+</tr>
+<tr>
+<td>Z5II 7746，DX</td>
+<td style="text-align: right;">27.03%</td>
+<td style="text-align: right;">27.02%</td>
+</tr>
+<tr>
+<td>Z6 3582，单张参考</td>
+<td style="text-align: right;">21.09%</td>
+<td style="text-align: right;">20.97%</td>
+</tr>
+</tbody>
+</table></div>
+<p>记六组中第 j 组的平均对数为 Lⱼ，表内 <code>log_contrast</code> 为 Cⱼ，即 Lⱼ 减去另外五组的平均。六组共用同一批块，因此 L₉ − L₇ = 5(C₉ − C₇)/6。直接降幅为 <code>100 × (1 − exp(5 × (C9 − C7) / 6))</code>。它比较加过 0.5 的块中位数的几何均值，不代表像素亮度、解析力或对焦成功率变化。此处没有重复检验或独立验证的含义。</p>
+<h2 id="哪些证据还缺失">哪些证据还缺失</h2>
+<ul>
+<li><a href="https://onlinemanual.nikonimglib.com/z5II/en/specifications_379.html">尼康 Z5II 规格</a>确认相位与反差混合 AF。273 和 299 是 FX 照片模式下不同区域模式可用的对焦位置数。无法由此计算物理相位像素数、遮罩方向或测距频率。</li>
+<li><a href="https://www.dpreview.com/articles/6705906050/nikon-z6-image-quality-and-dynamic-range-impress-but-not-without-caveats/">DPReview 的 Z6 测试</a>在深阴影观察到 12 行条带。Bill Claff 的<a href="https://photonstophotos.net/GeneralTopics/Sensors_%26_Raw/Sensor_Analysis_Primer/Energy_Spectra_and_Filtering.htm">滤波分析</a>在首代 Z6 的蓝位报告水平低通迹象。他的<a href="https://photonstophotos.net/GeneralTopics/Sensors_%26_Raw/Sensor_Analysis_Primer/Energy_Spectra_and_Repeating_Patterns.htm">另一项频谱比较</a>在 Z6II 未见相同谱形。频谱、局部残差和肉眼可见条带回答不同问题。不能把一个指标的差异直接归因于相位像素。</li>
+<li>RawTherapee 对 <a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtdata/cammatrices.json#L4313-L4316">Z5II</a>、<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L2134-L2137">Z6II</a>、<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L2193-L2206">Zf</a>有色彩矩阵或白位数据，在所查内置表未见它们的 PDAF 行参数。<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L2144-L2146">Z 50 和 Z fc 的表头</a>对应<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.json#L2188-L2195">蓝位暗场注释</a>，不能引到相邻的 Zf 条目。机型<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.cc#L903-L915">按名称匹配</a>，另可有<a href="https://github.com/RawTherapee/RawTherapee/blob/ed85e6628fdc7a7ef305cb8c32c7075f70111abf/rtengine/camconst.cc#L866-L897">用户配置</a>。</li>
+<li>darktable 对应的 RawSpeed <a href="https://github.com/darktable-org/rawspeed/blob/b94b92bf65996b7364b1f62950578fefea1fd299/data/cameras.xml#L3874-L3891">Z5_2 条目</a>列 RGGB、零裁切及黑白参考值。依<a href="https://github.com/darktable-org/rawspeed/blob/b94b92bf65996b7364b1f62950578fefea1fd299/src/librawspeed/decoders/RawDecoder.cpp#L236-L267">裁切规则</a>，全零保留解码尺寸。darktable <a href="https://github.com/darktable-org/darktable/blob/4d7d8759c2f69434f99aa93730d1bb0271abec30/src/iop/rawdenoise.c#L207-L241">拆出四个单色平面</a>后还进行开方和降噪。这里既没有从色表读取相位布局，也没有拿降噪后的结果复算 RAW 残差。</li>
+<li>本次使用的 <a href="https://github.com/LibRaw/LibRaw/blob/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f/src/metadata/tiff.cpp#L2263-L2277">LibRaw 0.22.2 HE 分支</a>未列 Z5_2。<a href="https://github.com/LibRaw/LibRaw/blob/c0775147f3f6b8f5d92b62daec04f195c227740b/src/metadata/tiff.cpp#L2298-L2315">另一提交</a>已列入，<a href="https://github.com/LibRaw/LibRaw/blob/c0775147f3f6b8f5d92b62daec04f195c227740b/src/decoders/nikonhe.cpp#L2686-L2731">逆变换</a>重建红蓝时会组合邻绿和色差。HE、HE★ 和无损文件应分开检验。不要把软件支持的差别归结为传感器差别。</li>
+</ul>
+<p><strong>若要为转换器提出改动，先确认可见缺陷。</strong> 需要更多独立机身的原始无损暗场、平场、逆光及普通纹理对照。保留关闭滤波的基准，记录转换器版本和裁切前后的坐标。再分别核对行噪声滤波与亮线检测是否减少条带、是否损失无异常行的细节。当前没有足够依据提交 Z5II 行表或推断机身实时 AF 算法。</p>
+<h2 id="本地复算">本地复算</h2>
+<p>在 <code>night-lab</code> 下用 Python 3.10 或以上运行，仅需标准库。第一条核对逐行摘要和随附的枚举表，另从已有统计表复算蓝位对照，不读取照片。若要另存枚举表可追加 <code>--out</code> 和新文件名。</p>
+<pre><code class="language-powershell">python -B -m afnight.row_coords --contrast
+python -B -m unittest discover -s tests -p test_row_coords.py -v
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,7 @@
+collection,file,lens,mm,f_number,orientation,area,detection,result,branch,frame_width,frame_height,x,y,width,height,bits,word8,word76,candidate,candidate_set,within_3,continuous,byte12,packed_start,ordinal
+gallery,OP-34.jpg,NIKKOR Z 70-180mm f/2.8,180,2.8,1,196,2,1,direct,6048,4032,2991,2256,266,266,0,0,0,,,,1,1,1,1
+gallery,OP-35.jpg,NIKKOR Z 70-180mm f/2.8,180,2.8,1,196,2,1,direct,6048,4032,3247,2240,316,316,0,0,0,,,,1,1,1,6
+gallery,OP-36.jpg,NIKKOR Z 70-180mm f/2.8,180,2.8,1,196,2,1,direct,6048,4032,2381,2140,314,316,0,0,0,,,,1,1,1,2
+lens,LF2-04.jpg,NIKKOR Z 24-120mm f/4 S,120,4,1,197,2,1,bitmap,,,,,,,27,146,146,G9,1,1,0,0,0,
+lens,LF2-14.jpg,NIKKOR Z 24-120mm f/4 S,81,4,8,197,2,1,direct,6048,4032,4575,2313,178,182,0,0,0,,,,1,1,1,1
+lens,LF2-23.jpg,NIKKOR Z 24-120mm f/4 S,37,4,1,197,2,1,direct,6048,4032,3462,1620,206,204,0,0,0,,,,1,1,1,2

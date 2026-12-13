@@ -1,0 +1,9 @@
+split,fps,lag,shots,slow_direct,slow_ramp,fast_direct,fast_ramp,slow_gain,fast_gain,both_direct_margin,cross_margin,both_ramp_margin,gain_difference
+reference,7,30,940,673,742,601,797,69,196,72,141,-55,127
+reference,7,80,940,601,609,561,634,8,73,40,48,-25,65
+reference,8,30,1081,680,834,573,903,154,330,107,261,-69,176
+reference,8,80,1081,736,716,807,744,-20,-63,-71,-91,-28,-43
+additional,7,30,942,654,725,588,781,71,193,66,137,-56,122
+additional,7,80,942,584,614,544,635,30,91,40,70,-21,61
+additional,8,30,1085,669,824,556,885,155,329,113,268,-61,174
+additional,8,80,1085,731,725,816,753,-6,-63,-85,-91,-28,-57

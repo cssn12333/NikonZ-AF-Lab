@@ -1,0 +1,289 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>曝光瞬间的虚拟焦位实验 · synthetic-v1 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../index.html">← AF LAB</a><a href="../README.html">使用说明</a><a href="simulation.md">Markdown</a></div></nav>
+<article><h1>曝光瞬间的虚拟焦位实验 · synthetic-v1</h1>
+<p><strong>所有百分比都来自假设轨迹与虚拟执行器。没有用相机标定，没有读取照片。</strong> 研究问题是，在同一组观测和物理限制下，预测能否让曝光时的焦位更接近指定主体。结果适合决定下一步测什么，不能折算成任何机身、镜头或马达的合焦率。</p>
+<h2>运行和核对</h2>
+<p>在项目根目录打开 PowerShell，使用 Python 3.13。仿真只用标准库，不需要相机或网络。指定单独输出目录，同名输出文件会被覆盖。</p>
+<pre><code class="language-powershell">python -m aflab.sim --help
+python -m aflab.sim --out ../private/outputs/sim
+python -m aflab.sim_holdout --out ../private/outputs/sim
+python -m unittest discover -s tests -p 'test_sim*.py' -v
+Import-Csv ../private/outputs/sim/summary.csv | Where-Object scene -eq 'approach' | Format-Table policy,hits,visible,hit_pct,p95_abs_q
+</code></pre>
+<p><a href="../examples/sim/config.json">默认配置</a>、<a href="../examples/sim/summary.csv">基线表</a>、<a href="../examples/sim/sensitivity.csv">参数扫描表</a>保留在仓库。运行还会生成逐曝的 <code>exposures.csv</code>，可按场景、策略、种子、曝光相位和帧号配对。<code>--trials</code> 是连续种子数，<code>--seed</code> 是首个整数种子。扫描表中被扫描的参数使用固定网格，其他参数沿用本次命令行配置。</p>
+<h2>什么算命中</h2>
+<p>物距 d 用米，虚拟焦位 q = 1/d 用 m⁻¹。曝光时误差 e = q镜头 − q目标。默认 |e| ≤ 0.004 m⁻¹ 记为命中，超过阈值时 e &gt; 0 为偏近、e &lt; 0 为偏远。以 3 米为例，这个容差近似对应 3.6 厘米。它没有考虑焦距、光圈、像差、图像运动或像素尺寸。它只是比较算法用的统一刻度。</p>
+<p>每段两秒，开始时准确对焦且镜头静止。默认初距 3.8 米，前 200 ms 不动，随后以 1 m/s 接近相机。匀速迎面时 q 的变化率为 1/d²，所以后半程更难。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>特殊事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>static</td>
+<td>全程静止</td>
+</tr>
+<tr>
+<td>approach</td>
+<td>一直走到 2 米</td>
+</tr>
+<tr>
+<td>stop / reverse</td>
+<td>1000 ms 时突然停下 / 按原速度后退</td>
+</tr>
+<tr>
+<td>occluded</td>
+<td>900 ≤ t &lt; 1180 ms 不可见，测量缺失，主体继续前进</td>
+</tr>
+<tr>
+<td>distractor</td>
+<td>同一不可见时段给出错误的 8 米背景测量，策略收不到遮挡标签</td>
+</tr>
+<tr>
+<td>switch</td>
+<td>原主体停在 3.8 米，1000 ms 时指定目标改成另一名静止在 2.5 米处的主体</td>
+</tr>
+</tbody>
+</table></div>
+<p>不可见曝光标成 hidden，从命中率分母排除，隐藏期间控制器仍然运行。每个种子取四次不同快门相位，对<strong>同一条镜头轨迹</strong>采样。每相位 14 张，遮挡场景排除其中两张。8 个噪声种子对应 448 次可见评价，遮挡时为 384 次。这些是重复观测，不是 448 条独立样本。</p>
+<h2>时序和策略</h2>
+<ul>
+<li>第 s 毫秒采样，从 0 开始每 20 ms 一次。观测是目标 q 加标准差 0.001 m⁻¹ 的独立高斯噪声。所有策略按相同种子和样本次序取数，缺测时也消耗对应噪声。</li>
+<li>处理耗时 20 ms，命令再走 10 ms。固定延迟保证命令按采样顺序抵达。新命令到达时，先记录这一刻的镜头位置，再推进下一毫秒。读位置不推动时钟。</li>
+<li>执行器朝命令目标运动，期望速度为剩余误差除以 20 ms，再限速至 0.28 m⁻¹/s。速度每秒最多变化 6 m⁻¹/s。换向先刹到零，再停 6 ms。用新速度推进 1 ms。这个位置反馈环完全理想化，未引入编码器延迟、量化、摩擦和多镜组耦合。</li>
+<li>曝光时间为相位加上 round(1000 × 帧序号 / 7) ms，帧序号从 0 开始，相位为 17、53、89、125 ms。7 fps 仅是独立的实验节拍。曝光按一个时间点处理，没有模拟机械快门、滚动快门或积分期间的拖影。</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>允许使用的信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hold</td>
+<td>最后一次有效观测</td>
+</tr>
+<tr>
+<td>fit5</td>
+<td>最近至多五次连续有效观测，以最小二乘直线拟合 q，在最后一个观测时刻取值，隔离滤波作用</td>
+</tr>
+<tr>
+<td>cv2 / cv5</td>
+<td>用最近两次 / 至多五次拟合 q 的局部速度，外推 20 + 10 + 20 + 20/2 = 60 ms，依次补偿测量、传输、响应和平均采样保持时间</td>
+</tr>
+<tr>
+<td>guard5</td>
+<td>在 cv5 前增加跳变门限。若与上次接受值的差大于 0.35 × 间隔秒数 + 6σ，把本次读数当缺测。0.35 m⁻¹/s 是主体变化先验，独立于执行器限速</td>
+</tr>
+<tr>
+<td>future</td>
+<td>非因果参照。直接读取 s + 60 ms 的真实目标，超出实验尾端就保持末值，仍经过同一命令延迟和执行器。没有优化整条路径，可能低于速度上限允许的最优值</td>
+</tr>
+</tbody>
+</table></div>
+<p>预测器只收到截至本次已交付的观测。缺测时额外外推最多 120 ms，之后保持。首个恢复的有效读数清空旧历史，单个读数不估速度。模拟输入直接提供带噪目标距离，未模拟片上相位检测或任何厂商的 AF 实现。</p>
+<h3>速度约束给出的上限</h3>
+<p>首张若准确对焦，在 Δt 秒内镜头最多走 VΔt。次张绝对误差至少为 max(0, |Δq| − VΔt)。连续多张允许牺牲某张以提前靠近下一张，因此不能把这个单步公式直接相加。</p>
+<p><a href="../aflab/sim_model.py">可达区间算法</a>对每个曝光相位单独计算。以初始 q 为唯一可达位置。每到一次可见曝光，把此前累计选中 k 张命中的所有区间向两侧扩展 VΔt。放弃本帧时保留这些区间，选中本帧时与目标容差带取交集并转到 k+1，随后合并重叠区间。最后非空的最大 k 是允许预知未来且只限速度时的精确最大命中数，包含浮点比较容差 10⁻¹²。移除加速度、换向和观测限制只会放宽可行集合，因此它也是所测策略的上限。跨相位的上限允许每个相位独立选最优轨迹，未必能由同一控制器同时达到。</p>
+<p><a href="../tests/test_sim.py">测试</a>用整数运动路径穷举交叉核对上限。反事实测试把第 1000 ms 后的停止改成反向，目标在 1020 ms 的测量才分歧，因果策略在 1050 ms（含）之前必须保持完全相同的镜头轨迹，future 刻意不满足这个条件。</p>
+<h2>默认结果</h2>
+<p>单位为可见曝光命中率 %，四舍五入保留两位。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th style="text-align: right;">hold</th>
+<th style="text-align: right;">fit5</th>
+<th style="text-align: right;">cv2</th>
+<th style="text-align: right;">cv5</th>
+<th style="text-align: right;">guard5</th>
+<th style="text-align: right;">future</th>
+<th style="text-align: right;">仅限速上限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静止</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">91.74</td>
+<td style="text-align: right;">99.33</td>
+<td style="text-align: right;">99.33</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>迎面</td>
+<td style="text-align: right;">13.84</td>
+<td style="text-align: right;">14.73</td>
+<td style="text-align: right;">86.16</td>
+<td style="text-align: right;">95.09</td>
+<td style="text-align: right;">95.09</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>急停</td>
+<td style="text-align: right;">62.05</td>
+<td style="text-align: right;">62.95</td>
+<td style="text-align: right;">87.95</td>
+<td style="text-align: right;">95.31</td>
+<td style="text-align: right;">95.31</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>反向</td>
+<td style="text-align: right;">19.64</td>
+<td style="text-align: right;">22.32</td>
+<td style="text-align: right;">82.81</td>
+<td style="text-align: right;">91.52</td>
+<td style="text-align: right;">91.52</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>遮挡无读数</td>
+<td style="text-align: right;">16.15</td>
+<td style="text-align: right;">17.19</td>
+<td style="text-align: right;">77.08</td>
+<td style="text-align: right;">84.64</td>
+<td style="text-align: right;">84.64</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>遮挡时误锁背景</td>
+<td style="text-align: right;">16.15</td>
+<td style="text-align: right;">17.19</td>
+<td style="text-align: right;">45.31</td>
+<td style="text-align: right;">49.48</td>
+<td style="text-align: right;">84.64</td>
+<td style="text-align: right;">100.00</td>
+<td style="text-align: right;">100.00</td>
+</tr>
+<tr>
+<td>主动换人</td>
+<td style="text-align: right;">73.21</td>
+<td style="text-align: right;">73.44</td>
+<td style="text-align: right;">67.63</td>
+<td style="text-align: right;">72.77</td>
+<td style="text-align: right;">54.46</td>
+<td style="text-align: right;">76.79</td>
+<td style="text-align: right;">78.57</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>三个容易被总命中率掩盖的失效场景</strong></p>
+<ol>
+<li>急停后第一张，hold 命中 24/32，cv5 只有 21/32。反向后第一张分别为 11/32 和 7/32。预测保留了旧速度，全程平均改善仍可能错过动作转折。</li>
+<li>默认 guard5 把误锁背景的 190/384 提到 325/384，可是遮挡消失后的第一张仍是 0/32。主动换人时 326/448 降至 244/448，最差连续失焦从 4 张变成 7 张。门限看不到用户意图。实拍应把短暂遮挡和主动换目标分开测。</li>
+<li>静止且 σ = 0.003 m⁻¹ 时，hold、cv2、cv5 分别为 94.64%、46.88%、67.86%。弱信号条件下先检查测距噪声，外推可能把抖动放大。</li>
+</ol>
+<p><strong>何时值得优化预测</strong>　迎面时固定处理延迟 20 ms，V 从 0.28 降至 0.14、0.07 m⁻¹/s，cv5 依次为 95.09%、67.86%、14.96%，仅限速上限依次为 100%、83.93%、41.07%。最低限速时，连 future 也只有 32.14%。固定 V = 0.28，处理延迟依次为 0、20、45、80 ms，cv5 依次为 98.44%、95.09%、87.28%、72.77%。这些假设下，可先检查失败是否集中在近距离高速段，再决定优先测执行极限还是估计延迟。模型没有给任何一支镜头分配上述 V 值。</p>
+<h3>表格字段</h3>
+<p>逐曝表记录最近到达命令对应的采样、最后接受观测、处理完成、命令到达及曝光时间。<code>sample_ms</code> 在逐曝表是采样时间戳，在配置及扫描表是采样间隔。未到达首条命令时四个命令时间为空。future 的观测时间仅用于配对，不表示它遵循因果性。<code>target_q</code> 为当前命令目标，<code>lens_q</code> 为实际模拟焦位，<code>true_q</code> 为指定主体真值。</p>
+<p>汇总表记录近失、远失、隐藏、命中及可见总数。<code>bias_q</code> 为有符号均值，<code>median_abs_q</code> 为绝对误差中位数，<code>p95_abs_q</code> 为排序后第 ⌈0.95n⌉ 个绝对误差。<code>phase_min_pct</code> 和 <code>phase_max_pct</code> 按相位汇总所有种子后取极值。<code>first_after_event_pct</code> 只看转折、切换目标或遮挡结束后第一张，未定义事件时留空。<code>worst_miss_streak</code> 为每条轨迹各相位中最长的连续可见失焦张数，隐藏会中断计数。</p>
+<h2>留出参数检验设计</h2>
+<p>在运行新组合之前冻结 v1 和默认策略。只考察方向能否复现，不按留出结果调参。保留 2 s、7 fps、原初距、处理及执行模型不变。</p>
+<ul>
+<li>迎面、急停、反向和误锁背景的步速为 0.65、1.25、1.50 m/s。误锁仍从 900 ms 开始，持续 80、180、420 或 600 ms。主动换人保持原来的静止双目标，因此不设步速。</li>
+<li>σ 取 0.0006、0.0024、0.0048 m⁻¹。种子 9401–9408 分别绑定 1、4、6、9、11、14、16、19 ms 的首个 AF 样本，快门相位为 5、38、71、102、137 ms。每一组条件内所有策略使用相同观测。</li>
+<li>主要对照是误锁和主动换人的 guard5 减 cv5，以事件后可见命中率差为主，同时报告整段差。迎面比较 cv5 减 hold 的整段差，急停与反向比较两者第一张。按参数组合分别计正、零、负，不能把种子和快门相位当作独立实拍趟数。</li>
+</ul>
+<h3>留出结果</h3>
+<p>运行 <code>python -m aflab.sim_holdout --out ../private/outputs/sim</code>。脚本独立生成输入和曝光时间线，原样调用 v1 的执行器和命令策略。输出 <a href="../examples/sim/holdout.csv">holdout.csv</a> 及按种子、相位分解的 <code>holdout_trials.csv</code>。两张表按 <code>case_id</code> 对应。<code>all</code>、<code>post</code>、<code>first</code> 分别为全程可见曝光、事件后可见曝光、事件后首张。差值 <code>delta_pp</code> 为 test 减 base，单位为百分点。表中各组等权取中位数。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>条件与窗口</th>
+<th>比较</th>
+<th style="text-align: right;">组数</th>
+<th style="text-align: right;">提高 / 持平 / 降低</th>
+<th style="text-align: right;">差值中位数</th>
+<th style="text-align: right;">最小至最大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>迎面全程</td>
+<td>cv5 − hold</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9 / 0 / 0</td>
+<td style="text-align: right;">+25.89</td>
+<td style="text-align: right;">+0.54 至 +65.71</td>
+</tr>
+<tr>
+<td>急停首张</td>
+<td>cv5 − hold</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1 / 1 / 7</td>
+<td style="text-align: right;">−17.50</td>
+<td style="text-align: right;">−37.50 至 +2.50</td>
+</tr>
+<tr>
+<td>反向首张</td>
+<td>cv5 − hold</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1 / 3 / 5</td>
+<td style="text-align: right;">−2.50</td>
+<td style="text-align: right;">−40.00 至 +2.50</td>
+</tr>
+<tr>
+<td>背景误锁结束后</td>
+<td>guard5 − cv5</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">20 / 16 / 0</td>
+<td style="text-align: right;">+2.76</td>
+<td style="text-align: right;">0 至 +77.08</td>
+</tr>
+<tr>
+<td>主动换人后</td>
+<td>guard5 − cv5</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0 / 0 / 3</td>
+<td style="text-align: right;">−25.71</td>
+<td style="text-align: right;">−37.50 至 −15.36</td>
+</tr>
+</tbody>
+</table></div>
+<p>误锁持续 80、180、420、600 ms 时，分别有 9、8、3、0 组改善，各有 9 组。16 个平局里，两条策略在遮挡结束后的剩余时间内都没有一次命中。尤其是 600 ms 遮挡，留给恢复的时间仅 500 ms。不能据此认定长时间遮挡一定无法恢复。后续实拍应固定遮挡后的观察时长，另测同一人的重新出现和主动切换主体。</p>
+<p>本检验只在同一假设模型下换输入。AF 初相与种子绑定，不能单独归因；新噪声标准差仍作为已知量提供给防跳变门限。误锁总发生在较远的固定背景，未覆盖错误前景、主体临时转向、测距偏差或多目标身份判断。留出网格和默认表可用于回归检查，不能作为独立实拍证据。</p>
+<h2>对照资料与边界</h2>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/release_mode_39.html">尼康 Z5II 连拍说明</a>提供了 7 fps 对照选项。<a href="https://github.com/lxlde1988/Z-mount-impl-on-Techart-TZM02/blob/v2.1.2/tools/hosttest/test_servo.c#L270-L418">TZM-02 主机测试</a>覆盖了某款转接环的指令流、摩擦和振荡，为区分落点与曝光误差提供参照。<a href="https://github.com/WonderLantern/wonder-lantern-z30/blob/main/docs/lens-focus-lock.md#L92-L115">WonderLantern Z30 的日志</a>提示控制命令可成簇到达。这里的模型为独立实现，尚未模拟通讯抖动，也未使用这两个项目的实机参数。若以后有可分享的带时间戳焦位记录，应先验证命令、光学焦位和曝光的对应关系，再讨论器材预测。</p></article></html>

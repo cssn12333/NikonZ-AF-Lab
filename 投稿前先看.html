@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>投稿前先看 · Nikon Z AF Lab</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head><body><div class="nav"><strong>NIKON Z　 /　研究备忘</strong><a href="研究导航.html">返回研究导航</a></div><main><h1>准备开源，先从哪两份文件开始</h1>
+<p><strong>最先考虑 <a href="补充研究/ExifTool-first/report.html">ExifTool 英文短稿</a>和 <a href="补充研究/ExifTool-first/burst56.t">burst56.t</a>。</strong> <a href="补充研究包/ExifTool-Burst56-first-contact.zip">两份文件的独立包</a>可供自己审阅。发帖时把短稿作为正文，附件只需无照片的内存用例。当前没有向任何维护者发消息、发帖或提交补丁。</p>
+<h2>先报连拍字段，附最小证据</h2>
+<ol>
+<li>重查 <a href="https://exiftool.org/ver.txt">ExifTool 当前版本</a>和<a href="https://github.com/exiftool/exiftool/discussions/categories/4-bug-reports-feature-requests">缺陷讨论区</a>。已有同题就补充复算数据。旧论坛检索不完整，不宣称发现优先权。</li>
+<li>按<a href="补充研究/ExifTool-first/report.md">短稿</a>复测当时的正式版。这里最后测的是 <a href="https://github.com/exiftool/exiftool/commit/a0eb57a5eb9f043bd67530fec6efece88931bb64">13.68</a>，代码链接已换到对应版本。旧稿中的 13.64 引用指向相同内容的 Nikon.pm，但投稿时用新稿更清楚。若新版已修，改报老版本的边界和复测情况。</li>
+<li>最小例用起始号 7、8、9。只有 8 在原版漏五个字段。公开文件举 <a href="https://raw.pixls.us/getfile.php/6885/nice/Nikon%20-%20Z%20f%20-%2014bit%2014bit%20compressed%20%283%3A2%29.NEF">Z f 样本 6885</a>即可，不需上传原图。稿中已提供整文件校验值。Z5II 的三份完整文件只对应两次曝光，请勿报成三次。</li>
+<li>有人问影响范围，再给<a href="补充研究/Burst56-history/README.html">从 13.51 到 13.68 的逐版测试</a>、<a href="补充研究/Burst56-history/trial.html">逐版改动对照</a>和<a href="补充研究/ExifTool-first/README.html">39,996 条合成记录的枚举</a>。这个错误影响连拍分组。不能说它导致对焦失败、照片损坏或相机丢失记录。候选改动只验证了读取，保留维护者决定最终形式的余地。</li>
+</ol>
+<h2>其他值得单独讨论的题目</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>项目</th>
+<th>目前可以说什么</th>
+<th>发之前还缺什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第二</td>
+<td><a href="https://github.com/Exiv2/exiv2/pull/9547">Exiv2 #9547</a></td>
+<td>已有贡献者实现新分组。父提交和新分支已编译、复测。按 <a href="补充研究/Exiv2-9547/PR-review.html">PR 审阅草稿</a>提供 80 字节、可用性 0、结果码切换和字节序用例</td>
+<td>重查 PR 是否已经合入。用<a href="补充研究/Exiv2-9547/review.py">无照片测试</a>即可，不照发旧版功能申请</td>
+</tr>
+<tr>
+<td>第三</td>
+<td><a href="https://github.com/harrymings/NFView">NFView</a></td>
+<td>同一张图做全视场缩放或中心裁切，宽高可以相同。<a href="补充研究/NFView-size/README.html">42 项合成对照</a>揭示尺寸判断歧义。大图上六份位图在开发版已有输出</td>
+<td>按<a href="补充研究/NFView-size/report.html">英文询问</a>说明尚无真实中图。优先用实机 L/M/S 三联取证。代码级坐标不代表界面显示</td>
+</tr>
+<tr>
+<td>另问</td>
+<td><a href="https://github.com/exiftool/exiftool/discussions/categories/1-the-exiftool-application">ExifTool 格式化</a></td>
+<td>同一份 6885，普通读取显示 26002 m，打开未知标签后显示 Inf，数值输出相同。<a href="night-lab/docs/infinity.html">对照记录</a></td>
+<td>询问这是否符合设计，不把 26 公里解释成真实距离。和连拍分帖</td>
+</tr>
+<tr>
+<td>另问</td>
+<td><a href="https://github.com/dnglab/dnglab/discussions/categories/q-a">dnglab Q&amp;A</a></td>
+<td><a href="https://github.com/dnglab/dnglab/issues/862">#862</a>已有关闭抖动的讨论，<a href="https://github.com/dnglab/dnglab/pull/863">#863</a>处理高值问题。可附<a href="night-lab/examples/rows/dither.html">整数差异</a></td>
+<td>问有无取得抖动前数值的入口，暂不建议改变默认行为</td>
+</tr>
+<tr>
+<td>暂缓</td>
+<td><a href="https://github.com/RawTherapee/RawTherapee/discussions/categories/q-a">RawTherapee Q&amp;A</a></td>
+<td><a href="https://github.com/RawTherapee/RawPedia/blob/e2c56c717192f6203ae652c4ae072ad1698bf4ad/content/Preprocessing/index.md#L54-L76">RawPedia</a>已区分两类条带处理。可问 Z6 偏移 32 的参考图和坐标约定</td>
+<td>不能凭<a href="night-lab/docs/row-coordinates.html">Z5II 蓝位余数 9</a>直接填相位行表，仍缺独立物理标定</td>
+</tr>
+</tbody>
+</table></div>
+<p>NFView 滑动比较另有<a href="night-lab/docs/overlay-audit.html">源码推算</a>。参考图 7744 和当前图 7740 居中比较时，当前图 39 个框中 12 个完全落到参考图一边。尚不清楚产品是否就希望显示统一参照。Beta 4 的零画布情形会提前退出，不要以这对照片要求旧版复现。首次只询问框应属于哪侧，先用两个自造矩形。</p>
+<h2>使用范围</h2>
+<p>保留原作者署名和各自的授权条件。公开前请复查<a href="night-lab/docs/distribution.html">分发说明</a>及<a href="af-lab/docs/reuse.html">首版来源</a>。请把个人原片、评分、实验日志与本仓库分开保存。文内 HTML 请从下载的副本本地打开。</p></main><div class="foot"><a href="补充研究/index.html">六项补充研究</a><a href="投稿前先看.md">查看 Markdown</a></div></body></html>

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 902" width="1160" height="902">
+<title>留出集相对命中率与单点异常的影响</title>
+<rect width="1160" height="902" fill="#f4f4ef"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="51" font-size="29" fill="#102d32" text-anchor="start" font-weight="700">短窗口能挽回多少首张命中？</text>
+<text x="1112" y="48" font-size="16" fill="#087165" text-anchor="end" font-weight="600">AF NIGHT    /    合成仿真    ·    非相机实测</text>
+<text x="48" y="86" font-size="17" fill="#506969" text-anchor="start" font-weight="400">留出集按相同曝光配对。偏近离群只持续一个采样周期，计分覆盖其后三张曝光。</text>
+<text x="48" y="132" font-size="16" fill="#506969" text-anchor="start" font-weight="400">场景和窗口</text>
+<text x="323" y="132" font-size="16" fill="#506969" text-anchor="end" font-weight="400">cv5</text>
+<text x="460" y="132" font-size="16" fill="#506969" text-anchor="end" font-weight="400">short_2.0</text>
+<text x="612" y="132" font-size="16" fill="#506969" text-anchor="end" font-weight="400">变化 / 百分点</text>
+<text x="670" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">-20</text>
+<path d="M670 146L670 492" stroke="#d6ded7" stroke-width="1"/>
+<text x="755" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">-15</text>
+<path d="M755 146L755 492" stroke="#d6ded7" stroke-width="1"/>
+<text x="840" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">-10</text>
+<path d="M840 146L840 492" stroke="#d6ded7" stroke-width="1"/>
+<text x="925" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">-5</text>
+<path d="M925 146L925 492" stroke="#d6ded7" stroke-width="1"/>
+<text x="1010" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">0</text>
+<path d="M1010 146L1010 492" stroke="#506969" stroke-width="1"/>
+<text x="1095" y="132" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">+5</text>
+<path d="M1095 146L1095 492" stroke="#d6ded7" stroke-width="1"/>
+<path d="M48 146L1112 146" stroke="#d6ded7" stroke-width="1"/>
+<text x="48" y="173" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">急停首张</text>
+<text x="323" y="173" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">53.47%</text>
+<text x="460" y="173" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">55.32%</text>
+<text x="612" y="173" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+1.85</text>
+<path d="M1010 167L1041.48 167" stroke="#087165" stroke-width="6"/>
+<circle cx="1041.48" cy="167" r="5" fill="#087165"/>
+<text x="48" y="211" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">反向首张</text>
+<text x="323" y="211" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">30.78%</text>
+<text x="460" y="211" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">32.16%</text>
+<text x="612" y="211" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+1.38</text>
+<path d="M1010 205L1033.49 205" stroke="#087165" stroke-width="6"/>
+<circle cx="1033.49" cy="205" r="5" fill="#087165"/>
+<text x="48" y="249" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">急停第 2–3 张</text>
+<text x="323" y="249" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">80.85%</text>
+<text x="460" y="249" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">81.82%</text>
+<text x="612" y="249" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+0.97</text>
+<path d="M1010 243L1026.49 243" stroke="#087165" stroke-width="6"/>
+<circle cx="1026.49" cy="243" r="5" fill="#087165"/>
+<text x="48" y="287" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">反向第 2–3 张</text>
+<text x="323" y="287" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">63.73%</text>
+<text x="460" y="287" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">62.58%</text>
+<text x="612" y="287" font-size="18" fill="#a34c27" text-anchor="end" font-weight="700">-1.15</text>
+<path d="M1010 281L990.51 281" stroke="#a34c27" stroke-width="6"/>
+<circle cx="990.51" cy="281" r="5" fill="#a34c27"/>
+<text x="48" y="325" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">连续迎面</text>
+<text x="323" y="325" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">73.53%</text>
+<text x="460" y="325" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">72.84%</text>
+<text x="612" y="325" font-size="18" fill="#a34c27" text-anchor="end" font-weight="700">-0.69</text>
+<path d="M1010 319L998.31 319" stroke="#a34c27" stroke-width="6"/>
+<circle cx="998.31" cy="319" r="5" fill="#a34c27"/>
+<text x="48" y="363" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">静止</text>
+<text x="323" y="363" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">87.51%</text>
+<text x="460" y="363" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">87.64%</text>
+<text x="612" y="363" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+0.13</text>
+<path d="M1010 357L1012.25 357" stroke="#087165" stroke-width="6"/>
+<circle cx="1012.25" cy="357" r="5" fill="#087165"/>
+<text x="48" y="401" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">偏远离群后三张</text>
+<text x="323" y="401" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">51.40%</text>
+<text x="460" y="401" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">52.86%</text>
+<text x="612" y="401" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+1.46</text>
+<path d="M1010 395L1034.82 395" stroke="#087165" stroke-width="6"/>
+<circle cx="1034.82" cy="395" r="5" fill="#087165"/>
+<text x="48" y="439" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">偏近离群后三张</text>
+<text x="323" y="439" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">64.63%</text>
+<text x="460" y="439" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">44.98%</text>
+<text x="612" y="439" font-size="18" fill="#a34c27" text-anchor="end" font-weight="700">-19.65</text>
+<path d="M1010 433L676.03 433" stroke="#a34c27" stroke-width="6"/>
+<circle cx="676.03" cy="433" r="5" fill="#a34c27"/>
+<text x="48" y="477" font-size="18" fill="#102d32" text-anchor="start" font-weight="400">缺测反向首张</text>
+<text x="323" y="477" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">24.34%</text>
+<text x="460" y="477" font-size="18" fill="#102d32" text-anchor="end" font-weight="400">24.40%</text>
+<text x="612" y="477" font-size="18" fill="#087165" text-anchor="end" font-weight="700">+0.06</text>
+<path d="M1010 471L1011.0 471" stroke="#087165" stroke-width="6"/>
+<circle cx="1011.0" cy="471" r="5" fill="#087165"/>
+<path d="M48 500L1112 500" stroke="#d6ded7" stroke-width="1"/>
+<text x="48" y="544" font-size="25" fill="#102d32" text-anchor="start" font-weight="700">一个偏近读数，为什么会引发向远处的指令？</text>
+<text x="48" y="578" font-size="16" fill="#506969" text-anchor="start" font-weight="400">独立算例  /  单位 m⁻¹。曲线显示对焦指令，未经过执行器。120 ms 恢复正常时，两点差分把回落当成反向。</text>
+<text x="89" y="816.0" font-size="15" fill="#506969" text-anchor="end" font-weight="400">0.20</text>
+<path d="M106 810.0L1090 810.0" stroke="#d6ded7" stroke-width="1"/>
+<text x="89" y="759.5" font-size="15" fill="#506969" text-anchor="end" font-weight="400">0.25</text>
+<path d="M106 753.5L1090 753.5" stroke="#d6ded7" stroke-width="1"/>
+<text x="89" y="703.0" font-size="15" fill="#506969" text-anchor="end" font-weight="400">0.30</text>
+<path d="M106 697.0L1090 697.0" stroke="#d6ded7" stroke-width="1"/>
+<text x="89" y="646.5" font-size="15" fill="#506969" text-anchor="end" font-weight="400">0.35</text>
+<path d="M106 640.5L1090 640.5" stroke="#d6ded7" stroke-width="1"/>
+<text x="115.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">60</text>
+<text x="236.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">80</text>
+<text x="357.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">100</text>
+<text x="478.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">120</text>
+<text x="599.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">140</text>
+<text x="720.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">160</text>
+<text x="841.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">180</text>
+<text x="962.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">200</text>
+<text x="1083.0" y="835" font-size="15" fill="#506969" text-anchor="middle" font-weight="400">220</text>
+<path d="M357.0 635L357.0 810" stroke="#d6ded7" stroke-width="1"/>
+<path d="M478.0 635L478.0 810" stroke="#d6ded7" stroke-width="1"/>
+<path d="M660 610L686 610" stroke="#506969" stroke-width="3"/>
+<text x="695" y="616" font-size="15" fill="#506969" text-anchor="start" font-weight="400">匀速所需指令</text>
+<polyline points="115.0,694.4 236.0,692.14 357.0,689.88 478.0,687.62 599.0,685.36 720.0,683.1 841.0,680.84 962.0,678.58 1083.0,676.32" stroke="#506969" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<path d="M820 610L846 610" stroke="#087165" stroke-width="3"/>
+<text x="855" y="616" font-size="15" fill="#087165" text-anchor="start" font-weight="400">cv5</text>
+<polyline points="115.0,694.4 236.0,692.14 357.0,648.18 478.0,663.38 599.0,678.58 720.0,693.78 841.0,708.98 962.0,678.58 1083.0,676.32" stroke="#087165" stroke-width="3" fill="none" />
+<circle cx="115.0" cy="694.4" r="4" fill="#087165"/>
+<circle cx="236.0" cy="692.14" r="4" fill="#087165"/>
+<circle cx="357.0" cy="648.18" r="4" fill="#087165"/>
+<circle cx="478.0" cy="663.38" r="4" fill="#087165"/>
+<circle cx="599.0" cy="678.58" r="4" fill="#087165"/>
+<circle cx="720.0" cy="693.78" r="4" fill="#087165"/>
+<circle cx="841.0" cy="708.98" r="4" fill="#087165"/>
+<circle cx="962.0" cy="678.58" r="4" fill="#087165"/>
+<circle cx="1083.0" cy="676.32" r="4" fill="#087165"/>
+<path d="M980 610L1006 610" stroke="#a34c27" stroke-width="3"/>
+<text x="1015" y="616" font-size="15" fill="#a34c27" text-anchor="start" font-weight="400">short_2.0</text>
+<polyline points="115.0,694.4 236.0,692.14 357.0,648.18 478.0,794.41 599.0,744.4 720.0,721.92 841.0,708.98 962.0,678.58 1083.0,676.32" stroke="#a34c27" stroke-width="3" fill="none" />
+<circle cx="115.0" cy="694.4" r="4" fill="#a34c27"/>
+<circle cx="236.0" cy="692.14" r="4" fill="#a34c27"/>
+<circle cx="357.0" cy="648.18" r="4" fill="#a34c27"/>
+<circle cx="478.0" cy="794.41" r="4" fill="#a34c27"/>
+<circle cx="599.0" cy="744.4" r="4" fill="#a34c27"/>
+<circle cx="720.0" cy="721.92" r="4" fill="#a34c27"/>
+<circle cx="841.0" cy="708.98" r="4" fill="#a34c27"/>
+<circle cx="962.0" cy="678.58" r="4" fill="#a34c27"/>
+<circle cx="1083.0" cy="676.32" r="4" fill="#a34c27"/>
+<text x="348.0" y="634.18" font-size="15" fill="#a34c27" text-anchor="end" font-weight="400">100 ms 离群</text>
+<text x="491.0" y="802.41" font-size="15" fill="#a34c27" text-anchor="start" font-weight="700">0.2138</text>
+<text x="1112" y="873" font-size="16" fill="#506969" text-anchor="end" font-weight="400">采样时刻 / ms</text>
+<text x="48" y="873" font-size="15" fill="#506969" text-anchor="start" font-weight="400">数据  /  summary.csv   ·   example.csv     |     理想提前量 63 ms，仅用于下图</text>
+</g></svg>

@@ -1,0 +1,10 @@
+run,direction,clock,frames,gaps,uncertain,first_index,observed_elapsed_ms,pair_index,observed_after_hit,relapse,regained,kind,left_ms,right_ms,naive_ms
+N01,near_far,independent,3,0,0,2,140.0,3,1,0,0,interval,15.0,185.0,170.0
+N02,near_far,independent,3,0,0,3,290.0,,0,0,0,interval,195.0,375.0,360.0
+N03,near_far,independent,3,0,1,3,290.0,,0,0,0,interval,105.0,425.0,410.0
+N04,near_far,independent,1,0,0,1,0.0,,0,0,0,left,0.0,115.0,100.0
+N05,near_far,independent,2,1,0,,,,0,0,0,right,295.0,inf,
+N06,near_far,independent,5,0,0,2,150.0,5,1,1,1,interval,55.0,235.0,220.0
+F01,far_near,independent,3,0,0,3,290.0,,0,0,0,interval,165.0,345.0,330.0
+F02,far_near,independent,3,0,0,3,290.0,,0,0,0,interval,255.0,435.0,420.0
+U01,far_near,unknown,3,0,0,2,140.0,3,1,0,0,unknown_zero,,,

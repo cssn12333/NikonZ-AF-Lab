@@ -1,0 +1,132 @@
+{
+  "calibrated_rigs": {
+    "aberration": 288,
+    "field": 288,
+    "ideal": 288,
+    "missed_ref": 288
+  },
+  "criteria": [
+    {
+      "all_pass": true,
+      "passed": 4,
+      "profile": "ideal",
+      "tests": {
+        "correct": true,
+        "false_at_zero": true,
+        "opposite": true,
+        "unknown_at_zero": true
+      }
+    },
+    {
+      "all_pass": true,
+      "passed": 4,
+      "profile": "aberration",
+      "tests": {
+        "correct": true,
+        "false_at_zero": true,
+        "opposite": true,
+        "unknown_at_zero": true
+      }
+    }
+  ],
+  "false_zero_change": {
+    "display": {
+      "delta_pp": 70.1389,
+      "lower_pp": 65.2778,
+      "n_pairs": 288,
+      "upper_pp": 75.0
+    },
+    "guarded": {
+      "delta_pp": 71.3542,
+      "lower_pp": 66.3194,
+      "n_pairs": 288,
+      "upper_pp": 76.2153
+    },
+    "raw": {
+      "delta_pp": 0,
+      "lower_pp": 0.0,
+      "n_pairs": 288,
+      "upper_pp": 0.0
+    }
+  },
+  "frames": {
+    "256": 27648,
+    "512": 2304
+  },
+  "localization": {
+    "256": {
+      "ok": 27648
+    },
+    "512": {
+      "ok": 2304
+    }
+  },
+  "minimum_flux": {
+    "256": 0.9695553450122278,
+    "512": 0.9720117239699759
+  },
+  "paired_queries": 25344,
+  "peak_steps": {
+    "aberration": {
+      "-0.25": 50,
+      "-0.5": 0,
+      "-0.75": 0,
+      "-1": 0,
+      "-1.5": 0,
+      "0": 150,
+      "0.25": 87,
+      "0.5": 1,
+      "0.75": 0,
+      "1": 0,
+      "1.5": 0,
+      "None": 0
+    },
+    "field": {
+      "-0.25": 50,
+      "-0.5": 0,
+      "-0.75": 0,
+      "-1": 0,
+      "-1.5": 0,
+      "0": 150,
+      "0.25": 87,
+      "0.5": 1,
+      "0.75": 0,
+      "1": 0,
+      "1.5": 0,
+      "None": 0
+    },
+    "ideal": {
+      "-0.25": 0,
+      "-0.5": 0,
+      "-0.75": 0,
+      "-1": 0,
+      "-1.5": 0,
+      "0": 288,
+      "0.25": 0,
+      "0.5": 0,
+      "0.75": 0,
+      "1": 0,
+      "1.5": 0,
+      "None": 0
+    },
+    "missed_ref": {
+      "-0.25": 50,
+      "-0.5": 0,
+      "-0.75": 0,
+      "-1": 0,
+      "-1.5": 0,
+      "0": 150,
+      "0.25": 87,
+      "0.5": 1,
+      "0.75": 0,
+      "1": 0,
+      "1.5": 0,
+      "None": 0
+    }
+  },
+  "rigs": {
+    "256": 288,
+    "512": 24
+  },
+  "synthetic": true
+}

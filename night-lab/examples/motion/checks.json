@@ -1,0 +1,30 @@
+{
+  "archive": "87dff21f430c0686249f0cbbe27e71a3a5d4fce471b597631c161d6f50362030",
+  "unique_x": 23,
+  "unique_f": 8,
+  "total_exposures": 8,
+  "total_crops": 32,
+  "identical_per_id": true,
+  "best_matching": 16,
+  "medians": {
+    "same": 0.063799,
+    "identity": 0.192523,
+    "reflected": 0.048492,
+    "closest_other": 0.035145
+  },
+  "primary": {
+    "arm": "measured",
+    "stride": 1,
+    "central": 0,
+    "n": 288,
+    "none": 0,
+    "round": 114,
+    "line": 61,
+    "unknown": 113,
+    "ten_half": 259,
+    "ten_unavailable": 0,
+    "round_ok": false,
+    "line_ok": false,
+    "unknown_ok": false
+  }
+}

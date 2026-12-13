@@ -1,0 +1,15 @@
+{
+  "protocol": "SYNTHETIC",
+  "duration_ms": 1200,
+  "bins": 6,
+  "pairs": 3,
+  "pooled_strict_A": 0.777778,
+  "pooled_strict_B": 0.653846,
+  "pooled_pp": 12.393162,
+  "comparable_frame_pairs": 3,
+  "mean_pair_pp": -5.555556,
+  "median_pair_pp": -33.333333,
+  "mean_yield_pp": -5.555556,
+  "mean_worst_pp": -5.555556,
+  "mean_best_pp": 0.0
+}

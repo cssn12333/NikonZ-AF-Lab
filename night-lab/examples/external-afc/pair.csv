@@ -1,0 +1,4 @@
+protocol,pair,strict_all_pp,yield_pp,worst_pp,best_pp
+SYNTHETIC,1,50.0,83.333333,83.333333,83.333333
+SYNTHETIC,2,-33.333333,-50.0,-50.0,-33.333333
+SYNTHETIC,3,-33.333333,-50.0,-50.0,-50.0

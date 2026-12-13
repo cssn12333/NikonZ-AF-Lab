@@ -1,0 +1,13 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "rawpy": "0.28.0",
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "OMP_NUM_THREADS": "1",
+  "plan": "4D7E013C2472A2FA0C1076D8705F7CF6AFA854B31801F55ED38FC5EC7468F90E",
+  "code": "d07e5bf64384a52f0584280af86684572509cb6efc1c2f919f571482ca9cc3d1"
+}

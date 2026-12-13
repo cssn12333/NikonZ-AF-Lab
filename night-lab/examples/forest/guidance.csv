@@ -1,0 +1,6 @@
+scope,total,present,supported,explicit_empty,empty_selected,abstain_present,outside_labelled_geometry,labelled_eye_frames,labelled_eye_hit_4px,labelled_eye_hit_8px,labelled_eye_selected_miss_4px,eye_selected_unassessed,selected_eye_on_absent,selected_eyes,selected_head,selected_body,labelled_eye_not_selected,same_center,same_rect,subset_of_support_pct,known_precision_pct,labelled_frame_hit_pct,supported_via_eye,supported_via_head,supported_via_bird
+hard,500,498,233,2,0,180,85,192,49,49,6,1,0,56,190,72,137,49,49,21.03004,89.09091,25.52083,55,142,36
+ordinary,500,500,494,0,0,4,2,443,330,348,31,6,0,367,125,4,82,301,301,66.80162,91.41274,74.4921,366,124,4
+local-photo,154,154,149,0,0,3,2,122,68,73,7,4,0,79,70,2,47,61,61,45.63758,90.66667,55.7377,78,69,2
+NABirds,346,346,345,0,0,1,0,321,262,275,24,2,0,288,55,2,35,240,240,75.94203,91.60839,81.61994,288,55,2
+pooled,1000,998,727,2,0,184,87,635,379,397,37,7,0,423,315,76,219,350,350,52.13205,91.10577,59.68504,421,266,40

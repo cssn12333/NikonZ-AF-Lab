@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>窗口移位与蓝位行差异，复算前的约定 v1 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="protocol.md">Markdown</a></div></nav><article><h1 id="窗口移位与蓝位行差异复算前的约定-v1">窗口移位与蓝位行差异，复算前的约定 v1</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#固定输入">固定输入</a></li>
+<li><a href="#计算口径">计算口径</a></li>
+<li><a href="#反转与对照">反转与对照</a></li>
+</ul>
+</div>
+</details>
+<p>写下本页时已知先前七张照片的蓝位水平二阶差分在原始数组行号除以 12 余 9 时较低，已知样本、元数据及旧汇总。尚未计算这里的局部评分、模拟模糊、遮行或错位排名。只检验读出的像素和数字评分。三张 CC0 样本先运行，确认程序后不改口径，再独立运行四张媒体照片。没有新的盲抽样。</p>
+<h2 id="固定输入">固定输入</h2>
+<p>先导顺序为 7745、7744、7746。另四张为 DK-04、DK-06、PB-01、PB-02，顺序按 ../rows/checked.csv。使用原有完整 NEF SHA-256，缺失、不符或解码失败即停止，不替换。以未旋转的完整 raw_image 为准，左上边距 0，RGGB，四位置黑位相同。余数在各文件数组内计算，已知的 DX 上偏移 684 为 12 的倍数。每张独立报告。</p>
+<h2 id="计算口径">计算口径</h2>
+<ul>
+<li>一个格子取 RAW 的 2 × 2 采样。偶行是 R、G1，奇行是 G2、B。四种水平评分为 B、G2、四位置等权平均 M 的平方差分 (右邻 − 左邻)²，另列 B 的绝对二阶差 |2 × 中心 − 左邻 − 右邻|。左右邻隔一个格子。G2 和 B 在同一文件行。M 未校色，只提供包含蓝值的多色对照。窗口内取均值，分数高者排前。只比较相邻或相同内容，不跨照片排名。</li>
+<li>主尺寸 n=12，窗口 n × n 个格子，名义上覆盖 24 × 24 个 RAW 采样。另取 n=24。自格子 (x,y)=(6,6) 开始，第 i 行第 j 列的窗口左上为 x=6+nj、y=6+(n+12)i+((i+j) mod 6)，i、j 从 0 起。只取 x 至 x+n−1 左右各扩 2 格、从未加错开量的 y 起完整 n+11 行都在数组中的列和行。错开量用于轮换边缘位置。共同有效域为各自实际 y 开始的 n+6 行和横向 n+4 格。其四位置原始值均须小于 0.95 × 白位，域内两绿平均须高于黑位加 64。无低值剪裁或逐行删点。</li>
+<li>同一图像同时生成原值和轻微水平模糊的数字副本响应，核为 [1,30,1]/32，使用同一平面的真实相邻列，不写出图片。两者均取中心 n 列，在该块第 0 至第 6 格起始处分别取 n 行。另在起始处 0 的固定窗口内按全局格子行号 mod 6 每次删一类，各留下 5/6 行。每类行数相同。只要任何一种评分在任何一个同位置或同删行比较中原值不严格高于模糊值，整个块不进入统计。按文件和尺寸列出所有筛选计数。</li>
+</ul>
+<h2 id="反转与对照">反转与对照</h2>
+<ol>
+<li>窗口移位。从起点 k 到 k+1，k=0…5，移动一格即 2 条 RAW 行。移出和移入的边缘行属于同一类，窗口内部各类行数恒定。将原值起点 k 与模糊值起点 k+1 比较，再反向一次。原值严格低于模糊值计一次反转，两次取平均。每个块得到六类边缘行的风险。格子行号 mod 6 为 4 对应蓝位原行余数 9，是固定目标。其余五类平均为对照。</li>
+<li>固定窗口删行。相同内容、相同列、相同行数，将原值删类 a 与模糊值删类 b 的所有 30 种有序错配比较。涉及目标的 10 种与不含目标的 20 种分别平均，另列只在原值端、只在模糊端删目标的方向。也报告原值单独删目标的平均相对分数变化。不能把这种抽样当作真实平移。</li>
+<li>各项在图内按合格块等权。平手不计反转，另列平手率。报告目标风险减对照风险的百分点差。按窗口行 i 整行有放回抽样 2000 次，跳过没有合格块的行，保留每行实际合格块数作权重。种子为 731121 + 100 × 文件顺序号（从 1 起）+ n，取 2.5%、97.5% 分位数。它只描述图内行间稳定性，不是不同相机的置信区间。</li>
+<li>主问题限定为 n=12 时蓝位平方差分的实际错位额外风险。称为“在四张复核图都特别敏感”的门槛是每张至少 100 块、至少 10 个有效窗口行，且每张目标风险至少比对照高 2 个百分点，图内重抽区间下端均大于 0。2 个百分点是本次预设的效应大小，不是摄影标准。删行、第二尺寸、其他评分均为诊断对照，不替代主判据。另列原值与模糊值同位置基准分数的中位相对间隔，避免把接近平手误解成严重失焦。</li>
+<li>软件控制用同一周期的六组等值行验证零差异，并把一组行的响应人工减弱、循环移动，检查目标标签、分母和方向。按图报告，禁止把块或合成对照计入实拍张数。</li>
+</ol></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

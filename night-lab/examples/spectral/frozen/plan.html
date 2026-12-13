@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Independent phase test, v1 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../../index.html">← AF LAB / Z</a><a href="../../../README.html">使用说明</a><a href="plan.md">Markdown</a></div></nav><article><h1 id="independent-phase-test-v1">Independent phase test, v1</h1>
+<p>Frozen before reading pixels. The only observed information is the supplied metadata, file sizes, hashes, and decoder availability. No interpolation residuals, JPEG previews, autofocus coordinates, external sensor information, other analyses or image display. Keep only aggregate statistics.</p>
+<ol>
+<li>In af-lab/examples/z5/fixtures.json select exactly Lossless 7745 (discovery, full) and 7744 then 7746 (fixed replications). Abort on any SHA-256 mismatch, decoding failure, unsupported non-2×2 Bayer pattern, or failure of synthetic checks. No HE files or external decoder. Read rawpy 0.28.0 raw_image_visible without demosaicing or rotation. Use uncorrected code values. Four parity planes 00,01,10,11 are tracked separately, origin at top left of each visible array.</li>
+<li>Omit first and last 8 plane samples on each edge and take the remaining whole nonoverlapping 96×96 tiles anchored at coordinate (8,8) in each plane. Discard a tile if fewer than 90% of samples are strictly above plane black + 8 and below white − 16. Test row modulation using log(1+abs(D)) of horizontal nearest-neighbor differences D in one plane, averaging 95 differences along each row. Column modulation exchanges axes. Same-color spacing is two mosaic samples. No local prediction or interpolation. This statistic does not distinguish noise from spatial texture.</li>
+<li>Each 96-plane-sample strip is one phase unit. Average its profiles over the accepted transverse tiles (require at least three per strip). Subtract least-squares affine trend and compute the Hann-weighted real FFT divided by sum of Hann weights. Register phase to visible plane coordinate zero. Report mean complex coefficient across strips multiplied by two except at Nyquist. Also report relative-to-visible phase and a hypothetical translation to the CropHiSpeed origin using its listed X,Y offsets in mosaic samples. Cropping or decoder margins could invalidate this latter convention. Do not require between-file phase alignment.</li>
+<li>At frequencies m/96 with integers 3..48, inclusive, for both axes and each plane, use all available strips K (at least eight). T = |sum of strip unit complex phases|/sqrt(K), zeroing a phase if coefficient magnitude &lt;1e-12. Coherence R = T/sqrt(K). No assumption of independent pixels or independent same-row tiles. T is sensitive to phase concentration, not peak size.</li>
+<li>Within each file create 8191 random-origin controls using NumPy default_rng(930000+file_ID). For each draw shift each strip by an independent uniform integer 0..95, applying the same phase rotation across all four planes and harmonics of that strip, axes separate. This leaves strip power and cross-plane phase relations within each strip intact. p_max = (1 + number of null maxima over 368 cells &gt;= observed T − 1e-10)/8192. Also record corresponding single-cell tail. These are conditional random-phase diagnostics, not population inference. Natural texture, row noise, spatial dependence or camera processing may invalidate exchangeability.</li>
+<li>Primary decision: list all exact (axis,visible parity,m) matches with per-file p_max &lt;= 0.01 in all three. Also report 7745's single highest T cell in both other files whether it passes or not. Resolve equal scores in order row then column, parity 00..11, smaller m. No pooling of evidence across photographs or scenes. A repeat is numerical evidence only, not an estimate of PDAF pixel pitch, positions, processing sequence or cause.</li>
+<li>Sensitivity only, no expansion of primary decision. For discovery winner and shared cells report coherence using (a) min(abs(D),64)^2, (b) D==0, (c) left/right or top/bottom transverse tile halves separately. Also repeat log analysis with tile length 120 and m=3..60 as a descriptive check of grid choice, report highest T and exact overlaps when present. No selective reassignment of parity. Summarize median and extreme random-origin maxima. Record all primary scores including nulls.</li>
+<li>Synthetic controls run before NEF. Generate 13×14 tiles in each of four planes from rounded independent Gaussian code values of mean 2048 and SD 24 with black 512, white 16383, RNG seed 710. Positive control uses same draws but multiplies only parity 00 SD by 1+0.20<em>cos(2π</em>13*y/96). The strongest cell should be (row,00,13) with p_max &lt;=0.01. Unmodulated result is reported even if unusual. No seed retries. Primary and sensitivity scripts to be hashed before raw access. Report changes explicitly.</li>
+</ol></article>
+<footer><a href="#top">回到开头</a><a href="../../../index.html">研究首页</a><a href="../../../docs/reproduce.html">复算方法</a></footer></body></html>

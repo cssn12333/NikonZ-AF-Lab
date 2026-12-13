@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';img-src data:">
+<title>焦面朝哪边变化？ · AF LAB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f1;color:#173537;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#0d3134;color:#ebf4ed}
+header div,main{width:min(1070px,92%);margin:auto}
+header div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header div{padding:16px 0;justify-content:space-between}header span{color:#ffd085;font-weight:650;font-size:14px}
+header b{font:600 17px Consolas,monospace;letter-spacing:.11em}
+main{padding:25px 0 55px}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,36px)}h2{font-size:20px}
+p,small{color:#4a6462}.note{font-size:14px;margin:5px 0 14px}
+button,select{font:inherit;color:#13383a;padding:5px 13px;background:#fff;cursor:pointer;border:1px solid #bdccc6;border-radius:5px}
+button:disabled{opacity:.35}button:hover:not(:disabled),button:focus-visible,select:focus-visible{outline:2px solid #187566;outline-offset:2px}
+section{background:white;border-radius:11px;border:1px solid #d8e3de;padding:19px 24px;margin:18px 0;overflow-wrap:anywhere}
+.space{justify-content:space-between}.badge{border-radius:4px;background:#e2efeb;padding:4px 8px;font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#375754;border-radius:10px;overflow:hidden;margin:15px 0}
+.card{padding:10px 16px 16px;color:#f5f6ef;background:#122c2e}
+.card img{width:min(100%,225px);margin:4px auto 12px;display:block}
+.card b{display:block;font-size:15px} .card small{color:#c1d8d5}
+.track{height:7px;background:#365051;margin:5px 0;border-radius:4px;overflow:hidden}.fill{height:100%;background:#85d8bf}
+#mainLabel{color:#005d51;font-weight:700;font-size:23px}
+#reason{font-size:14px;color:#7b4812;margin:7px 0 12px}
+#truth{font-size:15px;color:#215058;background:#e7f1ec;padding:10px 12px;border-radius:6px}
+#warning{color:#934d16}.tabs{margin:8px 0}
+#list{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+#list button{min-width:48px;font-size:14px;padding:6px 10px}
+#list .selected{outline:2px solid #0f3834;outline-offset:1px;font-weight:700}
+.near{background:#d5ede5}.far{background:#f8ebce}.unknown{background:#e4e4e1}.center{background:#edf1f2}
+.scroll{overflow:auto;max-height:420px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:7px 12px;text-align:right;border-bottom:1px solid #dee6e0}td:first-child,th:first-child{text-align:left}
+th{background:#e6eeeb;position:sticky;top:0}
+details{margin-top:14px}summary{cursor:pointer;color:#106456}
+[hidden]{display:none!important}
+@media(max-width:600px){body{font-size:15px}section{padding:12px}.card{padding:6px 5px 10px}.card b,.card small{font-size:12px}.row{gap:7px}button,select{padding:5px 9px}.card img{margin-bottom:5px}}
+</style>
+<header><div><b>AF LAB　/　03 PLANES</b><span id="badge"></span></div></header>
+<main>
+<h1>焦面朝哪边变化？</h1>
+<p>三张卡分别放在主体前、主体上和主体后。用手动对焦参考校正细节强弱，比较两侧的变化。本页在盲评结束后用于辅助检查。</p>
+<section>
+<div class="row space"><div class="row"><label for="group">查看</label><select id="group"></select><span id="num"></span></div>
+<div class="row"><button id="prev">← 上一张</button><button id="next">下一张 →</button></div></div>
+<div id="list"></div>
+<div class="row space"><b id="file"></b><span id="mainLabel"></span></div>
+<div id="cards" class="cards"></div>
+<div class="row space"><b id="idx"></b><span class="badge" id="info"></span></div>
+<div id="reason"></div>
+<div id="truth" hidden></div>
+<p class="note">细节比值是各自分数除以这张卡手动对焦时的中位数，条长满格为 1.25。缩略图只帮助识别位置。正负指数是对比变化量，不能换算成毫米。未知帧不展示指数和比值。</p>
+</section>
+<section><h2>各趟记录</h2><p id="warning"></p><div class="scroll"><table id="table"></table></div>
+<p class="note">“中间”只表示未出现足够强的朝向证据。三张一起糊时也可能显示中间。待复查与无法定位均列为未知。参考组不纳入各趟计数。</p>
+<details><summary>逐张检查</summary><div class="scroll"><table id="all"></table></div></details>
+<details><summary>判断依据和局限</summary>
+<p>各组按文件名自然顺序显示，请先用连拍检查工具核对编号、同名文件和跨组重复。每个焦面至少提供三张参考。取近、远卡分数之比的对数，减去中卡合焦时的中位数，再用对应方向的参考间隔归一化。指数绝对值小于 0.25 或变化弱于参考波动时保留中间判断。</p>
+<p>出现明显位置、尺度、对比度或能量异常时保留未知。实际展示也会抑制带质量提示的读数。局部侧光、卡片移动、视角改变、对焦呼吸和背景干扰仍会误导判断。请检查真实照片中的卡片排列和前后参照。该页无法证明镜头跑焦、焦平面精确位置或机身控制错误。</p></details>
+</section>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),D=JSON.parse($("data").textContent),groups=[...new Set(D.rows.map(r=>r.group))];
+const names={near:"偏向近卡",far:"偏向远卡",center:"中间",unknown:"未知"},short={near:"近",far:"远",center:"中",unknown:"？"};
+const labels={NEAR:"近卡参考",MF:"中卡参考",FAR:"远卡参考"};
+const profiles={base:"基本条件",shake:"相机平移",dim:"暗光噪声",processing:"处理参数变化",tilt:"角度与像差变化",side_glare:"一侧清晰度与亮度受损",wrong_reference:"错误参考"};
+const reasons={ok:"通过标定范围检查",localization:"未能确认三块卡",no_calibration:"无有效标定",size:"尺寸与参考差异过大",placement:"位置偏移过大",contrast:"对比度异常",energy:"细节能量异常"};
+const flags={weak_frame:"边框发虚",clipping_risk:"可能过曝",low_contrast:"对比度低",noise:"噪声明显",weak_texture:"纹理弱",weak_match:"卡片外观差异大",undersampled:"采样不足"};
+function node(tag,t){const a=document.createElement(tag);if(t!==undefined)a.textContent=t;return a}
+function fmt(x){return x==null?"—":x.toFixed(3)}
+function reading(r){
+ const unknown=r.display==="unknown";
+ const blocked=unknown&&r.reason==="ok"&&!r.flags.length;
+ const note=blocked?"参考质量不足，整组方向读数已停用。请检查参考并重拍。":
+   unknown&&r.reason==="ok"?"本帧有质量提示":r.error||reasons[r.reason];
+ return {label:names[r.display],index:fmt(unknown?null:r.index),ratios:unknown?null:r.ratios,
+   badge:blocked?"参考需重拍":unknown?"待复查":"方向可读",
+   info:[note,...r.flags.map(f=>flags[f]||f)].join("　·　")};
+}
+function table(id,headers,rows){const t=$(id);const h=t.createTHead().insertRow();for(const k of headers)h.append(node("th",k));const b=t.createTBody();for(const row of rows){const tr=b.insertRow();for(const v of row)tr.insertCell().textContent=v}}
+$("badge").textContent=D.synthetic?"合成光学演示 · 未标定实机":"本机照片 · 方向仅供复核";
+$("warning").textContent=D.warnings.join("　");
+for(const g of groups){const o=node("option",labels[g]||g);o.value=g;$("group").append(o)}
+let scope=[],i=0;
+function view(k){
+ i=Math.max(0,Math.min(scope.length-1,k));const r=scope[i],result=reading(r);
+ $("num").textContent=(i+1)+" / "+scope.length;$("prev").disabled=i===0;$("next").disabled=i===scope.length-1;
+ $("file").textContent=r.file;$("mainLabel").textContent=result.label;$("list").replaceChildren();
+ scope.forEach((x,j)=>{const b=node("button",(j+1)+" "+short[x.display]);b.className=x.display+(j===i?" selected":"");b.onclick=()=>view(j);$("list").append(b)});
+ $("cards").replaceChildren();
+ ["左 · 近","中 · 主","右 · 远"].forEach((t,j)=>{
+  const a=node("div");a.className="card";a.append(node("b",t+"卡"));
+  if(r.chips){const p=node("img");p.src="data:image/jpeg;base64,"+r.chips[j];p.alt=t+"卡";a.append(p)}
+  const ratio=result.ratios?result.ratios[j]:null;a.append(node("b","比值 "+fmt(ratio)));
+  const bar=node("div"),fill=node("div");bar.className="track";bar.hidden=ratio==null;fill.className="fill";fill.style.width=(Math.max(0,Math.min(1,(ratio||0)/1.25))*100)+"%";bar.append(fill);a.append(bar);
+  a.append(node("small","边长 "+(r.cards?Math.round(r.cards[j].side):"—")+" px"));$("cards").append(a)
+ });
+ $("idx").textContent="方向指数　"+result.index;$("info").textContent=result.badge;
+ $("reason").textContent=result.info;
+ $("truth").hidden=r.truth===undefined;
+ if(r.truth!==undefined)$("truth").textContent="生成条件　"+profiles[r.condition]+"。设定焦面 "+(r.truth===0?"在中卡":(r.truth>0?"移向近卡":"移向远卡")+"，相对步长 "+Math.abs(r.truth))+"。这是合成输入，A、B 只用来演示切换。";
+}
+function select(){scope=D.rows.filter(r=>r.group===$("group").value);view(0)}
+$("group").onchange=select;$("prev").onclick=()=>view(i-1);$("next").onclick=()=>view(i+1);
+document.addEventListener("keydown",e=>{if(e.target.tagName==="SELECT"||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="ArrowLeft")view(i-1);if(e.key==="ArrowRight")view(i+1)});
+table("table",["组","照片","偏近","中间","偏远","未知"],groups.filter(g=>!labels[g]).map(g=>{
+const a=D.rows.filter(r=>r.group===g);return [g,a.length,...["near","center","far","unknown"].map(k=>a.filter(r=>r.display===k).length)]}));
+table("all",["文件名","组别","指数","展示","提示"],D.rows.map(r=>{const v=reading(r);return [r.file,r.group,v.index,v.label,v.info]}));
+$("group").value=groups.find(g=>!labels[g])||groups[0];select()
+</script></html>

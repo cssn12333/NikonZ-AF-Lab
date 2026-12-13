@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>三卡读数出错时，怎样区分变暗、变糊与参考拍偏 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="witness.md">Markdown</a></div></nav><article><h1 id="三卡读数出错时怎样区分变暗变糊与参考拍偏">三卡读数出错时，怎样区分变暗、变糊与参考拍偏</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#同一张图只改变一项">同一张图只改变一项</a></li>
+<li><a href="#失败的两种补救">失败的两种补救</a></li>
+<li><a href="#实验范围和复现">实验范围和复现</a></li>
+</ul>
+</div>
+</details>
+<p><a href="tri-bench.html">几何实验</a>故意让一张侧卡同时变暗和变糊，无法分开两种原因。<a href="wave.html">衍射实验</a>又表明，中央参考合焦位置偏向一侧时，程序大概率误报方向。这次用新的模拟机位逐一拆开，并测试两种补救。<strong>两种补救都只过了 2/5 项预设条件。</strong> 不能据此更改实拍工具的默认算法。</p>
+<p><a href="../examples/witness/protocol.json">实验方案</a>　·　<a href="../examples/tri-bench/explore.html">交互对照</a>　·　<a href="../examples/witness/summary.csv">主表</a>　·　<a href="../examples/witness/paired.csv">配对差</a>　·　<a href="reseat.html">后续固定焦位复拍</a></p>
+<h2 id="同一张图只改变一项">同一张图只改变一项</h2>
+<p>将中央参考放在几何零位附近，使用实拍报告的 <code>display</code> 规则。每行的 512 张零位是同一批图的五种数字处理版本，不能增加独立照片数。主测试是 ±0.5、±1.0 和 ±1.5 步，失误和拒判都保留在分母。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>处理</th>
+<th style="text-align: right;">零位误报 / 512</th>
+<th style="text-align: right;">零位未知</th>
+<th style="text-align: right;">主测试方向对 / 3,072</th>
+<th style="text-align: right;">反向</th>
+<th style="text-align: right;">报中间</th>
+<th style="text-align: right;">未知</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原图</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,072</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>只压暗一侧</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,967</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">105</td>
+</tr>
+<tr>
+<td>只模糊一侧</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,333</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">509</td>
+<td style="text-align: right;">210</td>
+</tr>
+<tr>
+<td>一侧又暗又糊</td>
+<td style="text-align: right;">434</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,112</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">510</td>
+<td style="text-align: right;">431</td>
+</tr>
+<tr>
+<td>同量模糊整张图</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">153</td>
+<td style="text-align: right;">1,822</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">1,129</td>
+</tr>
+</tbody>
+</table></div>
+<p>单侧模糊能单独触发大量误报，单侧均匀变暗在指定范围内没有产生零位误报。<strong>两个 434 并非完全相同的照片。</strong> 用种子逐张对齐，220 张都报远，213 张都报近，77 张都报中间。两张变化刚好抵消，一张由近改成中间，一张由中间改成远。 角落反光、高光剪切、遮挡和局部曝光变化还会同时改变对比度与噪声，本试验没有逐项覆盖。整幅模糊时误报数低，但有 153/512 次拒判，且方向正确数也下降。</p>
+<h2 id="失败的两种补救">失败的两种补救</h2>
+<h3 id="要求左右两侧同时给出相反的清晰度变化">要求左右两侧同时给出相反的清晰度变化</h3>
+<p>原程序报近时，追加要求左卡相对自己的中央参考至少提高到 1.08 倍，右卡至多为原来的 1/1.08。报远时交换两侧。任一不满足就拒判。</p>
+<p>在单侧又暗又糊的 512 张零位中，434 次误报全部转为未知，正确数仍只有 78。主测试方向正确从 2,112 张降到 1,343 张，少 25.03 个百分点，按机位重抽的 95% 区间为 −26.46 至 −23.60。即使没有人为干扰，也从 3,072 张降到 2,617 张。这样消除误报的代价太大。</p>
+<h3 id="用扫焦里最清楚的三张替代同一焦位的三次参考">用扫焦里最清楚的三张替代同一焦位的三次参考</h3>
+<p>刻意把中央参考偏到一侧。另以此为中心，按 0.15 步间隔向两边各扫四档，共九张。根据中央卡得分选最高三张。三个方案的近、远卡参考与待测像素相同。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>中央参考</th>
+<th style="text-align: right;">通过标定 / 256</th>
+<th style="text-align: right;">参考中位位置的绝对偏移中位数</th>
+<th style="text-align: right;">零位误报 / 512</th>
+<th style="text-align: right;">零位未知</th>
+<th style="text-align: right;">主测试方向对 / 3,072</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接近几何中心</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0.015 步</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3,072</td>
+</tr>
+<tr>
+<td>同向偏移</td>
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">0.352 步</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2,857</td>
+</tr>
+<tr>
+<td>扫焦混取前三张</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">0.100 步</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">318</td>
+<td style="text-align: right;">953</td>
+</tr>
+</tbody>
+</table></div>
+<p>混取三张将零位误报降低 73.44 个百分点，但零位未知增加 62.11 个百分点。主测试方向正确率下降 61.98 个百分点，区间为 −68.16 至 −57.16。三张清晰图可能来自不同焦位，其左右分差的离散度会影响标定。程序还要求相对两个端点有足够区分度。第一轮保留了通过状态，没有记录每个失败对应的具体异常，因此不能把 159 次失败都归到同一条检查。另以<a href="reseat.html">全新样本记录失败原因</a>。</p>
+<h2 id="实验范围和复现">实验范围和复现</h2>
+<p>四个设置为 35 mm 对 1.8 m、85 mm 对 3 m，各用 f/4 和 f/1.8。每个设置 64 个模拟机位。使用<a href="wave.html">衍射成像模型</a>的场曲和倾斜条件，参考与待测图只把检测结果传给分类器。每机位 21 张参考渲染，18 张待测渲染。4,608 张待测图各做五个版本，共 23,040 张输入图，再按三种标定判读，产生 69,120 行<a href="../examples/witness/query.csv.gz">逐次结果</a>，每行记录两种规则。另有四个机位只用于先导检查。</p>
+<p>数字操作在解码 JPEG 后用 2.2 次幂近似还原线性亮度。对左或右外侧三分之一施加 0.45–0.70 的增益、高斯标准差 0.85–1.60 像素或两者。整幅对照用同一模糊量。输出重新量化，不二次压缩。照明与模糊两项在数字模型里可以分开控制，现场条件下未必能如此干净地分开。区间使用按四种设置分层、整机位有放回的 4,096 次配对重抽。只描述本轮模拟分布。</p>
+<pre><code class="language-powershell">python -B -m afnight.witness --out ../private/check-witness --workers 2
+python -B -m afnight.witness_stats --run ../private/check-witness --out ../private/check-witness-tables
+</code></pre>
+<p><a href="../examples/witness/steps.csv">九档结果</a>　·　<a href="../examples/witness/references.csv">选中的参考</a>　·　<a href="../examples/witness/frozen.json">冻结文件</a>　·　<a href="../examples/witness/result.json">判据及计数</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

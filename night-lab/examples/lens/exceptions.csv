@@ -1,0 +1,12 @@
+scope,outcome,first,second,same_mode,first_code,second_code,first_position,second_position,second_minus_first
+fixed,shared_distance,LF2-01.jpg,LF2-04.jpg,0,33143,33143,694,815,121
+other_zoom,shared_distance,LF2-14.jpg,LF2-36.jpg,0,24522,24522,6848,6441,-407
+other_zoom,shared_distance,LFP-01.jpg,LFP-28.jpg,0,20590,20590,15366,15484,118
+other_zoom,shared_distance,LFP-07.jpg,LFP-10.jpg,1,30073,30073,1676,1519,-157
+other_body,shared_distance,LFP-07.jpg,LPB-02.jpg,1,30073,30073,1676,1432,-244
+other_body,shared_distance,LFP-07.jpg,LPB-04.jpg,1,30073,30073,1676,1485,-191
+other_body,shared_distance,LFP-13.jpg,LPB-09.jpg,1,33143,33143,1015,575,-440
+fixed,shared_distance,LPB-02.jpg,LPB-04.jpg,1,30073,30073,1432,1485,53
+other_zoom,shared_distance,LPB-02.jpg,LPB-05.jpg,1,30073,30073,1432,2066,634
+other_zoom,shared_distance,LPB-04.jpg,LPB-05.jpg,1,30073,30073,1485,2066,581
+other_zoom,shared_distance,LPB-34.jpg,LPB-48.jpg,1,24522,24522,6307,6732,425

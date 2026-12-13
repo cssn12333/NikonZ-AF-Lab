@@ -1,0 +1,256 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>每秒约 7 张，能测出镜头响应时间吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="timing.md">Markdown</a></div></nav><article><h1 id="每秒约-7-张能测出镜头响应时间吗">每秒约 7 张，能测出镜头响应时间吗？</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#现有相机可以怎样拍">现有相机可以怎样拍？</a></li>
+<li><a href="#最后未清晰漏拍与反复失焦怎样处理">最后未清晰、漏拍与反复失焦怎样处理？</a></li>
+<li><a href="#随机相位为何有帮助">随机相位为何有帮助？</a></li>
+<li><a href="#先冻结再检验">先冻结再检验</a></li>
+<li><a href="#为何无法拆出机身和镜头时间">为何无法拆出机身和镜头时间？</a></li>
+<li><a href="#复算和依赖">复算和依赖</a></li>
+</ul>
+</div>
+</details>
+<p><strong>能估的是从一个可核对的外部事件，到目标在照片中达到清晰阈值的整套系统响应。</strong> 只能看到照片时，无法把它拆成机身处理、通信、马达启动和镜组移动时间。没有独立起点，仍可统计第几张第一次清晰、是否又失焦、末张仍未找回的趟数。仅凭首张照片不能知道 AF 是什么时候启动的。</p>
+<p>本页没有任何实机测速结果。以下留出实验独立生成清晰与失焦标签，未调用旧预测模型或其镜头参数。近到远与远到近两个总体中位数人为设为约 226.75、316.75 ms，便于检查算法能否找回预设差异。方向快慢本身不代表任何镜头。</p>
+<p><img alt="盲测误差与帧间不可见的短暂合焦" src="../examples/timing/results.svg" /></p>
+<h2 id="现有相机可以怎样拍">现有相机可以怎样拍？</h2>
+<ol>
+<li><strong>固定测量目标。</strong> 可以沿用<a href="tri-read.html">三张纸卡靶</a>。每次只给最终目标对应的清晰度打标签，先分别拍近、远目标的手动合焦参考。保持机位、焦段、曝光、图像处理和评分区域一致。试拍后先固定「清晰」「不清晰」「无法判断」的规则，两方向采用同一套标准。不要把相机框色代替图像清晰度。</li>
+<li><strong>只换一个因素。</strong> 在每趟前先确认起始深度，再要求系统转到另一深度。近到远与远到近交替、顺序打散。用原有器材可先拍同一组静止靶，切换目标点，或让原焦点位置出现另一深度的图案。后者应单列遮挡和目标显露时间。切换目标点同时包含选点处理，不能当作纯镜头测量。</li>
+<li><strong>避免由合焦决定何时拍。</strong> <a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/release_mode_39.html">Z5II 释放模式说明</a>列出低速连拍可选 1–7 fps，高速机械快门 NEF 约 6.9 fps。记录实际模式和每张时间，不直接用帧号除以 7。<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/csma_af-c_priority_selection_207.html">a1 AF-C 优先选择</a>与<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/csma_af_activation_212.html">a6 触发 AF</a>会影响何时能拍或如何触发。若目的是测过渡过程，可单列快门释放优先条件，先检查失焦时确实能拍下照片。记录设置，实验后恢复原值。</li>
+<li><strong>随机化相位。</strong> 在连续拍摄已经开始后，随机改变目标切换相对快门节奏的时刻。不要在相机确认合焦时才按快门。每趟拍到事先决定的末帧，即使很快清晰也不要提前结束。先试每方向 24 趟，检查时戳粒度和失焦标签能否判读，再决定是否扩充。24 和 96 是本次模拟规模，没有一般性的样本量保证。</li>
+<li><strong>按已有条件选零点。</strong> 只有成片且不知道切换时间时，填 unknown。若能从连拍画面看出靶刚换过，可将前一张旧靶到第一张新靶之间作为起点范围，只报宽界限。若已有外部录像，能同步看到目标切换和能对应到照片的计时标记，可用它缩小起点范围。被拍摄屏幕的刷新、相机显示和外录都可能有延迟。未独立校准前，不把屏幕第一次变化当作 AF 开始。没有额外器材也可以使用无起点版本。</li>
+</ol>
+<h3 id="直接录入">直接录入</h3>
+<p>下载或复制<a href="../examples/timing/template.csv">空白表</a>，参照<a href="../examples/timing/input.csv">26 行人工示例</a>。CSV 采用 UTF-8，列顺序固定，单位均为毫秒。示例只是演示输入和报告结构，不满足有统计精度的实测要求。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>如何填写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run</td>
+<td>每趟唯一编号，同一趟连续多行，避免人名、路径、序列号</td>
+</tr>
+<tr>
+<td>direction</td>
+<td>near_far 表示从近处转到远处，far_near 相反</td>
+</tr>
+<tr>
+<td>clock</td>
+<td>independent 为独立可核对的外部起点，screen 为有误差包络的屏幕参照，unknown 为未知起点</td>
+</tr>
+<tr>
+<td>frame</td>
+<td>从 1 起的原始序号，按原顺序递增。缺照片时保留编号缺口</td>
+</tr>
+<tr>
+<td>t_ms、error_ms</td>
+<td>该张时间中心及两侧最大可能误差。按最近 10 ms 四舍五入时填 5。已知向下截断则中心加 5、误差填 5。若还有别的时延误差，一并纳入</td>
+</tr>
+<tr>
+<td>zero_lo_ms、zero_hi_ms</td>
+<td>该趟起点最早和最晚时刻，与 t_ms 在同一时轴，同一趟各行相同。unknown 两格留空</td>
+</tr>
+<tr>
+<td>label</td>
+<td>H 明确清晰，M 明确未清晰，? 无法判定。缺拍无需伪造时间或插值</td>
+</tr>
+</tbody>
+</table></div>
+<p>CIPA 的 <a href="https://www.cipa.jp/std/documents/e/DC-X010-2017.pdf#page=14">Exif 字段映射表</a>说明 SubSecTimeOriginal 对应原始拍摄时间的秒以下部分。字段有几位小数不等于曝光计时已经校准到相同精度。文件修改时间不能代替曝光时刻。若只有可靠顺序而没有可靠时间，可以在 unknown 模式用相同的 0 作为各行时间占位，只看帧号及标签统计，忽略报告里的相对时间。</p>
+<p>从 <code>night-lab</code> 目录运行，依赖 Python 与 NumPy。输入按 run 独立成组，再按方向和时钟分开汇总。相机设置、拍摄批次或阈值不同的表要分开运行。</p>
+<pre><code class="language-powershell">python -B -m afnight.timing --input examples/timing/input.csv --out ../private/night/timing/example
+</code></pre>
+<p><a href="../examples/timing/reading.html">示例报告</a>包含首次清晰、失而复得、相邻两张清晰等计数，另有<a href="../examples/timing/example/intervals.csv">逐趟括区</a>、<a href="../examples/timing/example/summary.csv">汇总</a>、<a href="../examples/timing/example/mass.csv">拟合概率质量</a>、<a href="../examples/timing/example/cdf.csv">每 25 ms 的分布范围</a>。∞ 或 CSV 中的 inf 表示右边界未知。只有帧号相邻且都确认 H 才算相邻两张清晰。只在首次 H 后还有可判照片的趟里统计能否看到再次失焦，其余没有随访，不能归为稳定。</p>
+<h2 id="最后未清晰漏拍与反复失焦怎样处理">最后未清晰、漏拍与反复失焦怎样处理？</h2>
+<p>假定触发前目标确实失焦。先看<strong>单次过渡</strong>假设，也就是一旦清晰就保持。设第 i 张真实曝光在 [aᵢ,bᵢ]，外部起点在 [z₀,z₁]。一趟数据只有一个事件时间 T，贡献区间 (L,U]。</p>
+<ul>
+<li>L 取 0 与首次 H 之前所有明确 M 的 aᵢ − z₁ 的最大值。? 只增加不确定性，不拿来缩小区间。</li>
+<li>U 取首次 H 的 bᵢ − z₀。首张已清晰时 L = 0。一直没清晰时 U = ∞，保留右删失。若无可用边界则保留 (0,∞]。一次完全未记录到的尝试要另计，不应仅凭已产生的文件推断成功率。</li>
+<li>例如 N01 在 30 ± 5 ms 为 M、170 ± 5 ms 为 H，起点是 −10 至 10 ms，得到 (15,185]。N05 的末次 M 在 310 ± 5 ms，中间少一帧，得到 (295,∞]。</li>
+<li>如果清晰后又出现 M，就违背了单次过渡假设。程序仍保留首次可见过渡的诊断结果，会将组标为 onset_proxy。该组不应宣称测得了首次物理进入清晰带或最终稳定时间。没有观察到复失焦也排除不了帧间短暂合焦。在不假定单调时，只能保守地把首次进入限制为 (0,U]，没有任何 H 时连有限上界也没有。</li>
+</ul>
+<h2 id="随机相位为何有帮助">随机相位为何有帮助？</h2>
+<p>约 7 fps 的间隔 P 约为 142.86 ms。一次从 M 到 H 的观测一般只能把过渡夹在两帧之间。若等间距拍摄、相位相对外部起点独立均匀、事件后一直保持清晰、窗口覆盖事件且没有漏拍，那么等到下一张照片的额外时间在 [0,P) 上均匀，平均约 71.43 ms。首张 H 本身会偏晚。多趟不同相位能把不同的观察边界放到同一时间轴上。这样有助于统计一组重复实验，不会补出任何单趟未拍到的帧。</p>
+<p>对每趟区间建立非参数似然，参照 <a href="https://doi.org/10.1111/j.2517-6161.1976.tb01597.x">Turnbull 1976</a> 的自洽迭代和 <a href="https://doi.org/10.1093/biomet/81.3.618">Gentleman 与 Geyer 1994</a> 的最优性条件。保留覆盖集合为极大集合的时间段，称为支持格。令 Aᵢⱼ 表示第 j 格是否落在第 i 趟区间内，pⱼ 为该格质量，Qᵢ = ∑ⱼ Aᵢⱼpⱼ。目标为最大化 ∑ᵢ log Qᵢ。等质量初始化，每轮以 pⱼ × ∑ᵢ(Aᵢⱼ/Qᵢ) / n 更新。当最大归一化梯度与 1 相差不超过 0.0001 时接受，最多 5,000 次，超限不报拟合值。</p>
+<p>独立检查时点和正确区间是解释似然的关键条件。时钟量化和不确定零点使真实删失时刻未知，外扩后按普通区间拟合只是<strong>工作似然</strong>，没有积分掉误差分布。即使迭代收敛也可能有偏。程序保留尾部概率，不把末次未清晰当作最后一帧合焦。</p>
+<h3 id="三类范围不能混用">三类范围不能混用</h3>
+<ol>
+<li><strong>样本可行界。</strong> 令 j = ⌈n/2⌉，将所有 L 和所有 U 各自排序，第 j 个 L 到第 j 个 U 包含这批真实事件的下中位数。只要求每趟给出的区间确实有效。</li>
+<li><strong>总体中位数的保守 95% 秩区间。</strong> 若各趟独立同分布，真实事件时间连续，则低于总体中位数的趟数服从二项分布 Bin(n, 1/2)。取满足 2 Pr[Bin(n,1/2) &lt; k] ≤ 0.05 的最大 k，用第 k 个 L 与第 n−k+1 个 U 外包相应次序统计量。k = 0 时只能报 (0,∞]。相关连拍、漂移或起点错误会破坏保证。<a href="https://online.stat.psu.edu/stat415/Lesson01">次序统计量定义</a></li>
+<li><strong>拟合支持格。</strong> 拟合概率从下方累计第一次达到 0.5 所在的时间格。格内位置未知，格宽不是置信区间，也不是系统计时精度。分布表在给定格质量下，分别把所有完全位于截止时间之前的格与可能落入的格加总。它未计入样本波动和其他等似然解。</li>
+</ol>
+<h2 id="先冻结再检验">先冻结再检验</h2>
+<p><a href="../examples/timing/protocol.json">冻结口径</a>与<a href="../examples/timing/frozen.json">试运行校验</a>固定后，两个方向各用 64 次重复，每次 24 或 96 趟。每个设计共享相同真实响应和随机抽样序列，同一重复中 24 趟嵌套于 96 趟。正常部分为对数正态，基础中位 220、305 ms，对数标准差 0.32、0.40。另有 7% 响应落在 1,200–1,500 ms，通常超出六张的观察窗。表中给的是相对含慢尾总体中位数的<strong>绝对误差中位数</strong>，单位 ms。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>每方向 96 趟</th>
+<th style="text-align: right;">近到远首张 / 中点 / 拟合</th>
+<th style="text-align: right;">远到近首张 / 中点 / 拟合</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机相位，准确计时</td>
+<td style="text-align: right;">67.51 / 7.38 / 12.95</td>
+<td style="text-align: right;">65.01 / 12.34 / 17.74</td>
+</tr>
+<tr>
+<td>相位固定 35 ms</td>
+<td style="text-align: right;">93.96 / 22.53 / 22.53</td>
+<td style="text-align: right;">3.97 / 67.46 / 75.40</td>
+</tr>
+<tr>
+<td>时钟按 10 ms 取整、丢帧及不确定标签</td>
+<td style="text-align: right;">93.25 / 8.25 / 13.25</td>
+<td style="text-align: right;">103.25 / 11.75 / 25.00</td>
+</tr>
+<tr>
+<td>独立起点另有 ±18 ms 误差</td>
+<td style="text-align: right;">94.24 / 8.10 / 11.49</td>
+<td style="text-align: right;">97.82 / 11.05 / 20.40</td>
+</tr>
+<tr>
+<td>屏幕延迟已校准并保留残差范围</td>
+<td style="text-align: right;">93.68 / 8.74 / 11.80</td>
+<td style="text-align: right;">103.57 / 11.71 / 28.74</td>
+</tr>
+<tr>
+<td>直接拿屏幕响应当起点</td>
+<td style="text-align: right;">10.15 / 81.63 / 80.40</td>
+<td style="text-align: right;">18.57 / 87.79 / 78.85</td>
+</tr>
+<tr>
+<td>只拍两张就结束</td>
+<td style="text-align: right;">13.25 / 78.00 / 13.25</td>
+<td style="text-align: right;">66.75 / 161.75 / 36.75</td>
+</tr>
+<tr>
+<td>首张等待合焦或超时</td>
+<td style="text-align: right;">33.25 / 94.25 / 169.25</td>
+<td style="text-align: right;">43.25 / 134.25 / 249.25</td>
+</tr>
+<tr>
+<td>首次清晰 45 ms 后失焦 170 ms</td>
+<td style="text-align: right;">263.25 / 163.25 / 183.25</td>
+<td style="text-align: right;">233.25 / 133.25 / 163.25</td>
+</tr>
+</tbody>
+</table></div>
+<p>首张法只保留有 H 的趟，取首张 H 相对起点中点时刻的下中位数。简单中点法也只保留有 H 的趟，改为每趟区间中点。拟合法保留右删失，只在比较估计误差时用拟合支持格的中点作代表。三种数字在可比较的重复上配对。只拍两张的远到近组，64 次中仅 52 次能给出有限拟合中位，两个方向全部 64 次的保守秩区间都没有有限上界。其他表列设置均有 64 次可比拟合。未知起点的组完全不报毫秒估计。</p>
+<ul>
+<li><strong>主要检验通过，不能解读为某个方法总是最好。</strong> 随机相位、每方向 96 趟时两个方向都有 64/64 次可用结果，拟合误差均小于首张法，拟合中位格宽的中位数为 1.21、1.66 ms，低于固定相位的 142.86 ms。保守总体秩区间宽度中位数却为 190.56、221.52 ms。简单区间中点反而比拟合更准，但提前结束会让它丢掉大量慢趟。</li>
+<li><strong>方向顺序。</strong> 理想随机相位每方向 24 趟时，拟合代表值 60/64 次给出正确快慢次序，固定相位仅 28/64。96 趟时分别为 64/64 和 33/64。真实方向差为 89.99 ms，96 趟随机相位拟合的差值绝对误差中位数为 17.51 ms。固定相位远到近首张法偶然只差 3.97 ms，是抽样时刻接近设定中位数，不能外推。</li>
+<li><strong>时钟和拍摄门控。</strong> 除准确计时的两组，其他组均有 12% 帧缺失及保留帧中 12% 标签不确定。屏幕标记设为晚 85 ± 12 ms。直接减去它，拟合结果系统性偏早 80.40、78.85 ms。若只知显示延迟在 0–150 ms 且读时另有 ±15 ms，保守秩区间宽度中位数扩大到 445.24、497.05 ms。若第一帧等待至合焦或 550 ms 超时后再加 0–20 ms，拍摄本身依赖事件，似然可严重偏早。</li>
+<li><strong>复失焦。</strong> 在短暂清晰后失焦再恢复的组，每方向 6,144 趟中仅 1,087、1,054 趟拍到了 H 后又 M。给定真实首次进入时间，3,567、3,445 趟的单次过渡括区其实没有包含它。两方向 64 次样本中位界全部失效。即便影像没有一张明确反复，也不代表过程一直单调。</li>
+</ul>
+<p><a href="../examples/timing/holdout.csv">留出总表</a> · <a href="../examples/timing/holdout_direction.csv">方向差</a> · <a href="../examples/timing/holdout_runs.csv.gz">所有重复与失败次数</a> · <a href="../examples/timing/verdict.csv">主判据</a></p>
+<h3 id="截止时刻前有多少趟已清晰">截止时刻前有多少趟已清晰？</h3>
+<p>另取 32 次独立新种子、每方向 96 趟，检查整个分布而非只看中位数。250 ms 内达到阈值的真实比例为 60.94%、28.79%。随机相位和独立准确起点下，拟合分布上下界中点的绝对误差中位数为 4.75、4.71 个百分点。直接数截止时间前已有 H 的趟，占全部尝试的比例，误差为 35.42、17.33 个百分点。</p>
+<p>如果起点也只靠同一串照片去夹，相位会抵消。第一张新靶曝光记作 0，前张旧靶在 −P，若第 k 个间隔后首次 H，则单次过渡只能夹到约 (max(0,(k−1)P),(k+1)P]。本次附加试验中每帧另留 0.001 ms 数值余量，样本中位可行界宽度约 285.72 ms。区间重叠会令工作似然把概率堆到交界，250 ms 比例估计误差达 51.90、28.79 个百分点。<strong>起点和首张来自同一低频时钟时，只报帧级结果和可行界，不采信该拟合精度。</strong> <a href="../examples/timing/curves.csv">附加分布检查</a></p>
+<h2 id="为何无法拆出机身和镜头时间">为何无法拆出机身和镜头时间？</h2>
+<p><a href="../examples/timing/equivalent.csv">四组完全同观测的数值反例</a>使用另一个简单算例。焦面 q 从 0.300 移向 0.250 m⁻¹，耗时 180 ms，容差 ±0.0025 m⁻¹。移动后 171 ms 首次到达阈值。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th style="text-align: right;">AF 开始</th>
+<th style="text-align: right;">机身等待</th>
+<th style="text-align: right;">驱动等待</th>
+<th style="text-align: right;">首次清晰时刻</th>
+<th style="text-align: right;">从 AF 开始到清晰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">271</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">271</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">211</td>
+</tr>
+<tr>
+<td>D 帧间短暂进入</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">未指定</td>
+<td style="text-align: right;">未指定</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">90</td>
+</tr>
+</tbody>
+</table></div>
+<p>A、B、C 都在时间轴 100 ms 开始移动，连续焦面轨迹完全一样，机身等待却能相差 60 ms。C 的 AF 开始时刻也变了。D 在帧间短暂进入清晰带并离开，160 ms 已回到相同轨迹。四种情况下 30、173、316、459、602 ms 拍到的 q 都逐项相同，标签都是 M、M、H、H、H。即便能精确读取每张曝光的焦面，也没有足够信息分辨它们。</p>
+<h2 id="复算和依赖">复算和依赖</h2>
+<p>此部分不依赖旧模型、实机、网络或第三方数据集。用 Python 3.13.7、NumPy 2.5.1 单线程验证，未使用 SciPy。训练前试运行及留出共约 14 秒，附加分布检查约 4 秒。文本指纹统一为 LF 换行，换版本或浮点实现导致试运行表不符时会中止留出复算。</p>
+<pre><code class="language-powershell">python -B -m afnight.timing_check --out ../private/night/timing/replay
+python -B -m afnight.timing_curve --out ../private/night/timing/replay
+python -B -m afnight.timing_view --data ../private/night/timing/replay
+python -B -m unittest discover -s tests -p test_timing.py -v
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

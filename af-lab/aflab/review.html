@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>AF Lab · 连拍盲评</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f4ef;color:#152c30;margin:0;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main,header>div{max-width:1140px;padding:0 30px;margin:auto}
+header{background:#102d32;color:#f9f9ef;padding:14px 0}
+header>div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.space{justify-content:space-between}
+.brand{letter-spacing:.14em;font:bold 18px/1.3 Consolas,monospace}
+small,.sub{color:#556965;font-size:13px}
+header small{color:#ccdcd6}#badge{background:#ffeaa2;color:#152c30;font-size:13px;font-weight:bold;padding:3px 11px;border-radius:4px}
+h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.3;margin:22px 0 6px}h2{font-size:19px;margin:18px 0 10px}
+main{padding-bottom:45px}
+button,label.action,select{background:white;border:1px solid #c6d1cb;border-radius:6px;color:#153538;font:inherit;cursor:pointer;padding:7px 14px}
+button:disabled{opacity:.4;cursor:default}
+button:hover:not(:disabled),label.action:hover,button:focus-visible,select:focus-visible{outline:2px solid #268778;outline-offset:2px}
+.primary,.chosen{background:#075e55;color:white;border-color:#075e55}
+#progress{height:4px;margin:14px 0;background:#d3ded8;border-radius:2px}#progress>div{height:100%;background:#10776d}
+.stage{background:#122629;color:#faf9ed;display:grid;grid-template-columns:1fr 1fr;gap:1px;border-radius:10px;overflow:hidden}
+figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px 18px}
+figure+figure{border-left:1px solid #3d5356}
+figcaption{color:#c8dad9;font-size:13px;align-self:stretch;display:flex;align-items:center;justify-content:space-between;min-height:36px;margin-bottom:8px}
+figcaption button{background:none;color:white;padding:1px 10px;border-color:#627778;font-size:13px}
+.port{width:100%;overflow:auto;display:grid;place-items:safe center;background:#0b1a1c;min-height:260px;max-height:50vh}
+.port img{display:block;max-width:100%;image-rendering:auto}
+.zoom img{max-width:none;image-rendering:pixelated}
+#choices,.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:13px 0}
+#choices button{font-weight:bold;text-align:left;padding:12px 14px}
+kbd{display:inline-block;border:1px solid #91a8a1;border-radius:4px;min-width:24px;text-align:center;font:14px/1.5 Consolas;margin-right:8px}
+#notice{min-height:25px;color:#985323;font-weight:500}
+aside{background:#ebeee9;border-left:3px solid #7c9691;padding:10px 15px;margin:15px 0;color:#425c5b;font-size:14px}
+.tile{border:1px solid #cbd5cf;border-radius:8px;background:white;padding:16px}.tile b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;background:white;font-variant-numeric:tabular-nums;white-space:nowrap}
+td,th{text-align:right;padding:8px;border-bottom:1px solid #dce1db;font-size:13px}
+td:first-child,th:first-child{text-align:left;padding-left:16px}
+th{background:#e5ede7} .scroll{overflow:auto;max-height:50vh} .scroll th{position:sticky;top:0}
+hr{border:0;border-top:1px solid #ced8d4;margin:18px 0}
+[hidden]{display:none!important} .note{margin-top:8px}
+@media(max-width:740px){main,header>div{padding:0 14px}#choices,.tiles{grid-template-columns:1fr 1fr}figure{padding:6px}.port{min-height:150px}h1{font-size:23px}.row{gap:8px}figcaption{flex-wrap:wrap}}
+</style>
+<header><div class="space"><div class="row"><span class="brand">AF LAB</span><small>照片 · 固定区域盲评</small></div><span id="badge"></span></div></header>
+<main>
+<section id="blind">
+<div class="row space"><h1>只看同一块细节</h1><span id="status"></span></div>
+<p class="sub">对照手动合焦参考。只评指定目标，遇到抖动、遮挡或拿不准时选「无法判断」。</p>
+<div id="progress"><div></div></div>
+<div class="stage">
+<figure><figcaption>手动合焦参考 <button id="ref">换参考</button></figcaption><div class="port"><img id="sample" alt="参考裁片"></div></figure>
+<figure><figcaption><span id="name"></span><button id="zoom">查看 2×</button></figcaption><div class="port"><img id="photo" alt="待评裁片"></div></figure>
+</div>
+<div id="choices"></div>
+<div class="row space"><div class="row"><button id="prev">← 上一张</button><button id="next">下一张 →</button><button id="skip">到未评</button></div><button id="finish" class="primary" disabled>完成并揭示分组</button></div>
+<div id="notice" role="status"></div>
+</section>
+<section id="result" hidden>
+<h1>逐趟对照</h1><p id="size" class="sub"></p>
+<div id="tiles" class="tiles"></div>
+<aside id="warning"></aside>
+<div class="row space"><h2>每对的严格清晰率</h2><button id="csv">导出逐帧 CSV</button></div>
+<div class="scroll"><table id="runs"></table></div>
+<p class="sub note">差值按 A 减 B 计算，单位为百分点。任一趟无可判帧则这对不参与中位数。最长连续未清晰只计算轻微发软和明显模糊，无法判断及已知的快门计数断点会中断计数。按文件名排序时请自行核实连续性。</p>
+<h2>判定与照片</h2><p id="mismatch"></p>
+<p class="sub">覆盖要求 A 组可判、明确记录 AF-C、FocusResult 为 0 或 1，同名双文件须经核对。仅在其中结果码为 1 的帧中计算不一致。停止触发后的 B 组可能沿用旧判定。不推断取景器颜色。</p>
+<h2>逐帧记录</h2>
+<div class="scroll"><table id="frames"></table></div>
+<p class="sub note">梯度比为固定区域的 Tenengrad 除以手动参考中位数，不参与人工判分。空值显示为 –。单次连拍中的邻近帧可能相关，统计时以趟为单位。</p>
+</section>
+<hr>
+<div class="row"><button id="save">保存记录 JSON</button><label class="action">载入记录<input id="open" type="file" accept=".json" hidden></label><small id="session"></small></div>
+<p class="sub note" id="help">记录只在当前页面内存中，关闭前请保存。同一份盲评页可载入之前的记录。含真实照片的网页及导出文件请妥善保管。</p>
+</main>
+<script type="application/json" id="payload">@@PAYLOAD@@</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($("payload").textContent), rows=data.records;
+const labels=["严格清晰","轻微发软","明显模糊","无法判断"];
+let idx=0, ref=0, zoom=false, finished=false, marks={}, dirty=false;
+const src=r=>"data:image/png;base64,"+r.img;
+const missing=()=>rows.filter(r=>marks[r.id]===undefined).length;
+const pct=x=>x==null?"–":(100*x).toFixed(1)+"%";
+const med=a=>{const b=a.filter(v=>v!=null).sort((x,y)=>x-y), n=b.length;return n?(b[Math.floor(n/2)]+b[Math.floor((n-1)/2)])/2:null};
+const fmtDelta=x=>x==null?"–":(x>0?"+":"")+(100*x).toFixed(1);
+const saveas=(name,body,mime)=>{const link=document.createElement("a");link.href=URL.createObjectURL(new Blob([body],{type:mime}));link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+$("session").textContent="会话 "+data.session.slice(0,8)+" · 纯本地";
+$("badge").textContent=data.demo?"合成纹理演示 · 不代表实机":"本地照片 · 不上传";
+function move(n){idx=Math.min(rows.length-1,Math.max(0,n));render()}
+function unmarked(){const j=rows.findIndex((r,i)=>i>idx&&marks[r.id]===undefined);return j<0?rows.findIndex(r=>marks[r.id]===undefined):j}
+function mark(n){if(finished)return;marks[rows[idx].id]=n;dirty=true;const j=unmarked();move(j===-1?idx:j)}
+labels.forEach((l,i)=>{const b=document.createElement("button"),k=document.createElement("kbd");k.textContent=i+1;b.append(k,l);b.onclick=()=>mark(i);$("choices").append(b)});
+function render(){
+ const r=rows[idx], left=missing(), w=data.box[2]-data.box[0];
+ $("sample").src=src(data.refs[ref]);$("photo").src=src(r);
+ $("ref").hidden=data.refs.length===1;$("ref").textContent="换参考 "+(ref+1)+"/"+data.refs.length;
+ $("name").textContent="盲评 "+r.id;$("status").textContent="已评 "+(rows.length-left)+" / "+rows.length;
+ $("progress").firstElementChild.style.width=100*(1-left/rows.length)+"%";
+ document.querySelectorAll(".port").forEach(el=>{el.classList.toggle("zoom",zoom);el.firstElementChild.style.width=(zoom?2*w:w)+"px"});
+ $("zoom").textContent=zoom?"恢复显示":"查看 2×";
+ [...$("choices").children].forEach((b,i)=>b.classList.toggle("chosen",marks[r.id]===i));
+ $("prev").disabled=!idx;$("next").disabled=idx===rows.length-1;$("skip").disabled=!left;$("finish").disabled=!!left;
+ $("notice").textContent=left?"":"已完成。揭示后不再修改本轮评分。";
+}
+$("ref").onclick=()=>{ref=(ref+1)%data.refs.length;render()};
+$("prev").onclick=()=>move(idx-1);$("next").onclick=()=>move(idx+1);$("skip").onclick=()=>move(unmarked());
+$("zoom").onclick=()=>{zoom=!zoom;render();document.querySelectorAll(".port").forEach(el=>{el.scrollTop=(el.scrollHeight-el.clientHeight)/2;el.scrollLeft=(el.scrollWidth-el.clientWidth)/2})};
+document.addEventListener("keydown",e=>{if(e.repeat||finished||e.altKey||e.ctrlKey||e.metaKey)return;if(/^[1-4]$/.test(e.key))mark(+e.key-1);if(e.key==="ArrowLeft")move(idx-1);if(e.key==="ArrowRight")move(idx+1)});
+function table(id,headers,body){
+ const t=$(id);t.replaceChildren();const tr=t.createTHead().insertRow();
+ for(const h of headers){const c=document.createElement("th");c.textContent=h;tr.append(c)}
+ const tb=t.createTBody();for(const row of body){const tr=tb.insertRow();for(const x of row)tr.insertCell().textContent=x??"–"}
+}
+function stats(rs){
+ const counts=[0,0,0,0];let longest=0,streak=0;
+ for(const r of rs){if(r.breakBefore)streak=0;const m=marks[r.id];counts[m]++;streak=m===1||m===2?streak+1:0;longest=Math.max(streak,longest)}
+ const n=rs.length-counts[3];return {counts,strict:n?counts[0]/n:null,all:counts[0]/rs.length,longest,n};
+}
+const ordered=rows.slice().sort((a,b)=>a.run.localeCompare(b.run,"en",{numeric:true})||a.frame-b.frame);
+function results(){
+ if(missing())return;
+ finished=true;$("result").hidden=false;$("blind").hidden=true;$("open").parentElement.hidden=true;
+ $("size").textContent="A 持续按 AF-ON · B 预先松开 · "+data.source+" · "+data.size.join(" × ")+" · 转正后裁片 [左, 上, 右, 下)，与 AF 原始坐标分开记录　"+data.box.join(", ");
+ const pairs=[...new Set(ordered.filter(r=>r.run[0]==="A").map(r=>r.run.slice(1)))];
+ const body=[],diff=[];
+ for(const key of pairs){
+  const ab=["A","B"].map(c=>stats(ordered.filter(r=>r.run===c+key)));
+  const delta=ab.every(x=>x.n)?ab[0].strict-ab[1].strict:null;
+  if(delta!==null)diff.push(delta);
+  ab.forEach((x,i)=>body.push([["A","B"][i]+key,x.n,...x.counts,pct(x.strict),pct(x.all),x.longest,i===0?fmtDelta(delta):""]));
+ }
+ const tiles=[["配对有效 / 总计",diff.length+" / "+pairs.length],["A−B 中位数（百分点）",fmtDelta(med(diff))],["A 较低 / 持平 / 较高",[diff.filter(x=>x<0).length,diff.filter(x=>x===0).length,diff.filter(x=>x>0).length].join(" / ")],["无法判断 / 总计",stats(ordered).counts[3]+" / "+ordered.length]];
+ $("tiles").replaceChildren();for(const [k,v] of tiles){const d=document.createElement("div"),b=document.createElement("b");d.className="tile";b.textContent=v;d.append(k,b);$("tiles").append(d)}
+ $("warning").textContent=[...data.warnings,"描述性结果。请先核对每对的目标、曝光、对焦和拍摄顺序。"].join(" ");
+ table("runs",["趟次","可判","清晰","发软","模糊","不确定","清晰/可判","清晰/全部","最长连续未清晰","A−B"],body);
+ const allA=ordered.filter(r=>r.run[0]==="A"),validA=allA.filter(r=>marks[r.id]!==3),covered=validA.filter(r=>r.pairVerified!==false&&r.meta.FocusMode==="AF-C"&&[0,1].includes(r.meta.FocusResult)),s=covered.filter(r=>r.meta.FocusResult===1);
+ $("mismatch").textContent="A 组共 "+allA.length+" 张，可判 "+validA.length+" 张，有效状态覆盖 "+covered.length+" 张。"+(s.length?"上次 AF 结果码为 1 的帧中，人工评为轻微发软或明显模糊 "+s.filter(r=>marks[r.id]!==0).length+" / "+s.length+" 张。":"没有符合条件的照片，无法计算判定与照片的一致性。");
+ const m=med(data.refs.map(r=>r.roiScore));
+ table("frames",["文件","趟次","帧号","盲评","上次 AF 结果码","位置码","梯度比"],ordered.map(r=>[r.file,r.run,r.frame,labels[marks[r.id]],r.pairVerified===false?"未核对":r.meta.FocusResult,r.pairVerified===false?null:r.meta.LensPositionAbsolute,m?(r.roiScore/m).toFixed(3):null]));
+ window.scrollTo(0,0)
+}
+$("finish").onclick=results;
+$("save").onclick=()=>{saveas("labels-"+data.session.slice(0,8)+".json",JSON.stringify({schema:1,session:data.session,marks,finished},null,2),"application/json");dirty=false};
+$("open").onchange=async e=>{
+ try{
+ const j=JSON.parse(await e.target.files[0].text());if(j.schema!==1||j.session!==data.session||!j.marks||Array.isArray(j.marks)||typeof j.marks!=="object"||typeof j.finished!=="boolean")throw Error();
+ for(const [k,v] of Object.entries(j.marks))if(!rows.some(r=>r.id===k)||!Number.isInteger(v)||v<0||v>3)throw Error();
+ if(j.finished&&Object.keys(j.marks).length!==rows.length)throw Error();
+ if(dirty&&!confirm("替换本页尚未保存的评分？"))return;
+ marks=j.marks;dirty=false;move(Math.max(0,rows.findIndex(r=>marks[r.id]===undefined)));if(j.finished)results()
+ }catch{$("notice").textContent="无法载入。请使用本次会话导出的记录。"}finally{e.target.value=""}
+};
+$("csv").onclick=()=>{
+ const tags=[...new Set(ordered.flatMap(r=>Object.keys(r.meta)))].sort();
+ const hdr=["session","demo","id","run","frame","file","metadataSource","pairVerified","breakBefore","label","roiScore",...tags];
+ const body=ordered.map(r=>[data.session,data.demo,r.id,r.run,r.frame,r.file,r.metadataSource,r.pairVerified,r.breakBefore,labels[marks[r.id]],r.roiScore,...tags.map(k=>r.meta[k])]);
+ const quote=x=>{let v=String(x??"");if(typeof x==="string"&&/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};
+ saveas("frames-"+data.session.slice(0,8)+".csv","\ufeff"+[hdr,...body].map(r=>r.map(quote).join(",")).join("\r\n"),"text/csv")
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+render();
+</script></html>

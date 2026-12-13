@@ -1,0 +1,61 @@
+{
+  "experiment": "synthetic-v1",
+  "synthetic": true,
+  "camera_calibration": null,
+  "distance_unit": "m",
+  "q_unit": "1/m",
+  "time_unit": "ms",
+  "baseline": {
+    "sample_ms": 20,
+    "measure_ms": 20,
+    "command_ms": 10,
+    "tau_ms": 20,
+    "reverse_ms": 6,
+    "coast_ms": 120,
+    "vmax": 0.28,
+    "amax": 6.0,
+    "guard_rate": 0.35,
+    "sigma": 0.001,
+    "tolerance": 0.004
+  },
+  "seed_list": [
+    20261213,
+    20261214,
+    20261215,
+    20261216,
+    20261217,
+    20261218,
+    20261219,
+    20261220
+  ],
+  "scenes": [
+    "static",
+    "approach",
+    "stop",
+    "reverse",
+    "occluded",
+    "distractor",
+    "switch"
+  ],
+  "policies": [
+    "hold",
+    "fit5",
+    "cv2",
+    "cv5",
+    "guard5",
+    "future"
+  ],
+  "noncausal_policy": "future",
+  "sample_phase_ms": 0,
+  "duration_ms": 2000,
+  "shutter_fps": 7,
+  "shutter_phases_ms": [
+    17,
+    53,
+    89,
+    125
+  ],
+  "exclude_from_hit_rate": "hidden",
+  "p95": "nearest rank",
+  "timing": "see docs/simulation.md"
+}

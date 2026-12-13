@@ -1,0 +1,9 @@
+{
+  "metadata_commit": "332209d8bdc03e64fa86305ed67d57761ce2e012",
+  "metadata_sha256": "eefbab6875ccb0f86283d601be8e5c8e25c0330f7b2a3bc945254ec4bcd708c5",
+  "normalized_tolerance": 1e-12,
+  "orientation_checks_including_controls": 6,
+  "pixel_tolerance": 1e-08,
+  "real_bitmaps": 11,
+  "real_rectangles": 287
+}

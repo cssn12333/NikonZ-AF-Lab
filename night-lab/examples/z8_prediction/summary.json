@@ -1,0 +1,96 @@
+{
+  "commit": "3e77842768520eded453d0a0907fa7e2c874fd68",
+  "pins": {
+    "frames_cleaned.csv": "17b688cef43c42ff916a208699e66d8d46c3e67df321ed5c1813b9cce3336401",
+    "bursts_cleaned.csv": "37f8624014e07ddb4c683b04a78cd1f2c2e8524cba62be3214afcdfff756b736",
+    "cleaning_manifest.json": "777f56671ca5e6699b57d0bdb086ebebdace2125660c05ff63e23afdd59d7663"
+  },
+  "plan_sha256": "15216b4b174a3dd4faed73b73ea70b1238901ee006c7d67b82d2fbeb291ff35e",
+  "all_frames": 1651,
+  "cohort_frames": 1297,
+  "counts": {
+    "all_edges": 1272,
+    "missing_t": 6,
+    "missing_next": 0,
+    "scorable": 1266
+  },
+  "recorded": 1291,
+  "raw_vs_clean": 0,
+  "recomputed_travel_differences": 4,
+  "target_absent": 627,
+  "common_servo": {
+    "0": 627,
+    "-682": 580,
+    "-4": 12
+  },
+  "phase_q8": {
+    "2084": 1291
+  },
+  "age_ms_34": 659,
+  "saturated_age": 2,
+  "features": [
+    "start",
+    "log_ms",
+    "step",
+    "abs_step",
+    "mean_abs3",
+    "offset3",
+    "score",
+    "log_ratio",
+    "abs_ratio",
+    "box_size",
+    "box_changed",
+    "defocus",
+    "abs_defocus",
+    "rel_span",
+    "contrast_span",
+    "travel",
+    "abs_travel",
+    "residual",
+    "abs_residual",
+    "target_present",
+    "age",
+    "age_saturated"
+  ],
+  "numpy": "2.5.1",
+  "scipy": "1.18.1",
+  "seed": 684321,
+  "move10": {
+    "checks": {
+      "group_pooled": true,
+      "group_by_run": true,
+      "majority_wins": true,
+      "burst": true,
+      "forward": true,
+      "shift": true
+    },
+    "consistent": true,
+    "shift": {
+      "observed": 0.003789584059769341,
+      "shifts": 199,
+      "median": -0.0012457191259044875,
+      "p95": 0.0010322132184779364,
+      "maximum": 0.0031293079555473613,
+      "at_least_observed": 0
+    }
+  },
+  "drop20": {
+    "checks": {
+      "group_pooled": true,
+      "group_by_run": true,
+      "majority_wins": true,
+      "burst": true,
+      "forward": true,
+      "shift": true
+    },
+    "consistent": true,
+    "shift": {
+      "observed": 0.002320288714549354,
+      "shifts": 199,
+      "median": -0.0005827984104857381,
+      "p95": 0.0003551860789862096,
+      "maximum": 0.001246989621001393,
+      "at_least_observed": 0
+    }
+  }
+}

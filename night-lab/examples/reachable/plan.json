@@ -1,0 +1,45 @@
+{
+  "name": "shared-reach-1",
+  "goal": "Synthetic speed-only upper bounds for focus positions q in inverse metres. Never infer a camera, motor technology or optical design.",
+  "focal_mm": [
+    35,
+    85
+  ],
+  "f_numbers": [
+    "4",
+    "1.8"
+  ],
+  "diameter_um": [
+    6,
+    12,
+    24
+  ],
+  "actuator_cap_per_s": [
+    "0.07",
+    "0.14",
+    "0.28",
+    "0.56"
+  ],
+  "delay_ms": [
+    0,
+    30,
+    80,
+    160
+  ],
+  "subject_m_s": [
+    "0.5",
+    "1",
+    "1.5"
+  ],
+  "start_m": 4,
+  "turn_m": "2.5",
+  "end_approach_m": 1,
+  "fps": 7,
+  "read_ms": 20,
+  "headline": "u=1 m/s, 12 um allowed diameter, 0.28 inverse metres/s, 30 ms cold delay. Also use 80 ms at same settings to show timing dependence. No filtering or selection.",
+  "optics": "Thin lens geometry using metres. B=f^2 |X-Q| / [N(1-f X)] where Q=1/target distance, X=lens inverse focus distance. A sample is a hit iff B<=C, inclusive. Exact fractions, all speeds in inverse metres/s.",
+  "timeline": "Starts exactly focused at 4 m. Target immediately approaches. At 2.5 m branch A continues, branch R instantly reverses. End both when A reaches 1 m. Exposures at i/7 seconds, i positive, through end inclusive. Fixed q until L then |dq/dt|<=V with instantaneous reversal. Single-track optimizers know branch at start. Paired optimizer shares position through turn+L then branches freely. Both know event time and both possibilities. Maximize TOTAL hits for equally weighted alternatives, not worst case. Upper bounds ignore acceleration, lens range and sampling.",
+  "outcomes": "Per world maximum hits, longest all-hit prefix, first conflicting witness pair, minimum cap for all shots. Paired maximum, difference vs sum of independent maxima, and one path allocation. All hit intervals are CLOSED. Contact is feasible. Cover remaining nodes by chains of mutually incompatible exposures. Reconstruct selected feasible positions via maximum of Lipschitz lower cones including fixed origin.",
+  "policies": "Greedy per-world clairvoyant moves to current true shot centre as far as possible since previous exposure. Causal hold and extrapolated secant have noiseless measurements every 20 ms delivered after L, command latest q or two-sample q extrapolated L+20 ms (first holds). Same cap, constant movement toward each goal until reached, no shooting schedule supplied.",
+  "checks": "Compare exact conflict-chain solution with exhaustive small integer paths on branching trees before running the main scan. Certify paths and upper bounds of every scan with exact arithmetic. Preserve counterexamples, no post hoc grid selection."
+}

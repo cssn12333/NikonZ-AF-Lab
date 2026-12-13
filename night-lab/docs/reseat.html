@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>选最清楚的焦位重拍，能消除方向误报吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="reseat.md">Markdown</a></div></nav><article><h1 id="选最清楚的焦位重拍能消除方向误报吗">选最清楚的焦位重拍，能消除方向误报吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#一批照片五种中央参考">一批照片，五种中央参考</a></li>
+<li><a href="#六项事先约定的要求通过五项">六项事先约定的要求，通过五项</a></li>
+<li><a href="#选得准不准要问清楚标准">选得准不准要问清楚标准</a></li>
+<li><a href="#复现">复现</a></li>
+</ul>
+</div>
+</details>
+<p><strong>可以让标定更容易通过，仍可能把几何中间误报成近或远。</strong> 在 512 个新模拟机位里，从九个焦位中挑一张中央纹理分数最高的照片，保持它的焦位再拍三次。512 个机位全部通过标定。对准这个选定焦位复拍时，1,024 张都被读成中间。另把焦面放在主卡的几何位置，1,024 张里却有 198 张被报成近或远。两种“中间”的定义会改变结论。</p>
+<p><a href="witness.html">为什么要重拍</a>　·　<a href="../examples/tri-bench/explore.html#reseat">交互对照</a>　·　<a href="../examples/reseat/protocol.json">事先固定的判据</a>　·　<a href="../examples/reseat/result.json">结果与标定失败原因</a>　·　<a href="../examples/reseat/summary.csv">按光圈与焦段看</a></p>
+<h2 id="一批照片五种中央参考">一批照片，五种中央参考</h2>
+<p>前一次<a href="witness.html">混取前三张</a>只有 97/256 组通过。这次另抽新机位。近、远参考、待测照片、分类方法和输出规则在五组完全相同。只换中央参考。每一种设置都保留标定失败和拒绝判读的照片。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>中央三张的获得方法</th>
+<th style="text-align: right;">通过标定 / 512</th>
+<th style="text-align: right;">方向对 / 6,144</th>
+<th style="text-align: right;">主测试未知</th>
+<th style="text-align: right;">几何零位误报 / 1,024</th>
+<th style="text-align: right;">几何零位未知</th>
+<th style="text-align: right;">选定焦位复拍读成中间 / 1,024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>接近几何零位，模型对照</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">6,144</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">821</td>
+</tr>
+<tr>
+<td>朝一侧偏移</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">5,730</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">737</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">380</td>
+</tr>
+<tr>
+<td>扫焦后混用前三张</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">1,847</td>
+<td style="text-align: right;">3,936</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">368</td>
+</tr>
+<tr>
+<td>择一固定后再拍</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">6,128</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">198</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,024</td>
+</tr>
+<tr>
+<td>回到所选位置再拍，含回位误差</td>
+<td style="text-align: right;">512</td>
+<td style="text-align: right;">6,065</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">233</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,016</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>混用的 328 次标定失败均触发“中卡参考波动过大”。</strong> 因此不能只看零位报错从 198 变成 2。混用时有 656/1,024 次根本没有零位读数。最后一列检验的是同一选定焦位的重复性。即使接近几何零位的理想参考，也不能保证把另一个焦位读作中间。</p>
+<h2 id="六项事先约定的要求通过五项">六项事先约定的要求，通过五项</h2>
+<p>主要比较固定重拍与混取前三张。主测试只看偏移半步、一步和一步半，两个方向各两次曝光。一步为前后参照卡与主卡的倒数物距间隔。四分之一步另列，几何零位单独计数。</p>
+<ul>
+<li>固定重拍通过标定 100%。主测试方向正确率 99.74%，反向为 0，余下 16 次报中间。比混取提高 69.68 个百分点，配对重抽区间为 66.23 至 72.95。四项均过。</li>
+<li>几何零位没有未知，通过第五项。<strong>方向误报 19.34%，未过 5% 上限。</strong> 按 35 mm f/4、35 mm f/1.8、85 mm f/4、85 mm f/1.8 分，依次为 69、35、75、19 张，每组 256 张。四组都没过。</li>
+<li>四分之一步的 2,048 张中，固定重拍判对 1,223 张，825 张读作中间。只报主测试的正确率会漏掉这种小偏差。加入回位误差后，四分之一步出现 2 次反向。</li>
+<li>在每个机位加入固定的 ±0.20 步内均匀回位偏移，主测试正确率下降 1.03 个百分点，配对区间为 −1.42 至 −0.67。零位误报上升 3.42 个百分点，区间为 −0.29 至 7.32。这是人为设定的敏感性试验，实际手动回位误差未知。</li>
+</ul>
+<p><a href="../examples/reseat/paired.csv">配对表</a>按四个设置分层，各层以完整机位为单位有放回重抽 4,096 次，取第 2.5 与第 97.5 百分位。区间只描述本轮仿真波动。没有对真实镜头做过标定。</p>
+<h2 id="选得准不准要问清楚标准">选得准不准要问清楚标准</h2>
+<p>在九档中仅按中卡分数排序。91/512 次选到扫描端点，现场遇到这种情形应扩大扫描范围检查。选定位置离几何零位的绝对距离中位数为 0.135 步，90% 分位数为 0.266 步。换一套独立噪声，在九档和真实几何零位共十处重新计算中卡分数。以十处最佳分数为分母，选中档的相对损失中位数为 0，90% 分位数约 0.334%，最大 1.702%。</p>
+<p>这解释了为什么“看起来接近最好”与“精确找到了几何焦面”可能分开。在现场优先以<strong>同一参考下指定纹理是否可辨</strong>衡量成片。若要加测方向，固定焦位重拍后只能谈相对参考的变化。没有几何真值时，不要将结果写成镜头偏移了多少毫米。改变摆位、光圈或任意单侧画质后都需要重新核查。</p>
+<h2 id="复现">复现</h2>
+<p>四个设置各 128 个机位，35 mm 在 1.8 m，85 mm 在 3 m。沿用<a href="wave.html">衍射和场曲模型</a>。每机位 21 张原参考、6 张重拍参考、10 张独立验证、18 张已知几何位置的待测图和 2 张选定位置复拍图，共 29,184 次渲染。每张待测图经五套参考判读，因此是 10,240 张独立生成的待测图、51,200 行判读。选定焦位复拍行中 <code>step=0</code> 是相对该焦位的零，需由 <code>test=repeat</code> 区分，不能与几何零位合并。</p>
+<pre><code class="language-powershell">python -B -m afnight.reseat --out ../private/check-reseat --workers 2
+python -B -m afnight.reseat_stats --run ../private/check-reseat --out ../private/check-reseat-tables
+</code></pre>
+<p><a href="../examples/reseat/rigs.csv">逐机位选择</a>　·　<a href="../examples/reseat/steps.csv">各偏移结果</a>　·　<a href="../examples/reseat/query.csv.gz">逐张结果</a>　·　<a href="../examples/reseat/frozen.json">冻结文件</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

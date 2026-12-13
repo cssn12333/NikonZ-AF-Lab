@@ -1,0 +1,5 @@
+contrast,blocks,pairs,delta_pp,lower_pp,upper_pp
+normal_minus_tangent,24,384,79.1667,69.7917,88.444
+broken_minus_repeat,24,384,35.9375,17.0247,54.4271
+even_minus_full,24,384,-61.4583,-76.8229,-45.8333
+half_minus_point,24,384,-19.7917,-35.1562,-4.7852

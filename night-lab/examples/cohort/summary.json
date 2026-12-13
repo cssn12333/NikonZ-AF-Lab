@@ -1,0 +1,86 @@
+{
+  "collections": {
+    "gallery": {
+      "carriers": 154,
+      "exposures": 119,
+      "pairs": 35,
+      "z5ii": 119,
+      "z5ii_branches": {
+        "bitmap": 32,
+        "direct": 87
+      },
+      "z5ii_modes": {
+        "AF-C": 3,
+        "AF-S": 103,
+        "MANUAL": 13
+      }
+    },
+    "lens": {
+      "carriers": 32,
+      "exposures": 32,
+      "pairs": 0,
+      "z5ii": 8,
+      "z5ii_branches": {
+        "bitmap": 1,
+        "direct": 7
+      },
+      "z5ii_modes": {
+        "AF-C": 3,
+        "AF-S": 5
+      }
+    },
+    "shift": {
+      "carriers": 45,
+      "exposures": 45,
+      "pairs": 0,
+      "z5ii": 11,
+      "z5ii_branches": {
+        "bitmap": 11
+      },
+      "z5ii_modes": {
+        "AF-A": 11
+      }
+    }
+  },
+  "table_sha256_lf": {
+    "afc.csv": "053c3cdece6cdaedddb439d7f00f8a3f8a3d0fc9452d62ce381b4fc281d8bf70",
+    "exposures.csv": "68a57d810120cb052858c9e59ea9fd58c93d0d880d5be48ce58fd51182d76dd5"
+  },
+  "total": {
+    "carriers": 231,
+    "exposures": 196,
+    "pairs": 35,
+    "z5ii": 138,
+    "z5ii_branches": {
+      "bitmap": 44,
+      "direct": 94
+    },
+    "z5ii_modes": {
+      "AF-A": 11,
+      "AF-C": 6,
+      "AF-S": 108,
+      "MANUAL": 13
+    }
+  },
+  "z5ii_afc": {
+    "area": {
+      "196": 3,
+      "197": 3
+    },
+    "branch": {
+      "bitmap": 1,
+      "direct": 5
+    },
+    "lens": {
+      "NIKKOR Z 24-120mm f/4 S": 3,
+      "NIKKOR Z 70-180mm f/2.8": 3
+    },
+    "packed_start": {
+      "0": 1,
+      "1": 5
+    },
+    "result": {
+      "1": 6
+    }
+  }
+}

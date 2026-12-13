@@ -1,0 +1,116 @@
+[
+  {
+    "version": "13.50",
+    "archive": "Image-ExifTool-13.50.tar.gz",
+    "download_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.50.tar.gz",
+    "checksum_sha256": "27e2d66eb21568cc0d59520f89afcaaa50735e1ad9fa4b36d0a4ccf916c70d31",
+    "date": "2026-02-07T18:48:19",
+    "nikon_pm_sha256": "a328c4aa75f3c8ec976d40e8902cac8761f1f808818fe815e7b6241b9beb8106",
+    "classification": "tag_absent_in_source",
+    "tests": []
+  },
+  {
+    "version": "13.55",
+    "archive": "Image-ExifTool-13.55.tar.gz",
+    "download_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.55.tar.gz",
+    "checksum_sha256": "5f4c81d34ad406538c2871ad72dbfceb5d9b412b2f16cbbeb4d712d270846667",
+    "date": "2026-04-07T19:58:44",
+    "nikon_pm_sha256": "912a2afb387d5e157362e53ecc86d59d4bafbb0d797146bf1ff8cda061a9cdcb",
+    "classification": "read_test",
+    "tests": [
+      {
+        "one_line": false,
+        "failed": [
+          6,
+          12,
+          14,
+          16
+        ],
+        "checks": 18
+      },
+      {
+        "one_line": true,
+        "failed": [],
+        "checks": 18
+      }
+    ]
+  },
+  {
+    "version": "13.65",
+    "archive": "Image-ExifTool-13.65.tar.gz",
+    "download_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.65.tar.gz",
+    "checksum_sha256": "bf3b7b3ab7da81a22245f53b77929cddcb1c5d22aeb9d77bb55905e265338b01",
+    "date": "2026-12-03T20:50:49",
+    "nikon_pm_sha256": "1f3c4fcfb4898e331a113bb8a6b320c93e727a6b9572cdb6a367e648c7eb28ce",
+    "classification": "read_test",
+    "tests": [
+      {
+        "one_line": false,
+        "failed": [
+          6,
+          12,
+          14,
+          16
+        ],
+        "checks": 18
+      },
+      {
+        "one_line": true,
+        "failed": [],
+        "checks": 18
+      }
+    ]
+  },
+  {
+    "version": "13.66",
+    "archive": "Image-ExifTool-13.66.tar.gz",
+    "download_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.66.tar.gz",
+    "checksum_sha256": "be9c8de50a16c122b19737d3793db9c4b8846aaaa6443f75ad358e3b405e3acc",
+    "date": "2026-12-06T16:42:26",
+    "nikon_pm_sha256": "1f3c4fcfb4898e331a113bb8a6b320c93e727a6b9572cdb6a367e648c7eb28ce",
+    "classification": "read_test",
+    "tests": [
+      {
+        "one_line": false,
+        "failed": [
+          6,
+          12,
+          14,
+          16
+        ],
+        "checks": 18
+      },
+      {
+        "one_line": true,
+        "failed": [],
+        "checks": 18
+      }
+    ]
+  },
+  {
+    "version": "13.68",
+    "archive": "Image-ExifTool-13.68.tar.gz",
+    "download_url": "https://cpan.metacpan.org/authors/id/E/EX/EXIFTOOL/Image-ExifTool-13.68.tar.gz",
+    "checksum_sha256": "5924f8d1c12f1ac2327eaa0fc59516506d3ae14fdaf5e691b025a0946c2453ef",
+    "date": "2026-12-10T21:41:13",
+    "nikon_pm_sha256": "1f3c4fcfb4898e331a113bb8a6b320c93e727a6b9572cdb6a367e648c7eb28ce",
+    "classification": "read_test",
+    "tests": [
+      {
+        "one_line": false,
+        "failed": [
+          6,
+          12,
+          14,
+          16
+        ],
+        "checks": 18
+      },
+      {
+        "one_line": true,
+        "failed": [],
+        "checks": 18
+      }
+    ]
+  }
+]

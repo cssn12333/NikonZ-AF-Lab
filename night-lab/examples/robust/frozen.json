@@ -1,0 +1,8 @@
+{
+  "choice": "H12_Z2.4_C60",
+  "train_passed": true,
+  "protocol_lf_sha256": "58590f747a8ef76c0a6273223776378213938445bb6165b926d4b5b3825e07b0",
+  "model_lf_sha256": "4ec25dc85401e55a68de5087057d6e38e6538ee2bf458be6a75185fdf5efc5f5",
+  "runner_lf_sha256": "043a2a33b5f94e0d46dc2ac02128a3c13112c5312a1a7e4d3b1db9269714c5e3",
+  "train_lf_sha256": "34bf73030acdd89c905129c83eeff3a570faa51cfe497c287de0d0d07c6b9b9c"
+}

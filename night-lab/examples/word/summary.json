@@ -1,0 +1,143 @@
+{
+  "all_equal": 130,
+  "all_fit_some_7x7": 43,
+  "bitmap": 43,
+  "bitmap_equal": 43,
+  "bitmap_word8_range": [
+    124,
+    219
+  ],
+  "both_high_bytes_zero": 130,
+  "direct": 87,
+  "exceptions": [
+    {
+      "bits": 18,
+      "boundary": 2.0,
+      "box_margin": 0,
+      "centroid_distance": 2.129308,
+      "fit7": true,
+      "id": "7742",
+      "member": false,
+      "nearest": 2.0,
+      "point": "G12",
+      "possible_hits": [],
+      "possible_points": [
+        "F12",
+        "G11",
+        "G12",
+        "G13",
+        "H12"
+      ],
+      "word": 149
+    },
+    {
+      "bits": 49,
+      "boundary": 1.0,
+      "box_margin": 1,
+      "centroid_distance": 2.236068,
+      "fit7": false,
+      "id": "OP-39",
+      "member": true,
+      "nearest": 0.0,
+      "point": "G11",
+      "possible_hits": [
+        "E12",
+        "F12",
+        "G10",
+        "G11",
+        "G13",
+        "G14",
+        "H12",
+        "I12"
+      ],
+      "possible_points": [
+        "E12",
+        "F12",
+        "G10",
+        "G11",
+        "G13",
+        "G14",
+        "H12",
+        "I12"
+      ],
+      "word": 148
+    }
+  ],
+  "exposures": 130,
+  "full_cc0_verified": 11,
+  "gallery_prefixes_verified": 154,
+  "global_mask_weighted_fit7": 36.666667,
+  "global_mask_weighted_hits": 36.0,
+  "identical_mask_different_word": [
+    {
+      "ids": [
+        "OP-39",
+        "OP-40",
+        "PB-18"
+      ],
+      "words": [
+        148,
+        173
+      ]
+    }
+  ],
+  "marker6_bitmap": {
+    "11": 43
+  },
+  "marker6_direct": {
+    "0": 87
+  },
+  "other_models": {
+    "direct": {
+      "NIKON Z 9": 3,
+      "NIKON Z f": 3,
+      "NIKON Z50_2": 9,
+      "NIKON Z6_3": 12
+    },
+    "direct_zero": {
+      "NIKON Z 9": 3,
+      "NIKON Z f": 3,
+      "NIKON Z50_2": 9,
+      "NIKON Z6_3": 12
+    },
+    "shorter_excluded": 4,
+    "z8": {
+      "6616": {
+        "direct": false,
+        "fit7": false,
+        "member": true,
+        "mode_code": 197,
+        "set_bits": 49,
+        "two_zero": false,
+        "word_76": 231,
+        "word_8": 231,
+        "words_equal": true
+      },
+      "6617": {
+        "direct": false,
+        "mode_code": 197,
+        "set_bits": 0,
+        "two_zero": true,
+        "words_equal": true
+      },
+      "6618": {
+        "direct": false,
+        "fit7": false,
+        "member": true,
+        "mode_code": 197,
+        "set_bits": 49,
+        "two_zero": false,
+        "word_76": 202,
+        "word_8": 202,
+        "words_equal": true
+      }
+    }
+  },
+  "plan_lf_sha256": "6333afd1e9d98d8f635becfea1d2ac02b936f2c95e91c91db0739f2d4c4d97bc",
+  "transforms": 64,
+  "unique_masks": 37,
+  "unique_predictions": 17,
+  "unique_window_correct": 26,
+  "unique_words": 16,
+  "words_with_multiple_masks": 9
+}

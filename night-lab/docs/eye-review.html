@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>无提示眼位复标 · 双人先导工具 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="eye-review.md">Markdown</a></div></nav><article><h1 id="无提示眼位复标-双人先导工具">无提示眼位复标 · 双人先导工具</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#每位观察者只看自己的文件">每位观察者只看自己的文件</a></li>
+<li><a href="#协调人离线操作">协调人离线操作</a></li>
+<li><a href="#为什么要分层">为什么要分层</a></li>
+<li><a href="#分母与零距离">分母与零距离</a></li>
+</ul>
+</div>
+</details>
+<p><strong>先试 <a href="../examples/eye-review/index.html">合成练习 A</a> 和 <a href="../examples/eye-review/second.html">合成练习 B</a>。</strong> 两页是同一批 6 张矢量示意图，顺序和内部编号不同。下载到本机用 Chrome 或 Edge 打开。练习不含照片、原厂候选或真实复核结果。页面不请求网络。<strong>本轮尚未获得两名独立复核人的真实答卷。</strong></p>
+<p>这项复核只问一件事。在不显示原框时，两位观察者能否各自在同一张 384×256 输入上定位到相近的眼中心？若能，再看旧标注和原厂选眼离他们各自的落点有多远。</p>
+<h2 id="每位观察者只看自己的文件">每位观察者只看自己的文件</h2>
+<ol>
+<li>每人只打开分给自己的一份 HTML。独自逐图判断，暂不看另一人的页面、旧标注、候选或本文后面的抽样细节。页面不会显示原始图号、分层、模型提示和对错。</li>
+<li>看得清就点眼中心，可以点多处，最多 8 个。未见可辨眼和无法判断分开记录。两项都会清空本图已有点，误点可撤销、重做。放大后可滚动，切图恢复全图。无需补猜隐藏部位。</li>
+<li>用 2–20 位非实名代号，允许英文字母、数字、下划线和短横线。全部判断完毕并确认独立作答后，导出完整 JSON。A、B 各交一份给本地协调人。不要在同一份页面上轮流作答。</li>
+<li>页面尝试按批次和视图在浏览器本地保存。刷新后可恢复最近状态，撤销历史只保留到切图或刷新前。导出前需重新勾选独立声明。文件模式的本地存储可能受浏览器设置、移动路径、隐私窗口影响。离开前用“备份进度”另存一份，回原视图用“恢复备份”。冲突或本机保存不可用时优先备份。备份不能当正式答卷。</li>
+</ol>
+<h2 id="协调人离线操作">协调人离线操作</h2>
+<p>从 <code>night-lab</code> 目录运行，建议 Python 3.11 以上。练习仅需标准库。真实研究页另需 Pillow，本轮使用 12.3.0。命令创建新目录，已有目录不覆盖。私有页面、答卷和分析结果仅放在同级 <code>private/night/eye-review/</code> 或 <code>private/outputs/</code> 的子目录。</p>
+<pre><code class="language-powershell">$env:TEMP = $env:TMP = (Resolve-Path ../private/tmp).Path
+$env:OMP_NUM_THREADS = '1'
+$root = '../private/night/eye-review'
+python -B -m afnight.eye_review demo &quot;$root/practice01&quot;
+python -B -m unittest discover -s tests -p test_eye_review.py -v
+</code></pre>
+<p>练习页采用固定的合成批次，可以直接使用随附页面。上面命令另建同内容的两页和协调文件。仅需复核练习时，把两份完整练习答卷依次命名为 <code>A.json</code> 和 <code>B.json</code>，放入 <code>practice01</code>，然后运行下方比对命令并把 <code>pilot01</code> 改为 <code>practice01</code>。</p>
+<p><strong>真实样本只在本机生成。</strong> 需要已获准使用的 <a href="https://github.com/aoyukkk/forest-bird-af/tree/e448bc11ad3d65b71c721482e33cc94fafb5ab5b/benchmark/500">Forest Bird 难例 500 固定版</a>输入归档 <code>forest-bird-benchmark-500-v1-inputs.zip</code> 和<a href="../examples/forest/sources.json">元数据清单</a>中 20 个文件，按原相对路径放在 <code>../private/night/forest/</code>。工具不会下载、解压落盘或上传照片。校验原 ZIP 的 SHA-256、成员列表和队列哈希，核对冻结标注、候选、原始输入与关联组。逐张校验 500 份 PNG 的二进制哈希、尺寸与 RGB 三平面哈希。仅把选中样本的像素去除元数据后嵌入两份私有 HTML。</p>
+<pre><code class="language-powershell">python -B -m afnight.eye_review prepare &quot;$root/pilot01&quot;
+</code></pre>
+<p><code>index.html</code> 分配给 A，<code>second.html</code> 分配给 B，使用不同浏览器配置或设备。协调人保管 <code>control.json</code>、原数据和两份页面，不改文件。<strong>真实页面包含照片像素，不应放进公开包或外发。</strong> 如果浏览器提供“另存为”，直接把完整答卷存到本批私有目录，分别命名 <code>A.json</code> 和 <code>B.json</code>。仅两人完成后比对。</p>
+<pre><code class="language-powershell">$batch = &quot;$root/pilot01&quot;
+python -B -m afnight.eye_review compare $batch &quot;$batch/A.json&quot; &quot;$batch/B.json&quot; --out &quot;$batch/report&quot;
+</code></pre>
+<p>比对会重新核验页面与数据，拒绝同代号、同视图、不同批次、错序、重复或缺失项目、越界坐标和未经确认的答卷。应使用制页时的代码、模板与 Pillow 环境，重新编码字节变化会阻止比对。输出 <code>results.md</code> 为分母和计数，<code>cases.csv</code> 为逐图状态、匹配数和距离，<code>counts.json</code> 保留批次标识及页面哈希。格式和声明能阻止常见混交，无法核验身份、保证两人确实独立或抵御有意伪造。</p>
+<h2 id="为什么要分层">为什么要分层</h2>
+<p>旧标注使用了 <a href="https://github.com/aoyukkk/forest-bird-af/blob/e448bc11ad3d65b71c721482e33cc94fafb5ab5b/benchmark/1000/README.zh-CN.md#L81-L86">Z8 候选辅助的人工作业</a>。难例中，原厂主选眼到旧眼标注 4 px 内的 49 张，所选眼框的四坐标也都与旧标注完全相同。几何重合不能说明无提示观察者也会点在原处。4 px 沿用<a href="https://github.com/aoyukkk/forest-bird-af/blob/e448bc11ad3d65b71c721482e33cc94fafb5ab5b/scripts/tools/forest_bird_benchmark.py#L287-L297">上游固定距离口径</a>，与自适应半径综合评分分开。</p>
+<p>先导仅取难例 500 中标明有鸟且恰有一个鸟框的图片。180 张仅有一条眼标注，301 张未标眼，其余排除。按旧眼框、旧眼点、未标眼的次序，每层随机取 8 个尚未入选的关联组，再从每组取一图。共 24 个不同关联组。每次新建真实批次用随机种子分别打乱两人的顺序，编号互不通用。抽样不按原厂是否选眼、预测分数或误差挑图。<strong>一个标注鸟框不能证明只有一只鸟，未标眼也不能证明看不见眼。</strong> 两名复核人均可给多点、未见或无法判断。抽样层权重和优先次序是先导设计，不能用总比例估计完整 500 张、自然拍摄分布或机身合焦率。</p>
+<h2 id="分母与零距离">分母与零距离</h2>
+<ul>
+<li>每张图仅归入一个状态。任一人不确定优先，其后依次为均未见、一人未见另一人有点、两人均有点且至少一人多点、各一点但相距大于 4 px、各一点且相距不超过 4 px。双人零距计入最后一类。多点只报告半径 4 px 内最大一对一匹配数，避免拿多个点重复命中同一处。</li>
+<li>仅双方单点一致的图进入主比较。旧标注须恰有一个眼点或眼框中心。原厂须按眼 ≥.60、头 ≥.50、鸟 ≥.40 优先级及同类最高分实际选眼，同分取首项。两个比较对象各有自己的分母。各自与两位观察者均相距 ≤4 px 才计命中。未标眼、未选眼等单列，分母为零时不计算比例。</li>
+<li>另列旧标注和原厂选眼二者都可比较的图数、二者零距图数，再追踪其中双人单点一致及双方均命中的图数。零距指坐标数值完全相同，不能据此认定整框继承。坐标随显示区域反算到 384×256，范围为 <code>0 ≤ x &lt; 384</code>、<code>0 ≤ y &lt; 256</code>，保存到千分之一像素。这仅是数值精度，点击位置仍受显示缩放、输入设备和观察者判断限制。</li>
+</ul>
+<p>这套流程能观察同一输入上的可见性分歧与落点偏差。它不验证眼睛是否处于焦平面、原图中哪只鸟是目标、前后帧追踪是否持续或真实拍摄设置的作用。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

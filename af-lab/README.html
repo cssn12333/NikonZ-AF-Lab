@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Nikon Z AF Lab · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="index.html">← AF LAB</a><a href="README.html">使用说明</a><a href="README.md">Markdown</a></div></nav>
+<article><h1>Nikon Z AF Lab</h1>
+<p>照片自动对焦的公开数据复核、仿真和配对盲评工具。v0.1.0 候选版，2026-12-13。没有连接相机或写入固件。示例里没有个人相机的连拍。</p>
+<p><strong>双击 <a href="index.html">index.html</a> 开始。</strong> 解压后用浏览器打开，不需启动服务器。网页内容都在本地，查看外部来源才需要网络。<a href="docs/landscape.html">研究现状与六期视频核查</a>说明了其他项目做到的程度。</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>想看什么</th>
+<th>入口</th>
+<th>已有证据和限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同框仍有清晰度波动吗</td>
+<td><a href="examples/z8/explore.html">Z8 交互复核</a> · <a href="docs/z8-audit.html">报告</a></td>
+<td>上游 34 趟 1,651 帧。复算公开指标，未取得这批 Z8 的像素。</td>
+</tr>
+<tr>
+<td>框究竟画在哪里</td>
+<td><a href="examples/z5/map.html">Z5II 坐标图</a> · <a href="docs/z5-metadata.html">报告</a> · <a href="docs/z5-overlay.html">在原片上叠加</a></td>
+<td>11 份公开原片、287 条置位记录。全部为 AF-A，无 NX 回放真值。</td>
+</tr>
+<tr>
+<td>预测在急停后会怎样</td>
+<td><a href="examples/sim/explore.html">逐帧仿真</a> · <a href="docs/simulation.html">模型与留出结果</a></td>
+<td>7 个场景、6 种策略，其中一种预知未来。参数都是假设。</td>
+</tr>
+<tr>
+<td>如何比较持续按与松开</td>
+<td><a href="examples/blind.html">合成盲评</a> · <a href="docs/field-guide.html">实拍操作</a> · <a href="docs/score.html">复算</a></td>
+<td>仅支持静止目标。先看指定细节，再看元数据。<a href="docs/metric-check.html">整图梯度可以排反</a>。</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Windows 起步</h2>
+<p>本次在 Windows、Python 3.13.7 64 位、Tk 8.6、NumPy 2.5.1 和 Pillow 12.3.0 上测试。双击 <code>start.cmd</code> 选择包含 MF、A01、B01 等子目录的总目录，拖选一块目标纹理。双击 <code>check.cmd</code> 跑测试。两个入口使用 PATH 中的 <code>python</code>。如果已装好依赖，无需再安装。</p>
+<p>新环境可在项目根目录打开 PowerShell，选择安装到相邻的私有目录。以下安装命令会访问包源。使用已有 Python 3.13 和自带的 Tk。</p>
+<pre><code class="language-powershell">python -m venv ../private/venv
+../private/venv/Scripts/python.exe -m pip install -r requirements.txt
+../private/venv/Scripts/python.exe -m aflab.burst
+</code></pre>
+<p>本机有直接可用的 Python 时省略虚拟环境即可。只使用虚拟环境时，两个 cmd 文件会优先使用上面路径中的解释器。想读取 NEF 或 MakerNote，可安装 <a href="https://exiftool.org/">ExifTool</a> 并放到 PATH，或把 <code>AFLAB_EXIFTOOL</code> 指向可执行文件或 Perl 脚本。Windows 版如带 <code>(-k)</code>，按工具说明更名为 <code>exiftool.exe</code>，配套文件夹一并保留。开发工作区还支持相邻 <code>private/tools/Image-ExifTool-13.68/exiftool</code> 加 Perl。没有 ExifTool 也能直接盲评 JPEG/PNG。</p>
+<h2>可复算的最短路径</h2>
+<p>在 <code>af-lab</code> 根目录执行。命令均不需要联网。运行前换成未占用的结果目录。盲评页和标签复算拒绝覆盖旧结果，其余汇总程序可能更新生成物。</p>
+<pre><code class="language-powershell">python -m unittest discover -s tests -v
+python -m aflab.z5 --out ../private/outputs/z5
+python -m aflab.sim --out ../private/outputs/sim
+python -m aflab.sim_holdout --out ../private/outputs/sim
+python -m aflab.metric_check --out ../private/outputs/metric
+python -m aflab.burst demo --out ../private/outputs/try-demo
+python -m aflab.score --manifest examples/blind/manifest.json --labels examples/blind/labels.json --check-csv examples/blind/labels.csv --out ../private/outputs/recount
+</code></pre>
+<p>最后一行复核随包演示的自动按键记录，和自己生成的新会话分开。生成真实会话时，可用 <code>python -m aflab.burst prepare ../实拍输入 --out ../private/outputs/run01 --box 2800 1850 320 320</code>。四个数是转正图上的左上角和宽高，只是例子。建议在窗口中选取实际目标。</p>
+<h3>需要上游数据的复核</h3>
+<p>以下两个 <code>--fetch</code> 是显式联网选项。去掉即只检查本地文件。Z8 是固定提交的三份表。Z5II 是 11 份 CC0 NEF，合计 159,340,608 字节。文件放到仓库外，均校验 SHA-256。没有上游表时 Z8 的快照集成测试会跳过，合成测试仍可运行。</p>
+<pre><code class="language-powershell">python -m aflab.z8 --data ../private/data/z8 --out ../private/outputs/z8 --fetch
+python -m aflab.z8_view --data ../private/outputs/z8
+python -m aflab.z5_fetch --out ../private/work/rawcheck --fetch
+python -m aflab.z5_overlay --source-dir ../private/work/rawcheck --out ../private/outputs/z5-overlay
+</code></pre>
+<p>单独运行 <code>python -m aflab.z8_view</code> 或 <code>python -m aflab.sim_view</code> 会用随包汇总重建交互页并更新同名示例。<code>python -m aflab.docs</code> 用可选的 Python-Markdown 3.9 从本目录的可信 Markdown 源文档重建阅读版。测试与分析不需要它。</p>
+<h2>共享前</h2>
+<p>见<a href="docs/reuse.html">来源和分发说明</a>。项目本身尚未发布或选定许可证。请保持 <code>private</code> 和所有实拍输入在项目外。实拍盲评页本身含照片裁片，揭盲前也一样。完成一次实验后只共享经授权并检查过的必要材料。</p></article></html>

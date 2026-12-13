@@ -1,0 +1,55 @@
+{
+  "experiment": "orient-phase-1",
+  "synthetic": true,
+  "blocks": 24,
+  "requests": {
+    "point": 172800,
+    "half": 17280,
+    "check64": 1440
+  },
+  "paired_images": {
+    "point": 57600,
+    "half": 5760
+  },
+  "sensitivity": {
+    "n": 1440,
+    "decision": 0,
+    "reason": 0,
+    "estimate": 0,
+    "raw": 0
+  },
+  "contrasts": [
+    {
+      "contrast": "normal_minus_tangent",
+      "blocks": 24,
+      "pairs": 384,
+      "delta_pp": 79.1667,
+      "lower_pp": 69.7917,
+      "upper_pp": 88.444
+    },
+    {
+      "contrast": "broken_minus_repeat",
+      "blocks": 24,
+      "pairs": 384,
+      "delta_pp": 35.9375,
+      "lower_pp": 17.0247,
+      "upper_pp": 54.4271
+    },
+    {
+      "contrast": "even_minus_full",
+      "blocks": 24,
+      "pairs": 384,
+      "delta_pp": -61.4583,
+      "lower_pp": -76.8229,
+      "upper_pp": -45.8333
+    },
+    {
+      "contrast": "half_minus_point",
+      "blocks": 24,
+      "pairs": 384,
+      "delta_pp": -19.7917,
+      "lower_pp": -35.1562,
+      "upper_pp": -4.7852
+    }
+  ]
+}

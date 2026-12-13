@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "demo": true,
+  "total": 24,
+  "unjudgeable": 6,
+  "input_warning_count": 1,
+  "unverified": 0,
+  "unavailable_order": 0,
+  "medians": {
+    "strict": {
+      "total_pairs": 2,
+      "valid_pairs": 2,
+      "valid_pp": 29.166666666666668,
+      "low_pp": 0.0,
+      "high_pp": 50.0,
+      "direction": "A 高或平",
+      "certain_a": 1,
+      "certain_b": 0,
+      "reversible": 1
+    },
+    "usable": {
+      "total_pairs": 2,
+      "valid_pairs": 2,
+      "valid_pp": 45.833333333333336,
+      "low_pp": 8.333333333333334,
+      "high_pp": 58.333333333333336,
+      "direction": "A 高",
+      "certain_a": 1,
+      "certain_b": 0,
+      "reversible": 1
+    }
+  },
+  "sha256": {
+    "manifest": "936ad9fe7b3c6dc1fa5d6d72a393f805948ffb847e1db4912170c11f1c1bc9e4",
+    "labels": "c38edb6a7116a9b2be41e4a98f6916d7b36b27205838360430f1cf8d2b446c1a"
+  }
+}

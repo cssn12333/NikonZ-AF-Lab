@@ -1,0 +1,25 @@
+{
+  "alternative": {
+    "counts": {
+      "JPEG_8m_match": 22,
+      "JPEG_other_match": 114,
+      "NEF_8m_match": 22,
+      "NEF_other_match": 114,
+      "empty_empty_match": 1
+    },
+    "total": 273,
+    "version": 13.68
+  },
+  "original": {
+    "counts": {
+      "JPEG_8m_missing": 22,
+      "JPEG_other_match": 114,
+      "NEF_8m_match": 22,
+      "NEF_other_match": 114,
+      "empty_empty_match": 1
+    },
+    "total": 273,
+    "version": 13.68
+  },
+  "synthetic": true
+}

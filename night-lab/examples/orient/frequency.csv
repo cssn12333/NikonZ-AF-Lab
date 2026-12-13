@@ -1,0 +1,13 @@
+texture,condition,n,median_bins,raw_hit,guard_hit
+bars,base,384,23.0,285,285
+bars,blur,384,15.0,274,384
+bars,noise,384,20.0,297,356
+broken,base,384,23.0,309,316
+broken,blur,384,11.0,166,384
+broken,noise,384,9.0,291,384
+edge,base,384,23.0,304,304
+edge,blur,384,13.0,226,384
+edge,noise,384,16.0,322,384
+repeat,base,384,5.0,75,178
+repeat,blur,384,3.0,52,23
+repeat,noise,384,3.0,45,0

@@ -1,0 +1,600 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>误锁和真实换人开头一样，应该等多久？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="robust.md">Markdown</a></div></nav><article><h1 id="误锁和真实换人开头一样应该等多久">误锁和真实换人开头一样，应该等多久？</h1><details><summary>本页目录 · 8 节</summary><div class="toc">
+<ul>
+<li><a href="#结果与反例">结果与反例</a></li>
+<li><a href="#哪个环节有效">哪个环节有效？</a></li>
+<li><a href="#能否从纯位置观测消除换人代价">能否从纯位置观测消除换人代价？</a></li>
+<li><a href="#延迟和执行器分别限制了什么">延迟和执行器分别限制了什么？</a></li>
+<li><a href="#控制条件与冻结方法">控制条件与冻结方法</a></li>
+<li><a href="#稳健预测的计算">稳健预测的计算</a></li>
+<li><a href="#复算与逐项复核">复算与逐项复核</a></li>
+<li><a href="#下一轮最值得验证的问题">下一轮最值得验证的问题</a></li>
+</ul>
+</div>
+</details>
+<p><strong>结论为未通过。</strong> 这轮合成留出检验的 13 项预设门槛有 10 项达标。稳健算法相对 cv5 在持续误锁时提升了 22.29 至 25.69 个百分点，匀速迎面也提高了 14.82 个百分点。可是一旦反向时缺测，或真的要改跟较远的目标，原来的保护动作就会拖慢响应。12 个场景等权平均提高 12.84 个百分点，仍不能代替最差场景的约束。</p>
+<p>三项未过的门槛分别是缺测反向 −2.778（要求至少 −2）、向远换人 −3.736（要求至少 −3），以及反向前三张相对 short_2.0 仅 +0.486（要求至少 +0.5）。最后一项实际多中 21/4,320，至少要多中 22 张才够。所有变化单位均为百分点。<strong>这里的换人是模拟目标身份真的改变，未使用相机或真实人物录像。</strong></p>
+<p><img alt="留出指标和缺测反向最差案例" src="../examples/robust/result.svg" /></p>
+<h2 id="结果与反例">结果与反例</h2>
+<p>表中为合成曝光命中率（%）。Δ 与正、平、负均相对 cv5。最后一列按 20 个未参与训练的种子分别汇总所有配置、速度和相位再比较，不代表独立的人群或相机。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>主窗口</th>
+<th style="text-align: right;">曝光数</th>
+<th style="text-align: right;">hold</th>
+<th style="text-align: right;">cv5</th>
+<th style="text-align: right;">short_2.0</th>
+<th style="text-align: right;">稳健策略</th>
+<th style="text-align: right;">Δ（百分点）</th>
+<th style="text-align: right;">正 / 平 / 负</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续迎面</td>
+<td style="text-align: right;">16,137</td>
+<td style="text-align: right;">17.89</td>
+<td style="text-align: right;">59.06</td>
+<td style="text-align: right;">59.07</td>
+<td style="text-align: right;">73.88</td>
+<td style="text-align: right;">+14.82</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>随机加速度</td>
+<td style="text-align: right;">16,137</td>
+<td style="text-align: right;">25.25</td>
+<td style="text-align: right;">55.63</td>
+<td style="text-align: right;">55.64</td>
+<td style="text-align: right;">66.69</td>
+<td style="text-align: right;">+11.06</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>静止</td>
+<td style="text-align: right;">6,627</td>
+<td style="text-align: right;">97.06</td>
+<td style="text-align: right;">78.90</td>
+<td style="text-align: right;">79.01</td>
+<td style="text-align: right;">92.92</td>
+<td style="text-align: right;">+14.02</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>急停前三张</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">88.54</td>
+<td style="text-align: right;">66.00</td>
+<td style="text-align: right;">66.20</td>
+<td style="text-align: right;">69.68</td>
+<td style="text-align: right;">+3.68</td>
+<td style="text-align: right;">14 / 0 / 6</td>
+</tr>
+<tr>
+<td>反向前三张</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">30.86</td>
+<td style="text-align: right;">47.13</td>
+<td style="text-align: right;">47.22</td>
+<td style="text-align: right;">47.71</td>
+<td style="text-align: right;">+0.58</td>
+<td style="text-align: right;">11 / 1 / 8</td>
+</tr>
+<tr>
+<td>反向且缺测 140 ms</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">25.39</td>
+<td style="text-align: right;">21.88</td>
+<td style="text-align: right;">21.76</td>
+<td style="text-align: right;">19.10</td>
+<td style="text-align: right;">−2.78</td>
+<td style="text-align: right;">8 / 1 / 11</td>
+</tr>
+<tr>
+<td>持续偏近误锁</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">17.52</td>
+<td style="text-align: right;">32.04</td>
+<td style="text-align: right;">34.10</td>
+<td style="text-align: right;">54.33</td>
+<td style="text-align: right;">+22.29</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>持续偏远误锁</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">5.56</td>
+<td style="text-align: right;">17.38</td>
+<td style="text-align: right;">17.62</td>
+<td style="text-align: right;">43.08</td>
+<td style="text-align: right;">+25.69</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>单点偏近异常</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">18.94</td>
+<td style="text-align: right;">47.55</td>
+<td style="text-align: right;">41.67</td>
+<td style="text-align: right;">74.65</td>
+<td style="text-align: right;">+27.11</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>单点偏远异常</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">14.65</td>
+<td style="text-align: right;">36.06</td>
+<td style="text-align: right;">39.86</td>
+<td style="text-align: right;">74.00</td>
+<td style="text-align: right;">+37.94</td>
+<td style="text-align: right;">20 / 0 / 0</td>
+</tr>
+<tr>
+<td>向近换人前五张</td>
+<td style="text-align: right;">7,200</td>
+<td style="text-align: right;">35.15</td>
+<td style="text-align: right;">48.07</td>
+<td style="text-align: right;">48.32</td>
+<td style="text-align: right;">51.51</td>
+<td style="text-align: right;">+3.44</td>
+<td style="text-align: right;">15 / 0 / 5</td>
+</tr>
+<tr>
+<td>向远换人前五张</td>
+<td style="text-align: right;">7,200</td>
+<td style="text-align: right;">51.33</td>
+<td style="text-align: right;">47.28</td>
+<td style="text-align: right;">47.42</td>
+<td style="text-align: right;">43.54</td>
+<td style="text-align: right;">−3.74</td>
+<td style="text-align: right;">4 / 1 / 15</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>误锁时的过冲和反向时的过冲要分开看。</strong> 偏近持续误锁时，偏近失误由 1,456 降至 846。偏远持续误锁时，偏远失误由 3,487 降至 2,403。两种情况下的绝对误差均值也分别由 0.01320 降至 0.00809、0.03609 降至 0.02187 m⁻¹。</p>
+<p>相反，普通反向首张比 cv5 少中 47 张（−3.26 个百分点），第 2–3 张多中 72 张（+2.50 个百分点），前三张净多中 25 张。偏近失误由 2,059 增至 2,121，绝对误差均值由 0.00860 升至 0.00882 m⁻¹。急停前三张虽然净多命中 159 张，偏近失误也由 976 增至 1,088。<strong>新策略减少了部分偏远失误，但没有解决转向时继续往近处走的问题。</strong></p>
+<p>在<a href="../examples/robust/drop_example.csv">缺测反向反例</a>中，目标在 1,128 ms 折返。上个有效样本是 1,117 ms，直到 1,277 ms 才再次观测。第一条修正命令在 1,312 ms 才抵达，第一张曝光已经过去，离第二张只剩 45 ms。三张曝光在 1,211、1,357、1,497 ms，稳健算法的绝对误差为 0.01836、0.03710、0.01151 m⁻¹，cv5 为 0.00212、0.00205、0.00052 m⁻¹。此例由「相对 cv5 净丢失最多，平手取首行」选出，不能代表平均损失。</p>
+<h2 id="哪个环节有效">哪个环节有效？</h2>
+<p>下表以相同输入消融，数字是相对 cv5 的命中率变化（百分点）。取消跳变保护会立即将新读数并入历史，取消折线则保持线性拟合。等待时间减半和加倍均为预设检验。结果没有用于改变训练选型。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th style="text-align: right;">反向</th>
+<th style="text-align: right;">偏近误锁</th>
+<th style="text-align: right;">偏远误锁</th>
+<th style="text-align: right;">向近换人</th>
+<th style="text-align: right;">向远换人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冻结规则，等待 60 ms</td>
+<td style="text-align: right;">+0.58</td>
+<td style="text-align: right;">+22.29</td>
+<td style="text-align: right;">+25.69</td>
+<td style="text-align: right;">+3.44</td>
+<td style="text-align: right;">−3.74</td>
+</tr>
+<tr>
+<td>取消跳变保护</td>
+<td style="text-align: right;">+0.58</td>
+<td style="text-align: right;">−1.06</td>
+<td style="text-align: right;">+2.89</td>
+<td style="text-align: right;">+4.01</td>
+<td style="text-align: right;">+4.60</td>
+</tr>
+<tr>
+<td>取消折线</td>
+<td style="text-align: right;">−8.54</td>
+<td style="text-align: right;">+22.11</td>
+<td style="text-align: right;">+24.75</td>
+<td style="text-align: right;">+4.49</td>
+<td style="text-align: right;">−3.01</td>
+</tr>
+<tr>
+<td>等待 30 ms</td>
+<td style="text-align: right;">+0.58</td>
+<td style="text-align: right;">+19.38</td>
+<td style="text-align: right;">+20.44</td>
+<td style="text-align: right;">+5.33</td>
+<td style="text-align: right;">−0.10</td>
+</tr>
+<tr>
+<td>等待 120 ms</td>
+<td style="text-align: right;">+0.58</td>
+<td style="text-align: right;">+25.76</td>
+<td style="text-align: right;">+33.19</td>
+<td style="text-align: right;">−2.11</td>
+<td style="text-align: right;">−12.88</td>
+</tr>
+</tbody>
+</table></div>
+<p>跳变保护承担了大部分误锁收益，也推迟了向远换人的响应。向远换人第 2–3 张命中数从 1,077 降至 676，下降 13.92 个百分点。折线模型则让反向免于更大损失。单纯缩短等待时间并不能纠正缺测反向，所有等待时间都在此项下降 2.78 个百分点。</p>
+<h2 id="能否从纯位置观测消除换人代价">能否从纯位置观测消除换人代价？</h2>
+<p>以下为<strong>冻结后的附加分析</strong>，未用于打分选型。构造同一次运动的两个世界。第一个世界仍应跟 A，但短时间读到了 B。第二个世界从事件时刻起就应跟 B。使用完全相同的 B、观测噪声、缺测和时钟，直到短暂误锁结束，两边送达的读数完全一致。</p>
+<p>令 a 为首个不同读数对应的命令最早抵达执行器的时刻，t 为曝光时刻。对于只读这些数据的确定性因果控制器，两边在 a 时的焦面位置必相同。之后最大分离量为 2vₘₐₓ × max(0,t−a)，其中时间换成秒。因此，当</p>
+<p><strong>|qA(t) − qB(t)| &gt; 2ε + 2vₘₐₓ × max(0,t−a)</strong></p>
+<p>时，这对曝光至少有一次失焦。ε = 0.004 m⁻¹。此条件只排除不可能双命中的情况，未断言其余情况都能同时命中。若提供独立图像身份信息，两个世界可较早区分，原有前提也就改变了。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align: right;">成对曝光数</th>
+<th style="text-align: right;">未收到区别信息时必失</th>
+<th style="text-align: right;">收到后因限速另需失</th>
+<th style="text-align: right;">最低总失误 / 两边总曝光</th>
+<th style="text-align: right;">cv5 实际失误</th>
+<th style="text-align: right;">稳健策略实际失误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏近</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">2,073</td>
+<td style="text-align: right;">504</td>
+<td style="text-align: right;">2,577 / 8,640（29.83%）</td>
+<td style="text-align: right;">6,036</td>
+<td style="text-align: right;">5,109</td>
+</tr>
+<tr>
+<td>偏远</td>
+<td style="text-align: right;">4,320</td>
+<td style="text-align: right;">2,196</td>
+<td style="text-align: right;">1,287</td>
+<td style="text-align: right;">3,483 / 8,640（40.31%）</td>
+<td style="text-align: right;">6,808</td>
+<td style="text-align: right;">6,103</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里双方都只取事件后前三张，且两个世界等权。偏远误锁持续 320 ms 的子集中，864 对均无法双命中，合计最少漏失 50%。八项策略逐对核验均遵守该界。这个下界与下面的单世界限速下界使用了不同窗口，不能相加。<a href="../examples/robust/ambiguity.csv">分时长数据</a></p>
+<h2 id="延迟和执行器分别限制了什么">延迟和执行器分别限制了什么？</h2>
+<p>对冻结策略分别令测量延迟为 0、命令延迟为 0、两者均为 0，并同步修改已知预测提前量。每一环节的贡献取「先去掉它」与「另一个环节已去掉时再去掉它」两种增量的平均，二者之和等于同时去掉两者的变化。另一次只移动曝光时刻，保持执行轨迹不变，曝光个数和所属窗口可能改变，这列不参与相加。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>主窗口</th>
+<th style="text-align: right;">去测量延迟</th>
+<th style="text-align: right;">去命令延迟</th>
+<th style="text-align: right;">两者都去</th>
+<th style="text-align: right;">只去曝光延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续迎面</td>
+<td style="text-align: right;">+4.81</td>
+<td style="text-align: right;">+3.54</td>
+<td style="text-align: right;">+8.35</td>
+<td style="text-align: right;">+0.21</td>
+</tr>
+<tr>
+<td>随机加速度</td>
+<td style="text-align: right;">+5.96</td>
+<td style="text-align: right;">+4.45</td>
+<td style="text-align: right;">+10.42</td>
+<td style="text-align: right;">+0.27</td>
+</tr>
+<tr>
+<td>急停</td>
+<td style="text-align: right;">+9.77</td>
+<td style="text-align: right;">+7.20</td>
+<td style="text-align: right;">+16.97</td>
+<td style="text-align: right;">−0.39</td>
+</tr>
+<tr>
+<td>反向</td>
+<td style="text-align: right;">+11.98</td>
+<td style="text-align: right;">+9.73</td>
+<td style="text-align: right;">+21.71</td>
+<td style="text-align: right;">+0.28</td>
+</tr>
+<tr>
+<td>缺测反向</td>
+<td style="text-align: right;">+5.15</td>
+<td style="text-align: right;">+3.97</td>
+<td style="text-align: right;">+9.12</td>
+<td style="text-align: right;">−0.14</td>
+</tr>
+<tr>
+<td>偏近持续误锁</td>
+<td style="text-align: right;">+1.83</td>
+<td style="text-align: right;">+1.60</td>
+<td style="text-align: right;">+3.43</td>
+<td style="text-align: right;">−0.35</td>
+</tr>
+<tr>
+<td>偏远持续误锁</td>
+<td style="text-align: right;">+0.25</td>
+<td style="text-align: right;">+0.23</td>
+<td style="text-align: right;">+0.49</td>
+<td style="text-align: right;">+0.12</td>
+</tr>
+<tr>
+<td>向远换人</td>
+<td style="text-align: right;">+4.89</td>
+<td style="text-align: right;">+3.78</td>
+<td style="text-align: right;">+8.67</td>
+<td style="text-align: right;">+0.03</td>
+</tr>
+<tr>
+<td>12 场景等权</td>
+<td style="text-align: right;">+5.27</td>
+<td style="text-align: right;">+4.00</td>
+<td style="text-align: right;">+9.27</td>
+<td style="text-align: right;">+0.08</td>
+</tr>
+</tbody>
+</table></div>
+<p>在选择的时延组合中，减少测量延迟带来的平均改善略大。两段延迟都只是固定等待，执行器看到的是二者之和。没有证据说明测量阶段的每毫秒比命令阶段更重要。偏远持续误锁在两段延迟清零后也只改善 0.49 个百分点，提示优先测试目标区分能力。所有增量均为仿真反事实，无法推出机身内部各环节耗时。</p>
+<h3 id="已超过限速上界的失误">已超过限速上界的失误</h3>
+<p>在每个完整曝光序列上，允许预知未来，只保留初始位置、速度上限和命中区间。调用原模型的区间动态规划，逐次传播给定命中数可达的焦面区间集合，每次可以跳过或命中，取最大可命中张数。曝光总数减去这个上界即为必失下界。单看相邻两张间的位移可能重复计数，也可能遗漏跨多帧累积的约束。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>全程场景</th>
+<th style="text-align: right;">曝光数</th>
+<th style="text-align: right;">稳健策略失误</th>
+<th style="text-align: right;">仅由限速即可证明必失</th>
+<th style="text-align: right;">其余失误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续迎面</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">5,196</td>
+<td style="text-align: right;">1,685</td>
+<td style="text-align: right;">3,511</td>
+</tr>
+<tr>
+<td>随机加速度</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">6,334</td>
+<td style="text-align: right;">2,015</td>
+<td style="text-align: right;">4,319</td>
+</tr>
+<tr>
+<td>反向</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">4,477</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,477</td>
+</tr>
+<tr>
+<td>缺测反向</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">6,461</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6,461</td>
+</tr>
+<tr>
+<td>向近换人</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">5,474</td>
+<td style="text-align: right;">1,475</td>
+<td style="text-align: right;">3,999</td>
+</tr>
+<tr>
+<td>向远换人</td>
+<td style="text-align: right;">19,881</td>
+<td style="text-align: right;">6,029</td>
+<td style="text-align: right;">695</td>
+<td style="text-align: right;">5,334</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如连续迎面即使提前知道完整轨迹也至少漏失 8.48% 的曝光。其余失误还混合了加速度、换向制动、等待、噪声和估计误差，不能全部归因于预测器。反向的限速下界为零也不代表有限加速度下可以全中。<a href="../examples/robust/diagnostics.csv">全部场景与相邻不可双中计数</a></p>
+<h2 id="控制条件与冻结方法">控制条件与冻结方法</h2>
+<p><strong>均为合成数据。</strong> 这里的「换人」特指模拟器把评分目标从 A 换成 B。没有实拍人物、机身日志、镜头参数辨识或图像识别置信度。结果仅对 <a href="../examples/robust/protocol.json">预先固定的协议</a> 及此执行器成立。</p>
+<p>先保存协议，再运行训练。保留 <a href="../examples/robust/train.csv">12 个候选的全部训练结果</a>，随后保存 <a href="../examples/robust/frozen.json">冻结记录</a>。程序在运行未见场景前重新计算训练并核对代码、模型、协议、训练表的 SHA-256，文本换行统一为 LF。初始训练与此复算选型相同。指纹能检查版本差异，无法独立证明时间先后。</p>
+<h3 id="对照与打分">对照与打分</h3>
+<ul>
+<li>基准 hold 保持最近有效观测，cv5 用连续五点作匀速外推，short_2.0 沿用<a href="adaptive.html">上一轮冻结的短窗口策略</a>。三者直接调用旧代码。所有策略读取同一份带时戳的样本序列，观测缺失、噪声、曝光时刻完全配对。</li>
+<li>合成量 q 为距离的倒数，单位 m⁻¹。曝光读取执行器当前位置，绝对误差 ≤ 0.004 m⁻¹ 计一次命中。超限时正值偏近，负值偏远。这个阈值没有标定到实际清晰度、景深或相机 AF 判定。</li>
+<li>主要计分窗口为静止全程、匀速和变速从 400 ms 起、换人从事件起前五张、其余从事件起前三张。误锁时仍按 A 计分，换人时从事件起按 B 计分。缺测和随机掉点不会删掉曝光。单点异常若也遇到缺测，该次干扰可能实际未被观测到，仍按预先设置分组。</li>
+<li>相对 cv5 的主要门槛，单位为百分点。连续迎面、随机加速度、静止及两类单点异常各不低于 −1。急停和反向各至少 +0.5。缺测反向不低于 −2。持续偏近、偏远各至少 +4。向近、向远换人各不低于 −3。反向还须比 short_2.0 至少高 0.5。</li>
+<li>13 项均达标方算成功。训练时在达标者中选择 12 个场景命中率增量算术均值最高者，若无人通过则报告最严重缺口最小者并标明失败。测试沿用相同门槛，消融和诊断结果不参与重选。</li>
+</ul>
+<h3 id="轨迹时钟和缺测">轨迹、时钟和缺测</h3>
+<p>初始 3.8 m，先静止 200 ms，随后匀速接近、瞬停、瞬间同速折返或以随机加速度前进。只有变速场景每 200 ms 重新独立抽取一次加速度，速度限制在 0.15 至 1.65 m/s。第二目标 B 在事件时相对 A 的 q 偏移正负指定幅度，随后以独立均匀抽取的 −0.45 至 +0.55 m/s 移动。瞬停和折返是压力测试的理想拐点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>因素</th>
+<th>训练</th>
+<th>未见测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>初始运动速度（m/s）</td>
+<td>0.70、1.00、1.27</td>
+<td>0.57、0.96、1.42</td>
+</tr>
+<tr>
+<td>加速度抽取上限（m/s²）</td>
+<td>±1.6</td>
+<td>±2.4</td>
+</tr>
+<tr>
+<td>事件抽取范围（ms）</td>
+<td>840–1,060</td>
+<td>769–1,161</td>
+</tr>
+<tr>
+<td>持续误锁（ms）</td>
+<td>60、120、200</td>
+<td>40、80、160、240、320</td>
+</tr>
+<tr>
+<td>第二目标初始偏移绝对值（m⁻¹）</td>
+<td>0.032、0.055、0.080</td>
+<td>0.026、0.045、0.067、0.091</td>
+</tr>
+<tr>
+<td>反向强制缺测（ms）</td>
+<td>100</td>
+<td>140</td>
+</tr>
+<tr>
+<td>随机种子</td>
+<td>55011–55016</td>
+<td>86001–86020</td>
+</tr>
+<tr>
+<td>配置组、曝光相位数</td>
+<td>4、3</td>
+<td>6、4</td>
+</tr>
+</tbody>
+</table></div>
+<p>测试的 6 组配置如下。AF 时钟为参照，每 20 ms 采样。曝光时刻为初始相位加理想帧间隔累计值乘以相对时钟速率，再加固定快门延迟和独立整数抖动。相对速率为 1 + 漂移 ppm / 10⁶。每个曝光相位按 7 张/s 生成 14 个候选，超出 [0, 2000 ms) 的舍弃。延迟和噪声尺度作为已知常量，曝光时刻不传给预测器。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>测量 / 命令（ms）</th>
+<th>σ（m⁻¹）</th>
+<th style="text-align: right;">随机缺测率</th>
+<th style="text-align: right;">曝光延迟（ms）</th>
+<th style="text-align: right;">漂移（ppm）</th>
+<th style="text-align: right;">抖动（ms）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>8 / 4</td>
+<td>0.00045</td>
+<td style="text-align: right;">0.5%</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">+1750</td>
+<td style="text-align: right;">±2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>16 / 19</td>
+<td>0.0012</td>
+<td style="text-align: right;">2.5%</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">−3200</td>
+<td style="text-align: right;">±3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>23 / 9</td>
+<td>0.0021</td>
+<td style="text-align: right;">5%</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">+2450</td>
+<td style="text-align: right;">±4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>39 / 13</td>
+<td>0.0027</td>
+<td style="text-align: right;">8%</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">−1600</td>
+<td style="text-align: right;">±4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>31 / 29</td>
+<td>0.0038</td>
+<td style="text-align: right;">12%</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">+3500</td>
+<td style="text-align: right;">±5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12 / 27</td>
+<td>0.0018</td>
+<td style="text-align: right;">9.5%</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">−2700</td>
+<td style="text-align: right;">±5</td>
+</tr>
+</tbody>
+</table></div>
+<p>训练共 816 条轨迹，测试 4,080 条，每条测试轨迹从 4 个曝光相位读取，合计 16,320 行。多个相位共享同一执行轨迹，20 个种子跨场景与配置复用。误锁持续时间由种子序号循环决定，每个持续时间仅覆盖 4 个种子。分配置、分时长结果只用来定位反例，它们均混合其他因素。所有百分比都是描述性结果。</p>
+<h2 id="稳健预测的计算">稳健预测的计算</h2>
+<p>控制器只接收一个个按顺序到达的时间戳、位置读数或缺测标记。真值、场景名、是否换人、目标身份及下一张曝光均被隔离在评分端。每次使用的提前量为测量延迟 + 命令延迟 + 20 ms 执行时间常数 + 10 ms 半采样周期。测量缺失时，在最后一个有效状态上额外外推至多 120 ms。执行器沿用最初的 1 ms 步进、0.28 m⁻¹/s 最高速度、6 m⁻¹/s² 加速度和 6 ms 换向停顿。</p>
+<p><strong>连续位置变化。</strong> 取最近至多 H 个已接收并归入当前目标的读数，最多回看 440 ms。使用秒为单位的实际时间戳，在最新点把时间设为零。先拟合直线。初始化的一点只作保持，二至三点时给斜率施加弱收缩。候选折点取最近五个可能的采样时刻，要求折点及之前至少四个观测、折点后至少一个观测。</p>
+<p>对候选 τ，取折线基函数 h(t) = max(0, t−τ)，去掉其线性拟合分量得到残差向量 r。令 y 为观测向量，D = rᵀr + (σ / 0.22)²。折线修正系数为 rᵀy / D，证据强度 z² = (rᵀy)² / (σ²D)。取证据最大的折点，将其修正量按 1 / [1 + exp((k²−z²)/2)] 混入直线的位置和斜率。外推斜率限制在 ±0.40 m⁻¹/s。该权重反映噪声和拟合证据，未校准为转向概率。搜索多个折点时也不能把 k 直接当成显著性检验阈值。</p>
+<p><strong>突然跳变。</strong> 若相对上个有效点的变化超过 0.34 × 时间差（秒）+ max(0.006, 5σ)，先建立候选轨迹，原轨迹继续短时外推。后续读数根据与原轨迹预测位置、候选最近读数的距离判别归属。候选至少要有两点，并且首末点跨度达到确认时间才接管。期间再发生大跳变就重新计时。切换后最多保留旧轨迹 380 ms。当新轨迹出现跳变且与旧轨迹外推值的差不超过 0.010 + 4σ + 0.08 × 间隔（秒），允许回到旧轨迹。</p>
+<p>训练只搜索 H ∈ {8, 12}、k ∈ {2.4, 3.5}、确认时间 ∈ {20, 60, 120} ms。其余规则固定。训练 12 个候选中 2 个通过，最终选用 <strong>H = 12、k = 2.4、确认时间 60 ms</strong>。该等待从第一个异常读数开始，掉点会使实际确认更晚。折线和暂存轨迹分别应对连续转向和跳变，后者无法识别目标身份。</p>
+<h2 id="复算与逐项复核">复算与逐项复核</h2>
+<p>只需 Python 3.13 标准库，保留 <code>night-lab</code> 与 <code>af-lab</code> 为同级目录。从 <code>night-lab</code> 运行。本机完整复算约 127 秒，其中重新训练约 26 秒。附加下界核验约 8 秒。仅重跑候选比较时给第一行加 <code>--train-only</code>，不要把输出指回冻结样例目录。</p>
+<pre><code class="language-powershell">python -B -m afnight.robust --out ../private/night/robust/replay
+python -B -m afnight.robust_report --data ../private/night/robust/replay
+python -B -m afnight.robust_ambiguity --data ../private/night/robust/replay
+python -B -m afnight.robust_figure --data ../private/night/robust/replay
+python -B -m afnight.robust_report --data ../private/night/robust/replay --replay drop_reverse 1 0.96 86011 1
+python -B -m unittest discover -s tests -p test_robust.py -v
+</code></pre>
+<ul>
+<li><a href="../examples/robust/scores.csv">分场景得分</a> 的 passed 表示是否达到全部 13 项门槛。worst_violation_pp 为最严重的未达标差值。基准和消融也按相同绝对门槛列出。</li>
+<li><a href="../examples/robust/summary.csv">曝光窗口汇总</a> 的 primary 是主要窗口，first 与 next_two 为其子集。full 为整段曝光，lag0 为移动曝光时刻的对照，不能混加分母。wins_vs_cv5 / losses_vs_cv5 记同一曝光中一个策略命中、另一个未命中的次数。</li>
+<li><a href="../examples/robust/groups.csv">按种子、配置、速度和误锁时长汇总</a> 只针对主窗口。<a href="../examples/robust/worst.csv">每场景最差窗口</a> 按相对 cv5 净损失的张数排序，平手保留首项。</li>
+<li><a href="../examples/robust/trials.csv.gz">全部逐相位结果</a> 为 gzip 压缩的 UTF-8 CSV。times_ms 是按时间排序的曝光列表。策略列与 primary_mask 均为十进制整数掩码，最低位代表列表第一张，命中位为 1。例，如果仅需某行的主窗口命中张数，可用 <code>(int(row["robust"]) &amp; int(row["primary_mask"])).bit_count()</code>。duration 和 offset 仅在相应异常场景有物理含义。</li>
+<li>复算指定窗口时，按 scene、profile、speed、seed、phase_index 提供五个参数。输出 replay.csv 逐项列出观测、稳健控制器采纳的最近时间戳、下达的目标与到达时刻，以及四项主要策略的焦面。命令行对应采样时刻，不能当成镜头已经到位。</li>
+<li>测试包含逐条消费样本、两个可能世界共享前缀、旧基准逐毫秒完全一致、限速边界等号、全体曝光掩码与主表对账和各场景最差窗口回放。</li>
+</ul>
+<h2 id="下一轮最值得验证的问题">下一轮最值得验证的问题</h2>
+<ol>
+<li><strong>目标身份信息能提前多久出现？</strong> 在误锁和真实换人仍共享位置观测时，加入存在误报和延迟的身份置信度，评估成对失误下界能释放多少空间。需要新的独立测试种子。</li>
+<li><strong>缺测时是否应减少续推？</strong> 按缺测时长和估计速度的不确定性缩短外推距离，同时测连续迎面缺测的代价。当前试验只在反向施加强制缺测，无法衡量这个取舍。</li>
+<li><strong>把时间与物理量落到实测。</strong> 若取得独立的运动真值、曝光时间戳及镜头响应曲线，可先替换执行器模型并核验时钟，再判断模型中的失败能否迁移到实机。仅凭照片对焦框或单帧元数据无法补齐这些时序观测。</li>
+</ol></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

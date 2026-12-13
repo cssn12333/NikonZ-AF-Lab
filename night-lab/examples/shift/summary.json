@@ -1,0 +1,35 @@
+{
+  "headers": 45,
+  "with_tag": 41,
+  "without_tag": 4,
+  "byte12": {
+    "0": 26,
+    "1": 15
+  },
+  "mismatch_packed_nonzero": 0,
+  "mismatch_shooting_bit0": 0,
+  "models_with_both_values": 0,
+  "pixel_menu_present": 12,
+  "burst_descriptors": 15,
+  "burst_first_ordinal": 14,
+  "burst_missing": [
+    5147,
+    6885
+  ],
+  "burst_low_byte_zero": [
+    5147,
+    6885
+  ],
+  "kind_0": 6,
+  "kind_2": 9,
+  "header_warnings": {
+    "Bad SubIFD directory": 45
+  },
+  "whole_files_checked": [
+    5147,
+    6885
+  ],
+  "whole_file_warnings": {
+    "5147": "[minor] Data too short for AutoCaptureOffset"
+  }
+}

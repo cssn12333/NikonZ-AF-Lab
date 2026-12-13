@@ -1,0 +1,11 @@
+demo,run,total,judgeable,sharp,soft,blurred,unjudgeable
+True,A01,14,14,12,1,1,0
+True,B01,14,14,11,3,0,0
+True,B02,14,14,12,2,0,0
+True,A02,14,14,10,2,2,0
+True,A03,14,14,7,5,2,0
+True,B03,14,12,6,3,3,2
+True,B04,14,13,12,1,0,1
+True,A04,14,14,12,2,0,0
+True,A05,14,0,0,0,0,14
+True,B05,14,14,12,2,0,0

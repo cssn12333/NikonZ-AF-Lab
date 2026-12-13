@@ -1,0 +1,10 @@
+{
+  "name": "timing-external-v1",
+  "question": "Can a first clear sample or a consecutive pair be mistaken for final reacquisition on a real, independently measured focus transition?",
+  "scope": "Source inspected at article level only before defining the test. No blind claim. Use all six directly driven (naive, blue) transitions in Figure 1(b) of DOI 10.1038/s41598-019-48900-z only. Avoid estimating an optimized method's effect or treating imposed ETL steps as behavioral AF.",
+  "pdf_sha256": "6e43a915afd180442edda30758f285fdf073eb8f2befba6b781688cc43e85220",
+  "selection": "Include both directions of the 70, 130 and 190 mA pairings. Recover time calibration from labeled ticks and normalize optical power against the initial and final levels (green bands for +/-10% of step). Report unsupported or ambiguous parts, no cherry picking. Crops and coordinate selection may depend on the figure layout.",
+  "reference": "Read chart at 0.25 ms steps from t=0 to 19.75 ms if present. Primary threshold absolute deviation from final optical-power level <=10% step height. Score first in-band sample, later return outside, and beginning of final uninterrupted in-band suffix through the plotted horizon. No claim of stability beyond the observation window. Chart readout is post-filtered and approximate.",
+  "coarsening": "Retain every 4th, 8th, 16th or 32nd plotted point (1, 2, 4, 8 ms) for all integer phase offsets. Count first observed entry before dense final suffix, visible loss after first and right-censoring. Score a two-adjacent-hit rule by its second hit time. Compare the direction of effect separately by command sign.",
+  "sensitivity": "Report 8, 10 and 12 percent half-bands, fixed before extraction. Do not fit a camera, simulate the subject, estimate a population median from a single plot or rescale response to Nikon. A directional cell with no eventual suffix must be marked censored."
+}

@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>纹理转个方向，位移还能测准吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="orient.md">Markdown</a></div></nav><article><h1 id="纹理转个方向位移还能测准吗">纹理转个方向，位移还能测准吗？</h1><details><summary>本页目录 · 7 节</summary><div class="toc">
+<ul>
+<li><a href="#先分清两种方向">先分清两种方向</a></li>
+<li><a href="#一个能把正位移认成负位移的例子">一个能把正位移认成负位移的例子</a></li>
+<li><a href="#采样位置会改变什么">采样位置会改变什么</a></li>
+<li><a href="#冻结的四个配对比较">冻结的四个配对比较</a></li>
+<li><a href="#模型和读数如何复算">模型和读数如何复算</a></li>
+<li><a href="#事后追查一个反例">事后追查一个反例</a></li>
+<li><a href="#离线运行">离线运行</a></li>
+</ul>
+</div>
+</details>
+<p><strong>能不能看出移动、方向对不对、位移量准不准，是三个问题。</strong> 在这套自制双子孔径代理中，横跨单边缘测量时，筛选法对 384 次强位移全部报对方向，其中 304 次的误差不超过 0.25 px。沿着边缘测量时，384 次全部拒判。换成重复条纹，即使横跨条纹测量，仍有 21 次通过筛选却报反方向。</p>
+<p>这是有连续位移真值的<strong>合成实验</strong>。全部输入由公式生成，没有使用相机照片。结果只适用于这里的假设、纹理和估计器，不能拿来预测某台尼康相机的命中率。</p>
+<p><img alt="不同方向的位移达标率、超差和拒判" src="../examples/orient/orientation.svg" /></p>
+<p><a href="../examples/orient/protocol.json">事前方案</a> · <a href="../examples/orient/frozen.json">冻结指纹</a> · <a href="../examples/orient/summary.csv">主汇总</a> · <a href="../examples/orient/axis.csv">横纵轴分表</a> · <a href="../examples/orient/contrasts.csv">配对差</a> · <a href="../examples/orient/stability.csv">相位稳定性</a> · <a href="../examples/orient/result.json">积分复核</a></p>
+<h2 id="先分清两种方向">先分清两种方向</h2>
+<p>水平测量轴表示第二幅图相对第一幅图向左或向右移动。竖直边缘的亮度沿水平方向变化，法线与测量轴夹角为 0°。水平边缘沿水平方向亮度不变，夹角为 90°。把两幅图的测量轴改成竖直方向，关系正好对调。这里的正号指向右或向下，未映射到镜头的近端或远端。</p>
+<p>若灰度只有一个变化方向，位置为 <strong>r</strong> 的灰度可写成 T(<strong>n</strong>·<strong>r</strong>)，其中 <strong>n</strong> 是单位法线。沿单位测量轴 <strong>e</strong> 移动 d，法线坐标只变 d(<strong>n</strong>·<strong>e</strong>)。两者正交时，纯平移不会改变目标灰度。这时强迫程序报一个数，得到的可能只是噪声的相关峰。未筛选基线在该单边缘的 384 次中有 200 次反号、12 次落入无方向区，仍有 24 次碰巧在误差限内。</p>
+<p>角度与精度也没有简单的单调关系。单边缘在 30°、45°、60° 三档各 384 次全部达标，反而比 0° 的 304 次多。斜边让不同扫描线看到不同的像素内位置，投影后的空间频率也改变了。本试验没有拆开这两个因素。水平和垂直轴在 0° 时分别达标 153/192、151/192。</p>
+<h2 id="一个能把正位移认成负位移的例子">一个能把正位移认成负位移的例子</h2>
+<p>沿法线测量周期为 6 px 的条纹。若第一、二幅图分别取 T(u+d/2)、T(u−d/2)，把 d 从 +3.25 改成 −2.75，同时把纹理整体平移 3 px，两幅图的取值完全相同。一幅图的自变量相差 6 px，另一幅不变。没有额外位置线索，单靠这对图无法唯一确定方向。</p>
+<p>在合成数据中，零基区组 1、纵轴、法线 90°、纹理起点 0 的真值是 +3.20324 px。估计为 −2.800 px，峰值 0.859，与竞争峰差 0.186，均通过筛选。约一整周期的错误仍满足本实验的置信条件。</p>
+<p><img alt="重复条纹与叠加单个台阶后的位移散点" src="../examples/orient/alias.svg" /></p>
+<p>下表固定两点子孔径、全格、沿法线、基准模糊与噪声。强位移每行均为 384 次。达标要求估计被接受且绝对误差不超过 0.25 px。反号和拒判也按全部请求计数。最后一列仅统计接受者，单位为原格像素。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>纹理与读法</th>
+<th style="text-align: right;">达标</th>
+<th style="text-align: right;">同号</th>
+<th style="text-align: right;">反号</th>
+<th style="text-align: right;">无方向</th>
+<th style="text-align: right;">拒判</th>
+<th style="text-align: right;">绝对误差中位数 / P90</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单边缘，筛选</td>
+<td style="text-align: right;">304</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.155 / 0.270</td>
+</tr>
+<tr>
+<td>不等宽条纹，筛选</td>
+<td style="text-align: right;">285</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.162 / 0.275</td>
+</tr>
+<tr>
+<td>周期条纹，全频基线</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.727 / 6.178</td>
+</tr>
+<tr>
+<td>周期条纹，筛选</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">185</td>
+<td style="text-align: right;">0.048 / 5.893</td>
+</tr>
+<tr>
+<td>周期加台阶，筛选</td>
+<td style="text-align: right;">316</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.140 / 0.266</td>
+</tr>
+</tbody>
+</table></div>
+<p>周期条纹的 185 次拒判中，177 次竞争峰太接近，8 次峰值过低。接受者的中位误差只有 0.048 px，P90 已接近整周期。加入一个非周期亮度台阶后，方向与达标率均改善。这项改动也会改变总体对比度和频谱。</p>
+<p>弱位移单列。单边缘有 231/384 次达标、66 次无方向。周期条纹有 384/384 次达标、13 次无方向。真值为零时，周期条纹筛选法误报方向 2/192，全频基线为 156/192。无方向带为 ±0.10 px，窄于位移容差，因此可能同时达标和误报方向。<strong>切线方向的 192 次零位全部拒判，不能记成 192 次正确判零。</strong></p>
+<h2 id="采样位置会改变什么">采样位置会改变什么</h2>
+<p>先在一对完整的 48 × 48 灰度图上计算。再保持像素值和噪声不变，两幅图都只取沿测量轴零基下标为偶数或奇数的样本。横向测量就是隔列，纵向测量就是隔行，不额外低通，输出统一换算回原格像素。另将生成纹理沿法线依次移动 0、0.5、1、1.5 px，保持同一视差，检验四个位置。</p>
+<ul>
+<li>单边缘在全格 96 组中，四个位置都接受且估计极差超过 0.5 px 的有 3 组。只取偶数位置时为 92/96 组。两项均未反号。<strong>方向稳定仍可能伴随数值漂移。</strong></li>
+<li>周期条纹的奇偶采样原点互换后，全频基线有 82/384 次反号。筛选法有 67/384 次改变分类，两个原点都接受的 203 次中没有反号。这个条件分母漏掉了至少一边拒判的 181 次，须与全体变化率同时看。</li>
+<li>不等宽条纹在全格达标 285/384，偶格仅 49/384，后者有 227 次峰值不足。奇格达标 60/384，仍有 232 次拒判。</li>
+</ul>
+<p><strong>完整 RAW 中能观察到的处理残差周期，与测距单元如何采样是不同证据。</strong> 残差描述保存到文件中的灰度或颜色统计如何随行列位置变化。仅凭周期无法读出两路子孔径的原始信号、位点归属、测量轴或读出顺序。本试验的全格和两种隔点模板均为人为设定，没有将其他实验发现的 RAW 周期填入模型。这里的全频基线在代码中记作 <code>raw</code>，仅指未经筛选的读数。</p>
+<h2 id="冻结的四个配对比较">冻结的四个配对比较</h2>
+<p>每个差值以达标率的百分点表示，两侧各 384 次。均为强位移、基准条件、筛选法。除所列变化外，均用两点子孔径、全格、沿法线测量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>前项减后项</th>
+<th style="text-align: right;">达标率差</th>
+<th style="text-align: right;">区组重抽的 2.5% 至 97.5% 分位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单边缘沿法线减沿切线</td>
+<td style="text-align: right;">+79.17</td>
+<td style="text-align: right;">+69.79 至 +88.44</td>
+</tr>
+<tr>
+<td>周期加台阶减原周期</td>
+<td style="text-align: right;">+35.94</td>
+<td style="text-align: right;">+17.02 至 +54.43</td>
+</tr>
+<tr>
+<td>不等宽条纹偶格减全格</td>
+<td style="text-align: right;">−61.46</td>
+<td style="text-align: right;">−76.82 至 −45.83</td>
+</tr>
+<tr>
+<td>单边缘半圆子孔径减两点子孔径</td>
+<td style="text-align: right;">−19.79</td>
+<td style="text-align: right;">−35.16 至 −4.79</td>
+</tr>
+</tbody>
+</table></div>
+<p>半圆模型只测基准条件下的单边缘和重复条纹，限强位移与零位。单边缘强位移只有 228/384 次达标，56 次拒判，328 次接受者方向全对。即使两路光斑质心间距相同，形状也会影响位移估计。前两区组的 1,440 项分段积分从 32 节点加至 64 节点，估计值、判别和拒判原因均未变。此项只核查积分分辨率。</p>
+<p>每个随机区组各抽一个强位移绝对值和一个弱位移绝对值，分别服从 [0.8,3.8) 和 [0.12,0.48) 上的连续均匀分布。取正负同幅和一个零位，共五种真值，各有独立噪声对。同一真值下重复使用该噪声对，方位、纹理、采样、光学条件和相位之间保持配对。重抽 4,096 次，每次整体有放回地抽取 24 个区组。区间只反映这些固定模拟条件内的抽样变化，没有把 384 次读数当成 384 个独立场景。</p>
+<h2 id="模型和读数如何复算">模型和读数如何复算</h2>
+<p><a href="https://arxiv.org/pdf/1904.05822#page=3">Garg 等人的双像素几何推导，图 3 和第 3 节</a>说明两半孔径的视差与带符号离焦模糊的关系，也指出两幅图的点扩散函数会不同。这里保留一块静止、同深度的灰度纹理，分两步检查这一近似。</p>
+<ol>
+<li>两点模型只让两视图沿测量轴对称平移 ±d/2，光斑形状相同。半圆模型改用均匀圆盘的两半，沿测量轴对分。单位半圆的质心距圆心 4/(3π)，因此令半径 R = 3π|d|/8，负号交换左右两半。此时真值 d 是两光斑的质心位移，两幅图一般不再是纯平移。</li>
+<li>半圆积分只用到在纹理法线上的投影。记 c 为法线与测量轴夹角的余弦，a = √(1−c²)。在投影位置 t，整圆弦的半长 h = √(1−t²)。正半圆占据的弦长是把 h+ct/a 限制在 [0,2h]，a 为零时直接取 t&gt;0 一侧的全弦。除以 π/2 即得投影密度。令 t = sin θ，在 t = ±a 处分段积分。另一半镜像取值。</li>
+<li>单边缘和不等宽条纹用亮度 0.2 和 0.8 的阶跃，周期纹理为 0.5+0.25 cos(2πu/6)，破除周期时叠加从 −0.15 到 +0.15 的单个台阶。连续信号先做共同的高斯模糊，取样后再加独立的高斯噪声。基准模糊标准差 0.40 px、噪声标准差 0.008。加重模糊只把前者调至 1.25 px，加噪只把后者调至 0.055。浮点灰度不截断。</li>
+<li>读数依据<a href="https://www.cs.ucf.edu/~foroosh/subreg.pdf#page=2">Foroosh 等人第 II 节的归一化互功率谱方法</a>。本实现沿已知测量轴逐线做前向差分，乘 Hann 窗，补零到该轴的原采样数再做 FFT。排除直流和奈奎斯特频点。每个频率 k 处，按扫描线合并 S = Σ conj(A) B，相干量为 |S| / √(Σ|A|² Σ|B|²)，无能量时取零。</li>
+<li>全频基线在所有保留频点计算 Re[(S/|S|) exp(2πikδ/(Np))] 的平均值。这里 N 是每条线的采样数，p 是格距 1 或 2。零幅度项贡献零。搜索 δ 从 −5 至 +5 px，间隔 0.025 px，取最大值，平手取最左。筛选法只用相干量至少 0.45 的频点重算。依次拒绝少于 4 个频点、峰值落在端点、峰值低于 0.75、与相距至少 1.5 px 的最强竞争点之差小于 0.12 的情况。阈值是本实验的预设。</li>
+</ol>
+<p>这里只检验了两个已知测量轴，度量的是单个局部图块的相对位移。没有镜头运动、主体跟踪、曝光时序、实际测距像素或控制回路，不能据此断言尼康采用相位相关、某种子孔径形状或某个采样模板。</p>
+<h2 id="事后追查一个反例">事后追查一个反例</h2>
+<p>加重模糊后，单边缘的筛选法达标数从 304 升至 384，全频基线却从 304 降至 226。查看<a href="../examples/orient/frequency.csv">补充频点表</a>发现，筛选法保留的频点数中位数由 23 降至 13。加噪时保留 16 个，也有 384 次达标。滤掉部分不稳定的高频是可能的解释，尚未隔离其因果作用。相同的加噪条件下，周期纹理保留的频点数中位数为 3，384 次全部拒判。这些结果不能作为加噪或主动虚焦的建议。</p>
+<h2 id="离线运行">离线运行</h2>
+<p>在 <code>night-lab</code> 目录运行，依赖 NumPy 和 SciPy。使用 Python 3.13.7、NumPy 2.5.1、SciPy 1.18.1 复算过。第一条命令新建逐项记录和汇总目录，已有目录会停止。第二条在该汇总目录写两张 SVG 和事后频点表。只重算汇总时，第一条加 <code>--recount</code> 并换一个新的 <code>--out</code>。公开示例保留方案、指纹、汇总与可读图。</p>
+<pre><code class="language-powershell">python -B -m afnight.orient_run --run ../private/orient-run --out ../private/orient-results
+python -B -m afnight.orient_plot --run ../private/orient-run --out ../private/orient-results
+python -B -m unittest discover -s tests -p test_orient.py -v
+</code></pre>
+<p>两点模型有 57,600 对输入，半圆模型有 5,760 对输入，零位与两点模型重合。每对输入取三种采样模板，各算两种读数。主表共 190,080 个请求，另有 1,440 个积分复核请求。主表的 <code>relative_deg</code> 是法线与测量轴夹角，<code>correct_sign</code>、<code>opposite</code>、<code>center</code>、<code>false_zero</code>、<code>reject</code> 五类相加等于总数。<code>hit</code> 单独计算位移达标。稳定性表的 <code>class_change</code> 含接受与拒判之间的切换，<code>flipped</code> 和 <code>span_gt_half</code> 只统计全部接受的配对或四相位组，分母见 <code>all_accepted</code>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

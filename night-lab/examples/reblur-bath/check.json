@@ -1,0 +1,12 @@
+{
+  "plan_lf_sha256": "68ba5ab879571be8633e1a0116c5d18c124a92de5aa7275cafb6bf22b4a351d2",
+  "sites": 391,
+  "selected_sites": 29,
+  "comparisons": 29716,
+  "direction": {
+    "SD": "fail",
+    "HD": "fail",
+    "HD2": "fail",
+    "HD4": "fail"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "archive_sha256": "d03a9eb2e7efaf9f97d895ed2070b0d0f4007f1bbc58e142edbd23e38e3912c2",
+  "counts": {
+    "train": {
+      "verified": 340,
+      "labelled": 145,
+      "no_eye": 195,
+      "border": 3,
+      "eligible": 142
+    },
+    "val": {
+      "verified": 80,
+      "labelled": 25,
+      "no_eye": 55,
+      "border": 0,
+      "eligible": 25
+    },
+    "test": {
+      "verified": 80,
+      "labelled": 22,
+      "no_eye": 58,
+      "border": 0,
+      "eligible": 22
+    }
+  },
+  "sources": {
+    "protocol.json": "030148396230148f08edfc57817a6cdfad80a7f2230748b4b08a345240d0c508",
+    "texture.py": "84ccad498c1248febfca1a00c155403a8916035f83908caa49281ff9428df9d9",
+    "forest.py": "7635f90a659dae26f72fb7b2c06bfe0f8fa2198954cf526b4db1929a43a278e5",
+    "tri_optics.py": "e8f0ace85a435745a19850f9bee3cc64b49341cee962eb617b91cb3db74319d3"
+  }
+}

@@ -1,0 +1,12 @@
+{
+ "study":"paired-blur-kernels-1",
+ "status":"Exploratory after the independent texture experiment. Registered before this new numerical experiment. Historical splits are not a fresh holdout.",
+ "data":"same 189 measured patches, explicit references, no retraining or threshold fitting, 48 nuisance draws per patch. Do not count draws as independent photographs.",
+ "seed":5348191,
+ "repeats":48,
+ "profiles":["unchanged","gain","jpeg","small","round","line","mixed","complex","scale"],
+ "pair":"At fixed exposure seed, common reference, x/y jitter, gamma, light, instance noise, motion angle and compression. Different profiles use different kernels on the same input, not additional images.",
+ "model":"One shared smoothed template translation, cubic shift on reference, positive affine photometric fits in center 32x32. Compare base, 6 round and 36 motion hypotheses. Reject weak texture, correlation <0.60 or boundary, gain outside 0.2..2.7 or unexplained variance >0.30. No further evidence below 20% improvement, else reject ambiguous forms with <8% relative residual margin.",
+ "criteria":"Count all requests and unknowns. On the round profile require >=70% classified round. On line require <=10% round, >=60% line. On unchanged, gain and jpeg combined require <=10% round. Each profile except small, mixed, complex and scale must have <=25% unknown. No global pass unless every constraint holds.",
+ "report":"Fixed-window and aligned Tenengrad halving plus contrast-normalized halving, residual fit classes, registration errors, image and group-balanced estimates, per-split counts. Scale, small, mixed and complex are harder probes with no acceptance target. Compare a matched exact-operator counterexample using one array with two physical stories. Matched classes describe injected digital kernels, never optical AF accuracy."
+}

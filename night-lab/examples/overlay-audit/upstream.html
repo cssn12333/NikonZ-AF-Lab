@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Does the current photo own the AF overlay on both sides of Swipe Compare? · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="upstream.md">Markdown</a></div></nav><article><h1 id="does-the-current-photo-own-the-af-overlay-on-both-sides-of-swipe-compare">Does the current photo own the AF overlay on both sides of Swipe Compare?</h1>
+<p>Local question draft. No issue filed.</p>
+<p>At <a href="https://github.com/harrymings/NFView/commit/332209d8bdc03e64fa86305ed67d57761ce2e012">332209d8</a>, I followed the selected key through <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/hooks/useStudioState.ts#L77-L110">details</a> and <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/frontend/src/components/ViewportCanvas.tsx#L678-L752">the viewport</a>. The reference image A is clipped to the left side of the comparison, but the later sibling SVG reads all its boxes from B's details. Is B intended as a fixed guide even on top of A?</p>
+<p>A test pair from <a href="https://raw.pixls.us/">raw.pixls.us</a> uses two CC0 Z5II 1:1 records. Both have orientation 1, 4032 × 4032 embedded JPEGs and AFInfo2 0402 bitmaps.</p>
+<ol>
+<li>Pin <a href="https://raw.pixls.us/getfile.php/7744/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">7744</a> as A. Its 35 points include G10 and G11 but no M row.</li>
+<li>Select <a href="https://raw.pixls.us/getfile.php/7740/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">7740</a> as B. Its 39 points include M10 and M11 but no G row. Wait for both images and B's details. Enable the recorded AF overlay.</li>
+<li>Try a centered split with the image centered, then move the divider past the image's right edge. At 1600 × 1172 CSS pixels, fit, no pan, side panels closed, filmstrip on, I calculate an image spanning x = 296 to 1304. The divider at 97% is at 1552. I would expect all 39 paths to still come from B even though only A's image is visible. At 50%, both M10 and M11 should lie entirely on A's side.</li>
+<li>Swap A and B. The exclusive points on the left should reverse.</li>
+</ol>
+<p>I ran the pinned Python AF functions with metadata supplied directly and checked the frontend calculation by reading source. I have no application screenshot. This concerns overlay ownership only. If it is intentional, would a label naming the overlay source help? If the intent is per-image overlays, clipping each set to its own side would make that distinction explicit.</p>
+<p><a href="swipe.html">Arithmetic illustration without photos</a> · <a href="layers.csv">Coordinates</a> · <a href="swipe.csv">Split cases</a> · <a href="../../../af-lab/examples/z5/fixtures.json">Record hashes</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

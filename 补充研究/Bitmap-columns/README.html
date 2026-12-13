@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>不看机身名称，只看一团点，每行应该放几个？ · Nikon Z 补充研究</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head>
+<body id="note"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong><a href="../index.html">← 补充研究</a></div>
+<main lang="zh-CN"><h1>不看机身名称，只看一团点，每行应该放几个？</h1>
+<p><strong>先打开<a href="index.html">离线点阵页</a>。</strong> 默认是 OP-073 的 29 个置位。每行放 21 个或 23 个，它们都连成一团。但前者共享 45 条边，后者只有 40 条。再切到 OP-050。同一串 49 个置位，21 列排出 7 × 7 的正方形，23 列会断成两片。点击「看斜线反例」，可以看到这条判断规则怎样推错。</p>
+<p>这是对 Nikon AFInfo2 0402 的一次补充验证。先前固定样本里 Z50II 只有九张直接坐标原片。这次另找到了六份该机身的位图文件和一份相同区域模式的矩形文件。首次比较仍以旧样本为准，新增资料单列。没有获得机内回放或尼康工坊的逐点位置真值。</p>
+<h2>同一模式写出了两种记录</h2>
+<p>七份 Z50II 都是公开的完整相机 JPEG。内层对焦记录均长 80 字节，版本 0402，检测码 2，区域模式 197，结果码 1。逐份查了主图、文件前 65,538 字节与早先取得的前缀、整件和记录块的散列。按文件只计一次，辅助缩略图不重复计。拍摄时刻和快门计数分别有七个不同值。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">标志</th>
+<th>实际内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首两份 OP-073、046</td>
+<td style="text-align: right;">0</td>
+<td>29 和 41 个点，六个几何值都是零</td>
+</tr>
+<tr>
+<td>按头部发现次序追加 OP-062、050、058、066</td>
+<td style="text-align: right;">0</td>
+<td>34、49、42、49 个点，六个几何值都是零</td>
+</tr>
+<tr>
+<td>另选 OP-029</td>
+<td style="text-align: right;">1</td>
+<td>AF-C，记录画布 5568 × 3712，中心 (2970, 1803)，面积框 290 × 290，没有活动点名</td>
+</tr>
+</tbody>
+</table></div>
+<p>所以不能凭模式 197 就认定位图有效。先读坐标可用标志，再核几何、点位和机身布局。这里六份位图恰为 AF-S。另有<a href="https://pliki.optyczne.pl/NZ502/sample/DSC_0044.JPG">只核对到文件头的 OP-054</a>，AF-S、模式 197 仍是标志 1，未计入上表，也未纳入以下比较。24 份可完整读取 Exif 段的筛查头部里，未见模式 207 的位图。</p>
+<p>来源为 <a href="https://www.optyczne.pl/509.10-Test_aparatu-Nikon_Z50_II_Zdj%C4%99cia_przyk%C5%82adowe.html">Optyczne 测试样张</a>。六张位图都见于<a href="https://www.optyczne.pl/20552-news-Nikon_Z50_II_-_zdj%C4%99cia_przyk%C5%82adowe.html">更早的同一批发布会样张</a>，相同图片链接没有按两个图库计。OP-046 与 050、OP-062 与 066 各有相同场景。追加四张之前已看过候选头部，先定顺序和公式，再取整图。未做盲测或跨摄影师随机抽样。</p>
+<h2>用邻接关系复核列数</h2>
+<p>把标志为 0、模式 197 的完整样本合在一起。Z5II 有 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 11 份与 <a href="https://www.photographyblog.com/reviews/nikon_z5_ii_review">Photography Blog</a> 的 2 份。Z50II 新增 6 份。原图链接、文件和记录块的 SHA-256 在<a href="masks.csv">置位清单</a>。直接坐标对照在<a href="direct.csv">单独清单</a>。样片、原始记录块与私人信息都未收入。</p>
+<ol>
+<li>统一抽取记录内偏移 10 至 47 的 304 个比特。偏移和位索引从 0 开始，字节内低位优先。输入是哪些位为 1。这里不按机型决定候选行宽，也不预设最后一行。高位有其他数据的机型不能照搬。</li>
+<li>把索引 <code>i</code> 除以候选列数 <code>c</code>，商的整数部分与余数分别作为行列。若右邻 <code>i+1</code> 仍在同一行且置位，记一条边。若下邻 <code>i+c</code> 置位，再记一条。只算这两个方向，避免重复。这一步不读点名。</li>
+<li>先比较 21 列与 23 列，再看 11 至 39 的每个整数。用另一种实现枚举所有点对，检查两点横纵距离绝对值之和是否为 1。551 个组合两种算法相同。宽度范围和规则在第一轮计算前写下。已事先知晓 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1635-L1669">ExifTool 13.68 表</a>对这两台机身的选择，不能声称凭照片发现了新表。</li>
+</ol>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>机身</th>
+<th style="text-align: right;">文件及置位总数</th>
+<th style="text-align: right;">不同索引数</th>
+<th style="text-align: right;">21 列合计边数</th>
+<th style="text-align: right;">23 列合计边数</th>
+<th>11 至 39 列逐张最高</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z5II</td>
+<td style="text-align: right;">13 份，369 个</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">495</td>
+<td style="text-align: right;">586</td>
+<td>13 份仅 23 列最高</td>
+</tr>
+<tr>
+<td>Z50II</td>
+<td style="text-align: right;">6 份，244 个</td>
+<td style="text-align: right;">63</td>
+<td style="text-align: right;">406</td>
+<td style="text-align: right;">335</td>
+<td>6 份仅 21 列最高</td>
+</tr>
+</tbody>
+</table></div>
+<p>把每张的边数先除以该张点数，再对文件等权取平均，两机的最高列数不变。逐次去掉一张后，Z5II 的 23 列比 21 列仍多 76–88 条边，Z50II 的 21 列比 23 列仍多 56–66 条。两个组内逐张掩码均不重复。首两份 Z50II 的边数是 114 对 97，追加组是 292 对 238。<strong>不能只查是否连成一团</strong>。换用另一种列数后 Z5II 仍有 7 份、Z50II 仍有 1 份只有一团。</p>
+<h2>哪些结论仍不成立</h2>
+<ul>
+<li>这是挑选到的紧密多点样本。单独一个置位，所有列数都是 0 条边。取索引 0、22、44、66，本来可以是在 21 列里向右下斜走，却会被算法优先排成 22 列的直线。不能把 19 份吻合率宣传成未知相机的检测准确率。</li>
+<li>列数相符不能确定行数、第一行与最后一行的边界、点名朝向、画幅裁切、主点、相位像素排布或曝光时锐度。19 份都是结果码 1，无法检验结果码 0。</li>
+<li>合成例能遍历 299 和 231 个点位，此处实拍只覆盖各自索引的一部分。处理软件应优先使用可靠的机身表和适用条件，把点群检查用作排查错表的提示。</li>
+<li>另用 <a href="https://github.com/Exiv2/exiv2/releases/tag/v0.28.9">Exiv2 0.28.9</a>、<a href="https://github.com/Exiv2/exiv2/commit/6c0f61e1289bbb7688379ed60f052459206638f8">父提交</a>、<a href="https://github.com/Exiv2/exiv2/commit/51d04e3ab33690ae6b04589a5a5f3df2e6164e9c">PR #9547 指定提交</a>和外部读取程序逐个重读。各自还原的 613 个点名与 ExifTool 13.68 按文件逐项一致，OP-029 则一致读为矩形。两份本机构建未启用 XMP，每份原图有两条对应警告，发行版没有。点名由外部程序按表生成，不能当成三个软件各自独立发现了标签含义。</li>
+</ul>
+<h2>哪些软件会走位图分支</h2>
+<ul>
+<li><a href="https://github.com/FocusPointsLrC/Focus-Points/blob/a20882effe0e6ac994fe5a2170703b1f44a137da/focuspoints.lrplugin/NikonDelegates.lua#L105-L141">Focus Points v3.6</a>和<a href="https://github.com/kinyokun/sift/blob/bcb3ebc7eaa1601fd8058eb09cd93b96185fa8a5/crates/sift-core/src/af/nikon.rs#L209-L231">Sift v0.15.2</a>均有两种记录的处理路径。<a href="https://invent.kde.org/graphics/digikam/-/blob/v9.2.0/core/libs/metadataengine/focuspoint/focuspoints_extractor_nikon.cpp#L94-196">digiKam 9.2.0 的 Nikon 提取器</a>的点阵名单没有 Z50II，OP-029 则可走直接坐标。此处只核过三者的源码。</li>
+<li><a href="../NFView-size/README.html">NFView 另做了函数级复测</a>。OP-058 的首个置位 54，对应 C13。若故意用 23 列会读成 C9。这张按两种列数得出的两套 42 个点名没有交集。没有观察到上述应用实际把这台相机误当成 Z5II。</li>
+<li>即便点名相同，画面位置也有差异。在未旋转、未裁切的 5568 × 3712 画布上，按各表计算 C13，得到 <a href="https://github.com/FocusPointsLrC/Focus-Points/blob/a20882effe0e6ac994fe5a2170703b1f44a137da/focuspoints.lrplugin/focus_points/nikon/nikon%20z50_2.txt">Focus Points</a> 的 (3298, 995)、<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L12-L22">NFView 开发版</a>的 (3304, 998)、<a href="https://github.com/kinyokun/sift/blob/bcb3ebc7eaa1601fd8058eb09cd93b96185fa8a5/crates/sift-core/src/af/nikon.rs#L7-L10">Sift</a> 的 (3304, 986)。跨六份位图的 244 个点次，后两套公式中心相差中位数 8 像素，最大 20 像素。</li>
+</ul>
+<h2>复算</h2>
+<p><a href="scores.csv">逐列数值</a> · <a href="summary.json">合计</a> · <a href="columns.py">标准库程序</a>。使用 Python 3.11 以上，在本目录运行。输出目录和重建的网页请用新名字。打开现成网页无需安装软件。图形代码另用 Chrome 1360、390、320 像素宽度核对 551 组数值，检查切换、反例和显示宽度。</p>
+<pre><code class="language-powershell">python -B ./columns.py --out ./run1
+python -B ./build.py ./rebuilt.html
+</code></pre>
+<p>手头已有授权原片时可选<a href="check_originals.py">整图检查</a>。用完整研究包里的 night-lab、并列的 Exiv2-9547 工具、ExifTool 13.68 及一份受测 Exiv2。只在明确指定目录的第一层按大小和 SHA-256 配对，不下载、不写回、不凭文件名猜测。</p>
+<pre><code class="language-powershell">python -B ./check_originals.py --lab ../../night-lab --exiftool C:/tools/exiftool.exe --exiv2 C:/tools/exiv2.exe --inputs D:/sources
+</code></pre>
+<p>样张公开可读不等于许可重新发布。对外优先分享算法和合成例。发布前另核衍生表及内嵌数据的使用条件，并为原创内容选定许可。</p></main>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>

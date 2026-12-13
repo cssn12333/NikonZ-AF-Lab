@@ -1,0 +1,12 @@
+{
+  "when": "Before scores on remaining runs. After download and ZIP inventory. No change to the fixed primary settings, policies or selection for available runs.",
+  "status": "The planned complete 28-run check cannot be performed from the source ZIP. The archive contains 29 of 32 listed TXT members. Four used earlier are excluded. The remaining files have 5014 track IDs matching metadata counts. No substitution or imputation. Reported checks are a partial 25-run replication; a new archive requires a new analysis.",
+  "missing": [
+    "uo-080-300-300-3",
+    "uo-240-240-100oM",
+    "uo-140-240-240oM"
+  ],
+  "revised": "Retain the supplied uo-080-300-300 entry (data revised) alongside its separately named v2, mark status and report denominator without it too. Missing entries have data revised status. No attempt to use alternate versions or edited data.",
+  "denominators": "For the majority criterion show the recorded numerator over 25 and also over 28 planned runs treating unobserved wins as unknown. Report lower and upper bound on number of positive reversals. Restrict all weighted estimates to available runs. No conclusion about pooled weighted estimates on the full 28.",
+  "sha256": "dd57948f026440d1c0f0aa947e7ec474861c6a549d235d394fa1a6d8deb05a31"
+}

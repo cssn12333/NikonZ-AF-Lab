@@ -1,0 +1,192 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>两帧相对模糊能不能指向原因 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="reblur.md">Markdown</a></div></nav><article><h1 id="两帧相对模糊能不能指向原因">两帧相对模糊能不能指向原因</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#用两个裁片拟合额外模糊">用两个裁片拟合额外模糊</a></li>
+<li><a href="#数字干扰试验">数字干扰试验</a></li>
+<li><a href="#复算与使用边界">复算与使用边界</a></li>
+</ul>
+</div>
+</details>
+<p><strong>目前不能用形状判断手抖或失焦。</strong> 这个工具在受控数字试验中通过 9 项判据，但在两类真实输入上遇到反例。明确发生调焦时会得到线状读数，已知发生相机抖动时也会得到圆形读数。当前定位是检查分析方法的工具，不自动判废照片。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>检验</th>
+<th>结果</th>
+<th>能说明的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>在真实照片的小图上额外施加未知参数的近圆形核</td>
+<td>9,072 对里 9,028 对判圆形</td>
+<td>这些注入的数字形状可被拟合</td>
+</tr>
+<tr>
+<td>同样的图案，额外施加近直线拖动</td>
+<td>9,072 对里 9,061 对判线状</td>
+<td>人为限定的轻微弯曲轨迹容易分辨</td>
+</tr>
+<tr>
+<td>换为来回绕行的复杂位移</td>
+<td>9,072 对里 3,428 对判圆形</td>
+<td>只改轨迹就足以打破形状与原因的对应</td>
+</tr>
+<tr>
+<td><a href="reblur-bath.html">Bath 的真实光学调焦</a></td>
+<td>SD 大偏移 116 对，32 线状、84 未知、0 圆形</td>
+<td>工具未能在这种真实调焦上给出预想的信号</td>
+</tr>
+<tr>
+<td><a href="motion.html">Levin 等的真实运动模糊</a></td>
+<td>原尺度 288 对，114 圆形、61 线状、113 未知</td>
+<td>相同运动原因可以产生多种读数</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../examples/reblur/protocol.json">预定问题</a>　·　<a href="../examples/reblur/result.json">完整通过条件</a>　·　<a href="../examples/reblur/summary.csv">分层结果</a>　·　<a href="../examples/reblur/groups.csv">各组计数</a></p>
+<h2 id="用两个裁片拟合额外模糊">用两个裁片拟合额外模糊</h2>
+<p>假定一张局部清楚的参考和一张待查照片拍到了同一块材料。先对两块 68 × 68 灰度纹理做低通，取 32 × 32 参考区域，在 ±8 px 内找归一化相关的峰值，在两个方向上各估一个亚像素偏移。对参考施加同一平移，再试 43 个模型。参考原样、三个圆盘核、三个高斯核，以及 12 个方向各三种长度的线核。所有模型只拟合亮度增益和偏置，不让每个模型自行挑最合适的位置。</p>
+<p>评分为对正相关线性拟合后的归一化残差。纹理太弱、对不稳、增益超界、解释不了 70% 的亮度方差时保留未知。比原样相对改善不足 20% 时记无足够变化。改善足够、但与另一类形状的相对残差差距低于 8% 时也保留未知。精确条件见<a href="../afnight/reblur.py">读取实现</a>。这种比较受<a href="https://www.cim.mcgill.ca/~fmannan/CRV16/Model.pdf">相对模糊模型</a>启发，没有估计深度或复现论文算法。</p>
+<p>单看结果图无法保证原因唯一。曝光中一个点在五个位置各停留同样长的时间，与一个在这五个位置等权的静态模糊核，对不动的平面场景可以得到相同的线性积分。<a href="../tests/test_reblur.py">数值反例测试</a>逐像素核对两种算法在内部区域相等，并验证给出的形状读数相同。即使能把一个核拟合得很准，也可能无法区分造成它的物理过程。</p>
+<h2 id="数字干扰试验">数字干扰试验</h2>
+<p>图案取自<a href="texture.html">固定照片实验</a>中的 189 个局部。已经看过早前的纹理试验，历史划分不再是全新留出集。本次在新试验前固定判据，没有按结果重新调参。每图 48 次随机变化，在 9 个条件间配对，合计 81,648 次比较。每种条件有 9,072 对，但仍只有 189 个图案、41 个关联组。</p>
+<p>参考和待测同时加独立噪声，待测平移在两个方向上各不超过 4.25 px。普通增益约 0.93–1.05，单独设置更暗的增益、JPEG 质量 44–73、轻度尺度变化等。近圆形条件按 800 个点采样椭圆投影，半径 1.85–3.35 px，进行近似线性化后卷积。线状条件长度 4–8 px 并允许弯曲。这与读取器使用的固定候选有所不同，但仍来自同一研究设计。未知保留在所有分母里。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>额外条件</th>
+<th style="text-align: right;">判圆形</th>
+<th style="text-align: right;">判线状</th>
+<th style="text-align: right;">变化弱</th>
+<th style="text-align: right;">未知</th>
+<th style="text-align: right;">对齐后梯度能量减半</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基本扰动</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.02%</td>
+<td style="text-align: right;">99.98%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td>暗增益与曲线变化</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">99.99%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">53.26%</td>
+</tr>
+<tr>
+<td>JPEG 变化</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">1.10%</td>
+<td style="text-align: right;">98.37%</td>
+<td style="text-align: right;">0.53%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr>
+<td>近圆形</td>
+<td style="text-align: right;">99.51%</td>
+<td style="text-align: right;">0.02%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.46%</td>
+<td style="text-align: right;">89.93%</td>
+</tr>
+<tr>
+<td>近直线</td>
+<td style="text-align: right;">0.01%</td>
+<td style="text-align: right;">99.88%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.11%</td>
+<td style="text-align: right;">67.32%</td>
+</tr>
+<tr>
+<td>小半径，0.72–1.3 px</td>
+<td style="text-align: right;">74.03%</td>
+<td style="text-align: right;">9.04%</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">16.81%</td>
+<td style="text-align: right;">3.91%</td>
+</tr>
+<tr>
+<td>弯曲绕行</td>
+<td style="text-align: right;">37.79%</td>
+<td style="text-align: right;">55.29%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">6.92%</td>
+<td style="text-align: right;">94.65%</td>
+</tr>
+<tr>
+<td>圆形叠加缩放、锐化、暗增益和压缩</td>
+<td style="text-align: right;">93.95%</td>
+<td style="text-align: right;">0.04%</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">6.01%</td>
+<td style="text-align: right;">99.69%</td>
+</tr>
+<tr>
+<td>缩放与曲线变化</td>
+<td style="text-align: right;">0.00%</td>
+<td style="text-align: right;">0.12%</td>
+<td style="text-align: right;">99.17%</td>
+<td style="text-align: right;">0.71%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+</tbody>
+</table></div>
+<p>前五项参加原先判据，后四项是压力条件。明暗变化会让只看梯度能量的方法频繁提示。复杂运动条件下，每组给同样权重，圆形比例为 40.16%。这里的百分数描述指定的图案、参数分布和取样尺度，不能用于预计某一支镜头的识别准确率。</p>
+<h2 id="复算与使用边界">复算与使用边界</h2>
+<p>自定义输入请先读<a href="texture.html">固定照片实验</a>的来源说明。程序只保存读数，不导出照片。输出按图断点续算，协议和输入实现的哈希不一致时停止。输出中 <code>none</code> 只表示变化证据弱，<code>unknown</code> 表示拒判。若参考也模糊、两帧不是同一个目标表面、镜头呼吸明显或人脸有形变，先不要用本工具作归因。</p>
+<pre><code class="language-powershell">python -B -m afnight.reblur_bench --data ../private/night/forest --archive ../private/night/forest/forest-bird-benchmark-500-v1-inputs.zip --out ../private/reblur-raw
+python -B -m afnight.reblur_stats --run ../private/reblur-raw --out ../private/reblur-table
+python -B -m unittest discover -s tests -p test_reblur.py
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

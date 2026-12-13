@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 864" role="img" aria-labelledby="title desc">
+<title id="title">Z8 按组留出时的预测改善</title>
+<desc id="desc">横轴是历史模型减扩展模型的 Brier 分数，乘以一千。右侧改善，左侧变差。每行一个验证组。</desc>
+<rect width="1320" height="864" fill="#fff"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="38" y="48" fill="#142f40" font-size="30" text-anchor="start" font-weight="700">加入相位或驱动读数后，各组的预测改善有多大？</text>
+<text x="40" y="87" fill="#465f70" font-size="19" text-anchor="start" font-weight="400">历史模型的 Brier 分数减去扩展模型的分数，再乘以 1,000。正值代表改善。</text>
+<g transform="translate(913.000 80)" fill="#17649d"><title>相位</title>
+<circle r="5.2"/>
+</g>
+<text x="927" y="87" fill="#17649d" font-size="18" text-anchor="start" font-weight="600">加相位</text>
+<g transform="translate(1020.000 80)" fill="#aa4720"><title>驱动</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<text x="1034" y="87" fill="#aa4720" font-size="18" text-anchor="start" font-weight="600">加驱动</text>
+<g transform="translate(1127.000 80)" fill="#006c59"><title>相位和驱动</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="1141" y="87" fill="#006c59" font-size="18" text-anchor="start" font-weight="600">加相位和驱动</text>
+<text x="40" y="161" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">留出组</text>
+<text x="213" y="161" fill="#142f40" font-size="18" text-anchor="end" font-weight="600">区间</text>
+<rect x="28" y="181" width="1264" height="50" fill="#f1f5f7"/>
+<rect x="28" y="281" width="1264" height="50" fill="#f1f5f7"/>
+<rect x="28" y="381" width="1264" height="50" fill="#f1f5f7"/>
+<rect x="28" y="481" width="1264" height="50" fill="#f1f5f7"/>
+<rect x="28" y="581" width="1264" height="50" fill="#f1f5f7"/>
+<rect x="28" y="681" width="1264" height="50" fill="#f1f5f7"/>
+<text x="540" y="130" fill="#142f40" font-size="21" text-anchor="middle" font-weight="600">镜位码差绝对值 ≥ 10</text>
+<text x="310" y="161" fill="#142f40" font-size="18" text-anchor="end" font-weight="600">事件</text>
+<text x="375" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-15</text>
+<path d="M375 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="430" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-10</text>
+<path d="M430 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="485" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-5</text>
+<path d="M485 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="540" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">0</text>
+<path d="M540 175 V781" stroke="#94a5ae" stroke-width="2"/>
+<text x="595" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+5</text>
+<path d="M595 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="650" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+10</text>
+<path d="M650 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="705" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+15</text>
+<path d="M705 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="40" y="212" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L2</text>
+<text x="213" y="212" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">59</text>
+<text x="310" y="212" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">21</text>
+<g transform="translate(581.856 193)" fill="#17649d"><title>相位  L2  镜位码差绝对值 ≥ 10  +3.805</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(711.563 206)" fill="#aa4720"><title>驱动  L2  镜位码差绝对值 ≥ 10  +15.597</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(707.570 219)" fill="#006c59"><title>相位和驱动  L2  镜位码差绝对值 ≥ 10  +15.234</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="262" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L3</text>
+<text x="213" y="262" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">87</text>
+<text x="310" y="262" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">26</text>
+<g transform="translate(570.251 243)" fill="#17649d"><title>相位  L3  镜位码差绝对值 ≥ 10  +2.750</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(502.667 256)" fill="#aa4720"><title>驱动  L3  镜位码差绝对值 ≥ 10  -3.394</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(525.844 269)" fill="#006c59"><title>相位和驱动  L3  镜位码差绝对值 ≥ 10  -1.287</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="312" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L4a</text>
+<text x="213" y="312" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">96</text>
+<text x="310" y="312" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">30</text>
+<g transform="translate(536.015 293)" fill="#17649d"><title>相位  L4a  镜位码差绝对值 ≥ 10  -0.362</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(561.670 306)" fill="#aa4720"><title>驱动  L4a  镜位码差绝对值 ≥ 10  +1.970</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(545.913 319)" fill="#006c59"><title>相位和驱动  L4a  镜位码差绝对值 ≥ 10  +0.538</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="362" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L4b</text>
+<text x="213" y="362" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">102</text>
+<text x="310" y="362" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">27</text>
+<g transform="translate(589.347 343)" fill="#17649d"><title>相位  L4b  镜位码差绝对值 ≥ 10  +4.486</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(598.815 356)" fill="#aa4720"><title>驱动  L4b  镜位码差绝对值 ≥ 10  +5.347</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(632.822 369)" fill="#006c59"><title>相位和驱动  L4b  镜位码差绝对值 ≥ 10  +8.438</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="412" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L4c</text>
+<text x="213" y="412" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">183</text>
+<text x="310" y="412" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">38</text>
+<g transform="translate(595.436 393)" fill="#17649d"><title>相位  L4c  镜位码差绝对值 ≥ 10  +5.040</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(584.920 406)" fill="#aa4720"><title>驱动  L4c  镜位码差绝对值 ≥ 10  +4.084</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(615.701 419)" fill="#006c59"><title>相位和驱动  L4c  镜位码差绝对值 ≥ 10  +6.882</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="462" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L4d</text>
+<text x="213" y="462" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">125</text>
+<text x="310" y="462" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">40</text>
+<g transform="translate(614.075 443)" fill="#17649d"><title>相位  L4d  镜位码差绝对值 ≥ 10  +6.734</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(547.326 456)" fill="#aa4720"><title>驱动  L4d  镜位码差绝对值 ≥ 10  +0.666</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(593.478 469)" fill="#006c59"><title>相位和驱动  L4d  镜位码差绝对值 ≥ 10  +4.862</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="512" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L5</text>
+<text x="213" y="512" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">115</text>
+<text x="310" y="512" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">32</text>
+<g transform="translate(624.692 493)" fill="#17649d"><title>相位  L5  镜位码差绝对值 ≥ 10  +7.699</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(625.517 506)" fill="#aa4720"><title>驱动  L5  镜位码差绝对值 ≥ 10  +7.774</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(679.197 519)" fill="#006c59"><title>相位和驱动  L5  镜位码差绝对值 ≥ 10  +12.654</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="562" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L6a-Off</text>
+<text x="213" y="562" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">111</text>
+<text x="310" y="562" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">30</text>
+<g transform="translate(595.904 543)" fill="#17649d"><title>相位  L6a-Off  镜位码差绝对值 ≥ 10  +5.082</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(546.429 556)" fill="#aa4720"><title>驱动  L6a-Off  镜位码差绝对值 ≥ 10  +0.584</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(600.357 569)" fill="#006c59"><title>相位和驱动  L6a-Off  镜位码差绝对值 ≥ 10  +5.487</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="612" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L6a-Sport</text>
+<text x="213" y="612" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">73</text>
+<text x="310" y="612" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">35</text>
+<g transform="translate(609.479 593)" fill="#17649d"><title>相位  L6a-Sport  镜位码差绝对值 ≥ 10  +6.316</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(542.562 606)" fill="#aa4720"><title>驱动  L6a-Sport  镜位码差绝对值 ≥ 10  +0.233</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(596.504 619)" fill="#006c59"><title>相位和驱动  L6a-Sport  镜位码差绝对值 ≥ 10  +5.137</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="662" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L6b-10fps</text>
+<text x="213" y="662" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">63</text>
+<text x="310" y="662" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">14</text>
+<g transform="translate(534.028 643)" fill="#17649d"><title>相位  L6b-10fps  镜位码差绝对值 ≥ 10  -0.543</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(568.356 656)" fill="#aa4720"><title>驱动  L6b-10fps  镜位码差绝对值 ≥ 10  +2.578</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(555.316 669)" fill="#006c59"><title>相位和驱动  L6b-10fps  镜位码差绝对值 ≥ 10  +1.392</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="712" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L6b-60fps</text>
+<text x="213" y="712" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">163</text>
+<text x="310" y="712" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">17</text>
+<g transform="translate(602.294 693)" fill="#17649d"><title>相位  L6b-60fps  镜位码差绝对值 ≥ 10  +5.663</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(458.223 706)" fill="#aa4720"><title>驱动  L6b-60fps  镜位码差绝对值 ≥ 10  -7.434</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(497.488 719)" fill="#006c59"><title>相位和驱动  L6b-60fps  镜位码差绝对值 ≥ 10  -3.865</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="762" fill="#142f40" font-size="18" text-anchor="start" font-weight="600">L8</text>
+<text x="213" y="762" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">89</text>
+<text x="310" y="762" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">21</text>
+<g transform="translate(548.443 743)" fill="#17649d"><title>相位  L8  镜位码差绝对值 ≥ 10  +0.768</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(444.045 756)" fill="#aa4720"><title>驱动  L8  镜位码差绝对值 ≥ 10  -8.723</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(457.724 769)" fill="#006c59"><title>相位和驱动  L8  镜位码差绝对值 ≥ 10  -7.480</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="1080" y="130" fill="#142f40" font-size="21" text-anchor="middle" font-weight="600">框内分数降至一半或更低</text>
+<text x="850" y="161" fill="#142f40" font-size="18" text-anchor="end" font-weight="600">事件</text>
+<text x="915" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-15</text>
+<path d="M915 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="970" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-10</text>
+<path d="M970 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="1025" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">-5</text>
+<path d="M1025 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="1080" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">0</text>
+<path d="M1080 175 V781" stroke="#94a5ae" stroke-width="2"/>
+<text x="1135" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+5</text>
+<path d="M1135 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="1190" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+10</text>
+<path d="M1190 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="1245" y="161" fill="#465f70" font-size="17" text-anchor="middle" font-weight="400">+15</text>
+<path d="M1245 175 V781" stroke="#d3dde2" stroke-width="1"/>
+<text x="850" y="212" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">5</text>
+<g transform="translate(1249.717 193)" fill="#17649d"><title>相位  L2  框内分数降至一半或更低  +15.429</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1088.456 206)" fill="#aa4720"><title>驱动  L2  框内分数降至一半或更低  +0.769</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1207.398 219)" fill="#006c59"><title>相位和驱动  L2  框内分数降至一半或更低  +11.582</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="262" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">6</text>
+<g transform="translate(1123.318 243)" fill="#17649d"><title>相位  L3  框内分数降至一半或更低  +3.938</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1090.348 256)" fill="#aa4720"><title>驱动  L3  框内分数降至一半或更低  +0.941</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1122.925 269)" fill="#006c59"><title>相位和驱动  L3  框内分数降至一半或更低  +3.902</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="312" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">3</text>
+<g transform="translate(1088.526 293)" fill="#17649d"><title>相位  L4a  框内分数降至一半或更低  +0.775</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1050.083 306)" fill="#aa4720"><title>驱动  L4a  框内分数降至一半或更低  -2.720</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1064.284 319)" fill="#006c59"><title>相位和驱动  L4a  框内分数降至一半或更低  -1.429</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="362" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">6</text>
+<g transform="translate(1114.801 343)" fill="#17649d"><title>相位  L4b  框内分数降至一半或更低  +3.164</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1148.342 356)" fill="#aa4720"><title>驱动  L4b  框内分数降至一半或更低  +6.213</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1167.557 369)" fill="#006c59"><title>相位和驱动  L4b  框内分数降至一半或更低  +7.960</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="412" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">6</text>
+<g transform="translate(1100.645 393)" fill="#17649d"><title>相位  L4c  框内分数降至一半或更低  +1.877</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1096.745 406)" fill="#aa4720"><title>驱动  L4c  框内分数降至一半或更低  +1.522</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1111.467 419)" fill="#006c59"><title>相位和驱动  L4c  框内分数降至一半或更低  +2.861</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="462" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">13</text>
+<g transform="translate(1220.636 443)" fill="#17649d"><title>相位  L4d  框内分数降至一半或更低  +12.785</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1139.732 456)" fill="#aa4720"><title>驱动  L4d  框内分数降至一半或更低  +5.430</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1253.461 469)" fill="#006c59"><title>相位和驱动  L4d  框内分数降至一半或更低  +15.769</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="512" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">9</text>
+<g transform="translate(1124.096 493)" fill="#17649d"><title>相位  L5  框内分数降至一半或更低  +4.009</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1077.698 506)" fill="#aa4720"><title>驱动  L5  框内分数降至一半或更低  -0.209</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1110.725 519)" fill="#006c59"><title>相位和驱动  L5  框内分数降至一半或更低  +2.793</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="562" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">12</text>
+<g transform="translate(1091.257 543)" fill="#17649d"><title>相位  L6a-Off  框内分数降至一半或更低  +1.023</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1118.790 556)" fill="#aa4720"><title>驱动  L6a-Off  框内分数降至一半或更低  +3.526</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1108.869 569)" fill="#006c59"><title>相位和驱动  L6a-Off  框内分数降至一半或更低  +2.624</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="612" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">10</text>
+<g transform="translate(1237.924 593)" fill="#17649d"><title>相位  L6a-Sport  框内分数降至一半或更低  +14.357</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1156.055 606)" fill="#aa4720"><title>驱动  L6a-Sport  框内分数降至一半或更低  +6.914</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1256.428 619)" fill="#006c59"><title>相位和驱动  L6a-Sport  框内分数降至一半或更低  +16.039</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="662" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">3</text>
+<g transform="translate(1019.389 643)" fill="#17649d"><title>相位  L6b-10fps  框内分数降至一半或更低  -5.510</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1032.227 656)" fill="#aa4720"><title>驱动  L6b-10fps  框内分数降至一半或更低  -4.343</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(985.307 669)" fill="#006c59"><title>相位和驱动  L6b-10fps  框内分数降至一半或更低  -8.608</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="712" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">2</text>
+<g transform="translate(1091.716 693)" fill="#17649d"><title>相位  L6b-60fps  框内分数降至一半或更低  +1.065</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(901.088 706)" fill="#aa4720"><title>驱动  L6b-60fps  框内分数降至一半或更低  -16.265</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(936.349 719)" fill="#006c59"><title>相位和驱动  L6b-60fps  框内分数降至一半或更低  -13.059</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="850" y="762" fill="#142f40" font-size="18" text-anchor="end" font-weight="400">3</text>
+<g transform="translate(1028.152 743)" fill="#17649d"><title>相位  L8  框内分数降至一半或更低  -4.713</title>
+<circle r="5.2"/>
+</g>
+<g transform="translate(1067.750 756)" fill="#aa4720"><title>驱动  L8  框内分数降至一半或更低  -1.114</title>
+<path d="M0 -6L6 0 0 6 -6 0Z"/>
+</g>
+<g transform="translate(1034.630 769)" fill="#006c59"><title>相位和驱动  L8  框内分数降至一半或更低  -4.125</title>
+<rect x="-5" y="-5" width="10" height="10"/>
+</g>
+<text x="40" y="818" fill="#465f70" font-size="18" text-anchor="start" font-weight="400">每次留出同一组的全部连拍。两个面板使用相同刻度，事件列给出对应终点的观测次数。</text>
+<text x="40" y="846" fill="#465f70" font-size="18" text-anchor="start" font-weight="400">L6b-60fps 只有两次分数减半。L8 仅含两趟较远距离的连拍。</text>
+</g></svg>

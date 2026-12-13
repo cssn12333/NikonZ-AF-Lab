@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "demo": true,
+  "size": [
+    864,
+    576
+  ],
+  "source": "PNG",
+  "box": [
+    272,
+    128,
+    592,
+    448
+  ],
+  "seed": 812,
+  "refs": [
+    {
+      "run": "MF",
+      "frame": 1,
+      "file": "demo_001.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_001.png",
+      "roiScore": 152860.44407,
+      "meta": {}
+    }
+  ],
+  "records": [
+    {
+      "run": "B02",
+      "frame": 5,
+      "file": "demo_005.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_005.png",
+      "roiScore": 152860.44407,
+      "meta": {},
+      "id": "F0001"
+    },
+    {
+      "run": "B01",
+      "frame": 4,
+      "file": "demo_004.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_004.png",
+      "roiScore": 151440.95151,
+      "meta": {},
+      "id": "F0002"
+    },
+    {
+      "run": "B01",
+      "frame": 3,
+      "file": "demo_003.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_003.png",
+      "roiScore": 110865.06335,
+      "meta": {},
+      "id": "F0003"
+    },
+    {
+      "run": "A01",
+      "frame": 1,
+      "file": "demo_001.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_001.png",
+      "roiScore": 152860.44407,
+      "meta": {},
+      "id": "F0004"
+    },
+    {
+      "run": "A01",
+      "frame": 5,
+      "file": "demo_005.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_005.png",
+      "roiScore": 152860.44407,
+      "meta": {},
+      "id": "F0005"
+    },
+    {
+      "run": "A01",
+      "frame": 3,
+      "file": "demo_003.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_003.png",
+      "roiScore": 9315.1175,
+      "meta": {},
+      "id": "F0006"
+    },
+    {
+      "run": "A02",
+      "frame": 5,
+      "file": "demo_005.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_005.png",
+      "roiScore": 87254.14982,
+      "meta": {},
+      "id": "F0007"
+    },
+    {
+      "run": "B02",
+      "frame": 1,
+      "file": "demo_001.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_001.png",
+      "roiScore": 29958.5232,
+      "meta": {},
+      "id": "F0008"
+    },
+    {
+      "run": "A02",
+      "frame": 3,
+      "file": "demo_003.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_003.png",
+      "roiScore": 10566.78369,
+      "meta": {},
+      "id": "F0009"
+    },
+    {
+      "run": "A01",
+      "frame": 6,
+      "file": "demo_006.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_006.png",
+      "roiScore": 5506.13403,
+      "meta": {},
+      "id": "F0010"
+    },
+    {
+      "run": "B01",
+      "frame": 2,
+      "file": "demo_002.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_002.png",
+      "roiScore": 151440.95151,
+      "meta": {},
+      "id": "F0011"
+    },
+    {
+      "run": "B02",
+      "frame": 6,
+      "file": "demo_006.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_006.png",
+      "roiScore": 151440.95151,
+      "meta": {},
+      "id": "F0012"
+    },
+    {
+      "run": "A01",
+      "frame": 4,
+      "file": "demo_004.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_004.png",
+      "roiScore": 33446.81541,
+      "meta": {},
+      "id": "F0013"
+    },
+    {
+      "run": "B01",
+      "frame": 5,
+      "file": "demo_005.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_005.png",
+      "roiScore": 145138.48716,
+      "meta": {},
+      "id": "F0014"
+    },
+    {
+      "run": "B02",
+      "frame": 4,
+      "file": "demo_004.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_004.png",
+      "roiScore": 124416.04584,
+      "meta": {},
+      "id": "F0015"
+    },
+    {
+      "run": "A02",
+      "frame": 2,
+      "file": "demo_002.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_002.png",
+      "roiScore": 29958.5232,
+      "meta": {},
+      "id": "F0016"
+    },
+    {
+      "run": "B01",
+      "frame": 6,
+      "file": "demo_006.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_006.png",
+      "roiScore": 124416.04584,
+      "meta": {},
+      "id": "F0017"
+    },
+    {
+      "run": "A02",
+      "frame": 1,
+      "file": "demo_001.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_001.png",
+      "roiScore": 152860.44407,
+      "meta": {},
+      "id": "F0018"
+    },
+    {
+      "run": "B02",
+      "frame": 3,
+      "file": "demo_003.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_003.png",
+      "roiScore": 145138.48716,
+      "meta": {},
+      "id": "F0019"
+    },
+    {
+      "run": "A02",
+      "frame": 6,
+      "file": "demo_006.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_006.png",
+      "roiScore": 139398.48679,
+      "meta": {},
+      "id": "F0020"
+    },
+    {
+      "run": "A02",
+      "frame": 4,
+      "file": "demo_004.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_004.png",
+      "roiScore": 151440.95151,
+      "meta": {},
+      "id": "F0021"
+    },
+    {
+      "run": "B02",
+      "frame": 2,
+      "file": "demo_002.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_002.png",
+      "roiScore": 10566.78369,
+      "meta": {},
+      "id": "F0022"
+    },
+    {
+      "run": "B01",
+      "frame": 1,
+      "file": "demo_001.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_001.png",
+      "roiScore": 139398.48679,
+      "meta": {},
+      "id": "F0023"
+    },
+    {
+      "run": "A01",
+      "frame": 2,
+      "file": "demo_002.png",
+      "pairVerified": true,
+      "breakBefore": false,
+      "metadataSource": "demo_002.png",
+      "roiScore": 68044.78666,
+      "meta": {},
+      "id": "F0024"
+    }
+  ],
+  "warnings": [
+    "程序生成的测试纹理，既没有真机照片也没有读数，不可据此推断按键效果。"
+  ],
+  "session": "033c528843d9ef60731b53be"
+}

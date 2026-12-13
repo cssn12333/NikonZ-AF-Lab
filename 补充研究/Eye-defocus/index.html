@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>前后错开，细纹还剩多少？ · Z5II 几何光学</title>
+<style>
+:root{--ink:#163432;--sub:#486361;--paper:#f4f3eb;--line:#dbe2d9;--accent:#096e61;--rust:#90421d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:30px 24px 52px}
+header,.row,.readout,.buttons,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(25px,3.3vw,38px);line-height:1.34;letter-spacing:.01em;margin:5px 0 7px}
+h2{font-size:19px;letter-spacing:.02em}
+p,.note,small{color:var(--sub)}
+p{font-size:15px}.note,small{font-size:13px}
+small{display:block}
+.kicker{font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.07em}
+.mobileOutput{display:none}.board,.pair{display:grid;grid-template-columns:minmax(300px,0.87fr) minmax(0,1.48fr);gap:16px;margin:20px 0 0}
+.pair{grid-template-columns:1fr 1.12fr;margin-top:16px}
+section{min-width:0;background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:21px}
+fieldset{padding:0;border:0;margin:14px 0}
+legend{padding:0;font-size:14px;font-weight:650;margin-bottom:5px}
+.choices{display:flex;border-radius:11px;gap:6px}
+.choices label{position:relative;flex:auto}
+.choices input{appearance:none;position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.choices span,button{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-weight:600;color:var(--ink);background:#f4f6f1;min-height:42px}
+.choices input:checked+span{background:var(--accent);color:#fff;border-color:var(--accent)}
+.choices input:focus-visible+span,button:focus-visible,input[type=range]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #c27836;outline-offset:3px}
+button{cursor:pointer;font-size:14px}
+button:hover{background:#e8efe8}
+.buttons{gap:7px;margin-top:12px}
+.buttons button{flex:1 0 40%;padding:6px 5px;font-size:13px}
+.row{font-size:14px;font-weight:650;margin-top:14px;gap:6px}
+.row output{font-size:16px;color:var(--accent)}
+input[type=range]{margin:0;display:block;width:100%;height:30px;accent-color:var(--accent);cursor:pointer}
+.ruler{display:flex;justify-content:space-between;line-height:1.25;color:var(--sub);font-size:12px}
+.result{background:#103c39;color:white;border-color:#103c39;display:flex;flex-direction:column;justify-content:space-between}
+.result p,.result .note,.result small{color:#c8e1da}
+.readout{align-items:baseline;margin:2px 0}
+#value{font-size:clamp(40px,6vw,63px);line-height:1.25;letter-spacing:-.04em;font-weight:680}
+#unit{font-size:22px;font-weight:500;color:#b8ebd2}
+#um{color:#d9efe5;font-size:17px}
+.result h2{color:#fcdb9a;font-weight:600;font-size:17px}
+.disks{display:grid;gap:9px;grid-template-columns:repeat(4,1fr);margin:14px 0 5px}
+.disk{text-align:center;color:#c8e1da;font-size:13px}
+.disc{margin:0 auto 4px;width:min(100%,70px);aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:#0b2f2e}
+.disc i{display:block;background:#b9d6cd;aspect-ratio:1;border-radius:50%}
+.disk:last-child i{background:#ffde9e}
+.disk:last-child{color:#ffde9e;font-weight:700}
+.line{border:0;border-top:1px solid #3b625e;width:100%;margin:15px 0}
+.sampler{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:8px 0 10px}
+.sampler small{text-align:center}
+canvas{display:block;width:100%;height:46px;border-radius:6px;background:#5d6764}
+.sampler .row{grid-column:1/-1;margin-top:4px;font-size:14px}
+.sampler output{color:#fcdb9a;font-weight:650}
+table{width:100%;margin:10px 0 8px;font-size:15px;border-collapse:collapse}
+td,th{border-bottom:1px solid var(--line);padding:9px 5px;text-align:right}
+th{font-size:13px;color:var(--sub);font-weight:500}
+td:first-child,th:first-child{text-align:left}
+td:last-child{font-weight:650;color:var(--accent)}
+#limits td:last-child{color:var(--ink)}
+#limits td:nth-child(2){color:var(--rust);font-weight:650}
+.meter{display:grid;grid-template-columns:40px 1fr 91px;align-items:center;gap:8px;font-size:14px;margin:9px 0}
+.meter strong{text-align:right}
+.track{background:#dcebe5;overflow:hidden;border-radius:5px;height:10px}
+.track i{display:block;background:var(--accent);height:100%;border-radius:5px}
+.subhead{display:block;font-size:14px;margin-top:14px}
+details{border:1px solid var(--line);background:#fffefa;border-radius:15px;padding:14px 19px;margin-top:16px}
+summary{cursor:pointer;font-weight:650}
+details p{margin:9px 0}
+footer{margin-top:15px;font-size:14px}
+a{color:var(--accent);text-underline-offset:3px}
+@media(max-width:805px){
+ main{padding:20px 12px 32px}.board,.pair{grid-template-columns:1fr;gap:12px;margin-top:12px}
+ .mobileOutput{display:block;font-size:14px;color:var(--accent)}
+ .setTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:#fffefa;padding:6px 0}
+ section{padding:16px}.row{margin-top:10px}fieldset{margin:9px 0}
+ #reset{font-size:13px;padding:5px 12px;min-height:38px}
+ td,th{padding:8px 3px}td{font-size:14px}
+}
+@media(max-width:400px){td,th{font-size:12px}.sampler .row{font-size:13px}.readout{gap:5px}#um{font-size:14px}}
+@media print{body{background:white}main{padding:0}.buttons,#reset{display:none}.result{print-color-adjust:exact}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>
+<div class="kicker">Z5II · FX 大图　/　薄透镜几何示意</div>
+<h1>前后错开，细纹还剩多少？</h1>
+<p>先对准静止平面，再保持焦位。试试让目标靠近，或让相机前移。</p>
+</div>
+<button type="button" id="reset">恢复初始示例</button>
+</header>
+<noscript>此页需要浏览器启用本地 JavaScript。也可直接查看 distances.csv 和 README.md。</noscript>
+<div class="board">
+<section>
+<h2 class="setTitle">设定拍摄条件<span aria-hidden="true" class="mobileOutput" id="smallValue"></span></h2>
+<fieldset><legend>焦距</legend><div class="choices">
+<label><input type="radio" name="f" value="85" checked><span>85 mm</span></label>
+<label><input type="radio" name="f" value="35"><span>35 mm</span></label>
+</div></fieldset>
+<fieldset><legend>拍摄光圈</legend><div class="choices">
+<label><input type="radio" name="n" value="1.4" checked><span>f/1.4</span></label>
+<label><input type="radio" name="n" value="1.8"><span>f/1.8</span></label>
+<label><input type="radio" name="n" value="4"><span>f/4</span></label>
+</div></fieldset>
+<div class="row"><label for="dist">起始距离 · 从机身焦平面量</label><output for="dist" id="dval"></output></div>
+<input type="range" id="dist" min="800" max="8000" step="50" value="2000">
+<div class="ruler"><span>0.80 m</span><span>8.00 m</span></div>
+<div class="row"><label for="camera">相机轴向移动</label><output for="camera" id="cval"></output></div>
+<input type="range" id="camera" min="-25" max="25" step="0.5" value="0">
+<div class="ruler"><span>后退 25 mm</span><span>不动</span><span>前进 25 mm</span></div>
+<div class="row"><label for="target">目标轴向移动</label><output for="target" id="tval"></output></div>
+<input type="range" id="target" min="-25" max="25" step="0.5" value="-10">
+<div class="ruler"><span>靠近 25 mm</span><span>不动</span><span>远离 25 mm</span></div>
+<div class="buttons" aria-label="快捷位移">
+<button type="button" data-motion="0,-10">目标靠近 10 mm</button>
+<button type="button" data-motion="10,0">相机前进 10 mm</button>
+<button type="button" data-motion="0,10">目标远离 10 mm</button>
+<button type="button" data-motion="10,10">同向各移 10 mm</button>
+</div>
+</section>
+<section class="result">
+<div aria-live="polite" aria-atomic="true">
+<h2 id="gap"></h2>
+<div class="readout"><div><span id="value"></span> <span id="unit">px</span></div><span id="um"></span></div>
+<p>理想点在像面上的几何光斑直径。未计算 AF 追焦、曝光中拖影和镜头像差。</p>
+</div>
+<div>
+<div class="disks" aria-label="光斑大小对照">
+<div class="disk"><div class="disc"><i></i></div>1 px</div>
+<div class="disk"><div class="disc"><i></i></div>2 px</div>
+<div class="disk"><div class="disc"><i></i></div>4 px</div>
+<div class="disk"><div class="disc"><i></i></div>当前</div>
+</div>
+<small style="text-align:center">同一行采用相同放大率。光斑超过 4 px 时整行缩放。</small>
+</div>
+<hr class="line">
+<div>
+<h2>同样的光斑，粗细纹受到的影响不同</h2>
+<div class="sampler">
+<small>无几何离焦</small><small>当前位移</small>
+<canvas id="fineRef" width="360" height="52" aria-label="细纹参考图"></canvas>
+<canvas id="fine" width="360" height="52" aria-label="细纹模拟图"></canvas>
+<div class="row"><span>细纹 · 周期 4 px</span><output id="fineRatio"></output></div>
+<canvas id="coarseRef" width="360" height="52" aria-label="粗纹参考图"></canvas>
+<canvas id="coarse" width="360" height="52" aria-label="粗纹模拟图"></canvas>
+<div class="row"><span>粗纹 · 周期 12 px</span><output id="coarseRatio"></output></div>
+</div>
+<p class="note">自制正弦条纹，放大示意。数值是相对于左栏的振幅，负值表示明暗反转。像面周期固定，未模拟真实眼部纹理、传感器或屏幕。</p>
+</div>
+</section>
+</div>
+<div class="pair">
+<section>
+<h2>多大位移会产生指定直径？</h2>
+<table id="limits"><thead><tr><th>光斑直径</th><th>靠近 / mm</th><th>远离 / mm</th></tr></thead><tbody></tbody></table>
+<p class="note">从初始合焦位置起算，两列都给正的位移量。1、2、4 px 只是几何刻度，不能判定成片合格。</p>
+<strong class="subhead">只改拍摄光圈，保持当前相对位移</strong>
+<div id="stops"></div>
+</section>
+<section>
+<h2>换焦距，距离也一起改吗？</h2>
+<table id="match"><thead><tr><th>比较方式</th><th>焦距<br>mm</th><th>起始距离<br>m</th><th>直径<br>px</th></tr></thead><tbody></tbody></table>
+<p id="scaleNote"></p>
+<p class="note" style="margin-top:8px">三行采用相同光圈和相同相对位移。等放大率只对初始平面成立，透视会变化。表中近距离未必能用手中镜头实际合焦。</p>
+</section>
+</div>
+<details>
+<summary>怎样理解绿框、距离和几何刻度</summary>
+<p>这里计算初始焦位不再变化时的效果。相机向前 10 mm 和目标靠近 10 mm 给出相同的相对距离变化。若 AF-C 在这段时间跟上目标，以上位移就不能直接套用。手中只有 f/1.8 镜头时，请按实际拍摄光圈比较。变糊还可能来自横向运动、抖动、其他部位或背景被选中、光圈引起的焦移及处理差异。</p>
+<p id="origin"></p>
+<p>按 35.9 mm ÷ 6048 估算 FX 大图的横向尺度，每像素约 5.94 µm。模型从焦平面标记到目标量初始距离，再按薄透镜换算物距。它没有具体镜头的主平面、出瞳和内对焦位置数据。</p>
+<p>理想均匀圆斑会让某些纹理的对比度先接近零、随后反相。因此不能靠一组条纹的深浅反推出离焦量。完整公式、核验和小型纸靶对照见同目录说明。</p>
+</details>
+<footer><span>本地运行 · 不读照片 · 未用机身实测</span><span><a href="distances.csv" download>下载 66 组查算表</a>　<a href="README.md">阅读说明</a></span></footer>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), pitch=35.9/6048;
+const setting=name=>Number(document.querySelector('input[name="'+name+'"]:checked').value);
+function optics(f,n,total,move) {
+  const u=(total+Math.sqrt(total*(total-4*f)))/2;
+  const v=f*u/(u-f);
+  const diameter=(stop)=>f*f*Math.abs(move)/(stop*pitch*(u-f)*(u+move));
+  const limits=[1,2,4].map(k=>{
+    const r=k*pitch*n*(u-f)/(f*f);
+    return [k,u*r/(1+r),r<1?u*r/(1-r):Infinity];
+  });
+  return {u,v,m:v/u,c:diameter(n),diameter,limits,total,f};
+}
+function response(px,period){
+  if(px===0)return 1;
+  const a=Math.PI*px/period,count=Math.max(192,2*Math.ceil(a)+1);
+  let sum=0;
+  for(let j=1;j<count;j++){
+    const angle=Math.PI*j/count;
+    sum+=Math.sin(angle)**2*Math.cos(a*Math.cos(angle));
+  }
+  return sum*2/count;
+}
+function stripes(id,T,h){
+  const canvas=el(id),ctx=canvas.getContext("2d");
+  for(let i=0;i<canvas.width;i++){
+    const light=0.5+0.44*h*Math.cos(2*Math.PI*(i+0.5)*36/(T*canvas.width));
+    const g=Math.round(255*Math.pow(light,1/2.2));
+    ctx.fillStyle="rgb("+g+","+g+","+g+")";
+    ctx.fillRect(i,0,1,canvas.height);
+  }
+}
+function readings(value,neg,pos){
+  return value===0?"不动":(value<0?neg:pos)+" "+Math.abs(value).toFixed(1)+" mm";
+}
+function rows(id,data){
+  const b=el(id).tBodies[0];
+  b.replaceChildren();
+  data.forEach(values=>{const row=b.insertRow();values.forEach(v=>{row.insertCell().textContent=v;});});
+}
+function update(){
+  const f=setting("f"),n=setting("n"),D=Number(el("dist").value),
+        cam=Number(el("camera").value),target=Number(el("target").value),delta=target-cam;
+  const z=optics(f,n,D,delta),other=f===85?35:85;
+  el("dval").textContent=(D/1000).toFixed(2)+" m";
+  el("cval").textContent=readings(cam,"后退","前进");
+  el("tval").textContent=readings(target,"靠近","远离");
+  for (const [id,out] of [["dist","dval"],["camera","cval"],["target","tval"]]){
+    el(id).setAttribute("aria-valuetext",el(out).textContent);
+  }
+  el("gap").textContent=delta===0?"相机与目标的间距不变":"目标相对相机"+readings(delta,"靠近","远离");
+  el("value").textContent=z.c.toFixed(3);
+  el("smallValue").textContent="直径 "+z.c.toFixed(3)+" px";
+  el("um").textContent="约 "+(1000*z.c*pitch).toFixed(2)+" µm";
+  const sizes=[1,2,4,z.c];
+  document.querySelectorAll(".disc i").forEach((dot,i)=>{
+    dot.style.width=(84*sizes[i]/Math.max(...sizes))+"%";
+  });
+  for(const [id,T] of [["fine",4],["coarse",12]]){
+    const h=response(z.c,T);
+    stripes(id,T,h);
+    el(id+"Ratio").textContent="相对振幅 "+(Math.abs(h)<0.0005?"0.0":(h*100).toFixed(1))+"%";
+  }
+  rows("limits",z.limits.map(([k,near,far])=>[k+" px",near.toFixed(2),Number.isFinite(far)?far.toFixed(2):"无上限"]));
+  el("stops").replaceChildren();
+  for(const s of [1.4,1.8,4]){
+    const meter=document.createElement("div");
+    meter.className="meter";
+    const title=document.createElement("span"),track=document.createElement("span"),bar=document.createElement("i"),num=document.createElement("strong");
+    title.textContent="f/"+s;
+    track.className="track";
+    bar.style.width=(delta===0?0:140/s)+"%";
+    track.append(bar);
+    num.textContent=z.diameter(s).toFixed(3)+" px";
+    meter.append(title,track,num);
+    el("stops").append(meter);
+  }
+  const comparisons=[z,optics(other,n,D,delta),optics(other,n,D*other/f,delta)];
+  rows("match",comparisons.map((v,i)=>[["当前","距离相同","放大率相同"][i],v.f,(v.total/1000).toFixed(3),v.c.toFixed(3)]));
+  el("scaleNote").textContent="初始放大率约 "+z.m.toFixed(4)+" 倍。换成 "+other+" mm 并保持距离时变为 "+comparisons[1].m.toFixed(4)+" 倍。若要同样大，需把初始距离改到约 "+(comparisons[2].total/1000).toFixed(3)+" m。";
+  el("origin").textContent="初始距离 "+D+" mm。理想薄透镜到传感器约 "+z.v.toFixed(2)+" mm，初始物距约 "+z.u.toFixed(2)+" mm，移动后物距约 "+(z.u+delta).toFixed(2)+" mm。";
+}
+function motion(camera,target){el("camera").value=camera;el("target").value=target;update();}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("input",update));
+document.querySelectorAll("[data-motion]").forEach(b=>b.addEventListener("click",()=>motion(...b.dataset.motion.split(","))));
+el("reset").addEventListener("click",()=>{
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=r.defaultChecked);
+  el("dist").value=2000;
+  motion(0,-10);
+});
+stripes("fineRef",4,1);
+stripes("coarseRef",12,1);
+update();
+</script>
+</body></html>

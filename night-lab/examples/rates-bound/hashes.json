@@ -1,0 +1,14 @@
+{
+  "inputs_sha256_lf": {
+    "rates/plan.json": "213d3746ee9d48cba1f76536bd245ad5146379400563b689998d3d92fd02915e",
+    "rates/records.csv": "7321a0ddcf90e47965a1ccfee581230c9c3944fb28a75e665aff43220a964411",
+    "rates/segments.csv": "72834cfa5f7ea6171ba15bb645958f686efb0495cbedbc5509bf7e5fb7cf0a3c",
+    "reachable-data/audit.csv": "4c3da2e359a7b589eac56da45d11fbb0ebb2ea01a6de116863e892b10c2df27a",
+    "reachable-data/plan.json": "d7b64d780c641351e80b12b3bfdf120c5b3eb42b05b2e24e67844949755c8fe0"
+  },
+  "tables_sha256_lf": {
+    "contrasts.csv": "3242214b717f193c09b9d603c0e468dfe720e2475209b205b0f450ea7db69a62",
+    "records.csv": "1d1c56608ea6c969f7a6189c144bc22f2f2481fcbbf097e143903ba2ff4d09dc",
+    "summary.csv": "bf101fd24688c8d07e18da071f7d4f0b7cc1ed79d83d219e853cc9a1afb5fa8e"
+  }
+}

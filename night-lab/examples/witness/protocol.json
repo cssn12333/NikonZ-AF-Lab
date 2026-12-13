@@ -1,0 +1,64 @@
+{
+  "id": "witness-bracket-v1",
+  "stage": "Follow-up after observing tri-sign side failures. Frozen for new seeds before main computation. Synthetic only. No changes to existing UI or measurements.",
+  "question": "Can a nine-frame manual-focus sweep repair a biased central reference, and does requiring opposing flank responses suppress false signs without losing useful direction?",
+  "setups": [
+    [
+      35,
+      4,
+      1.8
+    ],
+    [
+      35,
+      1.8,
+      1.8
+    ],
+    [
+      85,
+      4,
+      3
+    ],
+    [
+      85,
+      1.8,
+      3
+    ]
+  ],
+  "rigs": 64,
+  "stand_seed": 520113,
+  "image_seed": 50800001,
+  "gap": 4,
+  "steps": [
+    -1.5,
+    -1,
+    -0.5,
+    -0.25,
+    0,
+    0.25,
+    0.5,
+    1,
+    1.5
+  ],
+  "reps": 2,
+  "conditions": [
+    "clean",
+    "dim_one",
+    "soft_one",
+    "joint",
+    "soft_all"
+  ],
+  "calibrations": [
+    "centered",
+    "biased",
+    "sweep"
+  ],
+  "rules": [
+    "display",
+    "reciprocal"
+  ],
+  "references": "Wave field profile. Near and far each three, central 3 with jitter +/-0.04 step, biased 3 with same jitter and noise seeds but common +/-0.23..0.47 step offset. Sweep 9 with same offset, from -0.60 through +0.60 by 0.15 plus iid jitter. Select 3 highest center scores among detected sweep, ignoring flags for ranking; otherwise calibration fails if fewer than 3. Same near/far references in all. Each query pixel array reused across calibrations, not independent.",
+  "signals": "Digitally darken outer third (linear gain 0.45..0.70), or Gaussian blur sigma 0.85..1.60 px, or both, or blur all. Same random side, magnitude and underlying JPEG across matched conditions. Process in approximate linear luminance power 2.2, quantize back without JPEG re-encoding. No physical light or lens model claimed for these edits.",
+  "rule": "Start at original display. For near require left score >= 1.08 x own median across central references and right <= own median / 1.08. Reverse for far. Otherwise change indicated sign to unknown only; no guesses at center. No adjustment of .08 on these data.",
+  "primary": "All queries count. Main |step|>=0.5, zero separately. Primary sweep-vs-biased comparison on clean display: decrease zero false sign by >=20 percentage points, increase main correct by >=5 points, final main correct >=90%, opposite <=1%, zero unknown <=10%. Reciprocal-vs-display on centered calibration: decrease joint zero false sign by >=20 pp with final <=5%, joint zero unknown <=10%, lose <=5 points main correct separately for clean and joint. Any fail is retained. Report held center and all unknowns, weak |step|=.25 separate. No camera conclusions.",
+  "uncertainty": "Matched setup-stratified resampling of entire rigs for selected absolute differences (4096, seed 821233). Aggregates reflect chosen draws only."
+}

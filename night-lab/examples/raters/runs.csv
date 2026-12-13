@@ -1,0 +1,5 @@
+demo,run,n,one_sharp,one_soft,one_blur,one_unknown,two_sharp,two_soft,two_blur,two_unknown,both,only_one,only_two,neither,same_all,same_known,sharp_soft,sharp_blur,soft_blur,strict_diff,usable_diff
+True,A01,6,2,2,1,1,1,3,1,1,5,0,0,1,5,4,1,0,0,1,0
+True,B01,6,1,3,1,1,2,2,1,1,5,0,0,1,5,4,1,0,0,1,0
+True,A02,6,1,2,3,0,1,2,2,1,5,1,0,0,5,5,0,0,0,0,0
+True,B02,6,1,2,3,0,1,2,3,0,6,0,0,0,6,6,0,0,0,0,0

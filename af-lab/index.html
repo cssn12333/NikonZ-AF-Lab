@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Nikon Z · 照片自动对焦研究</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113033;--green:#006b5e;--pale:#d1e1db;--muted:#526963}
+body{margin:0;background:#f3f5f1;color:var(--ink);font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible{outline:3px solid #e7a541;outline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+nav,.intro,main,footer{width:min(1120px,92%);margin:auto}
+header{background:#102e32;color:white}
+nav,footer,.links,.head{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
+nav{min-height:70px;border-bottom:1px solid #395153;font-size:14px}
+nav a,header a{color:#f8fcfb;text-decoration:none}
+nav a:hover,header a:hover{text-decoration:underline}
+.brand,.tag,.k{font:bold 15px/1.5 Consolas,monospace;letter-spacing:.1em}
+.brand{margin-right:auto;font-size:18px}
+.intro{display:grid;grid-template-columns:1.13fr 1fr;gap:46px;align-items:center;padding:46px 0 53px}
+.tag{color:#f1cc83;font-size:13px;letter-spacing:.08em}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(31px,3.4vw,49px);letter-spacing:-.035em;line-height:1.24;margin:12px 0 17px}
+.intro p{color:#d1dfdb;max-width:32em}
+.links{margin-top:22px;gap:16px}
+.go,.path{display:inline-block;padding:9px 15px;border-radius:6px;font-weight:600;text-decoration:none}
+.go{background:#f0d295;color:#102c30}
+.path{background:#e3f1eb;color:#005d52;padding:7px 14px}
+.go:hover{background:#ffdfa2;text-decoration:none}
+.path:hover{background:#ccebe0}
+figure{padding:20px 23px;margin:0;background:#1b4144;border:1px solid #436262;border-radius:10px}
+figcaption{font-size:15px;font-weight:bold;line-height:1.5}
+figure small{display:block;font-size:12.5px;color:#c0d6d3;line-height:1.7}
+.bars{margin:16px 0}
+.bars div{display:grid;grid-template-columns:42px 1fr 106px;gap:10px;align-items:center;margin:13px 0;font:14px/1.4 Consolas,monospace}
+.bars i{height:12px;background:#355557;display:block;border-radius:2px}
+.bars b{height:100%;display:block;background:#80cdb6;min-width:1px;border-radius:2px}
+.bars div:last-child b{background:#efd094}
+.bars em{text-align:right;white-space:nowrap;font-style:normal}
+.head{justify-content:space-between;padding:30px 0 16px;gap:6px}
+h2{font-size:22px}.head span,footer{font-size:14px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#fff;border:1px solid #d9e2de;border-radius:10px;padding:24px 26px;display:flex;flex-direction:column}
+h3{margin:6px 0 9px;font-size:22px;line-height:1.5}
+article p{color:#425b58;flex:1;font-size:15px}
+.k{font-size:13px;color:#33786b}
+article .links{font-size:14px;margin-top:18px}
+aside{margin:20px 0;padding:22px 25px;background:#e5ede8;border-radius:10px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+aside div{flex:1;min-width:min(100%,320px)}
+aside p{color:#425b58;font-size:14px;margin-top:4px}
+footer{padding:12px 0 40px}footer span{margin-right:auto}
+@media(max-width:840px){.intro{grid-template-columns:1fr;gap:25px;padding:30px 0}.intro p{max-width:none}.grid{grid-template-columns:1fr}nav{gap:13px}.brand{font-size:16px}.intro h1 br{display:none}article{padding:20px}figure{padding:15px}h3{font-size:20px}.bars div{gap:7px;grid-template-columns:33px 1fr 91px;font-size:12.5px}}
+@media(max-width:520px){.brand{width:100%}nav{padding:13px 0;row-gap:5px}.links{gap:12px}.intro h1 br{display:block}nav,body{font-size:15px}}
+</style>
+<header>
+<nav><span class="brand">AF LAB　/　NIKON Z</span><a href="docs/landscape.html">开源调研与视频</a><a href="README.html">使用说明</a><a href="docs/field-guide.html">实拍指南</a></nav>
+<div class="intro">
+<div><div class="tag">照片自动对焦研究　·　2026.12.13</div>
+<h1>相机说合焦了，<br>这一张清楚吗？</h1>
+<p>先确定要拍清楚的细节，再分开核对相机识别的位置、上次对焦判定和曝光时的成片。这里可以复查公开数据，也可以用自己的连拍做盲评。</p>
+<div class="links"><a class="go" href="examples/z8/explore.html">查看 Z8 证据　↗</a><a href="examples/blind.html">试评 24 张合成图　→</a></div></div>
+<figure><figcaption>Z8 · 镜位码变化多少时，更常见锐度波动？</figcaption><small>固定鸟靶，同框且距离码不变的 699 对相邻照片</small>
+<div class="bars">
+<div><span>0</span><i><b style="width:.925%"></b></i><em>1/269　0.37%</em></div>
+<div><span>1–9</span><i><b style="width:.9%"></b></i><em>1/278　0.36%</em></div>
+<div><span>≥10</span><i><b style="width:87.175%"></b></i><em>53/152　34.87%</em></div>
+</div>
+<small>左列为实验镜位码差的绝对值。条长表示框内梯度相差至少两倍的比例，满格为 40%。这些波动不能直接算作失焦。</small></figure>
+</div></header>
+<main>
+<div class="head"><h2>四个可以复查的问题</h2><span>本地运行　·　无需登录　·　实拍与仿真分开报告</span></div>
+<div class="grid">
+<article><span class="k">01　/　Z8　公开连拍</span><h3>每秒换向几次，意味着稳定振荡吗？</h3>
+<p>在 34 趟、1,651 帧记录中，有 23 趟鸟靶数据进入主频分析。它们最强的谱峰都落在 5–7 Hz 之外。调整换向门槛，看看每秒往返数怎样变化。</p>
+<div class="links"><a class="path" href="examples/z8/explore.html">切换分析条件</a><a href="docs/z8-audit.html">筛选与方法</a></div></article>
+<article><span class="k">02　/　Z5II　公开原片</span><h3>同一个 M12 点，为什么会画到图外？</h3>
+<p>11 份原片共记录 287 个点次。按一种公开公式投影，方形裁切下有 16 个中心落到边界外。比较三种画法，官方回放位置仍待核对。</p>
+<div class="links"><a class="path" href="examples/z5/map.html">比较坐标</a><a href="docs/z5-metadata.html">字段证据</a><a href="docs/z5-overlay.html">叠加到照片</a></div></article>
+<article><span class="k">03　/　仿真　未标定</span><h3>能追上迎面走来的人，急停时呢？</h3>
+<p>在 9 组迎面参数下，五点预测的全程命中率均提高。换成急停，9 组中有 7 组的首张反而下降。逐帧看目标、命令、镜位和曝光的时间差。</p>
+<div class="links"><a class="path" href="examples/sim/explore.html">查看动态轨迹</a><a href="docs/simulation.html">模型和留出检验</a></div></article>
+<article><span class="k">04　/　盲评　待实拍</span><h3>对着静止目标，持续按 AF-ON 有差别吗？</h3>
+<p>先把分组、文件名和机身判断藏起来，按同一块纹理逐张判分。演示使用合成纹理。自己的相机和镜头要用同条件的配对连拍验证。</p>
+<div class="links"><a class="path" href="examples/blind.html">练习盲评</a><a href="docs/metric-check.html">梯度反例</a><a href="docs/score.html">复算标签</a></div></article>
+</div>
+<aside><div><strong>准备实拍</strong><p>打印靶纸，先拍一组手动合焦参考，再拍 A、B 各一趟。双击 start.cmd 选择照片文件夹，所有原始照片留在本机。</p></div><a href="examples/target.html">A4 靶纸</a><a href="examples/field.csv">记录空表</a><a href="docs/field-guide.html">拍摄步骤 →</a></aside>
+</main>
+<footer><span>AF Lab　v0.1.0　·　独立研究候选版</span><a href="docs/verification.html">验证记录</a><a href="docs/reuse.html">来源与分发</a></footer>
+</html>

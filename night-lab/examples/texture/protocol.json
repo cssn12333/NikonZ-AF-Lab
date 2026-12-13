@@ -1,0 +1,14 @@
+{
+  "id": "texture-shift-1",
+  "absolute_scope": "Predeclared for the pixel measurements below, after a separate metadata audit. One fixed benchmark split, no camera inference. Inputs are already downsampled 384x256 photographic images.",
+  "archive":{"file":"forest-bird-benchmark-500-v1-inputs.zip","sha256":"d03a9eb2e7efaf9f97d895ed2070b0d0f4007f1bbc58e142edbd23e38e3912c2","url":"https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip"},
+  "cohort":"Hard 500 only, validate archive and all PNG, RGB and CHW hashes against split and predictions. Target 192 images with at least one eye label. One eye per image, nearest input center (192,128), tie by x then y. Require a complete 68x68 region around the rounded reference point for all arms. Report all exclusion counts and splits. No selection by model score, class correctness, texture or blur.",
+  "primary":"On the same UNCHANGED image, compare 24x24 grayscale patches, center versus 4 px offset (four cardinal directions). Report factor >= 2 either way in mean Sobel-squared energy and the one-sided halving rate. No image synthesis or optical change in this measure.",
+  "rechecks":"12, 24, 48 px windows; 1,2,4,6 px translations. Frozen largest 3x3 Sobel operator on cropped float32 patches, reflect-101 at the patch boundary and two-decimal energies. Also count comparison with Sobel computed on a surrounding halo.",
+  "matched_challenge":"At 4 px shift and 24 px size use the same reference patch. Compare displaced reading, 32 px normalized-correlation template search within +/-8 px, and true placement. Refuse correlation below 0.60. Compare unchanged, independent noise, gain 0.70, JPEG quality 55, isotropic disk convolution R=2 and R=3, straight motion length 6px. Four matched noise draws per image and translation. Intensity-domain interventions have no calibrated optical meaning. For all except unchanged add a noise SD 1.2 to both samples before rounding and clipping. No rendered images written.",
+  "main_challenge_endpoints":"Rate of observed energy <= half reference among ALL requested comparisons, and unknown count. Declines on motion are not defocus evidence. Compare low-gain normalization by dividing energy by local variance. No threshold selection on train, validation or test. Texture with zero denominator yields unknown.",
+  "unit":"Per image and direction crossed within source. Also equal group estimates using upstream leakage_group_id with 4096 paired within-historical-split group bootstrap draws for the two baseline outcomes. Only descriptive, not a population interval.",
+  "sizes":[12,24,48],"offsets":[1,2,4,6],"profiles":["unchanged","noise","gain","jpeg55","disk2","disk3","motion6"],
+  "noise_seed":7812326,"bootstrap_seed":210842,
+  "no_optimization":true
+}

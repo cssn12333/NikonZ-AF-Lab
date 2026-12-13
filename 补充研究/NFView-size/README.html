@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>中尺寸照片和中心裁切，能只看宽高区分吗？ · Nikon Z 补充研究</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head>
+<body id="note"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong><a href="../index.html">← 补充研究</a></div>
+<main lang="zh-CN"><h1>中尺寸照片和中心裁切，能只看宽高区分吗？</h1>
+<p><strong>只用宽高比例会遇到两种解释。</strong> 以 Z50II 的 5568 × 3712 为起点，输出 4176 × 2784，可能是把完整视场缩小到 75%，也可以是从原尺寸中心截取 75% 的宽高。前者要按比例缩放，后者要减去边缘。两种处理会把同一个记录框放在不同位置。</p>
+<p>本项测的是 NFView 两份固定代码中的读取函数。用完整文件验证大图分支，用另造的空白 JPEG 单独检验上述两种几何假设。没有启动应用或查看屏幕叠加。不能由此宣称真实用户的中尺寸照片一定错框。建议先向维护者<a href="report.html">询问尺寸判断规则</a>。</p>
+<h2>真实的七份大图</h2>
+<p>在<a href="../Bitmap-columns/README.html">同一组 Z50II 文件</a>上单独调用 <code>recorded_focus_boxes</code>，读前读后检查整件散列。用主图方向变换后的实际尺寸传入函数，使用 ExifRead 3.5.1。图片本身不修改。六张位图和一张直接坐标均为 0402、区域模式 197。测试把依赖的 <code>RAW_EXTENSIONS</code> 常量从各自的资源文件读出，未加载界面和图标。<a href="real.csv">逐图记录</a>只列返回数量与首框中心，横纵坐标以方向处理后的图像为准。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>位图</th>
+<th>直接坐标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/harrymings/NFView/blob/e2c24ee3dd118aaab821f0f65a2d8e2a2f69cd5d/nfview/metadata.py#L21-L66">0.1.0-beta.4 预发布源码</a></td>
+<td>六份均为空。虽有 Z50II 点阵表，先检查到记录宽高为零就退出</td>
+<td>1 个框</td>
+</tr>
+<tr>
+<td><a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L351-L375">开发版 332209d8</a></td>
+<td>六份依次返回 29、41、34、49、42、49 个，共 244 个。按机型补齐画布</td>
+<td>1 个框</td>
+</tr>
+</tbody>
+</table></div>
+<p>开发版返回的 245 个中心与其网格公式或记录矩形经方向变换后的预期相符，最大绝对差小于 10⁻⁸ 像素。这只说明复算一致。没有尼康回放坐标作为外部准确度参照。这里同一批文件已在点阵试验用过，不累计为更多照片。</p>
+<h2>哪一步会改变框</h2>
+<p><a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/imaging.py#L63-L81">开发版读取主图</a>对普通 JPEG 处理方向。网页后端<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/web_server.py#L614-L621">传入主图尺寸</a>，元数据函数<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L408-L415">调用裁切处理</a>。在<a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/metadata.py#L280-L304">尺寸判断</a>中，若横、纵比例都在 0.55 至 0.85，就按中心裁切处理。这里的尺寸指交给读取函数的图像尺寸，浏览器窗口缩放比例不参与计算。</p>
+<p><a href="https://onlinemanual.nikonimglib.com/z50II/zh-cn-prc/15-08.html">Z50II 规格</a>中的 DX 中图、<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/specifications_379.html">Z5II 规格</a>中的 FX 中图均落在这个区间。规格给出的是照片尺寸，未规定中图保存的 AFInfo2 内容。故以下采用明确假设。保持记录和视场不变，只改变输出采样尺寸。为便于审查，直接矩形和单点位图的中心及宽高故意设为同一数值。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>相同视场的合成中图</th>
+<th>按比例计算的中心</th>
+<th>实跑读取函数的中心</th>
+<th style="text-align: right;">两者相距，输出像素</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z50II，4176 × 2784，C13</td>
+<td>(2478, 748.5)</td>
+<td>(2608, 534)</td>
+<td style="text-align: right;">250.82</td>
+</tr>
+<tr>
+<td>Z5II，4528 × 3024，D16</td>
+<td>(3042.62, 868.5)</td>
+<td>(3304, 654)</td>
+<td style="text-align: right;">338.12</td>
+</tr>
+</tbody>
+</table></div>
+<p>举例，C13 在大图的中心为 (3304, 998)。保持画面不变时，两轴乘 0.75。截取中心时，分别减 696 和 464。<strong>只测正中心会漏掉这个区别</strong>。中心位置恰好不动，框宽高仍会不同。边缘的测试框还可能直接消失。</p>
+<p><a href="synthetic.csv">42 项结果</a>共两种机型、两种记录方式、三个位置、各三档尺寸，再加六个 Z5II 的 DX 大图裁切对照。</p>
+<ul>
+<li>大图和小图共 24 项，框中心和宽高均符合保持视场的假设。</li>
+<li>中图 12 项。四项中心偏移，四项边缘框消失，另四项中心相同但宽高不同。表中 <code>status</code> 比较中心或缺失，<code>size_status</code> 另比宽高。</li>
+<li>明确假设中心裁切到 3984 × 2656 的 Z5II 对照里，四个有效框正确，两个在画外的框被剔除。不能为了通过缩放测试而一律删除裁切处理。</li>
+</ul>
+<h2>另查 20 份真实 NEF 的方形与宽幅裁切</h2>
+<p>这次直接用 <a href="https://github.com/harrymings/NFView/blob/332209d8bdc03e64fa86305ed67d57761ce2e012/nfview/imaging.py#L63-L96">NFView 的读图函数</a>打开 <a href="https://raw.pixls.us/">raw.pixls.us</a> 的 Z5II 11 份和 Z50II 9 份 CC0 原件。20 份实际都选到相机内嵌的全尺寸 JPEG，再按原函数传尺寸和读取结果。方向均为 1。这批是不同画幅的真实文件，不能替代上一节缺少的 M 档 JPEG。</p>
+<p><a href="nef-frames.csv">按文件结果</a>的差值单位为输出像素。保持同一网格步长或同一记录矩形，参照解将 CropHiSpeed 中的起点和 CropArea 的边距相加，再减原生画幅边距，裁切边界外部分后取中心。全部 20 份的偏移都与居中裁切相符。这里比较 <strong>程序实际返回的中心与这个参照解</strong>，不把参照解当作机身显示真值。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>机身和画幅</th>
+<th style="text-align: right;">原件</th>
+<th style="text-align: right;">框数</th>
+<th style="text-align: right;">中心距离中位数</th>
+<th style="text-align: right;">最大值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z5II 原生 FX</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Z5II DX</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Z5II 1∶1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">102</td>
+<td style="text-align: right;">173.33</td>
+<td style="text-align: right;">346.67</td>
+</tr>
+<tr>
+<td>Z5II 16∶9</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">89.66</td>
+<td style="text-align: right;">134.49</td>
+</tr>
+<tr>
+<td>Z50II 原生 DX</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Z50II 1∶1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2.67</td>
+<td style="text-align: right;">2.67</td>
+</tr>
+<tr>
+<td>Z50II 16∶9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1.42</td>
+<td style="text-align: right;">1.42</td>
+</tr>
+</tbody>
+</table></div>
+<p>零按两位小数取整。方形和宽幅都保留一条轴的原始跨度，实际未触发上述要求两轴同时缩小的分支。此时观察结果与整幅横纵分别缩放吻合。Z5II 位图的点群较宽，偏心位置尤其敏感。Z50II 均为靠近中心的直接矩形，更应留意宽高。以 <a href="https://raw.pixls.us/getfile.php/7765/nice/Nikon%20-%20Z50_2%20-%208bit%20compressed%20%281:1%29.NEF">7765</a> 为例，记录画布 5568 × 3712、实际主预览 3712 × 3712，记录矩形 278 × 276。读取函数的宽约 185.33，高仍为 276。按去左右边缘计算宽则为 278。中心只差 2.67 像素，不能代表整个框相同。样本中压缩形式不同的多张图有相同框，不能把 296 个框当成 296 次独立对焦。</p>
+<p><a href="nefcheck.py">原件复算脚本</a>使用本组同一开发版，另需安装 rawpy 0.28.0、OpenCV 5.1.0、NumPy，准备 ExifTool 13.68 与 AF Lab v0.2.0。按该版 <code>night-lab/examples/afcompat/sources.csv</code> 的 20 个数字文件名提供原件，程序查验整件散列，输出逐件表和 296 框明细。读取环境可能影响内嵌主图的选择。</p>
+<pre><code class="language-powershell">python -B ./nefcheck.py C:/sources/NFView ../../night-lab C:/tools/exiftool.exe ./nef-out --inputs D:/sources
+</code></pre>
+<h2>样本缺口</h2>
+<p>按已取样的 JPEG 主图和文件头去重，Z5II 的 127 份均指向 6048 × 4032，Z50II 的 24 份均指向 5568 × 3712。前者只有两份完整主图，后者七份，其余仅有头部。没有命中真正的中图或小图，不能从这些材料估算影响比例。</p>
+<h2>离线复核</h2>
+<p><a href="replay.py">replay.py</a>需要已取得的可信 NFView 代码目录，提交 <code>332209d8bdc03e64fa86305ed67d57761ce2e012</code>，程序先核对两份源码的 SHA-256。用 Python 3.13.7、Pillow 12.3.0、<a href="https://pypi.org/project/ExifRead/3.5.1/">ExifRead 3.5.1</a>复核。程序在当前目录的临时子文件夹生成空白 JPEG，读取实际像素尺寸和 MakerNote 后调用原函数。只留下指定的新 CSV，不联网，不需要真实照片。</p>
+<pre><code class="language-powershell">python -B ./replay.py C:/sources/NFView ./results.csv
+</code></pre>
+<p>另有可选的<a href="realcheck.py">整件复核程序</a>。只在已有授权的七份 JPEG 上运行。脚本按散列识别样本，利用并列的 Bitmap-columns 位图索引及矩形数据独立计算预期，比较返回的每个框中心。开发版的 245 个和 Beta 4 实际返回的 1 个均已逐项比较，单轴最大绝对差均小于 10⁻⁸ 像素。Beta 4 源码对应 <code>e2c24ee3dd118aaab821f0f65a2d8e2a2f69cd5d</code>。</p>
+<pre><code class="language-powershell">python -B ./realcheck.py C:/sources/NFView D:/sources
+python -B ./realcheck.py C:/sources/NFView-beta4 D:/sources --beta
+</code></pre>
+<p>若以后实拍，固定机位、原生画幅、光圈、焦位和单点选择，拍 L、M、S 三种 JPEG，再补一次真正的裁切。单点放在偏心位置，画面上要有可辨识的几何标记。先核实各图的记录画布、标志与位置，再比较相同标记的归一化位置。若中图实际已把坐标换到另一画布，需按新记录重算。本组没有把合成位图当成相机的单点实拍方式。</p></main>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>

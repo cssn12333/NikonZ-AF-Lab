@@ -1,0 +1,269 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>为什么误差大小相同，四点预测的优势却变了？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="lead-noise.md">Markdown</a></div></nav><article><h1 id="为什么误差大小相同四点预测的优势却变了">为什么误差大小相同，四点预测的优势却变了？</h1><details><summary>本页目录 · 7 节</summary><div class="toc">
+<ul>
+<li><a href="#先固定速度和提前量">先固定速度和提前量</a></li>
+<li><a href="#最近四次读数各占多少">最近四次读数各占多少</a></li>
+<li><a href="#从相邻误差推到预测误差">从相邻误差推到预测误差</a></li>
+<li><a href="#加速会让答案倒过来">加速会让答案倒过来</a></li>
+<li><a href="#首张是一项能直接查错的对照">首张是一项能直接查错的对照</a></li>
+<li><a href="#为什么不能由方差直接算命中率">为什么不能由方差直接算命中率</a></li>
+<li><a href="#如何复核">如何复核</a></li>
+</ul>
+</div>
+</details>
+<p><strong>两点法用相邻两次读数的差估计速度。若两次都偏高差不多，做差时这部分误差已经抵消。</strong> 这时多看两次读数，能省下的噪声少了，较早的运动却仍会影响预测。目标在加速或急停时，四点法可能反而偏得更远。</p>
+<p><a href="../examples/lead-noise/curve.html">拖动误差相关系数，试一个会换名次的例子</a>　·　<a href="../examples/lead-noise/weights.csv">权重</a>　·　<a href="../examples/lead-noise/variance.csv">方差与偏差</a>　·　<a href="../examples/lead-noise/comparison.csv">同一时距的比较</a>　·　<a href="../afnight/lead_noise.py">复算程序</a></p>
+<p>这是看过<a href="transfer.html">25 场仿真</a>后的解析检查。预测器先给出目标，虚拟焦位再跟随指令，最后才在曝光时判定命中。下文的方差公式只直接计算预测目标上的误差。没有测量尼康机身内部的读数或真实镜头的响应。</p>
+<h2 id="先固定速度和提前量">先固定速度和提前量</h2>
+<p>在<a href="../examples/transfer/grid.csv">完整网格</a>中选 85 mm f/1.8、7 张/秒、读数延迟 30 ms、响应时间常数 31.25 ms。先固定限速 0.28 m⁻¹/s，统一使用匀速指令，只改变拟合窗口。表中均为按曝光合并的命中率差，单位为百分点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>测量误差</th>
+<th style="text-align: right;">都不额外提前，四点减两点</th>
+<th style="text-align: right;">都额外提前 31.25 ms，四点减两点</th>
+<th style="text-align: right;">主比较，慢侧四点提前减快侧两点直奔</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>无噪声</td>
+<td style="text-align: right;">−2.582</td>
+<td style="text-align: right;">−8.585</td>
+<td style="text-align: right;">−4.130</td>
+</tr>
+<tr>
+<td>独立误差</td>
+<td style="text-align: right;">+1.459</td>
+<td style="text-align: right;">+6.663</td>
+<td style="text-align: right;">+5.567</td>
+</tr>
+<tr>
+<td>相邻误差相关系数 0.85</td>
+<td style="text-align: right;">−2.400</td>
+<td style="text-align: right;">−6.176</td>
+<td style="text-align: right;">−4.681</td>
+</tr>
+</tbody>
+</table></div>
+<p>前两列分别为 <code>fit4 − ramp</code>、<code>lead4 − lead2</code>，最后一列同时改变限速、走法、拟合窗口和预测时距。每种方法有 157,103 个曝光时刻。无噪声只算 1 次，有噪声时每个时刻配对算 64 轮，读数误差标准差同为 0.0015 m⁻¹。各轮复用轨迹。</p>
+<p>从独立改为相关误差，慢侧 <code>lead4</code> 从 57.415% 变为 57.055%，快侧 <code>secant</code> 从 51.848% 升至 61.735%。两者相对差缩小约 10.248 个百分点，从计数看主要是快侧两点直奔命中增加。下文会看到，<strong>此时四点提前的目标噪声标准差也下降了，但它的成片命中率并未上升。</strong> <a href="../examples/lead-noise/transfer.csv">各方法逐项复算</a></p>
+<h2 id="最近四次读数各占多少">最近四次读数各占多少</h2>
+<p>用 <code>q = 1/d</code> 表示目标轴向距离的倒数，d 以米计，采样间隔 <code>H = 62.5 ms</code>，读数延迟 L，额外提前量 A。以最新已收到读数的<strong>采样时刻</strong>为零，用 H 作时间单位。目标在 <code>h = 1 + (L+A)/H</code> 个周期之后，包含下一次接收读数前的等待。L 为 30 ms 时，A 取 0 或 31.25 ms，对应 h 为 1.48 或 1.98。L 为 80 ms 时则为 2.28 或 2.78。这里的 h 没有指定实际曝光时刻。限速和响应时间常数不进入下文的 G。</p>
+<p>记最新到最旧的读数为 <code>y₀, y₁, …</code>，样本时刻是 <code>0, −1, …</code>。预测器只用当前和过去已送达的读数。拟合 n 个点时，时间中心为 <code>−c</code>，其中 <code>c = (n−1)/2</code>。把直线写成经过时间中心的均值、再加上斜率乘时间差，得到</p>
+<pre><code class="language-text">S = Σ(c−j)² = n(n²−1)/12                       j = 0,…,n−1
+斜率 = Σ(c−j)yⱼ / S                           每周期的变化量
+预测目标 P = 平均读数 + (h+c) × 斜率 = Σwⱼyⱼ
+wⱼ = 1/n + (h+c)(c−j)/S                       n ≥ 2
+</code></pre>
+<p>因此两点权重是 <code>(1+h, −h)</code>。四点权重是 <code>(0.7+0.3h, 0.4+0.1h, 0.1−0.1h, −0.2−0.3h)</code>。权重和为 1，按时间加权的和为 h，倒数距离随时间呈直线变化时能准确外推。四点中较早的两个权重可以为负。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>L = 30 ms，读数已齐</th>
+<th style="text-align: right;">h</th>
+<th style="text-align: right;">最新</th>
+<th style="text-align: right;">前 1 次</th>
+<th style="text-align: right;">前 2 次</th>
+<th style="text-align: right;">前 3 次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两点直奔或匀速</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">2.480</td>
+<td style="text-align: right;">−1.480</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>四点拟合</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">1.144</td>
+<td style="text-align: right;">0.548</td>
+<td style="text-align: right;">−0.048</td>
+<td style="text-align: right;">−0.644</td>
+</tr>
+<tr>
+<td>两点提前</td>
+<td style="text-align: right;">1.98</td>
+<td style="text-align: right;">2.980</td>
+<td style="text-align: right;">−1.980</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>四点提前</td>
+<td style="text-align: right;">1.98</td>
+<td style="text-align: right;">1.294</td>
+<td style="text-align: right;">0.598</td>
+<td style="text-align: right;">−0.098</td>
+<td style="text-align: right;">−0.794</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="从相邻误差推到预测误差">从相邻误差推到预测误差</h2>
+<p>先看窗口内每条读数都带噪声的情况。假设误差均值为零、标准差为 σ，隔 k 次的协方差为 <code>σ²ρᵏ</code>。这与<a href="../afnight/transfer.py">仿真</a>的独立误差和一阶自回归误差一致，分别取 ρ = 0 和 0.85。相关组用 <code>eᵢ = ρeᵢ₋₁ + σ√(1−ρ²)zᵢ</code>，每次新增的 <code>zᵢ</code> 是独立标准正态数。根号因子使每次读数的边际方差保持不变。首条精确读数的例外见下文。</p>
+<p>仅计算噪声在预测目标上的方差，记相对单次读数的倍率为 G。这里比较的是同一次计算加噪与不加噪的差，不把下一次测量的噪声也算进去。</p>
+<pre><code class="language-text">G = Var(P 的噪声部分) / σ² = Σᵢ Σⱼ wᵢwⱼ ρ^|i−j|
+
+G₂(h,ρ) = 1 + 2h(1+h)(1−ρ)
+G₄(h,ρ) = (2+3ρ+2ρ²+ρ³)/8
+          + (1−ρ)(0.20+0.30ρ+0.18ρ²)(h+1.5)²
+</code></pre>
+<p>将上面的权重代入即可。也可分开看均值和斜率。把窗口倒序，均值权重不变，斜率权重变号，协方差矩阵仍相同，所以两部分协方差为零。四点的均值方差给出 G₄ 第一项。斜率权重为 <code>(0.3, 0.1, −0.1, −0.3)</code>，得到第二项的系数。两点斜率的方差就是 <code>2σ²(1−ρ)</code>。误差都带着同一随机偏移时，斜率能消掉它，位置却消不掉它。ρ 趋近 1 时，两个 G 都趋近 1。</p>
+<p><strong>同一个 h 下，四点能少传多少噪声？</strong> 对这里的 h ≥ 1、0 ≤ ρ &lt; 1，四点的 G 严格较低。两点均值项减四点均值项为 <code>(1−ρ)(2+3ρ+ρ²)/8</code>。斜率项之差至少为 <code>(1−ρ)[2(h+0.5)² − 0.68(h+1.5)²]</code>，方括号在 h = 1 时为 0.25，之后递增。这只证明噪声部分的差。四点的绝对噪声也未必随 ρ 单调下降，例如 h = 1.98 时 G₄ 从 ρ = 0 的 2.672 升到 ρ = 0.25 的 2.961，再降到 ρ = 0.85 的 1.889。</p>
+<p>下表将 G 开平方再乘 σ，单位为 <strong>10⁻³ m⁻¹</strong>。左两列都不额外提前，右两列都额外提前 31.25 ms。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>延迟</th>
+<th style="text-align: right;">ρ</th>
+<th style="text-align: right;">两点</th>
+<th style="text-align: right;">四点</th>
+<th style="text-align: right;">两点提前</th>
+<th style="text-align: right;">四点提前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 ms</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.332</td>
+<td style="text-align: right;">2.135</td>
+<td style="text-align: right;">5.367</td>
+<td style="text-align: right;">2.452</td>
+</tr>
+<tr>
+<td>30 ms</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">2.174</td>
+<td style="text-align: right;">1.901</td>
+<td style="text-align: right;">2.497</td>
+<td style="text-align: right;">2.062</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5.992</td>
+<td style="text-align: right;">2.644</td>
+<td style="text-align: right;">7.038</td>
+<td style="text-align: right;">2.967</td>
+</tr>
+<tr>
+<td>80 ms</td>
+<td style="text-align: right;">0.85</td>
+<td style="text-align: right;">2.701</td>
+<td style="text-align: right;">2.163</td>
+<td style="text-align: right;">3.057</td>
+<td style="text-align: right;">2.340</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 30 ms 延迟下，<strong>同样提前</strong>时，四点的标准差分别为两点的 45.7% 和 82.6%。改拿四点提前与<strong>不提前</strong>的两点直奔相比，比例变成 56.6% 和 94.8%。后者预测的时刻不同，比例只比较噪声传递，不评价谁对同一个未来位置预测得更准。</p>
+<h2 id="加速会让答案倒过来">加速会让答案倒过来</h2>
+<p>人沿光轴匀速走近时，<code>1/d</code> 也会随时间弯曲变化。为单独看弯曲的影响，另造一段二次轨迹 <code>q(t) = q₀ + vt + at²/2</code>，t 现在以秒计，a 是<strong>倒数物距</strong>对时间的二阶导数，单位为 m⁻¹/s²。这个例子不假定人体的物理加速度恒定。</p>
+<p>把 <code>q(−jH)</code> 代入权重，再减去同一预测时刻的真值 <code>q(hH)</code>。常数和一次项抵消。两点和四点的二次项分别有 <code>Σj²wⱼ = −h</code> 和 <code>−1−3h</code>。于是</p>
+<pre><code class="language-text">C₂ = h²+h               C₄ = h²+3h+1
+预测偏差 bₙ = −aH² Cₙ / 2
+预测均方误差 = σ² Gₙ + bₙ²
+两者相等的 |a| = (2σ/H²) √[(G₂−G₄)/(C₄²−C₂²)]
+</code></pre>
+<p>同为 h = 1.98、σ = 0.0015 时，独立误差下的交点约为 0.268，ρ = 0.85 时约为 0.079。在两者之间特意选 <strong>a = 0.12</strong>，就得到一个同一目标时刻的反例。下表单位仍是 10⁻³ m⁻¹。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ρ</th>
+<th style="text-align: right;">两点偏差</th>
+<th style="text-align: right;">四点偏差</th>
+<th style="text-align: right;">两点均方根误差</th>
+<th style="text-align: right;">四点均方根误差</th>
+<th>误差较小的一方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">−1.383</td>
+<td style="text-align: right;">−2.545</td>
+<td style="text-align: right;">5.542</td>
+<td style="text-align: right;">3.534</td>
+<td>四点</td>
+</tr>
+<tr>
+<td>0.85</td>
+<td style="text-align: right;">−1.383</td>
+<td style="text-align: right;">−2.545</td>
+<td style="text-align: right;">2.854</td>
+<td style="text-align: right;">3.276</td>
+<td>两点</td>
+</tr>
+</tbody>
+</table></div>
+<p>这只是能解析求解的例子，a 没有从 25 场行走记录估计。交点也不能换算成机身应切换算法的速度。</p>
+<p><a href="lead.html">突然停住</a>时也能直接看出旧读数的影响。令 q 先每秒增加 0.20 m⁻¹，恰在某个采样点停住，从此不变。取 h = 1.98，忽略噪声。按读数所属的采样时刻计，停下当次两法都多预测 0.02475 m⁻¹。再收到一个停住后的读数，两点已无偏差，四点仍多出 0.021075。再过一条，四点仍多出 0.009925，到第三条才归零。<a href="../examples/lead-noise/stop.csv">急停逐次表</a>写的是预测目标误差，不能把这些数字当成曝光时的焦位误差。</p>
+<h2 id="首张是一项能直接查错的对照">首张是一项能直接查错的对照</h2>
+<p><a href="../afnight/lead.py">原程序</a>只有一个读数时保持原位。四点法在读数不足时实际使用 1、2、3 个点。第 1 条读数精确，第 2 条才开始带噪。两种误差共用第 2 条的同一个随机数，随后相关组才开始递推。因此满窗公式对四点法从<strong>第 5 条</strong>起适用。第 4 条虽已凑齐四点，最老的一条仍是精确的。计算早期方差时按实际条数取权重，只删掉精确读数对应的噪声项，无需重新归一。<a href="../examples/lead-noise/startup.csv">启动表</a>从编号 0 开始。</p>
+<p>最早的第 3 条读数在 155 ms 才送达，最晚的首张在约 142.857 ms 曝光。因此原网格的首张至多看到两条读数，有三项可检验的预测。</p>
+<ul>
+<li>在相同其余条件下，两种噪声配对的首张命中总数 <strong>640/640 组相同</strong>。</li>
+<li>同限速、同走法、同预测时距，<code>fit4</code> 与 <code>ramp</code> 的首张总数 384/384 组相同，<code>lead4</code> 与 <code>lead2</code> 也为 384/384 组相同。</li>
+<li><a href="../examples/lead-noise/opening.csv">主比较拆分</a>中，独立和相关两组首张都为慢侧 94,621、快侧 172,926，分母 320,640。去掉首张，后续各有 9,733,952 次判断，慢减快分别为 +6.555 和 −4.030 个百分点。两种误差下相对成绩的变化全部来自后续。</li>
+</ul>
+<p>这些核对依据汇总表，只能检查总数。相同输入的判断来自时序和程序规则。不同方法的走法、限速或提前量不同，首张当然仍可不同。若拍摄前已经连续跟焦，初始条件也会变化。</p>
+<h2 id="为什么不能由方差直接算命中率">为什么不能由方差直接算命中率</h2>
+<p>方差公式在读数和目标的非负裁切之前成立。实际仿真还会按当前命令位置、限速和<a href="rates-bound.html">步内走法</a>执行，再经过<a href="lag.html">一阶响应</a>，最后在曝光时比较几何离焦直径。两点直奔和两点匀速用的是完全相同的预测目标。即便如此，独立误差下快侧两者分别命中 51.848% 和 38.781%。仅凭 G 无法区分它们。</p>
+<p>相邻两条预测还共享读数。若重排 <code>Pᵢ − Pᵢ₋₁</code> 的系数，得到 <code>(w₀, w₁−w₀, …, −wₙ₋₁)</code>。把这组系数代入同一协方差公式，就得到<a href="../examples/lead-noise/variance.csv">方差表</a>的 <code>delta_gain</code>。它描述两次目标之差里的噪声。当上一步没走到目标时，当前指令需要走的距离还受之前位置影响。它也不能替代真实的速度或加速度记录。</p>
+<h2 id="如何复核">如何复核</h2>
+<p>在 <code>night-lab</code> 下用 Python 3.10 及以上标准库运行。脚本用精确分数核对闭式与协方差双重求和。再独立生成 131,072 组互不重叠的四读数窗口，固定随机种子 305731，独立和相关模型共用正态创新。模拟直接按秒解直线拟合的正规方程，没有调用上面的闭式权重。轨迹为 <code>0.4 + 0.20t + 0.12t²/2</code>，最新读数在 t = 0，窗口中四条读数都带噪声。</p>
+<pre><code class="language-powershell">python -B -m afnight.lead_noise
+python -B -m unittest discover -s tests -p test_lead_noise.py -v
+</code></pre>
+<p><a href="../examples/lead-noise/simulation.csv">8 组模拟</a>覆盖 h = 1.48 和 1.98、两种噪声及两种窗口长度。均值和样本方差与理论值的偏离均小于 1.18 个各自的标准误。对 N 个独立的正态窗口误差，理论方差为 v 时，均值和无偏样本方差的标准误分别为 <code>√(v/N)</code> 和 <code>v√(2/(N−1))</code>。程序用 5 个标准误作数值核查线，没有据此检验行人或机身。装有 NumPy 时测试还会向原预测器输入小扰动，逐项比对 1 至 4 个读数时的全部权重。没有 NumPy 时只跳过这项。</p>
+<p><a href="../examples/lead-noise/summary.json">输入与输出散列</a>采用 UTF-8、LF 换行。默认重算各表并与包内结果比较。加 <code>--out ./noise-replay</code> 可写到新目录。成片部分只重算<a href="../examples/transfer/grid.csv">既有网格</a>里的命中率、首张和差值，没有重新生成轨迹或运行镜头模型。来源、选择和限制见<a href="transfer.html">25 场验证</a>。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

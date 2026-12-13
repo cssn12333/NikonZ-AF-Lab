@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>把 Exiv2 的 0402 读取结果接回现有工具 · Nikon Z 补充研究</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head>
+<body id="note"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong><a href="../index.html">← 补充研究</a></div>
+<main lang="zh-CN"><h1>把 Exiv2 的 0402 读取结果接回现有工具</h1>
+<p><strong>给维护者的建议变了。</strong> <a href="https://github.com/Exiv2/exiv2/pull/9547">Exiv2 #9547</a> 已实现坐标和状态分组，2026-12-13 查询时仍为开放的合并请求。原先 0.28.9 报告里的现象可以复现，向上游反馈时改用<a href="PR-review.html">补充测试草稿</a>。没有向任何项目投稿。</p>
+<p><strong>后续独立取样。</strong> 在本节固定的 26 份文件以外，又找到六份 Z50II 位图和一份相同区域模式的矩形，三套读取路径逐份核验一致。新增的 244 个点名也与 ExifTool 对齐。详见<a href="../Bitmap-columns/README.html">点阵结构核查</a>，两次结果各自保留。</p>
+<h2>最有用的一点</h2>
+<p>在本次构建中，旧版给出完整的 80 字节，新分支能直接读出坐标等字段。再开 <a href="https://exiv2.org/manpage.html"><code>-u</code></a> 显示未知字段，可以读到 <code>Exif.NikonAf24.0x0008</code> 保留的 54 字节。它覆盖原块偏移 8 至 61。对本组位图从原块偏移 10 开始读，即跳过这 54 字节的前两字节。必须同时看机身型号、坐标可用标志、版本和长度。尚不能假定匿名字段名在下个版本仍然可用。</p>
+<p><a href="autofocus.py">小型读取程序</a>能把两个版本的结果转成相同的 JSON。给出有记录依据的矩形，或者按 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1635-L1669">ExifTool 13.68 的两张点阵表</a>推算的点名。后者由程序自己计算。相同的第 22 位，在 Z5II 读 A23，在 Z50II 读 B2。单凭点名不能推断主点、绿框、真实焦面或照片锐度。</p>
+<p>在含本说明的文件夹打开 PowerShell，替换 Exiv2 和待测文件路径。下例只读，输出不含照片、序列号和拍摄位置。请只处理可信来源。提供的代码需要 Python 3.11 或更高，未附带 Exiv2 程序。</p>
+<pre><code class="language-powershell">python -B ./autofocus.py C:/tools/exiv2.exe D:/photos/example.NEF
+</code></pre>
+<p>限 NIKON Z5_2 和 NIKON Z50_2，限当前测试的 0402、80 字节和字段组合。未知条件会报错，不能把报错算作未合焦。仅给出记录画布中的中心与宽高，未旋转、去畸变或换算为最终输出像素。标志 0 时即使六个数全是零，也没有有效矩形。参看 <a href="https://github.com/Exiv2/exiv2/blob/51d04e3ab33690ae6b04589a5a5f3df2e6164e9c/doc/nikon-afinfo2.md">PR 字段说明</a>、<a href="https://github.com/Exiv2/exiv2/blob/51d04e3ab33690ae6b04589a5a5f3df2e6164e9c/src/tiffimage_int.cpp#L439-L469">字段布局与保留区</a> 和 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L4923-L5070">ExifTool 的对应实现</a>。</p>
+<h2>在同一批输入上比较</h2>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th style="text-align: right;">规模</th>
+<th>实际检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z5II 公开文件</td>
+<td style="text-align: right;">13 位图，4 矩形</td>
+<td>13 份共 369 个点名，按文件保留重复，与冻结的 ExifTool 表逐项一致</td>
+</tr>
+<tr>
+<td>Z50II 公开文件</td>
+<td style="text-align: right;">9 矩形</td>
+<td>矩形和画布均一致。这份固定清单没有 Z50II 位图</td>
+</tr>
+<tr>
+<td>D750 旧版 0100</td>
+<td style="text-align: right;">1 实拍，1 合成</td>
+<td>两个版本的 AF 标签输出一致。专用于两台 Z 的小工具拒绝此型号</td>
+</tr>
+<tr>
+<td>自行生成的空白 JPEG</td>
+<td style="text-align: right;">532 位图，12 矩形</td>
+<td>单位置位 530 例、同块跨机身两例、两机身各三种模式和两种结果的矩形。544 个 80 字节块在改写 Artist 后均保留</td>
+</tr>
+<tr>
+<td>独立 EXV 元数据</td>
+<td style="text-align: right;">4 种内容配置 × 4 种字节序</td>
+<td>16 例全过，包括 8 个内外字节序相反的样本。与 JPEG 共享测试逻辑，不计作实拍</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个 0402 块都要求旧版给出的字节等于原始块，再用新分支的版本、十个数值和三处未命名字节重建整块。26 份真实输入共 2,080 字节，544 份合成 JPEG 共 43,520 字节，逐字节相同。真实输入中另有 182 个非空数值逐项与冻结表相符。其余 78 个是 13 份位图的六个零，ExifTool 在这批位图上不输出对应几何值。不能把空值说成数值零。26 份含同次拍摄的一对 JPEG 与 RAW，所有 0402 实拍输入的结果码都是 1，0 只来自合成。</p>
+<ul>
+<li><a href="paired.json">父提交与新分支</a>和<a href="release.json">发行版与新分支</a>分别记录程序散列和计数。两个比较各生成 572 行数据，<code>audit.csv</code> 的 SHA-256 均为 <code>8dd4eaab8aa514cdf01ac833fe858d0ea74f19e4c3261a4b7694c6d7ac826b16</code>。<code>release.json</code> 的 <code>parent_sha256</code> 指这轮对照侧的官方 0.28.9 可执行文件。</li>
+<li>单独检查单文件读取路径。三个版本各读 16 个 EXV、26 个 0402 文件，均与相应参考相符，三次均拒绝 D750。命令行的两个自编译版本在 27 份完整文件上各报告 54 条 XMP 警告，原因是构建没有启用 XMP。官方 0.28.9 无这两类警告。不能据此评价 XMP 支持。</li>
+<li>另用本机可执行文件路径替代上游测试框架入口，运行<a href="https://github.com/Exiv2/exiv2/blob/51d04e3ab33690ae6b04589a5a5f3df2e6164e9c/tests/bugfixes/github/test_nikon_afinfo2.py">上游原测试</a>中几何与字节序、相位区域模式、写回保留三项，全过。未运行上游完整测试套件。没有改动任何实拍输入。</li>
+</ul>
+<h2>复现</h2>
+<p>两份源码分别取自<a href="https://github.com/Exiv2/exiv2/commit/6c0f61e1289bbb7688379ed60f052459206638f8">父提交 6c0f61e1</a>和<a href="https://github.com/Exiv2/exiv2/commit/51d04e3ab33690ae6b04589a5a5f3df2e6164e9c">分支 51d04e3a</a>。本机按提交文件树核验所用新源码，再从父提交取六份修改过的 C++ 源文件，逐段应用官方差异并核对产物散列。以相同选项各构建一次。二者命令行版本显示都为 1.00.0.9，需用提交号区分。额外对照为 <a href="https://github.com/Exiv2/exiv2/releases/tag/v0.28.9">Windows x64 0.28.9</a>。</p>
+<p>本机为 Windows、MinGW GCC 13.2、CMake 3.29、C++20、Python 3.13.7。用 <code>MinGW Makefiles</code>、<code>Release</code>、<code>-O0 -DNDEBUG</code>，关掉共享库、INIH、PNG、XMP、BMFF、Brotli、WebReady、NLS、Video、示例和 LensData，启用 exiv2 命令行。运行时确保相应编译器的动态链接库可用。不同构建不要求可执行文件散列相同。</p>
+<p><strong>不用照片的最小复查</strong>只需<a href="review.py">review.py</a>和两份 Exiv2。把旧版放前面。程序会在当前目录生成临时 EXV 并于结束时清理。</p>
+<pre><code class="language-powershell">python -B ./review.py C:/tools/parent/exiv2.exe C:/tools/pr/exiv2.exe
+</code></pre>
+<p><strong>重算整组</strong>还需要 AF Lab v0.2.0 的 night-lab 目录和 Pillow。<a href="compare.py">compare.py</a>默认只生成并读取空白 JPEG。加 <code>--rewrite-synthetic</code> 才向本轮自行生成的 544 张空白图写入 512 字符的 Artist。可选的 <code>--inputs</code> 后列出完整文件所在目录，按该版 <code>night-lab/examples/afcompat/sources.csv</code> 的名字、大小和 SHA-256 校验 27 份文件，读前读后各查一次。所有输入均由使用者按自身权限提供。脚本不联网。输出目录必须还不存在。</p>
+<pre><code class="language-powershell">python -B ./compare.py C:/tools/parent/exiv2.exe C:/tools/pr/exiv2.exe ../../night-lab ./run-synth --rewrite-synthetic
+python -B ./compare.py C:/tools/parent/exiv2.exe C:/tools/pr/exiv2.exe ../../night-lab ./run-all --rewrite-synthetic --inputs D:/sources
+</code></pre>
+<p>本补充只含原创检查代码、说明和汇总。未分发照片、上游源码和二进制。原创部分尚待作者选定许可。</p></main>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>

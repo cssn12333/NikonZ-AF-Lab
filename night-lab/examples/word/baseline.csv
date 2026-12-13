@@ -1,0 +1,17 @@
+group,metric,unit,n,observed,uniform,fixed_center,shuffled,shuffled_sd,different_n,different
+all,member,exposure,43,42.0,5.371237,34.0,35.642857,1.716516,43,35.218519
+all,member,mask_within_source,39,38.0,4.719064,30.0,31.76,1.699012,39,31.325
+all,fit7,exposure,43,42.0,0.311037,7.0,7.211039,2.435187,43,4.751852
+all,fit7,mask_within_source,39,38.5,0.297659,5.0,6.771515,2.344479,39,4.15
+CC0,member,exposure,11,10.0,0.959866,4.0,7.0,1.136182,11,6.7
+CC0,member,mask_within_source,11,10.0,0.959866,4.0,7.0,1.136182,11,6.7
+CC0,fit7,exposure,11,11.0,0.137124,2.0,1.818182,1.244492,11,0.9
+CC0,fit7,mask_within_source,11,11.0,0.137124,2.0,1.818182,1.244492,11,0.9
+OP,member,exposure,4,4.0,0.648829,4.0,4.0,0.0,4,4.0
+OP,member,mask_within_source,3,3.0,0.48495,3.0,3.0,0.0,3,3.0
+OP,fit7,exposure,4,3.0,0.013378,0.0,1.0,0.912871,4,0.333333
+OP,fit7,mask_within_source,3,2.5,0.010033,0.0,0.833333,0.849837,3,0.0
+PB,member,exposure,28,28.0,3.762542,26.0,24.642857,1.286669,28,24.518519
+PB,member,mask_within_source,25,25.0,3.274247,23.0,21.76,1.263223,25,21.625
+PB,fit7,exposure,28,28.0,0.160535,5.0,4.392857,1.883625,28,3.518519
+PB,fit7,mask_within_source,25,25.0,0.150502,3.0,4.12,1.795996,25,3.25

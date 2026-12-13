@@ -1,0 +1,239 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>0x0056 偏移 12 能证明正在做像素位移吗 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="shift.md">Markdown</a></div></nav><article><h1 id="0x0056-偏移-12-能证明正在做像素位移吗">0x0056 偏移 12 能证明正在做像素位移吗</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#已有的独立研究">已有的独立研究</a></li>
+<li><a href="#两份可复查的完整原片">两份可复查的完整原片</a></li>
+<li><a href="#45-份公开文件头的分组">45 份公开文件头的分组</a></li>
+<li><a href="#偏移-4-低字节漏报是另一个独立问题">偏移 4 低字节漏报是另一个独立问题</a></li>
+<li><a href="#离线复核">离线复核</a></li>
+</ul>
+</div>
+</details>
+<p><strong>不能把字节值 1 当作跨机型的充分证据。</strong> 两份可公开复查的完整原片分别提供了时间和拍摄设置上的反例。按原版 ExifTool 13.68，它们都显示 <code>PixelShiftActive=Yes</code>。独立读取 Nikon MakerNote 的 0x0056 后，确认第 12 偏移字节的确为 1。争议在于字段解释，字节的读取结果一致。</p>
+<p><a href="../examples/shift/catalog.csv">样本清单与哈希</a> · <a href="../examples/shift/models.csv">机型汇总</a> · <a href="../examples/shift/counterexamples.csv">两份反例</a> · <a href="../examples/shift/summary.json">核验摘要</a> · <a href="../examples/shift/upstream.html">给上游的英文复核草稿，未发送</a></p>
+<h2 id="已有的独立研究">已有的独立研究</h2>
+<p><a href="https://github.com/kuolas/raw-files/pull/260">kuolas/raw-files 的 PR #260</a> 于 2026-12-01 合并，已指出偏移 12 在作者的 Z9 连拍里也会为 1。<a href="https://github.com/kuolas/raw-files/blob/55e4ac199ad12190e099f078ae03b45e873730f8/docs/formats/nef/makernote-and-metadata.md#L2544-L2571">项目的实测说明</a>涉及 41 个公开样本和作者自有的 2,571 个 Z9 文件。公开部分与本研究的 41 份描述来自同一归档，未作为新增样本。私人样本只引用作者结论，未在本地验证。<a href="https://github.com/kuolas/raw-files/blob/55e4ac199ad12190e099f078ae03b45e873730f8/src/formats/makernote/nikon/metadata.rs#L195-L239">Rust 实现</a>读取偏移 8 的四字节序号，没有用起始描述的低字节作有效性判断。本次复核补充整文件摘要、Zf 的手册对照及下文的漏报样例。</p>
+<p><a href="shift_positive.html">像素位移阳性对照的后续调查</a>还比较了两个开源项目对 0x005E、0x0056 的联合判断。手头没有经过独立核验的原厂像素位移整组 NEF。</p>
+<h2 id="两份可复查的完整原片">两份可复查的完整原片</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th><a href="https://raw.pixls.us/">raw.pixls.us</a> ID</th>
+<th>机型、固件记录</th>
+<th>可独立交叉检查的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://raw.pixls.us/getfile.php/5147/nice/Nikon%20-%20Z%209%20-%208bit%208bit%20compressed%20%283%3A2%29.NEF">5147</a></td>
+<td>Z9，01.00.k0</td>
+<td><a href="https://raw.pixls.us/json/getrepository.php?set=all">公开清单</a>标注 2022-02-05。尼康在 2023 年 9 月发布 Zf 时，明确说明它是<a href="https://www.nikonusa.com/press-room/z-f-wwa">首款支持像素位移拍摄的尼康相机</a>。同一批 5146、5148 的偏移 12 也为 1。</td>
+</tr>
+<tr>
+<td><a href="https://raw.pixls.us/getfile.php/6885/nice/Nikon%20-%20Z%20f%20-%2014bit%2014bit%20compressed%20%283%3A2%29.NEF">6885</a></td>
+<td>Zf，01.00.h0</td>
+<td>机身记录 AF-C、机械快门、减震开。<a href="https://onlinemanual.nikonimglib.com/zf/en/psm_pixel_shift_shooting_150.html">Zf 手册</a>说明像素位移采用电子快门，使用自动对焦时固定 AF-S，不能同时使用减震。同批 6886、6887 的这些字段也相同。</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一条依据是归档日期和发布历史，不依赖机身时钟。第二条联合三个独立字段，对照该型号手册。元数据可以反映设定而非实际执行过程，不能据此还原传感器运动。两份原片同时收到同一个肯定标签，足以说明仅凭该输出筛选真实像素位移序列会有风险。</p>
+<p>整文件 SHA-256 与归档清单一致。两份完整 NEF 校验前缀后，再以 ExifTool 重读。白名单中的拍摄和连拍字段与只读头部一致。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">字节数</th>
+<th>完整文件 SHA-256</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5147</td>
+<td style="text-align: right;">35,592,704</td>
+<td><code>e113deb305d84153b26251ce259d1f839be1f36b048cbe83a4548cbda806c0f5</code></td>
+</tr>
+<tr>
+<td>6885</td>
+<td style="text-align: right;">31,109,991</td>
+<td><code>83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="45-份公开文件头的分组">45 份公开文件头的分组</h2>
+<p>清单选取 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a> 条目。在所用快照中取六款目标机型的 41 份 NEF，另选 Z6、Z5、Z6 II、Z7 II 各一份作格式对照。Z5II 的 11 份直接从前期已校验原片读取头部。其余 34 份按顺序限速读取，保留到完整 MakerNote 尾部为止。截取长度与前缀哈希均见清单。程序逐份检查前缀，另对上面的两份做整文件核验。未把前缀哈希当成整文件哈希。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>机型</th>
+<th style="text-align: right;">份数</th>
+<th style="text-align: right;">无 0x56</th>
+<th style="text-align: right;">偏移 12 为 0</th>
+<th style="text-align: right;">偏移 12 为 1</th>
+<th style="text-align: right;">有连拍描述</th>
+<th style="text-align: right;">被原版漏掉的描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z9</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Z8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Zf</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Z5II</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Z50II</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Z6III</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>四款早期机型</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>独立读取小端 TIFF → ExifIFD → Nikon Type 3 → 0x0056。仅解码前四字节为 <code>0100</code>、长度 16 的结构，偏移均为零基。交叉核对 0x0007 对焦模式、0x0034 快门模式、0x0089 拍摄模式和 0x001F 内偏移 4 的减震值。再与 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L12299-L12363">ExifTool Nikon.pm</a> 的数值输出对照。45 个头部都因刻意截短而有 <code>Bad SubIFD directory</code> 警告。完整 5147 另有 <code>[minor] Data too short for AutoCaptureOffset</code>，完整 6885 无上述警告。未知警告会导致复核停止。</p>
+<h3 id="哪些解释仍有可能">哪些解释仍有可能</h3>
+<ul>
+<li>在有 0x0056 的 41 份中，偏移 12 与偏移 4 开始的四字节起始描述非空、<code>ShootingMode &amp; 1</code> 两项判断均完全一致。15 份为 1 的记录中，14 份的序号恰为 1，另 1 份为 3。它不像简单的“已经到达第二帧”标记。</li>
+<li>这批样本<strong>没有任何一种机型同时覆盖两种取值</strong>。不能区分连续释放模式、存在序列记录、拍摄类型标志或其他共同变化的状态。另一个菜单字段 <code>PixelShiftShooting</code> 仅在 12 份 Z6III 中读到，均为 0。其余缺失值不能当作菜单关闭。</li>
+<li>0x0056 中的 1 也有可能在真正像素位移拍摄时出现。本次没有取得经独立确认且可自由复核的原厂像素位移序列。<a href="https://onlinemanual.nikonimglib.com/z8/en/psm_pixel_shift_shooting_156.html">Z8 手册</a>和<a href="https://www.nikon.co.uk/en_GB/learn-and-explore/magazine/gear/nikon-z8-gets-firmware-update-3.00">尼康的 3.00 固件说明</a>说明该机型能组合焦点变化和像素位移。当前 3 份 Z8 的固件记录只到 01.00.j0，无法检验源码注释中提到的 3.00 组合模式。核查时 ExifTool <a href="https://exiftool.org/forum/index.php?topic=17835.0">相关论坛主题</a>显示论坛不可用，未用作证据。</li>
+</ul>
+<p>下一步最有区分度的对照是在同一机身和固件上，分别取得单张、连拍模式下只触发一张、正常多张连拍、完整像素位移序列。若机身支持，再加普通焦点变化和两者组合。用独立的菜单记录和 NX Studio 对整组的识别核验正例。比较完整 16 字节、菜单字段和释放方式，保留零值与缺失值的区别。现阶段不建议重命名偏移 12，也不应因该值为 1 就剔除连拍。</p>
+<h2 id="偏移-4-低字节漏报是另一个独立问题">偏移 4 低字节漏报是另一个独立问题</h2>
+<p><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L12310-L12356">提取器的条件判断</a>先检查偏移 4 的一个字节，再读取以同一位置为起点的 32 位描述。实际有描述的 15 份中，只有下面两份低字节为 0，原版 13.68 的五个连拍字段也恰在这两份全部空缺。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>偏移 4 的四个字节</th>
+<th style="text-align: right;">起始号</th>
+<th style="text-align: right;">顺序号</th>
+<th style="text-align: right;">当前文件号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5147</td>
+<td>00 02 20 03</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>6885</td>
+<td>00 05 20 03</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部 15 份满足“起始号 + 顺序号 − 1 = 当前文件号”。6 份 Z9/Zf 的起始类型码均为 0，9 份 Z50II 为 2。虽然 ExifTool 把类型 0 打印为 JPG，但归档中这 6 份都是 NEF 载体，不能据这个码断定当前文件或配对文件的格式。修正连拍起始描述的非空判断不需要先决定偏移 12 的含义。</p>
+<h2 id="离线复核">离线复核</h2>
+<p>在 <code>night-lab</code> 目录运行。仅使用 Python 标准库及未修改的 ExifTool 13.68，默认路径为 <code>../private/tools/Image-ExifTool-13.68/exiftool</code>。也可用 <code>--exiftool</code> 指定该版本的 Perl 入口或 Windows 可执行文件。命令会更新输出目录中的三个同名统计文件。</p>
+<pre><code class="language-powershell">python -m afnight.shift --source-dir ../private/night/shift/headers --full-dir ../private/night/shift/full --out ../private/night/shift/results
+python -m unittest discover -s tests -p &quot;test_shift*.py&quot; -v
+</code></pre>
+<p>没有两份完整原片时去掉 <code>--full-dir</code>，此时摘要不会声称已作完整校验。如需重建缺失头部，可显式追加 <code>--fetch</code>。只从固定站点按清单逐个请求，间隔至少两秒，按每个样本所需的前缀长度读取，校验通过才创建本地文件。程序不会自动下载完整原片。示例内只提供来源与校验清单、统计和两段必要的 CC0 字段，未放入原片或原始文件头。没有修改或联系上游。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

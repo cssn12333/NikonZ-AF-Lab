@@ -1,0 +1,14 @@
+{
+  "hashes": {
+    "afnight/reseat.py": "64b844e5b1d17ca9dc15f2d943d20b56dd4e4202c85245ea34fda12e359d8482",
+    "examples/reseat/protocol.json": "6a568019a94a3299610fa728d7ee0c78d13cc4b1e7e3f680d555e0d53b886847",
+    "examples/witness/protocol.json": "778086c01021a5520077c2ca71f5eb66387295411655f4a56f0403f8ab4974d3",
+    "afnight/wave.py": "e18350ff55c86d8c2a01ac541260363b1b4fe03d9ad9afeb17ac0125daffad0d",
+    "afnight/tri_target.py": "3176d024605620f9682b955b2467d262621eb587b11502790a09740e7b1ffae5",
+    "afnight/tri_vote.py": "445812b643777b59f79c7443b126a7a2cd48e2b611c3314922777591af77a650",
+    "afnight/tri_read.py": "e6142773970e8681180512379d68b506d3deacde02eae19a913770fb81263f77",
+    "afnight/tri_session.py": "f6c1b87acaa6901bbca0ccf65b84b81d759245ea6e0e08c11c81a60dda885d28",
+    "afnight/witness.py": "47424822a5dfb6b5229f2abe6b4f08d3292b0838d2cc92bedb92c4fa997963e1"
+  },
+  "pilot": false
+}

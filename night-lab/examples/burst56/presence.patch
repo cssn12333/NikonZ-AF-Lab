@@ -1,0 +1,10 @@
+--- a/lib/Image/ExifTool/Nikon.pm
++++ b/lib/Image/ExifTool/Nikon.pm
+@@ -12309,6 +12309,7 @@
+     },
+     4 => {
+         Name => 'BurstFlag',
++        Format => 'int32u',
+         RawConv => '$$self{BurstFlag} = $val; undef',
+         Hidden => 1,
+     },

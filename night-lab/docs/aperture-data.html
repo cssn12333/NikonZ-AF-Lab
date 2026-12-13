@@ -1,0 +1,245 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z5II 照片的两个 FNumber 能告诉我们对焦光圈吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="aperture-data.md">Markdown</a></div></nav><article><h1 id="z5ii-照片的两个-fnumber-能告诉我们对焦光圈吗">Z5II 照片的两个 FNumber 能告诉我们对焦光圈吗？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#三张照片连镜位码都相同">三张照片，连镜位码都相同</a></li>
+<li><a href="#哪个字段叫什么">哪个字段叫什么</a></li>
+<li><a href="#138-次-z5ii-拍摄中哪些规则会失败">138 次 Z5II 拍摄中，哪些规则会失败</a></li>
+<li><a href="#单看-24120mm-f4-s">单看 24–120mm f/4 S</a></li>
+<li><a href="#如何复核">如何复核</a></li>
+</ul>
+</div>
+</details>
+<p><strong>同一张照片可以有两个不同的 FNumber。</strong> 一个在标准 EXIF 里，记录拍摄 f 值。另一个在尼康的镜头数据里，读得出数值，却不知道它对应哪个时刻。仅凭第二个值，无法判断相机在某次 AF 测量时把光圈开到了多大。</p>
+<p>对 24–120mm f/4 S，现有 Z5II 清单正好暴露了一个缺口。8 张中 7 张拍在 f/4，1 张拍在 f/5。<strong>没有一张拍在 f/8，也没有一张收光圈拍的 AF-C。</strong> 想查收光圈会不会影响合焦，可以按<a href="aperture.html">固定焦位和重新对焦的 8 张对照</a>另拍。</p>
+<p><a href="../examples/aperture-data/records.csv">逐次记录</a> · <a href="../examples/aperture-data/codes.csv">原始码分布</a> · <a href="../examples/aperture-data/groups.csv">按条件计数</a> · <a href="../examples/aperture-data/settings.csv">Z5II 逐组明细</a> · <a href="../examples/aperture-data/summary.json">摘要与散列</a> · <a href="../afnight/aperture_data.py">复核程序</a></p>
+<h2 id="三张照片连镜位码都相同">三张照片，连镜位码都相同</h2>
+<p><a href="../examples/shift/catalog.csv">归档清单</a>中的这三份 NEF 都记录了 Z5II、机身固件字段 <code>01.00.d1</code>、NIKKOR Z 24–70mm f/4 S、镜头固件字段 <code>1.0.1</code>、24 mm、AF-A、1/400 秒、ISO 100 和拍摄光圈 f/7.1。它们的最大光圈码都是 1152，对应 f/4。再核对<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5925-L5955">镜位相关字段</a>，距离码同为 30685，步数码为 1，绝对镜位码为 16。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>归档 ID</th>
+<th>裁切与 NEF 压缩记录</th>
+<th style="text-align: right;">LensData 偏移 0x38 的整数</th>
+<th style="text-align: right;">换算 f 值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7736</td>
+<td>16∶9，高效率</td>
+<td style="text-align: right;">1248</td>
+<td style="text-align: right;">4.757</td>
+</tr>
+<tr>
+<td>7738</td>
+<td>FX 未裁切，高效率</td>
+<td style="text-align: right;">1488</td>
+<td style="text-align: right;">7.336</td>
+</tr>
+<tr>
+<td>7745</td>
+<td>FX 未裁切，无损</td>
+<td style="text-align: right;">1296</td>
+<td style="text-align: right;">5.187</td>
+</tr>
+</tbody>
+</table></div>
+<p>首两张相差 240 码，按这个字段的刻度相当于 1.25 挡。后两张连裁切方式也相同，差了 192 码，正好 1 挡。<strong>即使知道上段所有字段，也无法唯一推出 0x38。</strong> 这些差值没有测量叶片的动作。裁切、压缩组合确有变化，目标、照明以及按钮时序未受控制。不能把差异归因于压缩或 AF-A，也不能把相同的镜位码当作镜组物理位置相同的证明。</p>
+<p>这三张是看到差异后特意找的例子。把该组 11 张全列出来，仍然只有一种拍摄光圈 f/7.1，0x38 却有六种取值。1248 出现 2 次，1264、1280、1296 各 1 次，1472 有 4 次，1488 有 2 次。这里能直接读全部 11 份头部，无需解码像素，也就不受<a href="rows.html">行残差实验</a>只用其中 3 份无损原片的限制。</p>
+<h2 id="哪个字段叫什么">哪个字段叫什么</h2>
+<p>这里按原版 ExifTool 13.68 区分字段。<code>0x38</code> 从<strong>解密后的 LensData 块开头</strong>按字节从零数。它不能直接用作文件偏移。Z5II 样本的版本字串是 <code>0802</code>。在 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L2880-L2889">Nikon.pm 的分派条件</a>中，<code>0800</code>、<code>0801</code>、<code>0802</code> 共用名为 <code>LensData0800</code> 的表，块的前四字节保留，后续数据解密，表内按小端读取。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>ExifTool 名称</th>
+<th>在本次核对中的用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L1867-L1878">ExifIFD 0x829d</a></td>
+<td>FNumber</td>
+<td>无符号有理数，本文称拍摄 f 值。没有独立测量实际开口</td>
+</tr>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5890-L5909">LensData 0x36</a></td>
+<td>MaxAperture</td>
+<td>无符号 16 位数 <code>q36</code>，作最大光圈的记录值</td>
+</tr>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5890-L5909">LensData 0x38</a></td>
+<td>FNumber</td>
+<td>无符号 16 位数 <code>q38</code>，与上行同换算公式，源码没有给出采样时刻</td>
+</tr>
+<tr>
+<td><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5716-L5745">LensData 0x05</a></td>
+<td>AFAperture</td>
+<td>有单独的旧数据条件。这批 231 个头部的偏移 4 至 19 都为零，未触发这个字段</td>
+</tr>
+</tbody>
+</table></div>
+<p>0x36 和 0x38 由<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5814-L5825">新数据条件</a>控制。<a href="https://github.com/Exiv2/exiv2/blob/v0.28.7/src/nikonmn_int.cpp#L1590-L1625">Exiv2 0.28.7 的表</a>同样把十进制 56 命名为 FNumber，采用<a href="https://github.com/Exiv2/exiv2/blob/v0.28.7/src/nikonmn_int.cpp#L3901-L3913">同一公式</a>，表上明确写了参考 ExifTool。这两个实现不能当作两份独立的尼康定义。未找到把 0x38 绑定到对焦、待机、预览或曝光瞬间的厂商说明。两次出现 FNumber 也不表示相机做了两次独立的光圈测量。</p>
+<ul>
+<li>从整数 <code>q</code> 换算出 <code>N = 2^(q/384 − 1)</code>。1344 对应 5.656854，ExifTool 对此字段保留一位小数时显示 5.7。照片的标准 EXIF 可同时写着 5.6。比较两栏显示文字容易夸大这种小差别。</li>
+<li>反过来，令 <code>x = 384 × (1 + log₂(拍摄 f 值))</code>。保留小数，不先取整。f 值乘 √2 时增加 192 码。下面把 <code>|q38 − x| ≤ 16</code> 算作数值接近，约为 1/12 挡，另试 32 码即 1/6 挡。这个界限用于看结果对取整有多敏感，没有给器材制定精度标准。</li>
+</ul>
+<h2 id="138-次-z5ii-拍摄中哪些规则会失败">138 次 Z5II 拍摄中，哪些规则会失败</h2>
+<p><a href="cohort.html">三清单合并</a>的 231 个文件头里有 35 对同拍 JPEG 和 NEF。合并后 196 次拍摄，主组只取 Z5II 的 138 次，机身固件字段均为 <code>01.00.d1</code>。以下是既有样本的探索性比较，事先已见到<a href="aperture.html">两份清单外的样片</a>。比较计数前确定了主组、16 和 32 码界限，以及 1344 和 1412 两个候选上限。后续再查相同镜位的反例。重复场景、同一来源集中拍摄都可能影响次数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Z5II 拍摄 f 值</th>
+<th style="text-align: right;">次数</th>
+<th style="text-align: right;">0x38 与拍摄值接近，16 码内</th>
+<th style="text-align: right;">32 码内</th>
+<th style="text-align: right;">恰为 1344</th>
+<th style="text-align: right;">恰等于 0x36</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≤ 5.6</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">61</td>
+<td style="text-align: right;">32</td>
+</tr>
+<tr>
+<td>&gt; 5.6</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>共计</td>
+<td style="text-align: right;">138</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">103</td>
+<td style="text-align: right;">91</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能否把 0x38 当成拍摄光圈？</strong> f 值不超过 5.6 的 96 次都差不到 6 码。其余 42 次中，35 次低于拍摄值超过 16 码，2 次高于拍摄值超过 16 码。后两次都是 f/7.1 对 1488，超出约 18.12 码，放宽到 32 码就归入接近。仅 1344 这一个码，已经对应了 f/5.6、6.3、7.1、8、10、11、16 七种拍摄值。</p>
+<p><strong>能否把 0x38 当成最大光圈？</strong> 138 次均用标称最大光圈恒定的镜头，<code>q36</code> 与标称值换算码都相差不超过 16。只有拍摄 f 值也落在最大光圈附近的 32 次读到 <code>q38 = q36</code>，其余 106 次均为 <code>q38 &gt; q36</code>。六次 AF-C 全都属于前 32 次，缺少收光圈后的 AF-C 对照。</p>
+<p>这里还有一处容易混淆的缺项。231 个 ExifIFD 均未读到 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L2372-L2402">ApertureValue 或 MaxApertureValue</a>，无法用它们独立核实。标称范围取自 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L3048-L3058">ExifIFD LensInfo</a>，已和 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L2252-L2259">Nikon Lens</a> 的四个有理数逐一核对。二者在所有文件中都相同。其他机身中有可变最大光圈变焦镜头，两个端点的标称值不能直接给出中间焦段的最大光圈。</p>
+<p><strong>能否假定 0x38 到 1344 就停止增加？</strong> 数值上试算 <code>max(q36, min(x, 上限))</code>。以 1344 为上限时，有 126/138 次在 16 码以内，但其中 96 次的拍摄 f 值本来就不超过 5.6。真正能拉开差异的 42 次中只有 30 次符合。将上限换成 1412 则有 0/42 次符合。把容差放宽至 32 码，这两项仍为 30 和 0。两个简单规则都有反例，不能由频数高推断固件强制采用某个光圈。</p>
+<h3 id="大于-f56-的-42-次能分清对焦模式的影响吗">大于 f/5.6 的 42 次，能分清对焦模式的影响吗？</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>对焦模式</th>
+<th>镜头型号</th>
+<th style="text-align: right;">ExposureProgram</th>
+<th style="text-align: right;">次数</th>
+<th style="text-align: right;">0x38 为 1344</th>
+<th>其余读数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AF-S</td>
+<td>24–70mm f/4 S</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td>无</td>
+</tr>
+<tr>
+<td>AF-A</td>
+<td>24–70mm f/4 S</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">0</td>
+<td>开头所列六种</td>
+</tr>
+<tr>
+<td>手动对焦</td>
+<td>50mm f/1.8 S</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">12</td>
+<td>OP-65 在 f/14 读到 1840，约 13.849</td>
+</tr>
+<tr>
+<td>AF-C</td>
+<td>无</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">—</td>
+<td>无从比较</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L2128-L2145">ExposureProgram</a> 的 3 表示光圈优先，1 表示手动曝光，0 表示未定义。另一个字段 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L2883-L2892">ExposureMode</a> 在这组 AF-A 照片里为 0，表示自动曝光。不能由此再指定一种具体的自动程序。手动对焦也有 1344，单靠这个码认不出 AF 是否启动。</p>
+<p>在这 42 次中，对焦模式与曝光程序一一对应。DKP-05 和开头的三张一样是 24–70mm f/4 S、镜头固件字段 1.0.1、24 mm、f/7.1，但 DKP-05 是 AF-S 和光圈优先，0x38 为 1344。对焦模式、曝光程序和素材来源一起变了。</p>
+<p>再把主组按机型与固件、镜头名与 ID 及固件、LensData 版本、焦距、对焦模式、两项曝光模式和拍摄 f 值分组。138 次得到 49 组，18 组有重复拍摄。只有开头那一组出现多个 0x38 码。拍摄 f 值大于 5.6 的部分，逐组数有 14/16 组全部是 1344，逐次数为 30/42。去掉对焦模式再分，全部 48 组中只有一组含两种对焦模式，即 LF2-01、02 的 AF-S 与 LF2-04 的 AF-C。三张都是 24–120mm f/4 S、120 mm、f/4，两个码都为 1152。<strong>现有数据分不开收光圈时对焦模式的影响。</strong></p>
+<h2 id="单看-24120mm-f4-s">单看 24–120mm f/4 S</h2>
+<p><a href="lens.html">原镜头清单</a>中 32 次的镜头固件字段均为 1.0.0，<code>q36</code> 均为 1152。Z5II 的 7 次 f/4 都读到 1152，另一次 LF2-36 在 82 mm、AF-S、f/5 读到 1280，约 5.040。其余 24 次来自 Z5、Z7、Z9，只有 7 次拍摄 f 值大于 5.6。其中 6 次为 1344，Z5 的 LPB-06 在 24 mm、f/22 读到 1356，约 5.781。无法据此把其他机型的规则套到 Z5II。</p>
+<p><a href="aperture.html">另查的 Fotopolis 两张照片</a>均为 Z5II、同款镜头、24 mm、AF-S。DSC_0282 在 f/5.6 读到 1344，DSC_0271 在 f/8 读到 1412，约 6.396，超过 1344 达 68 码。后一张直接提醒我们，原清单中 Z5II 的 18 次 AF-S 在拍摄 f 值大于 5.6 时都读到 1344，不能把这个现象外推到同一机型的其他拍摄。<strong>两张均未加入这里的 196 次，原清单中没有 1412。</strong> 也不能据这两张断定测距用了 f/6.4。主组没有美科 35mm f/1.8 或唯卓仕 85mm f/1.8 的样片。</p>
+<h2 id="如何复核">如何复核</h2>
+<p>在 <code>night-lab</code> 下用 Python 3.10 及以上标准库即可复算公开表。第一条命令核对清单身份、脱敏记录散列、差值和各表计数，不读取照片。分组表的 <code>zoom</code> 专指 24–120mm f/4 S，<code>gt56</code> 表示拍摄 f 值大于 5.6。各组有重叠，不要跨组相加。</p>
+<pre><code class="language-powershell">python -B -m afnight.aperture_data
+python -B -m unittest discover -s tests -p test_aperture_data.py -v
+</code></pre>
+<p>只想查一个文件时，可使用<a href="https://raw.pixls.us/getfile.php/7745/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%283%3A2%29.NEF">归档 7745</a> 的完整原片，SHA-256 为 <code>387d613e1f81e43a704bc349d7c64ef297880a8f306b001baf8be39856c532de</code>。用原版 ExifTool 13.68 实测下列读法，路径按实际位置替换。</p>
+<pre><code class="language-powershell">perl ./Image-ExifTool-13.68/exiftool -config '' -a -G1 -H -s -n -FNumber -MaxAperture -AFAperture -LensDataVersion ./7745.NEF
+</code></pre>
+<p><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/exiftool#L5253-L5272">选项</a> <code>-a</code> 允许重名标签，<code>-G1 -H</code> 显示组和十六进制编号，<code>-n</code> 关闭打印转换。这里会同时看到 <code>ExifIFD 0x829d = 7.1</code>、<code>Nikon 0x0038 = 5.18735821860404</code>、<code>Nikon 0x0036 = 4</code>、版本 <code>0802</code>。<code>-n</code> 显示的是公式换算值，直接读取整数用 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool.pod#L1617-L1628">Perl API 的 Raw</a>。本处两个光圈码没有额外的 RawConv，不能把这个读法直接套到<a href="lens.html">距离码</a>。</p>
+<p>如果持有有权使用的三份清单文件或足长前缀，按<a href="cohort.html">合并说明</a>用清单代号命名。需要 Perl、JSON::PP 和原版 ExifTool 13.68。输出目录须未存在。</p>
+<pre><code class="language-powershell">python -B -m afnight.aperture_data --gallery-dir ./inputs/gallery --shift-dir ./inputs/shift --lens-dir ./inputs/lens --exiftool ./Image-ExifTool-13.68/exiftool --out ./aperture-replay
+</code></pre>
+<ol>
+<li>对照<a href="../examples/gallery/headers.csv">图库</a>、<a href="../examples/shift/catalog.csv">归档</a>、<a href="../examples/lens/headers.csv">镜头</a>逐项核验前缀长度和散列，重建<a href="../examples/cohort/exposures.csv">配对表</a>。普通读取和开启未知字段读取都保留重名标签、关闭合成标签，按组名和编号筛选。两次的 0x36 与 0x38 的整数、换算值和打印结果逐份一致。沿用<a href="../afnight/lens_extract.py">原镜头脚本</a>的警告白名单，允许 NEF 前缀出现 SubIFD 或 GPS 目录警告，也允许 OrientationOffset、AutoCaptureOffset 数据过短的轻微警告。没有验证每个文件其余部分是否完整。</li>
+<li>第三遍在 ExifTool <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L14229-L14271">解密后、按表解释前</a>只读检查 LensData，直接解出小端整数，和 API 的 Raw 对照。再用 Python 的 <code>exp((q − 384) × ln(2) / 384)</code> 复算，与 Perl 的换算值在相对容差 <code>10⁻¹²</code> 内一致。231 份均通过，35 对同拍文件也逐对相符。两种读法共用 ExifTool 解密，只独立复核了字节位置、整数和算术。</li>
+<li>逐次表只在 11 份 Z5II 归档记录中保留附加对照列，其余留空。这些列取自 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L1867-L1878">ExposureTime</a>、<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Exif.pm#L2163-L2172">ISO</a>、<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L5925-L5955">距离及镜位</a>、<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1692-L1739">裁切和压缩码</a>。裁切读 Nikon 0x001b 第一个短整数，压缩读 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L12281-L12297">0x0051 内偏移 10</a>。归档沿用<a href="shift.html">原 CC0 筛选</a>。媒体样片遵循各站许可。示例没有原片、文件头、拍摄时刻、设备序列号或本机路径。</li>
+</ol></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

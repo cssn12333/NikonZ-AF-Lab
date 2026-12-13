@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>同样的 0402，为什么一台读 A23，另一台读 B2？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="afcompat.md">Markdown</a></div></nav><article><h1 id="同样的-0402为什么一台读-a23另一台读-b2">同样的 0402，为什么一台读 A23，另一台读 B2？</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#两套工具各自读到了什么">两套工具各自读到了什么</a></li>
+<li><a href="#可以提交的最小反例">可以提交的最小反例</a></li>
+<li><a href="#本地重跑">本地重跑</a></li>
+</ul>
+</div>
+</details>
+<p><strong>只看 0402 版本号不足以确定点阵形状。</strong> 把一段完全相同的 80 字节对焦信息放进两张空白 JPEG，只换机身名称，ExifTool 13.68 分别读出 A23 和 B2。两台机身都可写入 0402，这一点另有 26 份完整实拍文件验证。下面把真实文件、合成反例和解析建议分开。</p>
+<p><a href="../examples/afcompat/real.csv">实拍数值</a>　·　<a href="../examples/afcompat/sources.csv">文件来源与整文件散列</a>　·　<a href="../examples/afcompat/synthetic.csv">合成数值</a>　·　<a href="../examples/afcompat/request.html">英文需求草稿</a>　·　<a href="../afnight/afcompat.py">独立复现程序</a></p>
+<h2 id="两套工具各自读到了什么">两套工具各自读到了什么</h2>
+<p>对同一个文件运行 <a href="https://github.com/Exiv2/exiv2/releases/tag/v0.28.9">Exiv2 v0.28.9 Windows AMD64</a> 与 <a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L4923-L5070">ExifTool 13.68</a>。再按文件目录、Nikon MakerNote 与 0x00b7 偏移独立读数。26 份 0402 的 Exiv2 整块输出均与原字节完全相同，ExifTool 的点名或矩形、区域模式、检测方式、坐标可用性和结果值都与按字段复算相符。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>实拍文件</th>
+<th style="text-align: right;">数量</th>
+<th>Exiv2 读取</th>
+<th>ExifTool 与独立复算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z5II，位图</td>
+<td style="text-align: right;">13</td>
+<td>80 个字节，未拆分</td>
+<td>11 份 CC0 加两份 PB，按 13 行、23 列逐位置核对</td>
+</tr>
+<tr>
+<td>Z5II，坐标</td>
+<td style="text-align: right;">4</td>
+<td>同上</td>
+<td>单点 3 份，宽区域 S 1 份，均有完整画布和矩形</td>
+</tr>
+<tr>
+<td>Z50II，坐标</td>
+<td style="text-align: right;">9</td>
+<td>同上</td>
+<td>3D 跟踪，均为 5568 × 3712 的记录画布</td>
+</tr>
+<tr>
+<td>D750，0100 阳性对照</td>
+<td style="text-align: right;">1</td>
+<td>13 个具名子字段</td>
+<td>核型号和版本，旧字段语义不参与比较</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里按文件数检验解析程序。一张 JPEG 和一张 NEF 可以来自同一曝光。<a href="burst56.html">DK-04 的两个 JPEG</a>中只有 DKP-04 与 DK-04.nef 配对。已在其他章节用过的原片不能再计作独立拍摄。Z50II 的 9 份文件来自 <a href="https://raw.pixls.us/">raw.pixls.us</a> 7762–7770，含 3:2、1:1、16:9 各三种压缩，照片的最终画幅与 0402 内记录的坐标画布应分别处理。所有 0402 原件的结果均为 1，没有提供真实反例去验证 0 的含义。</p>
+<p><a href="https://github.com/Exiv2/exiv2/blob/v0.28.9/src/makernote_int.cpp#L912-L913">Exiv2 当前受测版本的选择表</a>列出旧版 0100 和 0101，<a href="https://github.com/Exiv2/exiv2/blob/v0.28.9/src/tiffimage_int.cpp#L342-L400">两种旧布局</a>将偏移 7 解释为主点。0402 在这里表示坐标是否可用。直接套旧表会把 0 或 1 当点号。已有<a href="https://github.com/Exiv2/exiv2/issues/646">上游讨论 #646</a>涉及 D850，不能据此认定 0402 也已经支持。此次只核验指定版本的命令行输出，没有测试各软件的额外解码、界面回放和写回。</p>
+<h2 id="可以提交的最小反例">可以提交的最小反例</h2>
+<p>在自动区域或 3D 跟踪的点阵条件下，从第 10 字节起按低位优先数。所有偏移和位索引从 0 起算。两张合成图都令第 12 字节为 64，也就是置位索引 22，模式 207，坐标标记 0。两张都没有指定主点。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>型号</th>
+<th><a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L1635-L1669">点名表</a></th>
+<th>索引 22 的行列</th>
+<th>读到的名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NIKON Z5_2</td>
+<td>299 位，13 × 23</td>
+<td>行 0，列 22</td>
+<td>A23</td>
+</tr>
+<tr>
+<td>NIKON Z50_2</td>
+<td>231 位，11 × 21</td>
+<td>行 1，列 1</td>
+<td>B2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这是合成输入对软件行为的检验。</strong> 本轮 Z50II 原片都走坐标分支，仍需实拍位图检验点阵命名。空白 JPEG 上的矩形只是字段载体，不代表那台相机会产生这些数值组合。未使用未知字节猜测主点，也不判断照片是否合焦。</p>
+<p>全部 545 项包括 530 个单位置位、上述同块双机、两台各三档区域模式乘两档结果的 12 项坐标对照，以及 1 个 D750 旧版对照。12 项将同一矩形与结果 0、1 分开编码，防止下游见到坐标就记作成功。受测工具的输出与预先设定的两种读取路径一致。Exiv2 保留原字节使下游仍可自行读取。</p>
+<h2 id="本地重跑">本地重跑</h2>
+<p>在 night-lab 下用已安装 Pillow 的 Python 运行。按实际位置填写两套程序路径。ExifTool 采用 Perl 脚本时还须有 Perl。Exiv2 受测压缩包的 SHA-256 为 <code>47b455d7102d5d3b92227e580c582d4c36f0291902dc70af95062c32852d3f1c</code>。</p>
+<pre><code class="language-powershell">python -B -m afnight.afcompat --exiv2 C:\tools\exiv2.exe --exiftool C:\tools\exiftool.exe --out ../private/check-0402 --save-fixtures
+</code></pre>
+<p>若要复核完整原片，按上方清单准备 27 个同名、同散列文件，可分多个目录。再运行一次，指定新输出目录，并加 <code>--manifest examples/afcompat/sources.csv --inputs ../private/full0402</code>。可以给 <code>--inputs</code> 多个目录。程序不联网，只匹配清单里的文件名，完整性检查通过才读取。若所用版本已增加子字段，程序会因与基线不同而停止，需要先核对新版行为。测试当前只支持这批文件的容器结构、模式和字段组合。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>旋转同一张纸靶，AF-S 绿框会变吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="orient-field.md">Markdown</a></div></nav><article><h1 id="旋转同一张纸靶af-s-绿框会变吗">旋转同一张纸靶，AF-S 绿框会变吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#第一次布置">第一次布置</a></li>
+<li><a href="#每次只做一次测量">每次只做一次测量</a></li>
+<li><a href="#正式轮怎样判断">正式轮怎样判断</a></li>
+<li><a href="#保存与核验">保存与核验</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/orient-field/index.html">打开离线记录页</a>　·　<a href="../examples/orient-field/print.html">打印单页 A4</a>　·　<a href="orient.html">查看合成位移实验</a></p>
+<p><strong>先试 4 次，正式再做 16 次。</strong> 只需要一页纸、能固定相机的支撑和一件可移开的近处参照物。每次记录重新对焦约 2 秒时，中央对焦点有没有变绿。无需拍连拍，也无需把照片交给程序。</p>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/focus_37.html">尼康 Z5II 对焦说明</a>说明了 AF-S 半按快门时的确认显示，提醒规则图案、平行于画面长边的线条可能造成困难，也明确指出未能合焦时有时仍会显示绿色。因此本轮只比较<strong>可见的确认显示</strong>。绿框不能证明照片清晰，照片变糊也不能用来反推相位像素在哪一行。</p>
+<h2 id="第一次布置">第一次布置</h2>
+<ol>
+<li>选 A4 纵向、实际大小或 100%，关闭页眉页脚。量一下横竖两把 50 mm 尺。建议都在 49.5–50.5 mm 内，否则先查缩放。沿虚线裁出两张 120 mm 方卡，分别贴在同样厚度的平板上。一次只挂一张。</li>
+<li>相机先横放。建议从 85 mm、f/4、约 3 m、稳定明亮的光线开始。照片模式选 <strong>AF-S、中央单点、关闭主体侦测</strong>。保持机身、镜头、光圈、焦距、曝光、照明和触发方式一致。确认半按快门确实能启动对焦。已设为仅 AF-ON 时可全程用 AF-ON，先核实松开后能重新起焦。</li>
+<li>卡面平行于传感器。用方卡边上的刻线和箭头找中心，用平板角上的限位固定位置。对焦框内只留中间的纹理，四周留余量。不要在图案中央画十字，避免相机借助额外边缘。可在支撑处标记方卡外缘，转动时保持中心与距离不变。</li>
+<li>在相机和卡片之间选一个固定近处位置，例如离机身约 1.5 m。用同一本封面清楚、容易合焦的书作为起点。每次把它放在该位置，遮住中央对焦框。独自操作时可用椅背托住，或选择手能移开的近处标记，先确认镜头能在这个距离合焦。</li>
+</ol>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>卡片</th>
+<th>箭头朝上，0°</th>
+<th>箭头朝右，90°</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T 条纹主靶</td>
+<td>黑白竖纹，各宽 3 mm</td>
+<td>同一张卡顺时针转 90°，变横纹</td>
+</tr>
+<tr>
+<td>C 宽频对照</td>
+<td>1.5、3、6 mm 方块拼成的不规则图案</td>
+<td>同一张对照卡转 90°</td>
+</tr>
+</tbody>
+</table></div>
+<p>两卡的图案区都为 102 mm 见方，设计黑色面积各占一半。C 提供多个方向、粗细不同且不按固定短周期重复的边缘。纸面反射、局部亮度、打印机走纸纹和空间频谱仍可能不同。这里的 6 mm 条纹周期是纸面长度，与合成实验中的 6 px 不等价。</p>
+<h2 id="每次只做一次测量">每次只做一次测量</h2>
+<p>打开<a href="../examples/orient-field/index.html">记录页</a>，先选“试拍 4 次”和“横机”。按顺序摆卡，网页里的 T、C 小图仅提示纸卡和箭头方向。<strong>角度始终按房间的上下左右记</strong>，从相机后面看纸靶。</p>
+<ol>
+<li>对近处的书启动对焦，确认后完全松开按键。移走书，看见远处纸靶已虚，确认旧绿框没有延续。每次都做这一步，不能沿用上一张卡的焦点。</li>
+<li>准备好后点“播放两声”。约 1 秒后第一声响起，按住触发对焦的按键。再过 2 秒第二声响起，<strong>先看当时的中央对焦点，再松手</strong>。只计这个时点，不等它之后是否再变绿。提示音要先试响。听不到时可改用固定节拍，整轮保持同一办法。网页不知道实际按键时刻，不能用来计毫秒延迟。</li>
+<li>点“已绿”“未绿”或“存疑”。能看清当时未变绿，包括仍在搜索或红色闪烁，就记未绿。起点没对好、纸卡移位、按错键或看不清端点，记存疑。按下一项继续，不能只重试失败的那次。上下次按钮仅用于查看和纠正误记。</li>
+</ol>
+<p>试拍含 T 和 C 各一对。四次无存疑且两次 C 都绿，表示流程可继续。试拍不判断方向。先导出试拍记录，再选“正式 16 次”。有困难时先解决起点、构图、照明或计时问题，另开试拍。不要根据哪一方向表现好再改条件。</p>
+<h2 id="正式轮怎样判断">正式轮怎样判断</h2>
+<p>正式轮共 8 对，每对是同一张卡的两个朝向。T 有 6 对，其中 3 对先竖纹、3 对先横纹。C 有 2 对，先后顺序相反。前后半程各安排 3 对 T 和 1 对 C，各有两对从 0° 开始。每次都先做近处预对焦。网页在此约束内生成顺序，开拍后不要换一份顺序。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>本轮判读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未做完、任一次存疑或 C 未达到 4/4 已绿</td>
+<td>不判断方向。保留原记录，先查操作与现场条件。</td>
+</tr>
+<tr>
+<td>上述条件已满足，6 对 T 至少 4 对只有同一个方向绿，反向独绿为 0 对</td>
+<td>通过方向筛查，值得换一天重新搭建复测。两向都绿或都没绿算平局，不算支持。</td>
+</tr>
+<tr>
+<td>6 对 T 全都两向绿</td>
+<td>当前条件未见方向差。不能证明两向等效。</td>
+</tr>
+<tr>
+<td>其他情况，包括两向全不绿</td>
+<td>无结论。不要从若干次失败挑出一组解释。</td>
+</tr>
+</tbody>
+</table></div>
+<p>这是预先选定的低成本筛查线。即使各对独立且无偏，恰有 4 对不平局时，其方向偶然全部相同的概率也有 2/16，即 12.5%。同一机位、同一纸靶的重复还可能相关。操作员能看出纹理方向，匿名号无法消除观察偏差。<strong>通过只表示值得复测。</strong> 当天多次改距离、换光或反复换顺序再挑一轮，都会增加偶然通过的机会。</p>
+<p>若第一轮出现方向线索，优先另日重搭横机复测。之后才考虑单独开“竖机”一轮，固定机身旋转方向，重对中心，保持纸靶角度仍按房间记。若优势随机身转动而交换，值得检查相机坐标相关的因素。若始终是房间里同一方向占优，先查纸面、光线和支撑。换机位也会改变投影和照明，任一结果都不能认定某种 PDAF 布局。各轮分开保存。</p>
+<h2 id="保存与核验">保存与核验</h2>
+<p>点“导出本地 CSV”，在下载目录核对文件后再离开。未做完也能导出，未记录的项保留“待记”。页面没有自动恢复功能。CSV 含批次、轮次、机身方向、次序、匿名号、配对、纸靶角度和观察。它不保存拍摄者、序列号、时间、图片或照片路径。程序只在当前页暂存记录，不上传。另在自己的记录中按批次记下镜头、机身、固件、光圈、距离和异常即可。</p>
+<p>本机用 Chrome 158 的 100% 打印输出核对过一页 A4，横纵 50 mm 标尺均约 49.999 mm，单条黑纹约 3.000 mm。已验桌面点击、手机尺寸触控仿真、提示音按钮状态、误记更正和导出的 CSV。尚未在实物打印机、手机扬声器或相机上验证。</p>
+<p>在 <code>night-lab</code> 内运行下面两条命令，可重新生成纸靶并运行测试。纸靶生成只需 Python 标准库，顺序和判读测试另需 Node.js。日常使用直接打开随附网页即可。</p>
+<pre><code class="language-powershell">python -B -m afnight.orient_field --out ../private/orient-field-print.html
+python -B -m unittest discover -s tests -p test_orient_field.py -v
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

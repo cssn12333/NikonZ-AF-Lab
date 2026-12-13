@@ -1,0 +1,32 @@
+{
+  "study": "Z8 04.24 500PF + FTZ AF-C Birds next-index validation. Exploratory re-analysis after seeing previous descriptive results and input coverage. No new experiment, no real-time guarantee.",
+  "rev": "3e77842768520eded453d0a0907fa7e2c874fd68",
+  "date": "2026-12-13",
+  "eligibility": "B06..B30, original adjacent indices with consecutive shutter counts. Start at t whenever row t has v3 raw hw_lens_enc and positive box_tenengrad. No filter on phase, lock, box changes or t+1 condition. Separately count missing at t and unavailable labels at t+1. No last row extrapolation or interpolation. Confirm raw=clean for these frames, never use burst-filtered codes in a feature.",
+  "outcomes": {
+    "move": "abs(raw code t+1 minus t) >= 10",
+    "drop": "2 * positive score t+1 <= positive score t, integer hundredths. Unknown label if next measurement absent."
+  },
+  "inputs": {
+    "history": "prefix-only per-burst features. start flag. log1p elapsed ms since previous eligible contiguous row, signed and absolute signed-log1p code difference, log1p mean of last up to 3 absolute steps, signed-log1p deviation from median of previous up to 3 codes. ln score, log score ratio to previous and its absolute value. log geometric mean of box dimensions, box xywh changed vs previous. Missing history filled with 0.",
+    "phase": "signed log1p and absolute log1p of pdaf_final_def plus log1p(pdaf_rel_span) and log1p(pdaf_contrast_span). No duplicate alias pdaf_defocus or constant pdaf_defocus_q8.",
+    "drive": "signed log1p and absolute log1p of (raw code minus lens_pos_at_drive) and of (drive_target_pos minus raw code), missing target neutral plus availability. log1p age capped to 200 ms and 65535 sentinel flag. Exclude servo_cmd_step and categorical solver status.",
+    "blocked": "No burst IDs, group names, absolute positions, full-burst statistics, actual_fps, time to next frame, previous or future labels, drive age as actual sensor latency, clean phase, fallback flags, t+1 box or exposure. All normalization on train folds only."
+  },
+  "models": [
+    "rate",
+    "history",
+    "phase",
+    "drive",
+    "full"
+  ],
+  "fit": "Rate = (events + 0.5)/(training n + 1). Other models all use history, last three add phase only, drive only or both. Logistic sum negative log likelihood + lambda/2 sum squared coefficients, intercept exempt, train mean/SD (ddof=0), constant columns set 0, clip standardized values to [-4,4], no class reweighting or tuning. Lambda=10.",
+  "splits": "Primary leave one group_id out. Also leave one burst out, leave one parent family (L4a-d and L6* coarsened to L4,L6), train only B06..18 test B19..30, and repeat group validation on nominal 20 fps only (exclude L6b-10fps and L6b-60fps). No samples outside the 25 bursts.",
+  "metrics": "Primary pooled Brier score and equal-burst mean Brier. Also log loss, average precision by tied cutpoints, AUROC, empirical prevalence, calibration bins [0,.05,.1,.2,.4,.6,.8,1] and operating point using each model's training-fold 80th percentile (>=, omit rate). No iid intervals. Report per-group and per-burst losses, paired wins, delete-one-burst sensitivity of fixed held-out predictions. Count events, bursts and groups with events.",
+  "slices": "On primary held-out predictions only: nominal fps, start parity, and prior direction study's same-frame filter requiring both endpoints steady, focus_result=1, same box, exposure and distance code. These restricted comparisons are retrospective diagnostics.",
+  "stress": "Refit on group splits for thresholds move>=5,>=20 and drop ratio>=1.5,>=3 and lambda=1,100 at primary targets. Refit group split with all predictors delayed by one additional record, versus same eligible contiguous triples without delay.",
+  "control": "Within each burst cyclically shift phase+drive together by independent random offsets from 1..(N-1) across eligible prediction rows, keeping histories and outcomes. Refit the full model in each primary fold and compare Brier improvement over history. Descriptive only: shifted variables can peek ahead by construction, series need not be stationary.",
+  "shifts": 199,
+  "seed": 684321,
+  "decision": "Call joint incremental evidence consistent only if full improves history in pooled and equal-burst Brier under group holdout, wins more than half the bursts, improves pooled Brier for held-out bursts and chronological test, and exceeds the 95th percentile shift gain. State all failures. Separately report phase and drive contributions with no causal interpretation."
+}

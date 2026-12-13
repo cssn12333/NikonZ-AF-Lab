@@ -1,0 +1,24 @@
+{
+  "status": "Exploratory extension proposed after reading frozen primary summaries. No changes to main models, folds, thresholds or decision criteria.",
+  "reasons": "The phase-only addition looked stronger than full; 7/78 declines were lost by trimming the first readable pair; drive performance differed at 60 fps. Diagnose temporal specificity, concentration, within-burst ranking and practical burden.",
+  "split": "Use group holdouts. Same penalty. Derive slices from primary predictions without refitting. Optional score-free models also compared on forward block.",
+  "slices": [
+    "first readable pair in each burst vs subsequent",
+    "same as direction analysis, nominal 20fps, exclude start, ordinary next interval (40-60ms, delta AF seq 5) as retrospective diagnostic only",
+    "B29..30 far target",
+    "B06..24 20 fps at near distance"
+  ],
+  "features": [
+    "history plus final defocus only signed and absolute",
+    "history plus absolute defocus only",
+    "history plus signed defocus only",
+    "history plus reliability and contrast only",
+    "history plus travel signed and absolute only",
+    "history plus target residual and availability only",
+    "history plus age only"
+  ],
+  "lag": "On same triples only, retain current history and substitute previous phase or previous drive or both. Evaluate alongside current version.",
+  "no_score": "Mask all three score-derived features for history, phase, drive, full on group folds and forward split. Scores still define eligibility and endpoint.",
+  "scoring": "Within-run AP and AUROC macro among bursts with both classes, where a constant has AP equal to prevalence, AUROC .5. First-vs-rest gains and primary calibration read as descriptive.",
+  "caution": "Not new data or an independent confirmation. Absolute position and pre/post-exposure alignment uncalibrated."
+}

@@ -1,0 +1,697 @@
+{
+  "schema": 1,
+  "demo": true,
+  "groups": [
+    {
+      "name": "MF",
+      "count": 1,
+      "order": "快门编号",
+      "blind_order": null,
+      "keys": 0,
+      "source": {
+        "empty": 1
+      },
+      "complete_start_ids": false,
+      "span_s": null,
+      "nominal_fps": null,
+      "median_ms": null,
+      "max_ms": null,
+      "notes": {},
+      "rows": [
+        {
+          "file": "SAMPLE_0000.JPG",
+          "decoded": "empty",
+          "key": null,
+          "number": null,
+          "pair": "single",
+          "gap": false,
+          "t_ms": 0.0
+        }
+      ]
+    },
+    {
+      "name": "A01",
+      "count": 4,
+      "order": "快门编号",
+      "blind_order": "快门编号",
+      "keys": 1,
+      "source": {
+        "low_byte": 4
+      },
+      "complete_start_ids": true,
+      "span_s": 0.42,
+      "nominal_fps": 7.143,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {
+        "info": [
+          "起始字段低字节为零，使用独立拆解值"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0112.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            112,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0113.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            112,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0114.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            112,
+            0
+          ],
+          "number": 3,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 280.0
+        },
+        {
+          "file": "SAMPLE_0115.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            112,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 4,
+          "blind_break": false,
+          "t_ms": 420.0
+        }
+      ]
+    },
+    {
+      "name": "B01",
+      "count": 3,
+      "order": "快门编号",
+      "blind_order": "快门编号",
+      "keys": 1,
+      "source": {
+        "match": 3
+      },
+      "complete_start_ids": true,
+      "span_s": 0.42,
+      "nominal_fps": null,
+      "median_ms": 210.0,
+      "max_ms": 280.0,
+      "notes": {
+        "error": [
+          "SAMPLE_0124.JPG 前后帧号不连续（差 2）",
+          "SAMPLE_0124.JPG 前后快门编号不连续（差 2）"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0121.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            121,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0122.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            121,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0124.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            121,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": true,
+          "blind_frame": 3,
+          "blind_break": true,
+          "t_ms": 420.0
+        }
+      ]
+    },
+    {
+      "name": "A02",
+      "count": 3,
+      "order": "快门编号",
+      "blind_order": "快门编号",
+      "keys": 1,
+      "source": {
+        "low_byte": 3
+      },
+      "complete_start_ids": true,
+      "span_s": 0.28,
+      "nominal_fps": 7.143,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {
+        "info": [
+          "起始字段低字节为零，使用独立拆解值"
+        ],
+        "warn": [
+          "首个记录的帧号不是 1，开头可能不全"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0137.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            136,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0138.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            136,
+            0
+          ],
+          "number": 3,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0139.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            136,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 280.0
+        }
+      ]
+    },
+    {
+      "name": "B02",
+      "count": 4,
+      "order": "快门编号",
+      "blind_order": "快门编号",
+      "keys": 1,
+      "source": {
+        "match": 4
+      },
+      "complete_start_ids": true,
+      "span_s": 0.42,
+      "nominal_fps": 7.143,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {},
+      "rows": [
+        {
+          "file": "SAMPLE_0145.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            145,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0146.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            145,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0147.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            145,
+            0
+          ],
+          "number": 3,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 280.0
+        },
+        {
+          "file": "SAMPLE_0148.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            145,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 4,
+          "blind_break": false,
+          "t_ms": 420.0
+        }
+      ]
+    },
+    {
+      "name": "A03",
+      "count": 4,
+      "order": "连拍帧号",
+      "blind_order": "自然文件名",
+      "keys": 1,
+      "source": {
+        "match": 4
+      },
+      "complete_start_ids": true,
+      "span_s": 0.42,
+      "nominal_fps": 7.143,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {
+        "warn": [
+          "缺少唯一快门计数，盲评统计预计按自然文件名排序，不继承连拍帧号",
+          "盲评统计预计顺序与预检不同，核查文件名回卷，暂不引用最长连续未清晰张数"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_9999.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            9999,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 4,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0001.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            9999,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0002.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            9999,
+            0
+          ],
+          "number": 3,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 280.0
+        },
+        {
+          "file": "SAMPLE_0003.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            9999,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 420.0
+        }
+      ]
+    },
+    {
+      "name": "B03",
+      "count": 3,
+      "order": "连拍帧号",
+      "blind_order": "自然文件名",
+      "keys": 1,
+      "source": {
+        "match": 3
+      },
+      "complete_start_ids": true,
+      "span_s": 0.42,
+      "nominal_fps": null,
+      "median_ms": 210.0,
+      "max_ms": 280.0,
+      "notes": {
+        "error": [
+          "SAMPLE_0204.JPG 前后帧号不连续（差 2）"
+        ],
+        "warn": [
+          "缺少唯一快门计数，盲评统计预计按自然文件名排序，不继承连拍帧号",
+          "预检发现的断点可能被盲评跨过，暂不引用最长连续未清晰张数"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0201.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            201,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0202.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            201,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0204.JPG",
+          "decoded": "match",
+          "key": [
+            1,
+            100,
+            201,
+            0
+          ],
+          "number": 4,
+          "pair": "single",
+          "gap": true,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 420.0
+        }
+      ]
+    },
+    {
+      "name": "A04",
+      "count": 3,
+      "order": "连拍帧号",
+      "blind_order": "自然文件名",
+      "keys": 1,
+      "source": {
+        "low_byte": 3
+      },
+      "complete_start_ids": true,
+      "span_s": 0.28,
+      "nominal_fps": null,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {
+        "info": [
+          "起始字段低字节为零，使用独立拆解值"
+        ],
+        "error": [
+          "SAMPLE_0232.JPG 至 SAMPLE_0234.JPG 快门编号与帧号增量不符，核对原件，暂停估计帧率"
+        ],
+        "warn": [
+          "缺少唯一快门计数，盲评统计预计按自然文件名排序，不继承连拍帧号"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0232.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            232,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0233.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            232,
+            0
+          ],
+          "number": 2,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0234.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            232,
+            0
+          ],
+          "number": 3,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 280.0
+        }
+      ]
+    },
+    {
+      "name": "B04",
+      "count": 3,
+      "order": "自然文件名",
+      "blind_order": "自然文件名",
+      "keys": 1,
+      "source": {
+        "low_byte": 2,
+        "unknown": 1
+      },
+      "complete_start_ids": false,
+      "span_s": 0.28,
+      "nominal_fps": null,
+      "median_ms": 140.0,
+      "max_ms": 140.0,
+      "notes": {
+        "info": [
+          "起始字段低字节为零，使用独立拆解值"
+        ],
+        "warn": [
+          "无可读 0x0056",
+          "缺少唯一快门计数，盲评统计预计按自然文件名排序，不继承连拍帧号"
+        ],
+        "error": [
+          "SAMPLE_0240.JPG 与 SAMPLE_0242.JPG 同一起始标识下帧号重复（1）"
+        ]
+      },
+      "rows": [
+        {
+          "file": "SAMPLE_0240.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            240,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 1,
+          "blind_break": false,
+          "t_ms": 0.0
+        },
+        {
+          "file": "SAMPLE_0241.JPG",
+          "decoded": "unknown",
+          "key": null,
+          "number": null,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 2,
+          "blind_break": false,
+          "t_ms": 140.0
+        },
+        {
+          "file": "SAMPLE_0242.JPG",
+          "decoded": "low_byte",
+          "key": [
+            1,
+            100,
+            240,
+            0
+          ],
+          "number": 1,
+          "pair": "single",
+          "gap": false,
+          "blind_frame": 3,
+          "blind_break": false,
+          "t_ms": 280.0
+        }
+      ]
+    }
+  ],
+  "warnings": [],
+  "settings": {
+    "Model": [
+      "NIKON Z5_2"
+    ],
+    "FirmwareVersion": [
+      "DEMO"
+    ],
+    "LensModel": [
+      "DEMO"
+    ],
+    "LensFirmwareVersion": [
+      "demo"
+    ],
+    "FocalLength": [
+      "85"
+    ],
+    "FNumber": [
+      "4"
+    ],
+    "ExposureTime": [
+      "0.000625"
+    ],
+    "ISO": [
+      "400"
+    ],
+    "Orientation": [
+      "1"
+    ],
+    "CropHiSpeed": [
+      "demo"
+    ],
+    "ExifToolVersion": [
+      "demo"
+    ],
+    "FocusMode": [
+      "AF-C"
+    ],
+    "AFAreaMode": [
+      "193"
+    ]
+  }
+}

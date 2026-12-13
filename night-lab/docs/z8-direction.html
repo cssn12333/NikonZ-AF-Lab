@@ -1,0 +1,399 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z8 连拍里，55 对两倍波动涉及多少次不同的变化？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="z8-direction.md">Markdown</a></div></nav><article><h1 id="z8-连拍里55-对两倍波动涉及多少次不同的变化">Z8 连拍里，55 对两倍波动涉及多少次不同的变化？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#数据筛选与复算">数据、筛选与复算</a></li>
+<li><a href="#共享照片和趟次集中度">共享照片和趟次集中度</a></li>
+<li><a href="#大步出现时上升和下降都更常见">大步出现时，上升和下降都更常见</a></li>
+<li><a href="#同框的两帧也可能紧邻一次换框">同框的两帧也可能紧邻一次换框</a></li>
+<li><a href="#从时序能分辨什么">从时序能分辨什么</a></li>
+</ul>
+</div>
+</details>
+<p><strong>27 对分数下降，28 对上升，涉及 17 趟连拍。</strong> 合并共享照片的相邻波动后有 46 个簇。其中 5 个簇先降后升，一张局部低分照片确实会贡献两次波动。公开表中未提供独立的清晰度盲评，无法据此数出多少张失焦，更无法把 46 个簇当成 46 次独立试验。</p>
+<p>镜位码与框内分数的方向也值得复查。在 53 对同时达到两倍波动和大镜位码差的照片中，<strong>51 对码升分降或码降分升</strong>。另外 2 对都来自同一趟、同一个先降后升的簇。两种读数在同一相邻区间的对应最明显。现有时间分辨率不足以判定哪一个物理过程先发生。</p>
+<p><img alt="逐趟升降和大镜位码差的时间对齐" src="../examples/z8-direction/direction.svg" /></p>
+<h2 id="数据筛选与复算">数据、筛选与复算</h2>
+<p>只读取 Tony-Liu217 公开研究的<a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/tree/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official">固定提交数据目录</a>。这是作者的 Z8 实验遥测版本 04.24，使用 500 PF + FTZ、AF-C、鸟类识别和室内静态鸟靶。此次只复算公开表，未接触原片、固件或用户相机。结果不适用于估算 Z5II 的实际失焦率。</p>
+<p>程序读取 <code>frames_cleaned.csv</code>、<code>bursts_cleaned.csv</code>、<code>cleaning_manifest.json</code>，逐个核验 SHA-256，核对 1,651 帧和 34 趟。筛出 B06–B30 共 25 趟。逐趟先核对原编号和快门号连续，再组成相邻对。两帧均须满足以下条件。</p>
+<ul>
+<li>稳态标记为 <code>STEADY_VALID</code>，<code>focus_result=1</code>，清洗后镜位码可读，且无回退标记。</li>
+<li>AF 框的中心坐标和宽高逐项相同，ISO、快门、光圈相同，距离码 <code>lens_dist_code</code> 非空且相同。</li>
+<li><code>box_tenengrad</code> 有限且为正。用百分之一单位整数比较，恰好达到阈值也计入。后帧分数至少为前帧的两倍记为升，至多为一半记为降。</li>
+</ul>
+<p>25 趟共有 1,272 个相邻区间，其中 1,266 个能读取两端镜位，6 个缺值区间都在 B18 开头。全部条件合计保留 699 对。框内梯度还会受纹理、抖动、降噪及锐化影响。这里的镜位码指实验记录的 <code>hw_lens_enc_clean</code>，与原厂照片字段 <code>LensPositionAbsolute</code> 的关系未经标定。码差取后帧减前帧，绝对值 ≥10 归为大步，其余含零归为小步。这是沿用的分组边界，未标定成位移、屈光度或合焦容差。</p>
+<p>在 <code>night-lab</code> 下用 Python 3.13 运行，仅用标准库。脚本全程离线，更新输出目录下六份同名结果。没有本地三份输入时，单测只跳过整表核对。</p>
+<pre><code class="language-powershell">python -m afnight.z8_direction --data ../private/data/z8 --out ../private/night/direction/results
+python -m unittest discover -s tests -p test_z8_direction.py -v
+</code></pre>
+<p>已知前次的 699 对、55 次两倍波动及大步组 53 次。在本次分解前将方向、共享帧、阈值、分层、共同窗口和循环错位方法写入本地方案，指纹见<a href="../examples/z8-direction/summary.json">汇总</a>的 <code>private_plan_sha256</code>。这是探索性复核。换框邻域归因、距离分层、放宽邻域和逐事件前后分类是看到首轮分解后追加的检查。</p>
+<h2 id="共享照片和趟次集中度">共享照片和趟次集中度</h2>
+<p>把一对照片看成连接两帧的边。只保留达到波动线的边，若相邻两条边共享中间照片就归为一簇。任何不合格、未达阈值或跨趟的区间都会断开簇。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>波动线</th>
+<th style="text-align: right;">降</th>
+<th style="text-align: right;">升</th>
+<th style="text-align: right;">涉及趟数</th>
+<th style="text-align: right;">不共享照片的簇</th>
+<th style="text-align: right;">单对簇</th>
+<th style="text-align: right;">两对簇</th>
+<th style="text-align: right;">至少三对的簇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.5 倍</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>2 倍</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>3 倍</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>在两倍线，55 对共用到 101 张不同照片。9 个两对簇中，5 个先降后升、2 个先升后降、2 个连续下降。先降后升的 5 个簇里，4 个首尾分数相差不到 1.5 倍，支持中间照片分数局部偏低。另两个局部高点也会被双计。若每张照片最多使用一次，本批两倍波动最多能取 46 对。即使照片不重叠，同一趟内部仍可能有持续状态，多趟也可能共享目标、机位和相机。</p>
+<p><a href="../examples/z8-direction/bursts.csv">逐趟表</a>中 B24 有 8 次，B19 有 6 次，B11、B13、B17 各 5 次。任取并列第三名，前三趟合计 19/55 次。按簇数重新排名，前三趟有 17/46 簇。删去事件数前三趟的三种组合后，都还有 14 趟共 36 次波动。下文的大步与小步分组按趟等权差仍有 30.69–32.08 个百分点。删去高值组是描述性压力测试。</p>
+<h2 id="大步出现时上升和下降都更常见">大步出现时，上升和下降都更常见</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>镜位码差</th>
+<th style="text-align: right;">合格对数</th>
+<th style="text-align: right;">分数降至一半或更低</th>
+<th style="text-align: right;">分数升至两倍或更高</th>
+<th style="text-align: right;">两者合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ +10</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26</td>
+</tr>
+<tr>
+<td>≤ −10</td>
+<td style="text-align: right;">76</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>绝对值 &lt; 10</td>
+<td style="text-align: right;">547</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>大步组 53/152（34.87%），小步组 2/547（0.37%），直接合并相差 34.50 个百分点。按每趟先算两组波动率之差，再给各趟相同权重，可比 24 趟中 17 趟为正、7 趟持平，均差 33.35 个百分点。B22 没有大步，无法做趟内比较。每次去掉一趟可比连拍，均差为 30.45–34.80 个百分点。分开只算下降或上升，等权差分别为 17.47 和 15.88 个百分点。各趟分母有时很小，留一范围只描述逐次去掉一趟对结果的影响。</p>
+<p>在全部 152 对大步中，不限制分数变化幅度，137 对码差与分差异号。只看两倍波动，异号 51/53，另外两对同号都在 <a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L1393-L1395">B29 的连续三帧</a>。补查逐趟表标注距离，约 5.012 m 组大步异号 125/137，约 8.913 m 组仍有 12/15。后者仅两趟、两倍波动仅一簇，不能由此认定远距离时方向反转。分数随镜位的变化方向还会取决于工作点落在最佳清晰位置的哪一侧。此处没有标定焦点前后。</p>
+<h3 id="非重叠对曝光与阈值">非重叠对、曝光与阈值</h3>
+<p>以原始零基帧号区分起帧奇偶，每一套内任一照片最多使用一次，两套之间会共享照片。下表的等权差仅使用同时有大、小步的趟。各分层互有重叠。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>子集</th>
+<th style="text-align: right;">大步波动 / 大步</th>
+<th style="text-align: right;">小步波动 / 小步</th>
+<th style="text-align: right;">可比趟数</th>
+<th style="text-align: right;">等权差（百分点）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偶数起帧</td>
+<td style="text-align: right;">26/70</td>
+<td style="text-align: right;">2/274</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">38.82</td>
+</tr>
+<tr>
+<td>奇数起帧</td>
+<td style="text-align: right;">27/82</td>
+<td style="text-align: right;">0/273</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">34.04</td>
+</tr>
+<tr>
+<td>ISO 640</td>
+<td style="text-align: right;">34/113</td>
+<td style="text-align: right;">2/458</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">30.54</td>
+</tr>
+<tr>
+<td>ISO 800</td>
+<td style="text-align: right;">19/39</td>
+<td style="text-align: right;">0/89</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">44.00</td>
+</tr>
+<tr>
+<td>无前景</td>
+<td style="text-align: right;">27/81</td>
+<td style="text-align: right;">1/309</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">32.84</td>
+</tr>
+<tr>
+<td>有前景</td>
+<td style="text-align: right;">26/71</td>
+<td style="text-align: right;">1/238</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">33.95</td>
+</tr>
+<tr>
+<td>约 10 fps</td>
+<td style="text-align: right;">1/9</td>
+<td style="text-align: right;">0/32</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7.14</td>
+</tr>
+<tr>
+<td>约 20 fps</td>
+<td style="text-align: right;">51/131</td>
+<td style="text-align: right;">1/393</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">38.60</td>
+</tr>
+<tr>
+<td>约 60 fps</td>
+<td style="text-align: right;">1/12</td>
+<td style="text-align: right;">1/122</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">7.02</td>
+</tr>
+</tbody>
+</table></div>
+<p>全部 25 趟均为 1/320 秒、f/5.6。ISO 800 只出现在无前景的约 20 fps 组。粗略帧率根据每趟首末帧时间和间隔数，按 &lt;15、15–40、&gt;40 fps 分组。约 60 fps 两趟为 JPG，其余为 NEF。全部大步中码差与分差异号在约 20 fps 为 123/131，在约 60 fps 仅 5/12。高速样本很少，记录格式及采样间隔也不同，无法把差异归于 ISO、快门、连拍速度或镜头设置。</p>
+<p>固定大步线为 10，改用 1.5 倍和 3 倍波动线，大步组分别有 97/152 和 17/152，小步组有 14/547 和 0/547。反过来固定两倍线，改大步线为 5 和 20，大步组分别有 53/291 和 50/76，小步组有 2/408 和 5/623。关联方向延续，差值大小明显依赖分组，无法据此推荐判废阈值。九种组合及分方向结果见<a href="../examples/z8-direction/sensitivity.csv">敏感性表</a>。</p>
+<h2 id="同框的两帧也可能紧邻一次换框">同框的两帧也可能紧邻一次换框</h2>
+<p>检查波动区间的前一步和后一步。若两侧都合格，则连续四帧满足相同条件。其余区间中，若相邻任一步两端的稳态、判定和分数仍合格，但框坐标或宽高改变，就列入邻近换框。其余归为其他边界，含趟首尾和距离码变化。三类互斥，中心对始终同框。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>中心对位置</th>
+<th style="text-align: right;">全部波动</th>
+<th style="text-align: right;">大步波动</th>
+<th style="text-align: right;">小步波动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两邻对均合格</td>
+<td style="text-align: right;">9/346</td>
+<td style="text-align: right;">8/51</td>
+<td style="text-align: right;">1/295</td>
+</tr>
+<tr>
+<td>邻近换框</td>
+<td style="text-align: right;">42/337</td>
+<td style="text-align: right;">41/94</td>
+<td style="text-align: right;">1/243</td>
+</tr>
+<tr>
+<td>其他边界</td>
+<td style="text-align: right;">4/16</td>
+<td style="text-align: right;">4/7</td>
+<td style="text-align: right;">0/9</td>
+</tr>
+</tbody>
+</table></div>
+<p>42/55 次波动集中在邻近换框的位置。只限连续四帧合格时，直接合并的组间差降至 15.35 个百分点。可比的 14 趟里 6 正、7 平、1 负，证据较弱。不能把相邻换框解释为这两帧评分区域已变，也不能排除跟踪、背景、画面微移等共同影响。筛掉边界也会主动排除最不稳定的片段。</p>
+<h2 id="从时序能分辨什么">从时序能分辨什么</h2>
+<h3 id="把码差序列循环错位">把码差序列循环错位</h3>
+<p>以“大步与两倍波动落在同一区间”的重合数为统计量。固定波动所在位置，在各段独立尝试镜位大步指示序列的所有循环平移，含零移。逐段得到重合数的计数分布，用整数卷积精确合并。对照保留各段的大步次数和循环次序。整趟对照只要求步可读，事件仍只标在原先合格位置。第二种对照在每个连续合格段内移动，保留筛选边界和段内大步比例。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>错位范围</th>
+<th style="text-align: right;">段数</th>
+<th style="text-align: right;">能改变重合数的段</th>
+<th style="text-align: right;">实际重合</th>
+<th style="text-align: right;">对照均值</th>
+<th style="text-align: right;">对照 5%–95% 分位</th>
+<th style="text-align: right;">≥ 实际值的平移组合占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整趟可读区间</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">19.50</td>
+<td style="text-align: right;">14–25</td>
+<td style="text-align: right;">8.87 × 10⁻²⁰</td>
+</tr>
+<tr>
+<td>连续合格段</td>
+<td style="text-align: right;">236</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">38.77</td>
+<td style="text-align: right;">35–43</td>
+<td style="text-align: right;">1.95 × 10⁻¹⁰</td>
+</tr>
+</tbody>
+</table></div>
+<p>单靠“某些趟大步多且波动也多，再在趟内任意错开”很难重现 53 次重合。保留短段后基准明显抬高，说明两者集中出现在同一段已能解释相当一部分重合。每段首尾相接是人为对照，实际过程未必平稳，各段也未必能独立交换相位。表中是给定错位规则下的组合占比，<strong>不能解释为偶然性概率或因果证据</strong>。方向分列及精确计数见<a href="../examples/z8-direction/summary.json">汇总</a>。</p>
+<h3 id="看同一批中心事件的前当后一步">看同一批中心事件的前、当、后一步</h3>
+<p>严格窗口要求中心区间两侧也连续合格，各偏移使用同一批中心。补充窗口仅要求邻区间两端镜位可读，允许邻区间换框，中心筛选不变。两者都不循环、不跨趟、不跨缺值。下表数字是中心事件与各步大码差的重合数，列间可重复。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>窗口</th>
+<th style="text-align: right;">可用中心对</th>
+<th style="text-align: right;">波动数</th>
+<th style="text-align: right;">前两步</th>
+<th style="text-align: right;">前一步</th>
+<th style="text-align: right;">同一步</th>
+<th style="text-align: right;">后一步</th>
+<th style="text-align: right;">后两步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>严格，两侧各一步</td>
+<td style="text-align: right;">346</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>严格，两侧各两步</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>可读，两侧各一步</td>
+<td style="text-align: right;">682</td>
+<td style="text-align: right;">52</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>可读，两侧各两步</td>
+<td style="text-align: right;">660</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">46</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">21</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../examples/z8-direction/lags.csv">错位表</a>的 <code>lag=+1</code> 表示前一步码差对当前分数变化，<code>lag=−1</code> 表示后一步。严格一步窗口内，前、当、后步对应的大步与小步波动率差依次为 7.88、15.35、6.84 个百分点。不同偏移仍会改变大步总数及可比趟数。相邻区间共享端点，隔两步才不共享，且严格两步窗口只剩 3 个事件。</p>
+<p>进一步把 52 个两侧可读的中心事件按相邻步分成互斥四类。下降和上升合并看，前后恰好对称。分开看，有一个可供复测的差别。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>中心分数变化</th>
+<th style="text-align: right;">仅前一步是大步</th>
+<th style="text-align: right;">仅后一步是大步</th>
+<th style="text-align: right;">两侧都是</th>
+<th style="text-align: right;">两侧都小</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>下降 26 次</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>上升 26 次</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p>仅保留单对簇，下降时两列单侧计数为 1 和 6，上升时为 9 和 2。放到相距两步的完整可读窗口，下降为 1 和 4，上升为 7 和 5。详见<a href="../examples/z8-direction/neighbors.csv">前后分类表</a>。这更适合作为“低分点附近是否常有一串较大镜位变化”的待检验线索。局部低点、求相邻差、共享端点和选框均可形成类似图样。两种读数在同一记录区间最常重合，<strong>无法确定镜片先动、画面先变或相机何时发出指令</strong>。</p>
+<p>下一轮若能取得固定靶区原图，应在看码值之前盲评同一目标，另算固定靶区与机身 AF 框两种分数，保留换框前后数帧和独立曝光时间参考。复查时按连拍趟记录，分开报告局部低点、局部高点及连续同向变化。验证方向时还需要独立标定镜位码相对于最佳清晰位置的两侧。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

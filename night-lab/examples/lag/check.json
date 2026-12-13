@@ -1,0 +1,12 @@
+{
+  "segments": 36,
+  "rows": 55296,
+  "max_error": 7.771561172376096e-16,
+  "plan_hash": "0f68ce1adb2e95c2d4881028c76e286487b075395fa65b2ad0bf719165744eac",
+  "sources": {
+    "lag.py": "bd1d42abe2340d858eaf1275b0e8b68162912be818b996859eb3f1ac698fe46a",
+    "rates.py": "4f21145d67c8f744ce571e90510aceefae6dd1f4bc3bbd3960b95b0d6d2f96ee",
+    "reachable_data.py": "224b5d27cfe37c2db516fc7dd3696483aaf837e79689a9bdb8f29705833d78dc",
+    "reachable.py": "4216a569c53fb79d58a08a893b71eb6321dc9c4ce673915be6cd6c8b3efc2eff"
+  }
+}

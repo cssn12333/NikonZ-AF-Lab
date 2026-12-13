@@ -1,0 +1,2 @@
+name,passed,eligible,worst,shortfall_pp,macro_pp,missing_continue_margin_pp,missing_stop_margin_pp,missing_reverse_margin_pp,background_continue_margin_pp,background_stop_margin_pp,background_reverse_margin_pp,clean_continue_margin_pp,clean_stop_margin_pp,clean_reverse_margin_pp,worst_duration_margin_pp,vs_hold_margin_pp,vs_linear_margin_pp,vs_age_margin_pp
+fade,8,0,missing_stop,2.12673611,-0.07233796,4.12673611,-2.12673611,-1.91145833,1.30555556,0.99826389,-0.82638889,1.0,1.34722222,1.0,-1.63888889,14.73003472,0.24609375,-0.74594907

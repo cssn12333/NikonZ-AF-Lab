@@ -1,0 +1,22 @@
+{
+  "code": "d1c0247e84d660d31bb5b9e5a66712707a1a20767d562c0160874b655bfd029d",
+  "criterion": {
+    "7744.NEF": false,
+    "7745.NEF": false,
+    "7746.NEF": false
+  },
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "protocol": "82e425450e548228e95e1fbb0290ac8602d5a8d061bc979b9a0ef007602fc66e",
+  "rawpy": "0.28.0",
+  "stage": "pilot",
+  "tables": {
+    "classes.csv": "0782ac23ce77f8aa69d03099161486b8e67c71790021cec313384276c3d785b3",
+    "coverage.csv": "1628e2f6ab96814e4151ab19a3baacf8d87c09ee5c80550c47a993de5216973e",
+    "scores.csv": "fe51b64a58e690e8e5ec88efbd20d457598cbe31e96a5bd4f597b1cd1c80c9e0"
+  }
+}

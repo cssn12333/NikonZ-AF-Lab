@@ -1,0 +1,10 @@
+{
+  "hashes": {
+    "protocol.json": "1d430a89c770243ca51ab944edda5e80f3ecaa6df46145968f76e6631a4576e6",
+    "orient_run.py": "f81b2ff4cfaac7395de99c84d921a0595149422a93041545134b53a7f8fc3436",
+    "orient.py": "c498b8a662cc0b45de4434d130d27f1ecd8be3195b053fa5005bbbfe0d005c0f"
+  },
+  "python": "3.13.7",
+  "numpy": "2.5.1",
+  "scipy": "1.18.1"
+}

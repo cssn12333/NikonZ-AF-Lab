@@ -1,0 +1,17 @@
+kind,block,slot,mode,a1,f_number,target,shot,sync,point,color,view,iris,lashes,other,replay
+synthetic,1,1,S,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,1,2,A,R,1.8,L,1,OK,O,G,OK,2,1,0,O
+synthetic,1,3,D,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,1,4,W,R,1.8,L,1,OK,T,G,OK,2,0,1,T
+synthetic,2,1,A,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,2,2,W,R,1.8,L,1,OK,T,G,BLINK,U,U,U,T
+synthetic,2,3,S,R,1.8,L,1,OK,T,N,OK,1,0,2,T
+synthetic,2,4,D,R,1.8,L,1,OK,TO,U,OK,2,1,0,O
+synthetic,3,1,W,R,1.8,L,1,OK,T,G,OK,0,0,1,T
+synthetic,3,2,D,R,1.8,L,1,OK,B,U,OK,0,0,0,T
+synthetic,3,3,A,R,1.8,L,1,OK,F,U,OK,0,1,0,M
+synthetic,3,4,S,R,1.8,L,1,CODE,U,U,OK,1,0,1,T
+synthetic,4,1,D,R,1.8,L,0,NA,NA,NA,NA,NA,NA,NA,NA
+synthetic,4,2,S,R,1.8,L,1,OK,T,G,OK,0,0,0,T
+synthetic,4,3,W,R,1.8,L,1,OK,T,G,OK,1,0,1,O
+synthetic,4,4,A,R,1.8,L,1,OK,T,G,OK,0,0,1,T

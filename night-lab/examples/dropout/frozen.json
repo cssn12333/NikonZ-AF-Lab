@@ -1,0 +1,17 @@
+{
+  "hashes": {
+    "protocol.json": "2ece0586b299252a874a64a9384c14c9eea70ee4ed2a5cfbf3341ec90d9aa7d7",
+    "dropout_run.py": "1fa0007d98911358576ed21ecb5cdc4a668d6cd4878b02b378d63a291e0851f4",
+    "dropout.py": "a38e450be7de68992f99783ee37ea5c512e4645b84c2da71d72b2b686a973102",
+    "robust_model.py": "4ec25dc85401e55a68de5087057d6e38e6538ee2bf458be6a75185fdf5efc5f5",
+    "adaptive.py": "7a3a9a85ff5a79ad2ce28efba039ef2ec9f093a48df76cb029fa67aaaafe26e8",
+    "sim_model.py": "84cc5cb5ec5980c22383bfd85ce9a6db5030c3f826c2820736f53e8dc3dea350"
+  },
+  "params": {
+    "name": "fade",
+    "tau": 500,
+    "scale": 0.008
+  },
+  "train_passed": false,
+  "train_lf_sha256": "c60a1c6e8f18dc36b6406e03ec048b9ec67f90d3058887b229d4bd1b92cace86"
+}

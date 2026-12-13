@@ -1,0 +1,7 @@
+d2e479dbdaab21dbb51a31643c45cf0b0a614e3bead075e443cfb44718ce8141  Nikon-AFInfo0402-Reproducer-v1.zip
+2a701808ab340bcb3f52e308d5e529b2fe210cf29e11487731f8e02e5d4d9eff  Nikon-Burst56-Reproducer-v1.zip
+34262dc13fd181e51adf06b78597db8a7def0c7d424ef97086bbeebcd1cadfa2  Nikon-FocusDistance-Reproducer-v1.zip
+20bd85226bd3746e5e5b98589645b696f3411f7ba94194d3903c2f7f23eaa6ea  Nikon-NEF-Dither-Reproducer-v1.1.zip
+a88198dc3d353b469de4ea86e3c085f841ada2e669d0e9ff77e7b90e872aaf4f  Nikon-Row12-CC0-v1.1.zip
+b20ecaebc5f163cd2f0d6f36e01c19620fc0de14c71791d0e6cc8d89e671d49b  NikonZ-AF-Lab-v0.2.0.zip
+b8776a47403282fd7fc994290f78f1bf7064cfa18f0100e00c6dbb9abf070b01  NikonZ-Focus-Transfer-Reproducer-v1.zip

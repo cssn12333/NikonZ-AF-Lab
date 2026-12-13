@@ -1,0 +1,31 @@
+{
+  "ar_output_difference_below": 1e-12,
+  "every_third_sample": 0.7301652,
+  "every_third_theory": "8/11",
+  "gaussian_seed": 20261214,
+  "kernel": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "same_exact_outputs": 65536,
+  "samples": 65536,
+  "sign_seed": 20261213,
+  "synthetic_only": true,
+  "table_sha256_lf": {
+    "ar.csv": "b515be448f938c0022638219ff48ec245c92ad32d7a47788eeb2eaf84586529d",
+    "correlation.csv": "52f0ddfc950d30c2feb931d471b56af52b711bafc2b8e83b8558f0a3f792adff",
+    "moving.csv": "4cb703009f3cca5570ccc8abdf8617f0e0077581784b74867f88fd8625c19f3b",
+    "step.csv": "9f37c3d44ec2966f30a58f2acdbdb0e2c17dd4795e614baec9dbb6c62bddc9c3"
+  }
+}

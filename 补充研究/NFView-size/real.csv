@@ -1,0 +1,8 @@
+id,orientation,coords_available,beta_boxes,dev_boxes,dev_x,dev_y,file_bytes,sha256,url
+OP-073,6,0,0,29,1856.0,2004.0,8680156,9b16c17393920a1704256274e121c1b849db0010e1cb8fb11acd48afc8922a40,https://pliki.optyczne.pl/NZ502/sample/DSC_0032.JPG
+OP-046,6,0,0,41,2142.0,1744.0,10443153,4d350a95a537529ac648a9ddf0e8b8fe771e63998b3a8c19f13469abac094344,https://pliki.optyczne.pl/NZ502/sample/DSC_0005.JPG
+OP-062,8,0,0,34,1284.0,3304.0,10191605,8c114b0be83558bb18651b0ef15225c8377478fab591b4098a31bfa04930aa4f,https://pliki.optyczne.pl/NZ502/sample/DSC_0021.JPG
+OP-050,6,0,0,49,2714.0,1744.0,12405980,1ed84e1c98fd58c45fa14af4a4c26e0b03797182acd95f14be9928afb464a42f,https://pliki.optyczne.pl/NZ502/sample/DSC_0009.JPG
+OP-058,1,0,0,42,3304.0,998.0,11338701,3d0a6b688038a706f1fd92d736dee15ef7faa7820cbead3e7f247744788f674c,https://pliki.optyczne.pl/NZ502/sample/DSC_0017.JPG
+OP-066,8,0,0,49,1284.0,3824.0,12706413,40084ca00c44f1560eb5e4790d8b8d10429cc1f41e3f2592b415e9a555785c47,https://pliki.optyczne.pl/NZ502/sample/DSC_0025.JPG
+OP-029,1,1,1,1,2970.0,1803.0,9358611,73c87dbe6841ed553723c9e34a5a94cda0f7357f9f774d5b2f7f14d80080d753,https://pliki.optyczne.pl/NZ502/sample2/DSC_3308_iso1250.JPG

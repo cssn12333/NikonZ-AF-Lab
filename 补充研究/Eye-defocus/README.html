@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; object-src 'none'">
+<title>绿框对着眼睛，前后差一点会怎样？ · Nikon Z 补充研究</title><style>
+*{box-sizing:border-box}body{margin:0;color:#172f36;background:#f3f3ed;font:17px/1.88 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+a{color:#006760;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#9b3b09}a:focus-visible{outline:3px solid #ca7504;outline-offset:4px}
+main,.nav,.foot{width:min(960px,94%);margin:auto}.nav,.foot{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:20px 4px;font-size:14px}.nav strong{letter-spacing:.14em;font-size:13px;font-weight:700}
+main{background:#fffffc;padding:clamp(18px,5.5vw,58px);border:1px solid #e0e2d8;border-radius:18px}h1,h2,h3{line-height:1.36;text-wrap:pretty}
+h1{font-size:clamp(1.65rem,4.5vw,2.42rem);margin:0 0 .6em}h2{font-size:1.4rem;margin:1.95em 0 .65em;padding-top:.95em;border-top:1px solid #d5ded9}h3{font-size:1.12rem;margin:1.3em 0 .5em}p{margin:.8em 0}
+h1+p,p.intro{font-size:1.07em}li{margin:.7em 0}ul,ol{padding-left:1.55em}li::marker{color:#06735c;font-weight:bold}
+code,pre{font: .9em/1.65 "Cascadia Mono",consolas,monospace}code{background:#f0f3ed;border-radius:4px;padding:.13em .31em}pre{padding:15px 17px;background:#16363c;color:#f8f6e9;border-radius:10px;overflow:auto;white-space:pre}pre code{background:none;font-size:1em;padding:0}
+.scroll{max-width:100%;overflow-x:auto;border-radius:10px;border:1px solid #cfddd6;margin:18px 0 12px}table{border-collapse:collapse;width:100%;font-size:.91em;line-height:1.6;text-align:left}th,td{padding:12px 14px;vertical-align:top;min-width:102px}th{background:#16393a;color:#fff}th a{color:#f6f9ca}td{border-top:1px solid #dbe3de}tr:nth-child(even) td{background:#f2f6f1}
+#landing tr td:first-child{min-width:170px;font-weight:bold}#landing tr td:nth-child(2){min-width:220px}#landing tr td:last-child{min-width:132px}#landing .nav{color:#faf9ef}#landing .nav a{color:#a6f1d9}#landing{background:linear-gradient(#102f34 0,#173d3e 285px,#f3f3ed 285px)}
+#landing main{border-top:6px solid #f3a44a}#landing li>a:first-child{font-weight:bold}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.actions a{color:#fff;background:#00675b;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}.actions a+ a{background:#173d3e}.actions a:hover{background:#98400e}.foot{color:#46625e;padding-bottom:38px}
+@media(max-width:660px){body{font-size:16px}.nav,.foot{padding:14px 2px;gap:8px}.nav strong{font-size:12px}.nav a{font-size:13px}th,td{padding:10px}h2{font-size:1.24rem}.actions a{padding:8px 12px;flex:1 1 auto;text-align:center}
+#landing table,#landing tbody,#landing tr,#landing td{display:block}#landing td{border:none;background:none;padding:5px 10px}#landing tr{padding:7px;background:#f2f6f1}#landing tr+tr{border-top:1px solid #bfcfc6}#landing thead{display:none}}
+</style></head>
+<body id="note"><div class="nav"><strong>NIKON Z　 /　AF　 ·　2026.12.13</strong><a href="../index.html">← 补充研究</a></div>
+<main lang="zh-CN"><h1>绿框对着眼睛，前后差一点会怎样？</h1>
+<p><strong>85 mm、f/1.4，从机身焦平面标记量 2 m。</strong> 假设起初对得准，之后焦位完全不动。到曝光时目标靠近 10 mm，理想点在像面上的几何光斑直径约 <strong>2.50 个 Z5II 大图像素</strong>。保持距离变化不变，f/1.8 约 1.95 px，f/4 约 0.88 px。这些都是几何推算，没有机身、镜头或人眼实测。</p>
+<p><strong>双击 <a href="index.html">index.html</a></strong>，无需安装或照片。试试“目标靠近 10 mm”和“相机前进 10 mm”，两种结果相同。再选“同向各移 10 mm”，间距不变，几何离焦归零。实际 AF-C 可能已经补偿部分或全部位移，不能把拍摄者晃动了多少直接代进来判断 AF 误差。</p>
+<h2>先看三个区别</h2>
+<ul>
+<li><strong>细纹与粗纹。</strong> 上述 f/1.4 情形，假设光在圆斑内均匀分布，周期 4 px、12 px 的合成条纹分别剩约 59%、95% 的振幅。轮廓明显而局部细节发软可以同时出现。这里用固定像面周期，没有给虹膜、睫毛赋予尺寸或前后间距。</li>
+<li><strong>同距离与同放大率。</strong> 仍用 f/1.4、靠近 10 mm。换成 35 mm 留在 2 m，光斑缩到 0.391 px，目标也变小了。若走到约 0.824 m，让原先对准的平面和 85 mm 时一样大，光斑约 2.523 px，已很接近原值。等放大率不保证透视相同。</li>
+<li><strong>绿框与成片。</strong> <a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/csma_focus_point_display_216.html">Z5II 的 a10</a>说明绿色代表机身判断合焦，<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/focus_37.html">手册</a>也提醒对不上时可能显绿。几何计算没有颜色或曝光时序输入。即使已知直径，也通常有前后两种解释，不能据此诊断前焦、后焦或算法失灵。</li>
+</ul>
+<h2>速查表</h2>
+<p>中间三列是达到指定光斑直径时的轴向位移量，单位 mm，每格依次为<strong>靠近 / 远离</strong>。末列固定靠近 10 mm，反过来查直径。1、2、4 px 是比较刻度，不代表相机 AF 容差或肉眼清晰阈值。小数只为复算。</p>
+<div class="scroll" role="region" aria-label="数据表" tabindex="0"><table>
+<thead>
+<tr>
+<th>焦距与拍摄光圈</th>
+<th style="text-align: right;">起始距离</th>
+<th style="text-align: right;">1 px</th>
+<th style="text-align: right;">2 px</th>
+<th style="text-align: right;">4 px</th>
+<th style="text-align: right;">靠近 10 mm 后的直径 / px</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>85 mm · f/1.4</td>
+<td style="text-align: right;">1.2 m</td>
+<td style="text-align: right;">1.30 / 1.31</td>
+<td style="text-align: right;">2.60 / 2.61</td>
+<td style="text-align: right;">5.19 / 5.24</td>
+<td style="text-align: right;">7.741</td>
+</tr>
+<tr>
+<td>85 mm · f/1.4</td>
+<td style="text-align: right;">2.0 m</td>
+<td style="text-align: right;">4.01 / 4.02</td>
+<td style="text-align: right;">7.99 / 8.06</td>
+<td style="text-align: right;">15.92 / 16.19</td>
+<td style="text-align: right;">2.505</td>
+</tr>
+<tr>
+<td>85 mm · f/1.8</td>
+<td style="text-align: right;">2.0 m</td>
+<td style="text-align: right;">5.15 / 5.17</td>
+<td style="text-align: right;">10.27 / 10.38</td>
+<td style="text-align: right;">20.42 / 20.87</td>
+<td style="text-align: right;">1.948</td>
+</tr>
+<tr>
+<td>85 mm · f/4</td>
+<td style="text-align: right;">2.0 m</td>
+<td style="text-align: right;">11.40 / 11.54</td>
+<td style="text-align: right;">22.66 / 23.21</td>
+<td style="text-align: right;">44.80 / 47.00</td>
+<td style="text-align: right;">0.877</td>
+</tr>
+<tr>
+<td>85 mm · f/1.4</td>
+<td style="text-align: right;">3.0 m</td>
+<td style="text-align: right;">9.44 / 9.50</td>
+<td style="text-align: right;">18.82 / 19.07</td>
+<td style="text-align: right;">37.40 / 38.39</td>
+<td style="text-align: right;">1.059</td>
+</tr>
+<tr>
+<td>35 mm · f/1.4</td>
+<td style="text-align: right;">0.9 m</td>
+<td style="text-align: right;">4.83 / 4.88</td>
+<td style="text-align: right;">9.60 / 9.82</td>
+<td style="text-align: right;">18.99 / 19.86</td>
+<td style="text-align: right;">2.085</td>
+</tr>
+<tr>
+<td>35 mm · f/1.8</td>
+<td style="text-align: right;">0.9 m</td>
+<td style="text-align: right;">6.20 / 6.29</td>
+<td style="text-align: right;">12.30 / 12.66</td>
+<td style="text-align: right;">24.26 / 25.70</td>
+<td style="text-align: right;">1.621</td>
+</tr>
+<tr>
+<td>35 mm · f/4</td>
+<td style="text-align: right;">0.9 m</td>
+<td style="text-align: right;">13.65 / 14.09</td>
+<td style="text-align: right;">26.87 / 28.65</td>
+<td style="text-align: right;">52.12 / 59.28</td>
+<td style="text-align: right;">0.730</td>
+</tr>
+<tr>
+<td>35 mm · f/1.4</td>
+<td style="text-align: right;">2.0 m</td>
+<td style="text-align: right;">25.38 / 26.05</td>
+<td style="text-align: right;">50.11 / 52.80</td>
+<td style="text-align: right;">97.73 / 108.52</td>
+<td style="text-align: right;">0.391</td>
+</tr>
+<tr>
+<td>35 mm · f/4</td>
+<td style="text-align: right;">2.0 m</td>
+<td style="text-align: right;">70.81 / 76.31</td>
+<td style="text-align: right;">136.69 / 158.79</td>
+<td style="text-align: right;">255.60 / 345.52</td>
+<td style="text-align: right;">0.137</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="distances.csv">完整 66 组 CSV</a>含两种焦距、三种光圈和 11 个距离。<code>toward_for_2px_mm</code> 表示达到 2 px 需靠近的毫米数，<code>away_10mm_px</code> 表示远离 10 mm 所得直径。末两列是靠近 10 mm 的有符号振幅比。</p>
+<h2>用纸靶分开验证</h2>
+<p>固定机位、焦距和照明，以有粗细纹理的平纸靶正对相机。每一档拍摄光圈单独放大手动合焦，拍基准，保持焦位，仅让靶子沿轴前后各移一段已量好的距离。可从 85 mm、2 m、各 10 mm 开始。待靶子静止再拍，移回零位补一张，检查基准有没有漂移。保持不过曝、低噪声和同样处理，按同一处纹理比，注意前后移动会改变放大率。若参考本身不稳，先不解释差异。手上只有 f/1.8 时只报告实际拍到的光圈。</p>
+<p>另测眼部时应独立记下指定眼、背屏颜色和时间不确定性，先盲评同一部位，再对录像。换眼、眨眼、抖动、横向拖影、焦移或处理差异都能混淆判读。不能用固定焦位的纸靶试验替代这一步。</p>
+<h2>数值从哪里来</h2>
+<p>据<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/specifications_379.html">尼康规格</a>，FX 传感器约 35.9 × 23.9 mm，大图 6048 × 4032。用横向比例 <code>p = 35.9/6048 mm ≈ 5.936 µm</code> 估算，纵向比例约 5.928 µm。这是输出图像尺度，未经传感器节距标定。</p>
+<p><a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/focus_37.html">尼康对焦说明</a>用机身焦平面标记量距离 D。<a href="https://www.pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models">理想薄透镜</a>从镜面量物距 u 和像距 v。用 mm 为单位，取缩小实像的解。焦距 f，拍摄光圈值 N。目标远离取正，相机朝目标前进也取正。</p>
+<pre><code class="language-text">D = u + v，1/f = 1/u + 1/v
+u = (D + √(D² − 4fD)) / 2，v = D − u
+Δ = 目标位移 − 相机位移，移动后物距 q = u + Δ
+光斑直径 c（px）= f² |Δ| / [N p (u − f) q]
+指定直径 k（px），令 r = k p N (u − f) / f²
+靠近量 = u r / (1 + r)，远离量 = u r / (1 − r)
+</code></pre>
+<p>假定 D &gt; 4f、q &gt; f，光阑在薄透镜处，直径 f/N。保持 v 不变，由相似三角形得 c。等量靠近时分母 q 较小，产生的光斑比等量远离时大。若 r ≥ 1，远离到任何有限距离都达不到指定直径。保持初始放大率 v/u 时 D 随 f 同比例变化。85 mm 对在机身标记 2 m 时，模型 u 约 1.911 m。直接把 2 m 当 u，上述 f/1.4 靠近 10 mm 的结果会变为 2.281 px。真实复合镜头的主平面、出瞳位置及内对焦变化未知，两种距离约定须分清。</p>
+<p><a href="https://cave.cs.columbia.edu/Statics/publications/pdfs/Nayar_TR89.pdf#page=11">均匀圆斑模型，式 6</a>给出条纹振幅比 <code>2 J₁(x) / x</code>，其中 <code>x = π c / 条纹周期</code>，x = 0 时取极限 1。负值表示反相。程序按圆盘各弦长加权积分，条纹显示采用约 2.2 的伽马编码。忽略像差、衍射、像素积分、采样相位、去马赛克、降噪和锐化。接近合焦时，真实点像也有宽度。</p>
+<h2>离线复算</h2>
+<p>在本目录执行 <code>python -B defocus.py</code>，只需 Python 3.10 以上标准库。程序用高精度二分解物距和边缘光线交点复核几何，用贝塞尔级数另核条纹，再核对整份 CSV。给 <code>--out new.csv</code> 可另写新表，不覆盖已有文件。</p>
+<p>本地核对 726 个正算值、396 个反算边界和 1,452 个振幅比，最大绝对差均小于 10⁻¹⁰。Chrome 离线核对 66 行、每行 21 个计算值，差异不超过表格保留九位小数的舍入量。另查 320、390、768、830、1280 CSS 像素窗口的交互和排版。数值一致仅说明实现相符。</p></main>
+<div class="foot"><a href="../index.html">补充研究首页</a><a href="README.md">查看 Markdown</a><span>本地复核材料　·　未发布</span></div></body></html>

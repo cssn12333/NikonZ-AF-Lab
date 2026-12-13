@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>只多一层响应滞后，原先的领先还在吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="lag.md">Markdown</a></div></nav><article><h1 id="只多一层响应滞后原先的领先还在吗">只多一层响应滞后，原先的领先还在吗？</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#同一批轨迹把两种影响拆开">同一批轨迹，把两种影响拆开</a></li>
+<li><a href="#多加的一层究竟是什么">多加的一层究竟是什么</a></li>
+<li><a href="#复现与数据校验">复现与数据校验</a></li>
+</ul>
+</div>
+</details>
+<p><strong>在新抽的 36 段行走记录中，无滞后、无噪声时慢侧匀速多中 126 张。固定相同轨迹，只加入 15.625 ms 的一阶响应，慢侧改为少中 239 张。</strong> 把软件计算的理想位置直接当作实际焦位，连策略排名都可能算反。</p>
+<p><a href="rates.html">前次理想控制</a>　·　<a href="../examples/lag/plan.json">新假设与主比较</a>　·　<a href="../examples/lag/grid.csv">条件表</a>　·　<a href="../examples/lag/pairs.csv">配对结果</a>　·　<a href="lead.html">下一轮固定提前补偿</a></p>
+<h2 id="同一批轨迹把两种影响拆开">同一批轨迹，把两种影响拆开</h2>
+<p>从 <a href="https://doi.org/10.34735/ped.2009.14">Hermes 走廊数据</a>的原三场各去除前两轮抽到的 24 个编号，再按相同规则抽取 12 个。36 段全部通过原有筛选，共 951 次虚拟曝光，708 次位置水平入画。编号不重叠只在同一场内成立。原始数据及虚拟机位见<a href="reachable-data.html">轨迹说明</a>。</p>
+<p>按 85 mm f/1.8、7 张/秒、30 ms 测量延迟，比较低限速匀速走完和高限速直奔终点。两者目标相同，倒数物距限速分别为 0.28 和 0.56 m⁻¹/s。这里只判几何弥散直径不超过 12 µm。每格的数字是命中张数，顺序为<strong>慢侧匀速 / 快侧直奔</strong>。有噪声时在同一轨迹上配对重复 64 次，下表取平均，四舍五入到一位小数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>响应时间常数</th>
+<th style="text-align: right;">无噪声</th>
+<th style="text-align: right;">读数标准差 0.0015 m⁻¹</th>
+<th style="text-align: right;">读数标准差 0.004 m⁻¹</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ms</td>
+<td style="text-align: right;">747 / 621</td>
+<td style="text-align: right;">475.5 / 418.8</td>
+<td style="text-align: right;">219.8 / 226.1</td>
+</tr>
+<tr>
+<td>15.625 ms</td>
+<td style="text-align: right;">524 / 763</td>
+<td style="text-align: right;">383.2 / 492.2</td>
+<td style="text-align: right;">196.9 / 238.7</td>
+</tr>
+<tr>
+<td>31.25 ms</td>
+<td style="text-align: right;">331 / 630</td>
+<td style="text-align: right;">290.5 / 456.0</td>
+<td style="text-align: right;">172.3 / 236.6</td>
+</tr>
+<tr>
+<td>62.5 ms</td>
+<td style="text-align: right;">152 / 293</td>
+<td style="text-align: right;">147.1 / 244.2</td>
+<td style="text-align: right;">117.1 / 158.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>主条件事先取 31.25 ms 和 0.0015 m⁻¹。慢侧匀速命中 18,595 次、快侧直奔命中 29,186 次，分母各为 951 × 64，清晰率相差 <strong>−17.40 个百分点</strong>。每段先算差再等权，差 −18.85 个百分点。按同一轨迹的 64 次平均结果，慢侧 <strong>0 胜、0 平、36 负</strong>。按每轮合并 36 段，<a href="../examples/lag/draws.csv">64 轮</a>差 −212 至 −140 张。这里重复的是加噪，不能当作新增 64 组实拍。</p>
+<p>只有保留同速对照，才能看出哪一项贡献了差异。下表按同一主条件，每轮 951 次曝光。近侧未中表示焦位比目标近且超出容差，远侧相反。没有给目标加遮挡。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>限速与指令</th>
+<th style="text-align: right;">平均命中</th>
+<th style="text-align: right;">近侧未中</th>
+<th style="text-align: right;">远侧未中</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>慢，直奔</td>
+<td style="text-align: right;">353.9</td>
+<td style="text-align: right;">18.6</td>
+<td style="text-align: right;">578.5</td>
+</tr>
+<tr>
+<td>慢，匀速</td>
+<td style="text-align: right;">290.5</td>
+<td style="text-align: right;">9.2</td>
+<td style="text-align: right;">651.2</td>
+</tr>
+<tr>
+<td>快，直奔</td>
+<td style="text-align: right;">456.0</td>
+<td style="text-align: right;">40.5</td>
+<td style="text-align: right;">454.5</td>
+</tr>
+<tr>
+<td>快，匀速</td>
+<td style="text-align: right;">306.2</td>
+<td style="text-align: right;">10.9</td>
+<td style="text-align: right;">633.9</td>
+</tr>
+</tbody>
+</table></div>
+<p>匀速指令少了近侧未中，却有更多远侧未中。两侧都按匀速走完，慢侧仍平均少中 15.625 张。旧策略提前到达的倾向，和执行器逐渐响应的滞后，在部分时刻可以互相抵消。这不说明越早到越好。</p>
+<h2 id="多加的一层究竟是什么">多加的一层究竟是什么</h2>
+<p>沿用<a href="rates.html">两点外推</a>，先产生带限速的连续理想轨迹 x。它是命令侧的等效焦位。真正计分的是 y。初始 y 与 x 都准确，从第二个读数起，在倒数物距上加入独立的零均值高斯噪声，负读数截为零。两档噪声使用相同的标准正态抽样。同一段的速度和策略共用观测。控制器不知道 y，没有从未来读数推算当前状态。</p>
+<p>当 τ 为正，规定 <code>τ dy/dt = x − y</code>。在时长 t 的一段里，若 x 从 x₀ 按速度 v 走到时刻 h 就停，取 b = min(t,h)。先积分再按剩余时间衰减，有</p>
+<pre><code class="language-text">x(t) = x₀ + v b
+y(t) = x(t) + [(y₀ − x₀) exp(−b/τ) + v τ (exp(−b/τ) − 1)] exp(−(t−b)/τ)
+</code></pre>
+<p>τ 为零时直接取 y = x。这里的 τ 为时间常数，和读数延迟 L 是两个独立量。匀速持续足够久，位置差趋于 vτ。单把目标设到下一次读数对应的位置，可能不够。下一轮<a href="lead.html">单独检验提前补偿</a>，在另一组编号上测试。</p>
+<p>模型没有测马达、加速度曲线、镜组位置反馈、摩擦、真实相位信号或机身处理延迟。独立白噪声也未必代表相机误差。全部数字都不能外推为哪支镜头预计丢多少张。</p>
+<h2 id="复现与数据校验">复现与数据校验</h2>
+<p>用<a href="reachable-data.html">相同的原始输入</a>。程序交叉检查零滞后、零噪声下的指令与原精确分数版，最大绝对差小于 8 × 10⁻¹⁶ m⁻¹，逐次命中一致。另以独立的一阶响应实现从原轨迹核算 55,296 行、1,536 条汇总、780 条比较与 64 轮主条件记录，一致。共同依赖原始采样、计分定义与参数假设。</p>
+<pre><code class="language-powershell">python -B -m afnight.lag_stats --out ../private/lag-from-tables
+python -B -m unittest discover -s tests -p test_lag.py
+python -B -m afnight.lag --source ../private/inputs/hermes --out ../private/lag-replay --workers 2
+python -B -m afnight.lag_stats --run ../private/lag-replay --out ../private/lag-recount
+</code></pre>
+<p><a href="../examples/lag/segments.csv">抽样和筛选</a>　·　<a href="../examples/lag/records.csv.gz">分段计数</a>　·　<a href="../examples/lag/check.json">脚本散列</a>　·　<a href="../afnight/lag.py">计算程序</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

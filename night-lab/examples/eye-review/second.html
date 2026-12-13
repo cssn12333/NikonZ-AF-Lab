@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>可见性复核 · 离线工作页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#1d3833;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:24px}
+header,.line,.tools,.buttons,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line,footer{justify-content:space-between}header{padding-bottom:16px;border-bottom:1px solid #c3cec6}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:0}small,.muted,footer{font-size:14px;color:#516a63}
+b{font-weight:650}#mode{font-size:13px;letter-spacing:.05em;color:#315e52;background:#dce9df;border-radius:5px;padding:4px 9px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:26px;margin:20px 0}
+section,aside{min-width:0}.tools{justify-content:space-between;margin-bottom:12px}.progress{height:5px;background:#d6e1db;border-radius:8px}
+#bar{height:100%;width:0;background:#007965;border-radius:8px}
+#viewport{position:relative;width:100%;aspect-ratio:3/2;overflow:auto;border-radius:5px;background:#dee6e0;box-shadow:0 1px 3px #193a3020;scrollbar-width:thin}
+#stage{display:block;width:100%;aspect-ratio:3/2;position:relative;cursor:crosshair;touch-action:pan-x pan-y;user-select:none}
+#photo,#marks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#photo{image-rendering:pixelated}
+#marks i{position:absolute;width:17px;height:17px;transform:translate(-50%,-50%);border:2px solid #ffcc55;border-radius:50%;box-shadow:0 0 0 2px #182320, inset 0 0 0 1px #182320}
+#marks i:after{content:"";position:absolute;left:5px;top:5px;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #19241b}
+button,input,.upload{font:inherit;font-size:15px;border:1px solid #abbeb6;border-radius:7px;background:#fff;color:inherit;padding:9px 13px}
+button,.upload{cursor:pointer;line-height:1.45}button:hover:not(:disabled),.upload:hover{background:#e6eee8;border-color:#518374}
+button.active,button.primary{background:#075d50;color:#fff;border-color:#075d50}
+button.active:hover:not(:disabled),button.primary:hover:not(:disabled){background:#104d44}
+button:disabled{opacity:.47;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ce6c24;outline-offset:2px}
+button.small{padding:5px 10px;font-size:14px}.panel{padding:17px 18px;background:white;border:1px solid #d4dfd8;border-radius:10px}
+aside{display:grid;gap:14px;align-content:start}p{margin:7px 0 12px}.buttons>*{flex:1;white-space:nowrap}
+#position{font:14px Consolas,monospace;font-variant-numeric:tabular-nums}#status{font-weight:650;color:#075d50}
+#nav{margin:13px 0}#nav button:first-child{margin-left:auto}
+#message{color:#934000;font-size:14px;margin:8px 0;overflow-wrap:anywhere}#message:empty{display:none}
+input[type=text]{display:block;width:100%;margin:6px 0 12px}input[type=checkbox]{vertical-align:middle;width:17px;height:17px;accent-color:#075d50}
+#export{width:100%;margin:10px 0 0}footer{padding:14px 0;border-top:1px solid #c3cec6}#restore{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr;gap:12px}main{max-width:790px;padding:14px}aside{grid-template-columns:1fr 1fr}#nav button:first-child{margin-left:0}}
+@media(max-width:610px){aside{grid-template-columns:1fr}.grid{margin:14px 0}header{padding-bottom:10px}h1{font-size:20px}main{padding:12px}.row,.line,.buttons{gap:6px}button,.upload{padding:9px 10px}.panel{padding:14px}.tools{gap:6px}.tools small{display:none}#nav button{flex:1}}
+</style></head><body><main>
+<header><div class="row"><h1>可见性复核</h1><b id="mode"></b></div><div class="row"><span id="count"></span><span id="saved" class="muted"></span></div></header>
+<p>只按当前画面判断。能辨认鸟眼时，逐个点选眼中心。没有看到可辨认的眼，或拿不准时，请选对应选项。无需猜测。</p>
+<div class="progress"><div id="bar"></div></div>
+<div class="grid">
+<section>
+<div class="tools"><b id="number"></b><small>放大后可滚动查看局部</small><div class="row">
+<button id="fit" class="small active">全图</button><button id="zoom2" class="small">2×</button><button id="zoom4" class="small">4×</button>
+</div></div>
+<div id="viewport"><div id="stage"><img id="photo" draggable="false" alt="本轮观察画面"><div id="marks"></div></div></div>
+<div id="nav" class="line"><span id="position">384 × 256 px</span><div class="row"><button id="back">上一张</button><button id="next" class="primary">下一张</button></div></div>
+</section>
+<aside>
+<div class="panel"><div class="line"><h2>当前判断</h2><span id="status" aria-live="polite"></span></div>
+<p class="muted">单击加点，最多 8 个。选择下列任一项会清除本图所有点，可撤销。</p>
+<div class="buttons"><button id="none">未见可辨眼</button><button id="uncertain">无法判断</button></div>
+<div class="buttons" style="margin-top:10px"><button id="undo">撤销</button><button id="redo">重做</button><button id="clear">清空</button></div>
+</div>
+<div class="panel">
+<label for="name"><b>复核代号</b></label>
+<input id="name" type="text" maxlength="20" autocomplete="off" placeholder="2–20 位字母、数字、_ 或 -">
+<label class="muted"><input id="promise" type="checkbox">我独立完成判断，未查看他人答案或参考标注。</label>
+<button id="export" class="primary">导出完整答卷</button>
+<div id="message" role="alert"></div>
+</div></aside></div>
+<footer><span>仅本地保存。离开前请备份，清理浏览器数据会清除进度。</span>
+<div class="row"><button id="backup">备份进度</button><button id="open">恢复备份</button><input id="restore" type="file" accept=".json,application/json"></div></footer>
+</main><script>
+"use strict";
+const deck={"meta":{"schema":"eye-review-1","session":"fffce78102705be91f62facaf75d8e6e","view":"b24562e206f6354096d167f6e236b0b6","fingerprint":"a42b0dca8e92a757ffe70885ebe80d33","practice":true},"cards":[{"token":"fbf9ed111ce01f2c1e36bdb090d69309","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjA0IDgyKSI+PHBhdGggZmlsbD0iIzM3NTY2OSIgZD0iTS01MCA3NkwtNzcgMTExTC0yOSA5MFE0MSA5MiAxOCA5QzIzIC0xNCAtMTAgLTM5IC0yOSAtOEwtNDQgMjVaIi8+PHBhdGggZmlsbD0iI2ZhZTZiYiIgZD0iTTE1IDZRMzQgNzkgLTIzIDg5US02MSA2OCAxNSA2WiIvPjxwYXRoIGZpbGw9IiMyNTNmNGEiIGQ9Ik0tMTQgMTlRLTMwIDEgLTUxIDQ2TC02NCA4MlEtMyA2NSAtMTQgMTlaIi8+PHBhdGggZmlsbD0iI2JkODQyYiIgZD0iTTE2IC00TDM5IDNMMTYgOFoiLz48Y2lyY2xlIHI9IjUiIGZpbGw9IiNmMmQ5OTUiLz48Y2lyY2xlIHI9IjMuNCIgZmlsbD0iIzE0MWQyMyIvPjwvZz48L3N2Zz4="},{"token":"2841d54802106282d33eef2b52670286","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEwIDk1KSI+PHBhdGggZmlsbD0iIzQ1NWQ1NSIgZD0iTS01MCA3NkwtNzcgMTExTC0yOSA5MFE0MSA5MiAxOCA5QzIzIC0xNCAtMTAgLTM5IC0yOSAtOEwtNDQgMjVaIi8+PHBhdGggZmlsbD0iI2ZhZTZiYiIgZD0iTTE1IDZRMzQgNzkgLTIzIDg5US02MSA2OCAxNSA2WiIvPjxwYXRoIGZpbGw9IiMyNTNmNGEiIGQ9Ik0tMTQgMTlRLTMwIDEgLTUxIDQ2TC02NCA4MlEtMyA2NSAtMTQgMTlaIi8+PHBhdGggZmlsbD0iI2JkODQyYiIgZD0iTTE2IC00TDM5IDNMMTYgOFoiLz48Y2lyY2xlIHI9IjUiIGZpbGw9IiNmMmQ5OTUiLz48Y2lyY2xlIHI9IjMuNCIgZmlsbD0iIzE0MWQyMyIvPjwvZz48L3N2Zz4="},{"token":"80b5d9f0c9e865cc257a21da65fec10e","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkxIDgyKSI+PHBhdGggZmlsbD0iI2EwNjQ0NiIgZD0iTS01MCA3NkwtNzcgMTExTC0yOSA5MFE0MSA5MiAxOCA5QzIzIC0xNCAtMTAgLTM5IC0yOSAtOEwtNDQgMjVaIi8+PHBhdGggZmlsbD0iI2ZhZTZiYiIgZD0iTTE1IDZRMzQgNzkgLTIzIDg5US02MSA2OCAxNSA2WiIvPjxwYXRoIGZpbGw9IiMyNTNmNGEiIGQ9Ik0tMTQgMTlRLTMwIDEgLTUxIDQ2TC02NCA4MlEtMyA2NSAtMTQgMTlaIi8+PHBhdGggZmlsbD0iI2JkODQyYiIgZD0iTTE2IC00TDM5IDNMMTYgOFoiLz48Y2lyY2xlIHI9IjUiIGZpbGw9IiNmMmQ5OTUiLz48Y2lyY2xlIHI9IjMuNCIgZmlsbD0iIzE0MWQyMyIvPjwvZz48L3N2Zz4="},{"token":"bb0ad077f1793723c5781bbb8e9e792f","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PC9zdmc+"},{"token":"b26f6ed14ab6a58262466beab86c631d","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODYgMTE5KSI+PHBhdGggZmlsbD0iIzQ1NWQ1NSIgZD0iTS01MCA3NkwtNzcgMTExTC0yOSA5MFE0MSA5MiAxOCA5QzIzIC0xNCAtMTAgLTM5IC0yOSAtOEwtNDQgMjVaIi8+PHBhdGggZmlsbD0iI2ZhZTZiYiIgZD0iTTE1IDZRMzQgNzkgLTIzIDg5US02MSA2OCAxNSA2WiIvPjxwYXRoIGZpbGw9IiMyNTNmNGEiIGQ9Ik0tMTQgMTlRLTMwIDEgLTUxIDQ2TC02NCA4MlEtMyA2NSAtMTQgMTlaIi8+PHBhdGggZmlsbD0iI2JkODQyYiIgZD0iTTE2IC00TDM5IDNMMTYgOFoiLz48Y2lyY2xlIHI9IjUiIGZpbGw9IiNmMmQ5OTUiLz48Y2lyY2xlIHI9IjMuNCIgZmlsbD0iIzE0MWQyMyIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNzkgNzIpIj48cGF0aCBmaWxsPSIjMzc1NjY5IiBkPSJNLTUwIDc2TC03NyAxMTFMLTI5IDkwUTQxIDkyIDE4IDlDMjMgLTE0IC0xMCAtMzkgLTI5IC04TC00NCAyNVoiLz48cGF0aCBmaWxsPSIjZmFlNmJiIiBkPSJNMTUgNlEzNCA3OSAtMjMgODlRLTYxIDY4IDE1IDZaIi8+PHBhdGggZmlsbD0iIzI1M2Y0YSIgZD0iTS0xNCAxOVEtMzAgMSAtNTEgNDZMLTY0IDgyUS0zIDY1IC0xNCAxOVoiLz48cGF0aCBmaWxsPSIjYmQ4NDJiIiBkPSJNMTYgLTRMMzkgM0wxNiA4WiIvPjxjaXJjbGUgcj0iNSIgZmlsbD0iI2YyZDk5NSIvPjxjaXJjbGUgcj0iMy40IiBmaWxsPSIjMTQxZDIzIi8+PC9nPjwvc3ZnPg=="},{"token":"af410999f67e23793884df2dee454d20","image":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzODQiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMzg0IDI1NiI+PHJlY3Qgd2lkdGg9IjM4NCIgaGVpZ2h0PSIyNTYiIGZpbGw9IiNkZGU1ZGEiLz48cGF0aCBmaWxsPSIjYzhkN2M3IiBkPSJNMCAxNjVRMTEwIDcwIDE4MCAxMzJUMzg0IDEwNlYyNTZIMFoiLz48cGF0aCBkPSJNMCAyMzVMMzg0IDE1NU00OSAyMjVMMCAxMzVNMjUxIDE4MkwzMTUgNjYiIHN0cm9rZT0iIzc4ODk3NCIgc3Ryb2tlLXdpZHRoPSI3Ii8+PHBhdGggZD0iTTAgMjQwTDIwNSAyMDlMMzg0IDIwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmQ1ODQ2IiBzdHJva2Utd2lkdGg9IjEwIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY5IDExMCkiPjxwYXRoIGZpbGw9IiMzNzU2NjkiIGQ9Ik0tNTAgNzZMLTc3IDExMUwtMjkgOTBRNDEgOTIgMTggOUMyMyAtMTQgLTEwIC0zOSAtMjkgLThMLTQ0IDI1WiIvPjxwYXRoIGZpbGw9IiNmYWU2YmIiIGQ9Ik0xNSA2UTM0IDc5IC0yMyA4OVEtNjEgNjggMTUgNloiLz48cGF0aCBmaWxsPSIjMjUzZjRhIiBkPSJNLTE0IDE5US0zMCAxIC01MSA0NkwtNjQgODJRLTMgNjUgLTE0IDE5WiIvPjxwYXRoIGZpbGw9IiNiZDg0MmIiIGQ9Ik0xNiAtNEwzOSAzTDE2IDhaIi8+PC9nPjxwYXRoIGQ9Ik03NSAxOTBMMjQ1IDQ3IiBzdHJva2U9IiM3NTY2NTUiIHN0cm9rZS13aWR0aD0iMjQiLz48L3N2Zz4="}]}, {meta,cards}=deck, total=cards.length;
+const $=id=>document.getElementById(id), blank=()=>({status:"pending",points:[]});
+const storeKey="review-"+meta.view+"-"+meta.fingerprint, copy=o=>JSON.parse(JSON.stringify(o));
+let i=0, state=cards.map(blank), undo=[], redo=[], ready=false, last=null, storageOK=true, conflict=false;
+$("mode").textContent=meta.practice?"合成练习 · 离线":"离线观察";
+const msg=s=>$("message").textContent=s;
+function valid(a){
+  if(!a || !["pending","none","uncertain","marked"].includes(a.status)||!Array.isArray(a.points))return false;
+  return (a.status==="marked")===(a.points.length>0) && a.points.length<=8 &&
+    a.points.every(p=>Array.isArray(p)&&p.length===2&&p.every((n,j)=>Number.isFinite(n)&&n>=0&&n<[384,256][j])) &&
+    new Set(a.points.map(v=>JSON.stringify(v))).size===a.points.length;
+}
+function record(){
+  return {meta,reviewer:$("name").value,independent:$("promise").checked,
+          answers:state.map((a,j)=>({token:cards[j].token,status:a.status,points:a.points}))};
+}
+function backup(){return {draft:record(),at:i}}
+function restore(d,fromFile=false){
+  let r=d.draft;
+  if(!r || JSON.stringify(r.meta)!==JSON.stringify(meta) || !Number.isInteger(d.at)||d.at<0||d.at>=total ||
+     typeof r.reviewer!=="string" || !/^[A-Za-z0-9_-]{0,20}$/.test(r.reviewer) ||
+     !Array.isArray(r.answers)||r.answers.length!==total||
+     !r.answers.every((a,j)=>valid(a)&&a.token===cards[j].token))throw Error("不属于此批次或此视图，或备份内容无效。");
+  if(fromFile && $("name").value && r.reviewer.toLowerCase()!==$("name").value.toLowerCase())throw Error("复核代号不同，未恢复。");
+  if(fromFile && state.some(a=>a.status!=="pending")&&!confirm("用这份备份替换当前进度？"))return;
+  state=r.answers.map(a=>({points:a.points,status:a.status}));i=d.at;$("name").value=r.reviewer;$("promise").checked=false;
+}
+function save(){
+  if(!storageOK||conflict)return;
+  try{
+    if(localStorage.getItem(storeKey)!==last){conflict=true;$("saved").textContent="进度冲突，请先备份";return}
+    const text=JSON.stringify(backup());localStorage.setItem(storeKey,text);last=text;$("saved").textContent="本机已保存";
+  }catch(e){storageOK=false;$("saved").textContent="本机保存不可用，请备份"}
+}
+function draw(){
+  const a=state[i],n=state.filter(x=>x.status!=="pending").length;
+  $("marks").replaceChildren();
+  a.points.forEach(([x,y])=>{const p=document.createElement("i");p.style.left=(100*x/384)+"%";p.style.top=(100*y/256)+"%";$("marks").appendChild(p)});
+  $("number").textContent="第 "+(i+1)+" / "+total+" 张";$("count").textContent="已判断 "+n+" / "+total;
+  $("bar").style.width=(n/total*100)+"%";
+  $("status").textContent=({pending:"待判断",marked:a.points.length+" 个点",none:"未见可辨眼",uncertain:"无法判断"})[a.status];
+  $("none").classList.toggle("active",a.status==="none");$("uncertain").classList.toggle("active",a.status==="uncertain");
+  $("back").disabled=i===0;$("next").disabled=(!ready||i===total-1&&n===total);
+  $("next").textContent=i===total-1&&n<total?"找未完成":"下一张";
+  $("undo").disabled=!ready||!undo.length;$("redo").disabled=!ready||!redo.length;
+  $("clear").disabled=!ready||a.status==="pending";
+  $("none").disabled=$("uncertain").disabled=!ready;
+  $("export").disabled=!ready||n!==total||!validName()||!$("promise").checked;
+}
+function validName(){return /^[A-Za-z0-9_-]{2,20}$/.test($("name").value)}
+function zoom(k){
+  const v=$("viewport"),s=$("stage"),x=(v.scrollLeft+v.clientWidth/2)/s.clientWidth,y=(v.scrollTop+v.clientHeight/2)/s.clientHeight;
+  s.style.width=(100*k)+"%";v.scrollLeft=x*s.clientWidth-v.clientWidth/2;v.scrollTop=y*s.clientHeight-v.clientHeight/2;
+  [1,2,4].forEach(n=>$(n===1?"fit":"zoom"+n).classList.toggle("active",k===n));
+}
+function show(j){
+  i=j;ready=false;undo=[];redo=[];msg("");zoom(1);draw();
+  const img=$("photo");$("position").textContent="384 × 256 px";
+  img.onload=()=>{if(img.naturalWidth!==384||img.naturalHeight!==256){msg("尺寸异常，请停止复核。");return}ready=true;draw()};
+  img.onerror=()=>msg("图像读取失败，请停止复核。");img.src=cards[i].image;
+  save();
+}
+function update(a){
+  state[i]=copy(a);$("promise").checked=false;msg("");draw();save();
+}
+function edit(a){
+  if(!ready)return;
+  if(!valid(a)){msg("点位重复或超过 8 个，请核对。");return}
+  undo.push(copy(state[i]));redo=[];update(a);
+}
+function xy(e){
+  const r=$("stage").getBoundingClientRect();
+  return [Math.min(383.999,Math.max(0,Math.round(384000*(e.clientX-r.left)/r.width)/1000)),
+          Math.min(255.999,Math.max(0,Math.round(256000*(e.clientY-r.top)/r.height)/1000))];
+}
+$("stage").onpointermove=e=>{$("position").textContent=xy(e).map(v=>v.toFixed(2)).join(" , ")+" px"};
+$("stage").onclick=e=>edit({status:"marked",points:[...state[i].points,xy(e)]});
+for(let s of ["none","uncertain"])$(s).onclick=()=>edit({status:s,points:[]});
+$("clear").onclick=()=>edit(blank());
+$("undo").onclick=()=>{if(undo.length){redo.push(copy(state[i]));update(undo.pop())}};
+$("redo").onclick=()=>{if(redo.length){undo.push(copy(state[i]));update(redo.pop())}};
+$("back").onclick=()=>show(i-1);
+$("next").onclick=()=>{if(i<total-1)show(i+1);else {let j=state.findIndex(a=>a.status==="pending");if(j>=0)show(j)}};
+$("fit").onclick=()=>zoom(1);$("zoom2").onclick=()=>zoom(2);$("zoom4").onclick=()=>zoom(4);
+$("name").oninput=()=>{$("name").value=$("name").value.replace(/[^A-Za-z0-9_-]/g,"");$("promise").checked=false;draw();save()};
+$("promise").onchange=draw;
+function download(d,prefix){
+  const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:"application/json"}));
+  a.href=url;a.download=prefix+"-"+meta.view.slice(0,8)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+$("backup").onclick=()=>download(backup(),"draft");
+$("export").onclick=()=>{if(!$("export").disabled)download(record(),"return")};
+$("open").onclick=()=>$("restore").click();
+$("restore").onchange=async e=>{
+  let f=e.target.files[0];if(!f)return;
+  try{if(f.size>100000)throw Error("文件过大。");restore(JSON.parse(await f.text()),true);show(i)}
+  catch(err){msg(err.message)}finally{e.target.value=""}
+};
+try{last=localStorage.getItem(storeKey);if(last)restore(JSON.parse(last))}
+catch(e){storageOK=false;$("saved").textContent="未能恢复进度，请用备份"}
+show(i);
+</script></body></html>

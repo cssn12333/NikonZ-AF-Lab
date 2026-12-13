@@ -1,0 +1,15 @@
+{
+  "upstream": {
+    "protocol.json": "70b9fd326cbeba6bc0dad325c1dca5bcfc09223c6b5a231fefb361d3685edefe",
+    "spacing.py": "7d8a6a37b43453c1f7ec3da1ef2ff84c7a6d6d032141124939c3e71a720a86a3",
+    "wave.py": "e18350ff55c86d8c2a01ac541260363b1b4fe03d9ad9afeb17ac0125daffad0d",
+    "tri_read.py": "e6142773970e8681180512379d68b506d3deacde02eae19a913770fb81263f77",
+    "tri_vote.py": "445812b643777b59f79c7443b126a7a2cd48e2b611c3314922777591af77a650",
+    "tri_session.py": "f6c1b87acaa6901bbca0ccf65b84b81d759245ea6e0e08c11c81a60dda885d28",
+    "tri_target.py": "3176d024605620f9682b955b2467d262621eb587b11502790a09740e7b1ffae5",
+    "motion.py": "d0e2cd3a5258e37ee0e2faa3a28bc9363cce63403a4baedd936071b559cdb7fc"
+  },
+  "archive": "2074d9a48812289748594ae1526be2c3b9345ef5bf70d8a92dc86a30523c6cd5",
+  "spacing_check.py": "695a297324b33fcda1dc006df980ec013c80e962baa74167c5177593ae3cac8e",
+  "protocol.json": "1fe0c352953b07d98b969934b43e5e0a613ef4a9482da7797579bf5ed40605d1"
+}

@@ -1,0 +1,11 @@
+{
+  "choice": {
+    "threshold": 0.49,
+    "memory_ms": 40
+  },
+  "train_passed": false,
+  "protocol": "358fe68d0c7524122df181589fd4e9388c5cdc5cb48cf6b0a6df26921342a27a",
+  "runner": "aba0ef658846d24cb4e5a01a68610b9d33ef0c215855b132208c4cef362337f5",
+  "observer": "f3ab0e9168930d0ad2fdb18aa6eb15589ea3b42404a74964c850f1d56694df05",
+  "train": "ced7d73baee54ca2cf69e6392b46d258ba4bf4b3433f884f2074122ef366cffe"
+}

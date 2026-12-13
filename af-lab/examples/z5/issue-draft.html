@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Review request for Nikon Z5II multi-point placement across FX, DX and square crops · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+</style>
+<nav><div><a href="../../index.html">← AF LAB</a><a href="../../README.html">使用说明</a><a href="issue-draft.md">Markdown</a></div></nav>
+<article><h1>Review request for Nikon Z5II multi-point placement across FX, DX and square crops</h1>
+<p>Draft for digiKam maintainers. This has not been sent. The results below come from reading source and projecting recorded point IDs. I have not verified the final GUI overlay against a camera or NX Studio.</p>
+<p>I am following up on <a href="https://bugs.kde.org/show_bug.cgi?id=511622#c6">KDE #511622, comment 6</a> with a small set of CC0 corner cases. Could a maintainer check which coordinate space the Z5II multi-point path expects in each crop mode?</p>
+<p>The attached <code>fixtures.json</code> includes 11 original 80-byte AFInfo2 records, per-record checksums, ExifTool 13.68 outputs, original file URLs, and archive-provided full-file hashes. The <a href="https://raw.pixls.us/">raw.pixls.us</a> files use the NIKON Z5_2 model string, AF-A, Auto area, orientation 1, AFInfo2 0402 and AFCoordinatesAvailable 0. All 287 active-point observations match ExifTool in an independent bitmap decode. This request concerns the grid path only.</p>
+<h2>Reproduction</h2>
+<ol>
+<li>Obtain the complete <a href="https://raw.pixls.us/getfile.php/7740/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%281%3A1%29.NEF">square 7740</a> from the archive. Check its <code>AFPointsUsed</code> list for M12. Its zero-based index is 287, byte 45 bit 7 of AFInfo2, with bit 0 as the least significant bit.</li>
+<li>Using <a href="https://invent.kde.org/graphics/digikam/-/blob/v9.2.0/core/libs/metadataengine/focuspoint/focuspoints_extractor_nikon.cpp#L93-151">the v9.2.0 Nikon extractor</a>, the normalized y center for M12 is 12/9.3 − 1/7 ≈ 1.1475. The centers of 11 active L/M points in this file and 5 in 7744 fall below the frame by this calculation. A partially intersecting box can still be visible.</li>
+<li>In the preview, enable Show Focus Points. Compare the rendered centers to NX Studio on the same unedited original. Record the exact application versions and visible image bounds. Verify whether any later transform changes the result.</li>
+<li>Check the H8 point in FX 7745 and DX 7737 as controls. On Nikon's large output sizes the formula produces x ≈ 1471 px (FX) and 969 px (DX). A full-size <a href="https://github.com/FocusPointsLrC/Focus-Points/blob/v3.6/focuspoints.lrplugin/focus_points/nikon/nikon%20z5_2.txt">Focus Points mapping</a> followed by subtraction of the recorded crop origin gives 2000 and 968 px respectively. The comparison assumes full-size input before the crop and does not establish a reference location.</li>
+</ol>
+<p>Expected behavior is for the visible overlay to agree with camera playback for the same file after accounting for orientation and crop. I would appreciate help confirming that expectation and checking if the current normalization depends on the image area. No change to the constants is proposed without those checks.</p>
+<p>The offline <code>map.html</code> visualizes three formulas. It shows no original photographs. Source samples were listed under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>.</p></article></html>

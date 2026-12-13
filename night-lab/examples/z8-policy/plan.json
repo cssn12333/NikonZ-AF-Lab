@@ -1,0 +1,32 @@
+{
+  "protocol": "z8-first-alert-policy-1",
+  "basis": "Exploratory second use of known Z8 results. Endpoints, comparisons and rules fixed locally before running this analysis. No new or independent sample.",
+  "source": "Tony-Liu217 3e77842768520eded453d0a0907fa7e2c874fd68. Reuse the pinned z8_prediction_data samples and ridge fits for B06..B30, all valid adjacent edges, known drop20 outcome. Previous tables only hold aggregate results.",
+  "decision": "Only information to and including t is available within the held-out burst. Flag candidate t+1 before inspecting it. No images are removed. Continuous valid records only. Do not reset the alarm on label/box/future state. First valid alarm after a break counts as onset. Evaluate terminal predictions without a following photograph separately from completed decisions.",
+  "primary": "phase_onset = first positive in each consecutive flag episode of phase model, threshold fixed from training probabilities at quantile 0.8, ridge lambda 10, no tuning. Candidate t+1 is bracketed by retained t and t+2 when these exist. Score all eligible decisions, including the last candidate and the first readable prefix per burst.",
+  "comparisons": [
+    "none",
+    "history_onset",
+    "full_onset",
+    "phase_first_burst (first phase alarm per burst only)",
+    "up10_onset (last measured step into t >= +10 codes)",
+    "late (phase_onset delayed by one original frame, no wrap)"
+  ],
+  "analyses": "group leave-one-condition-out in 12 folds and secondary forward B06..B18 fit, B19..B30 test. Report all upstream flags for denominator check and onset policies separately. Previous winner phase chosen after previous analysis. Make no new tuning.",
+  "outcomes": {
+    "pair": "Drop D when 2*b <= a, good-or-equal G when b>=a. a,b,c are positive box_tenengrad scores at t,t+1,t+2. No second successor required for these counts.",
+    "triple": "On consecutive readable triples V when D and 5*c>=4*a (brief trough), P when b>max(a,c) (strict local peak). Record both absolute counts and per-action rates. Primary score U1=V-P, also U5=V-5*P. Equal opportunity denominator all triples including unflagged, counted once per candidate. Tie at peak does not count. Loss proxy ignores any other harm, not a physical threshold.",
+    "direction": "On complete triples, first step up means code(t+1)-code(t)>=10. Return when abs(code(t+2)-code(t))*2 <= first step. Report first-step up with D, its V count, return count and intersection, both all and flagged. Direction and adjacent-box equality for all three are retrospective labels only.",
+    "dependence": "Report individual group and burst counts including losses and zeros. Equal-group net score per 100 complete triples. Sensitivities: unchanged x,y,width,height across all three, chronological holdout, first-readable prefix vs remaining, pooled net range excluding one group without refitting."
+  },
+  "placebo": "499 repeats. Run independent synthetic Bernoulli flags p=.20 at every eligible origin in pinned order from numpy.default_rng(412860), reset onset state by burst/gap, no wrap. Compare U1 per 100 complete triples and V/flagged complete triples to median, linear 95th quantile, and exceedance. Fixed p, not matched test counts. No randomisation p-value.",
+  "minimum_gates": [
+    "group-held-out pooled U1 > 0 versus none",
+    "positive U1 in > half of test groups",
+    "pooled U1 beats history and late separately",
+    "positive U1 on unchanged-box triples",
+    "positive U1 in forward holdout",
+    "pooled U1 greater than 95th percentile of random controls"
+  ],
+  "caution": "All gates use U1, include all zero-action groups, descriptive only. No outcome can establish blur, physically available warning, causal effects or safety of deleting photos. No original pixels, personal fields, unredacted raw rows, file names or timestamps in outputs."
+}

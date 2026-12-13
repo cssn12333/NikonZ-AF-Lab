@@ -1,0 +1,29 @@
+{
+  "alternative_checked": 154,
+  "burst_fields_matching": {
+    "empty": 121,
+    "match": 30
+  },
+  "burst_fields_missing": [
+    "DK-04.jpg",
+    "DK-04.nef",
+    "DKP-04.jpg"
+  ],
+  "counts": {
+    "AF-C": 3,
+    "AF-S": 103,
+    "MANUAL": 13,
+    "bitmap": 32,
+    "direct": 87,
+    "focus_result_1": 119
+  },
+  "exposures": 119,
+  "files": 154,
+  "other_disagreement": [],
+  "paired": 35,
+  "series_crosstab": {
+    "packed_0_continuous_0_byte12_0": 92,
+    "packed_1_continuous_1_byte12_1": 27
+  },
+  "version": 13.68
+}

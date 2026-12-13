@@ -1,0 +1,324 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>对焦框、主体外观和选点操作，分别能补充多少信息？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="identity.md">Markdown</a></div></nav><article><h1 id="对焦框主体外观和选点操作分别能补充多少信息">对焦框、主体外观和选点操作，分别能补充多少信息？</h1><details><summary>本页目录 · 7 节</summary><div class="toc">
+<ul>
+<li><a href="#先分清四种意图和目标">先分清四种意图和目标</a></li>
+<li><a href="#预设参考点">预设参考点</a></li>
+<li><a href="#可靠度和延迟的边界">可靠度和延迟的边界</a></li>
+<li><a href="#能打破上一轮的不可辨识下界吗">能打破上一轮的不可辨识下界吗？</a></li>
+<li><a href="#怎样把取景器视频变成可验证的数据">怎样把取景器视频变成可验证的数据？</a></li>
+<li><a href="#模型与训练细节">模型与训练细节</a></li>
+<li><a href="#复算替换观测与查验">复算、替换观测与查验</a></li>
+</ul>
+</div>
+</details>
+<p><strong>只看这轮合成仿真，最值得先标的是框里有没有人，以及焦点有没有被前景或背景带走。</strong> 两个人都在画面里时，看到框从甲移到乙，仍无法据此判断摄影者想跟谁。一次换框可能是误跟，也可能是主动换人。</p>
+<p>预设参考条件下，加入框位和画面线索比仅测距多中 65/3,072 次曝光。再加独立的选点记录后，相对仅测距只多中 7 次。规则确实挽救了误跟，但慢换人就少中 127/768 次。<strong>两种融合规则各自测试了 25 组可靠度和延迟，没有一组同时通过全部 7 个门槛。</strong> 这是当前观测假设和控制规则的结果，不能据此判断尼康机身的算法、显示延迟或实际命中率。</p>
+<p><img alt="参考条件与可靠度、延迟扫描" src="../examples/identity/results.svg" /></p>
+<h2 id="先分清四种意图和目标">先分清四种意图和目标</h2>
+<p>原目标记作 A，新出现的位置记作 B。每个种子使用相同的 A、B 运动、采样相位、测距噪声、丢失时刻和曝光时刻。所有实验从同一事件时刻 T 起统计四张曝光，避免只给慢换人挑一个有利窗口。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>测距来自哪里</th>
+<th>希望拍清谁</th>
+<th>画面能提供的额外线索</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前景或背景干扰 object</td>
+<td>暂时读到非人物 B 后回到 A</td>
+<td>持续 A</td>
+<td>框内可能没有人</td>
+</tr>
+<tr>
+<td>误跟另一人后回归 return</td>
+<td>暂时读到人物 B 后回到 A</td>
+<td>持续 A</td>
+<td>能发现不是原来的人</td>
+</tr>
+<tr>
+<td>立即换人 fast</td>
+<td>从 T 起读到人物 B</td>
+<td>从 T 起改为 B</td>
+<td>与误跟回归开头相同</td>
+</tr>
+<tr>
+<td>延后换人 slow</td>
+<td>从 T 起读到人物 B</td>
+<td>先保持 A，到 T 后 140–260 ms 再改为 B</td>
+<td>与立即换人的画面全程相同</td>
+</tr>
+</tbody>
+</table></div>
+<p>四种情况各分 B 偏近、偏远两侧。另有持续迎面和反向两个无干扰对照。这里的遮挡表示测距暂被另一对象替代，未渲染真实遮挡边缘、人体或 AF 框。即使 A 暂时不可观测，也按期望焦面评分。位置达标不能证明画面里能看到 A。</p>
+<h2 id="预设参考点">预设参考点</h2>
+<p>每项二值属性判断正确概率 p = 0.90，辅助通道延迟 40 ms，另有每 40 ms 一次的采样等待、12% 整包丢失和坐标抖动。基准为上一阶段<a href="robust.html">稳健策略</a>的 60 ms 确认版本。以下为相对基准的命中率差，单位为百分点。每个主场景合并近、远两侧共 768 次曝光。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>辅助输入</th>
+<th style="text-align: right;">前景或背景</th>
+<th style="text-align: right;">误跟后回归</th>
+<th style="text-align: right;">立即换人</th>
+<th style="text-align: right;">延后换人</th>
+<th style="text-align: right;">八场景平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只用 AF 框横坐标</td>
+<td style="text-align: right;">+12.76</td>
+<td style="text-align: right;">+12.76</td>
+<td style="text-align: right;">−33.59</td>
+<td style="text-align: right;">−30.99</td>
+<td style="text-align: right;">−9.77</td>
+</tr>
+<tr>
+<td>框位和画面判断</td>
+<td style="text-align: right;">+12.63</td>
+<td style="text-align: right;">+0.39</td>
+<td style="text-align: right;">−2.47</td>
+<td style="text-align: right;">−2.08</td>
+<td style="text-align: right;">+2.12</td>
+</tr>
+<tr>
+<td>框位和另行记录的选点</td>
+<td style="text-align: right;">+9.90</td>
+<td style="text-align: right;">+9.90</td>
+<td style="text-align: right;">−6.12</td>
+<td style="text-align: right;">−18.49</td>
+<td style="text-align: right;">−1.20</td>
+</tr>
+<tr>
+<td>融合全部输入</td>
+<td style="text-align: right;">+12.37</td>
+<td style="text-align: right;">+10.42</td>
+<td style="text-align: right;">−5.34</td>
+<td style="text-align: right;">−16.54</td>
+<td style="text-align: right;">+0.23</td>
+</tr>
+<tr>
+<td>把全部线索换成无关轨迹</td>
+<td style="text-align: right;">+0.39</td>
+<td style="text-align: right;">+0.39</td>
+<td style="text-align: right;">−7.16</td>
+<td style="text-align: right;">−8.07</td>
+<td style="text-align: right;">−3.61</td>
+</tr>
+<tr>
+<td>只把选点换成无关轨迹</td>
+<td style="text-align: right;">+12.76</td>
+<td style="text-align: right;">+5.08</td>
+<td style="text-align: right;">−18.62</td>
+<td style="text-align: right;">−17.19</td>
+<td style="text-align: right;">−4.49</td>
+</tr>
+</tbody>
+</table></div>
+<p>仅测距 1,450/3,072，框位和画面 1,515/3,072，全部融合 1,457/3,072。按 24 个种子分别统计，框位和画面有 13 个改善、3 个持平、8 个变差。全部融合只有 8 个改善、1 个持平、15 个变差。每条轨迹的四个曝光相位共享同一执行过程，不能把四个相位算成独立实验。</p>
+<p><strong>错跟和一般失焦也应分开。</strong> 只有当两目标的距离倒数差大于两倍容差，且焦面落在错误目标容差内，才计一次错跟。融合让遮挡错跟由 109 降至 23，回归场景由 109 降至 33，延后换人却由 7 增至 40。另从实际回到 A 或应切到 B 的时刻起只看两张，每组 384 次曝光，回归命中从 96 升至 157，延后换人从 202 降至 87。<a href="../examples/identity/summary.csv">全部计数</a></p>
+<h3 id="一次具体失败">一次具体失败</h3>
+<p><a href="../examples/identity/failure.csv">延后向远处换人</a>，种子 26716。959 ms 起测距落在 B，摄影者希望 1,179 ms 才转向 B。第一批反对换人的证据使控制器继续等。随后一帧错误的框位又让它快速切换。到达执行器的目标指令在 1,052、1,092、1,132、1,252 ms 依次为 0.3169、0.2612、0.3205、0.2589 m⁻¹。执行器在制动和重新加速间消耗了时间。四相位合计，基准命中 10/16，融合命中 4/16。这是该方向相对基准净丢失最多的窗口之一。</p>
+<h2 id="可靠度和延迟的边界">可靠度和延迟的边界</h2>
+<p><a href="../examples/identity/scores.csv">全部格点</a> 中，p 为 0.50 或 0.65 时，各辅助规则都退回基准。原因是权重上限 2p−1 低于训练选出的 0.49 门槛。这不能证明低质量观测没有信息。</p>
+<ul>
+<li>框位加画面判断在 p = 0.80 时，额外延迟 0、40 ms 的平均收益只有 +0.10、+0.13 个百分点，100 ms 变为 −0.85。p = 0.90 时，100 ms 仍有 +0.23，180 ms 已降至 −0.46。</li>
+<li>全部融合在 p = 0.90 的五个延迟点中只有 40 ms 的平均值为正（+0.23）。p = 0.97 时，0、40 ms 分别为 +2.99、+2.02，100 ms 为 −2.51。这些是离散测试点，无法据此划出连续、普适的阈值。</li>
+<li>只看平均值会掩盖换人损失。参考点最差的延后向远处换人下降 18.75 个百分点。连续迎面和反向对照没有变化，说明展示出的收益来自跳变处理。</li>
+</ul>
+<h3 id="两个新种子实验">两个新种子实验</h3>
+<p><strong>单向承诺。</strong> 首轮 9 个门控候选均未通过训练。查看首轮留出前，另行<a href="../examples/identity/latch.json">预设诊断</a>，使用全新的 24 个常规种子、16 个共因错误种子。在每次跳变中允许提前转向或继续等，但一旦承诺切换便不再改变所用预测器。若是非人物干扰可最多等 360 ms。面对人物时，为镜头移动预留时间，等待上限取 240 ms 减去读数跳变幅度除以速度上限所需毫秒数，再限制在 60–180 ms。</p>
+<p>在这批新种子上同时重跑原门控，参考点平均改善由 +0.13 升至 +1.73 个百分点。延后换人从 −17.84 改善至 −0.65，但误跟后回归收益也从 +9.77 降至 +1.56。辅助延迟达到 100 ms 后，原有 60 ms 等待通常已结束，单向承诺在扫描的较长延迟格点都与基准相同。<a href="../examples/identity/latch_scores.csv">独立诊断汇总</a></p>
+<p><strong>附表的对照口径。</strong> 上述 +0.13 和 +1.73 均相对仅测距（1,477/3,072）。单向承诺附表的 <code>vs_placebo_pp</code> 列及相应门槛共用单向承诺的无信息对照，包括原门控的 <code>vote</code> 行。参考点原门控命中 1,481 次，共用对照命中 1,463 次，差 18 次（+0.59 个百分点）。事后在同一批种子和输入上单独复算原门控自身的无信息对照，命中 1,331 次，差 150 次（+4.88 个百分点）。两种差值都低于 5 个百分点门槛。冻结附表保留原值。</p>
+<p><strong>事后拆分画面证据。</strong> 再用 24 个单独种子做<a href="../examples/identity/ablation.csv">逐项移除</a>，只解释既有规则，未重新选型。参考点框位加画面判断在非人物干扰时提高 7.55 个百分点。去掉「框内是否有人」后收益降到 0。去掉「是否仍是同一人」并退回框位判断后反为 +9.51。当前规则没有显示独立同人判断的额外收益。即使设 p = 1、附加传输延迟为 0，保留 25 Hz 采样、坐标噪声与丢包，融合在延后换人仍下降 13.02 个百分点。看到操作者真的选了另一个人时，可能已经来不及提前移动焦面。</p>
+<h3 id="相关误差和过度自信">相关误差和过度自信</h3>
+<p>独立压力测试每 200 ms 有 32% 概率进入一段共同故障。故障中测距缺失概率升至 42%，框位固定偏向 B，同人估计为否，人物判断为是，选点标记颠倒，仍报告 0.98 的置信度。对照只在这些误差段将置信度改成 0.50。该对照使用模拟器已知的故障区间，只用于诊断失准代价。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>正常时 p</th>
+<th style="text-align: right;">附加延迟</th>
+<th style="text-align: right;">过度自信时融合变化</th>
+<th style="text-align: right;">在已知故障段弃权</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.90</td>
+<td style="text-align: right;">40 ms</td>
+<td style="text-align: right;">−2.34</td>
+<td style="text-align: right;">+1.76</td>
+</tr>
+<tr>
+<td>0.90</td>
+<td style="text-align: right;">180 ms</td>
+<td style="text-align: right;">−4.74</td>
+<td style="text-align: right;">−2.10</td>
+</tr>
+<tr>
+<td>0.97</td>
+<td style="text-align: right;">40 ms</td>
+<td style="text-align: right;">−1.32</td>
+<td style="text-align: right;">+2.15</td>
+</tr>
+<tr>
+<td>0.97</td>
+<td style="text-align: right;">180 ms</td>
+<td style="text-align: right;">−6.20</td>
+<td style="text-align: right;">−3.56</td>
+</tr>
+</tbody>
+</table></div>
+<p>各列均与相同故障和掉点下的纯测距比较，单位为百分点。结果提示若辅助通道与测距会一起出错，应该先测故障段和置信度。故障段本身不能在现实里凭空获得。</p>
+<h2 id="能打破上一轮的不可辨识下界吗">能打破上一轮的不可辨识下界吗？</h2>
+<p>对比两个可能世界，例如误跟后回归和立即换人。只要可见输入完全相同，确定性控制器就不能发出不同决策。记首条可能不同的指令抵达执行器的时刻为 a。若曝光时刻 t 两个目标的 q 间距超过 2ε + 2vₘₐₓ × max(0,t−a)，则该对曝光至少漏掉一次，时间差换算成秒。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>两种可能情形</th>
+<th>方向</th>
+<th style="text-align: right;">只用测距必失下界</th>
+<th style="text-align: right;">加入画面</th>
+<th style="text-align: right;">再加入独立选点记录</th>
+<th style="text-align: right;">融合实际失误</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回归 / 立即换人</td>
+<td>偏近</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">369</td>
+</tr>
+<tr>
+<td>回归 / 立即换人</td>
+<td>偏远</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">307</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">487</td>
+</tr>
+<tr>
+<td>立即 / 延后换人</td>
+<td>偏近</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">95</td>
+<td style="text-align: right;">378</td>
+</tr>
+<tr>
+<td>立即 / 延后换人</td>
+<td>偏远</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">121</td>
+<td style="text-align: right;">518</td>
+</tr>
+</tbody>
+</table></div>
+<p>参考点每行是两个世界合计 768 次曝光。即使能认出 B 是另一个人，前两行还要知道摄影者是不是想改拍 B。后两行则要知道什么时候改拍。独立的选点操作让两世界更早产生不同输入，有机会降低理论必失数，但这不保证现有规则用好了这些信息。下界按逐对同步随机流构造，只用首次不同输入时刻，不衡量输入的统计可辨识度。即使无信息噪声在某次实现中产生了不同值，下界也可能偏松。<a href="../examples/identity/bounds.csv">完整逐条件结果</a></p>
+<h2 id="怎样把取景器视频变成可验证的数据">怎样把取景器视频变成可验证的数据？</h2>
+<p><strong>优先标注显示端事件。</strong> 如果视频实际显示了框，逐帧记录显示时间、框中心和宽高、框是否消失、框内是否有人、是否是原主体、遮挡物进入和离开的第一帧，以及框首次离开、重回原主体的时刻。保存视频原始时间戳，若只能判断发生在相邻两帧之间就保留区间。多人交叉时允许标为不确定。建议让标注者先不看对焦结果，用重复标注检查一致性。</p>
+<p><strong>单独记录操作与合焦。</strong> 如果画面中有独立于追踪框的实际选点标记，可另记其位置。若没有，选点一列留空。不要把追踪框复制成操作者意图。用同步的手部录像、按键记录或预定切换提示区分「要求保持」和「要求换人」。预定提示、实际操作和动作生效是三个不同时间点。用原始照片或独立焦面标尺判定曝光时是否命中。</p>
+<p>只拍显示画面能比较框在显示端的停留、丢失、重获和误跟，不足以读出内部测距、命令传输、焦面位置或快门实际曝光时刻。外拍取景器还包含显示和录制链路的延迟。没有独立时钟标定时，测得的时间只属于录像。离线人工标注若看过未来画面，应仅用作评价参考，不能假装成当时可用的因果输入。</p>
+<h2 id="模型与训练细节">模型与训练细节</h2>
+<ul>
+<li><a href="../examples/identity/protocol.json">原始协议</a> 在训练前固定。训练 8 个种子，留出 24 个新种子和 16 个共因错误种子。后两批还引入 680 ms 后随机加速度。事件时刻、误锁持续时间、横向间隔和纵向偏移在协议及生成器中可查。所有后续诊断的种子均与原始训练和留出分离。</li>
+<li>使用同一 2 s 执行器、7 张/s、四个曝光初相。每 20 ms 采样 q = 1 / 距离，测量延迟 20 ms，指令延迟 10 ms，噪声标准差 0.0015 m⁻¹，随机缺失 3.5%。执行器限速 0.28 m⁻¹/s，加速度上限 6 m⁻¹/s²，换向停顿 6 ms，时间常数 20 ms。曝光时绝对 q 误差不超过 0.004 m⁻¹ 才算命中。</li>
+<li>横坐标归一化到画面宽度。A 假定在中心，B 向左或右偏移 0.18–0.31。可见框位、同人判断、框内有人判断、独立选点标记四项分别以概率 1−p 翻转。两种位置再加标准差为 0.023、0.025 的高斯抖动。同人和有人输出 0.95 或 0.05。选点记录模拟一次可观察的操作，来自带噪、缺失和延迟的独立标记，不能理解为直接读取意图。视觉和测距在合成正常段共用同一物体来源，真实画面未必如此。</li>
+<li>位置突变由相邻有效测距识别，越过 0.34 × 采样间隔（秒）+ max(0.006,5σ) 才开启 500 ms 处理期。策略从最近已经送达的观测中取票，排除突变前拍到的线索与超过 360 ms 的旧数据。每票置信权重为 max(0,2p−1)。只用框时，越接近中心越支持快速采用新读数。视觉模式中，原目标概率用同人判断与中心位置按 7:3 混合。倾向同人时支持快速恢复，非人物时反对切换，不确定是否应跟另一人时弃权。完整融合再用选点标记与框位的一致程度给新人物的采用投票。</li>
+<li>三个预测器并行读取同一条时序，均为 H12、Z2.4 的<a href="robust.html">稳健模型</a>，各自确认时间为 20、60、360 ms。投票超过正门槛采用 20 ms 的指令，低于负门槛采用 360 ms，其余选择 60 ms。策略本身看不到场景名、未来位置、目标标签和曝光时刻。无信息对照使用独立的 160 ms 随机状态段，保留同样的时钟、丢失、抖动、置信度、计算路径和决策时刻。它不是对真实处理器能耗或耗时的测量。</li>
+<li>通过标准均为相对基准的百分点。非人物干扰和误跟回归各至少 +4，快慢换人分别不低于 −1，无干扰对照不低于 −0.25，八个方向场景中最差不低于 −3，并且整体相对无信息对照至少 +5。训练时比较 3 个门槛和 3 个记忆长度，全未通过。按最小化最大缺口的预定规则，保留 0.49 门槛与 40 ms 记忆。<a href="../examples/identity/train.csv">训练表</a>和<a href="../examples/identity/frozen.json">冻结校验</a>均已保留。</li>
+</ul>
+<h2 id="复算替换观测与查验">复算、替换观测与查验</h2>
+<p>保留同级的 <code>af-lab</code> 与 <code>night-lab</code>，在后者使用标准库 Python 3.13 运行。主实验本机约 18 秒，单向承诺诊断约 12 秒，单项拆分约 4 秒，均为单进程。训练单独运行可给第一条命令加 <code>--train-only</code>。第二和第三个实验只做诊断，不参与重新选型。</p>
+<pre><code class="language-powershell">python -B -m afnight.identity --out ../private/night/identity/rebuild
+python -B -m afnight.identity_latch --out ../private/night/identity/rebuild
+python -B -m afnight.identity_ablation --out ../private/night/identity/rebuild
+python -B -m afnight.identity_view --data ../private/night/identity/rebuild
+python -B -m unittest discover -s tests -p test_identity.py -v
+</code></pre>
+<p><a href="../examples/identity/windows.csv.gz">原始逐相位计分</a> 是 gzip CSV。每行对应一个种子、场景、通道配置。策略列为 16 位命中掩码，按 9、42、81、119 ms 四种初相依次排列，每相位四张，最低位对应第一相位第一张。后缀 <code>_wrong</code> 为错跟掩码，<code>_post</code> 为回归或切换后两张的四相位总命中数。</p>
+<p><strong>替换接口只做指令回放。</strong> 两张 CSV 都不接受真值、场景名或未来曝光标签。<a href="../examples/identity/replay/range.csv">range.csv</a> 每 20 ms 一行，sample_ms 为整数毫秒，q 为正的倒米数，缺测保留时间行且 q 留空。<a href="../examples/identity/replay/cues.csv">cues.csv</a> 以可用时间非递减排列，列顺序如下。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>captured_ms、ready_ms</td>
+<td>与测距同一时间轴上的采集时刻和最早可用时刻，后者不得早于前者</td>
+</tr>
+<tr>
+<td>box_x</td>
+<td>框中心横坐标除以画面宽度，参考中心 0.5。没有框时不送该帧</td>
+</tr>
+<tr>
+<td>same、human</td>
+<td>原主体相似度与有人概率，可留空，范围 0–1</td>
+</tr>
+<tr>
+<td>request_x</td>
+<td>独立选点操作标记的归一化横坐标，可留空</td>
+</tr>
+<tr>
+<td>confidence</td>
+<td>当时可用的可靠度，范围 0–1。若只能事后识别错误，不能将该判断用于实时加权</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-powershell">python -B -m afnight.identity_replay --range examples/identity/replay/range.csv --cues examples/identity/replay/cues.csv --mode fusion --out ../private/night/identity/commands
+</code></pre>
+<p><a href="../examples/identity/replay/commands.csv">对应输出</a> 的 sample_ms、ready_ms、arrival_ms 分别是测距、决策和模拟指令抵达时刻。expert_ms 表示采用哪个确认时间的预测器，command_q 为请求位置。可使用 <code>--mode video</code> 排除选点记录，或使用 <code>--latch</code> 启用诊断规则。只有取景器录像时仍需另行获得或模拟测距序列，不能从框位反推出 q。此工具不连接设备，也不控制镜头。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

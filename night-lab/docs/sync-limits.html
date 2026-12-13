@@ -1,0 +1,248 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>绿框和照片最多能对到多近 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="sync-limits.md">Markdown</a></div></nav><article><h1 id="绿框和照片最多能对到多近">绿框和照片最多能对到多近</h1><details><summary>本页目录 · 7 节</summary><div class="toc">
+<ul>
+<li><a href="#四帧都绿整次曝光却没有绿">四帧都绿，整次曝光却没有绿</a></li>
+<li><a href="#两种判法实际检查了什么">两种判法实际检查了什么</a></li>
+<li><a href="#理想条件下的错位上界">理想条件下的错位上界</a></li>
+<li><a href="#错判与拒判要同时报告">错判与拒判要同时报告</a></li>
+<li><a href="#画面一直绿也会拒判">画面一直绿，也会拒判</a></li>
+<li><a href="#资料能支持哪些环节">资料能支持哪些环节</a></li>
+<li><a href="#复算与审查">复算与审查</a></li>
+</ul>
+</div>
+</details>
+<p><strong>能核对曝光附近手机拍到的框色。即使相邻号码和所有画面都对得上，仍可能漏掉曝光时的一次变色或黑屏。</strong> 这里用静止纸靶和假定时序，比较只看第一帧与核对前后画面的差别。所有毫秒数、频率和比例均为模型条件或结果，没有实测 Z5II、手机或电脑的延迟。</p>
+<p><a href="sync.html">摆位与操作</a> · <a href="../examples/sync/index.html">编号板</a> · <a href="../examples/sync/review.html">配对页</a> · <a href="../examples/sync-limits/cases.csv">仿真假设</a> · <a href="../examples/sync-limits/results.csv">全部结果</a></p>
+<h2 id="四帧都绿整次曝光却没有绿">四帧都绿，整次曝光却没有绿</h2>
+<p>令电脑实体屏幕在 0 至 50 ms 显示序号 040。照片在 27 至 31 ms 曝光。手机每 40 ms 拍一帧，每行曝光 2 ms。先假定画面中两处读出同步，号码显示清楚。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>手机取样中心，ms</th>
+<th style="text-align: right;">−31</th>
+<th style="text-align: right;">9</th>
+<th style="text-align: right;">49</th>
+<th style="text-align: right;">89</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>手机直接看到的实体屏幕序号</td>
+<td style="text-align: right;">039</td>
+<td style="text-align: right;">040</td>
+<td style="text-align: right;">040</td>
+<td style="text-align: right;">041</td>
+</tr>
+<tr>
+<td>背屏拍到的框色</td>
+<td style="text-align: right;">绿</td>
+<td style="text-align: right;">绿</td>
+<td style="text-align: right;">绿</td>
+<td style="text-align: right;">绿</td>
+</tr>
+</tbody>
+</table></div>
+<p>现在让背屏在 <strong>21 至 37 ms</strong> 变红。手机上一次积分到 10 ms 结束，下一次到 48 ms 才开始。一次完整变色和照片的整段曝光都落在空隙中。把红色换成黑屏也一样。这两种录像在取样点上与全程绿色完全相同。若只在 30 至 37 ms 变色，曝光中点仍是绿，曝光末段已经变色。</p>
+<p>在配对页的照片栏填 <code>T01 010409 U</code>，手机栏依次填下面三行，按合成条件核对，就能复现保护段 <code>GGGG</code>。三个号码已含趟号和校验位。照片清晰度保留未知。</p>
+<pre><code class="language-text">010397 G
+010409 GG
+010413 G
+</code></pre>
+<p><a href="../examples/sync-limits/counterexamples.csv">五个可逐项验算的反例</a>中，<code>direct_ms</code> 从本号开始计时，<code>lcd_relative_ms</code> 相对纸靶曝光中点计时。另一个反例 <code>skew_change</code> 只发生一次绿转红。两路逐行时间相差 14 ms，最后一帧实际读到绿框时离曝光中点还有 6 ms，变色发生在中点前 2 ms，前后保护仍会通过。</p>
+<h2 id="两种判法实际检查了什么">两种判法实际检查了什么</h2>
+<ul>
+<li><strong>首帧法</strong>取手机直接拍到照片号码 k 的第一张完整同号帧。该帧颜色不清就未知，不能继续向后找一张绿色的。照片本身混号也未知。</li>
+<li><strong>前后保护法</strong>取手机所见 k−1 的最后一帧、k 的全部帧、k+1 的第一帧。仅一致为绿 G 或一致明确非绿 R 才判定。可见黑屏、换框、混色、不明号、缺邻号、已知丢帧均保留未知 U。观察者须先断开可疑片段，<a href="../examples/sync/board.js">配对函数</a>只看录入的记录，无法自行发现被删掉的帧。</li>
+<li>参照量限于<strong>背屏指定位置的可见颜色</strong>。一个判绿结果分别与纸靶曝光中点、整段曝光比较，出现非绿或黑屏就记不符。后者更严格。这是故意把“附近看到绿”升级为更强断言来测试它什么时候失败。全程未用相机背屏里回显的号码，也没模拟机身内部 AF 判断。</li>
+</ul>
+<h2 id="理想条件下的错位上界">理想条件下的错位上界</h2>
+<p>令 D 为同一号码在实体屏幕同一行实际连续出现的时长。E 为相机单行曝光时间，e 为手机单行曝光时间。相机纸靶行比号码行晚读出 c，手机背屏框色行比实体号码行晚读出 p，取有符号差 Δ = p − c。P 为保护段内相邻手机取样中心的最大间隔。下面只在号码单次出现、两边读同一条屏幕带、号码完整覆盖各自积分窗口、读出偏差固定且手机时间间隔可核实的条件下成立。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>到纸靶曝光中点的绝对时间差上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首帧读到背屏框色的中心离中点有多远</td>
+<td>D − (E + e) / 2 + abs(Δ)</td>
+</tr>
+<tr>
+<td>保护段至少有一个框色取样中心离中点有多近</td>
+<td>max(P / 2, abs(Δ) − (E + e) / 2)</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行来自同号两端。把相机曝光紧贴号码结束、手机积分紧贴号码开始，两个中心最多相隔 D 减去两个半曝光时间，再计读出差。第二行用到前后号码。如果中点夹在保护段两个框色取样中心之间，到较近者最多半个间隔。若落到保护段外，前后两个实体号码与本号边界原本至少留有两个半曝光时间，超出的部分由读出差决定。这个上界保证存在一个邻近样本，实际录像未必能指出是哪一个，更没保证中间一直绿。</p>
+<p>例如 D = 50 ms、E = 4 ms、e = 2 ms、Δ = 0、手机稳定 60 帧/秒时，首帧最大可差 <strong>47 ms</strong>，保护段内至少有一帧在 <strong>8.34 ms</strong> 以内。后一个数向上取整。手机积分之间仍可空出约 14.67 ms，即 P − e。若一帧被悄悄丢掉，局部 P 翻倍。若号码实际停留 100 ms，首帧上界变成 97 ms。只知道网页计划每 50 ms 换号，推不出 D 的硬上限。若能确认手机直接读前号、后号的两个取样中心分别在 a、b 且无遮挡，则 D 至多为 b − a − e。</p>
+<p><strong>没有校准就不要给实际录像套用这些毫秒保证。</strong> 未知滚动方向、手机可变帧率、重复帧、暗处延长积分、多帧合成、屏幕分区扫描和液晶过渡都可能破坏条件。尽量让相机画面中的号码与纸靶同高，手机画面中的实体号码与背屏框也同高。横竖转换或裁切后要重新检查扫描轴。两边都尽量读号码中同一条窄带。</p>
+<h2 id="错判与拒判要同时报告">错判与拒判要同时报告</h2>
+<p>基准假定实体屏幕 60 Hz，计划 50 ms 换号，手机 60 帧/秒，E = 4 ms，e = 2 ms，Δ = 0。各行只改变所列因素。每个情形枚举 500,000 组相位。单次绿转红的转折时刻，或短暂变红的区间中心，在曝光中点前后各 50 ms 内等距取样。<strong>拒判率</strong>以全部组合为分母。<strong>中点不符率</strong>只在被判绿的组合中计算。各行是不同压力测试，不能合并成相机出错率。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th style="text-align: right;">首帧拒判 %</th>
+<th style="text-align: right;">保护拒判 %</th>
+<th style="text-align: right;">首帧中点不符 %</th>
+<th style="text-align: right;">保护中点不符 %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次绿转红</td>
+<td style="text-align: right;">9.84</td>
+<td style="text-align: right;">73.38</td>
+<td style="text-align: right;">24.23</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>一次绿转红，100 ms 换号</td>
+<td style="text-align: right;">5.15</td>
+<td style="text-align: right;">86.69</td>
+<td style="text-align: right;">39.73</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>一次绿转红，c = 8、p = −6 ms</td>
+<td style="text-align: right;">9.69</td>
+<td style="text-align: right;">70.48</td>
+<td style="text-align: right;">36.27</td>
+<td style="text-align: right;">0.82</td>
+</tr>
+<tr>
+<td>短暂变红 16.67 ms</td>
+<td style="text-align: right;">11.65</td>
+<td style="text-align: right;">83.49</td>
+<td style="text-align: right;">13.32</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>同上，手机 30 帧/秒</td>
+<td style="text-align: right;">11.66</td>
+<td style="text-align: right;">62.03</td>
+<td style="text-align: right;">12.51</td>
+<td style="text-align: right;">15.01</td>
+</tr>
+<tr>
+<td>同上，手机 120 帧/秒</td>
+<td style="text-align: right;">11.61</td>
+<td style="text-align: right;">81.86</td>
+<td style="text-align: right;">14.42</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>短暂变红 8.33 ms，手机 60 帧/秒</td>
+<td style="text-align: right;">11.68</td>
+<td style="text-align: right;">58.46</td>
+<td style="text-align: right;">7.17</td>
+<td style="text-align: right;">5.86</td>
+</tr>
+<tr>
+<td>变红 16.67 ms，首个同号帧漏失且没发现</td>
+<td style="text-align: right;">11.68</td>
+<td style="text-align: right;">71.63</td>
+<td style="text-align: right;">11.70</td>
+<td style="text-align: right;">11.49</td>
+</tr>
+</tbody>
+</table></div>
+<p>为何有些行保护法是零？在两路扫描对齐、没有漏帧时，一次单向变色若落在曝光内，前后应看到不同颜色或混色。持续 16.67 ms 的红色也塞不进 60 帧/秒、每次积分 2 ms 的空隙。换成更短变色、更长间隔或错开扫描行，条件就变了。</p>
+<p>还有一种极端测试专门令曝光中点处在黑屏里，黑屏前后恒绿。黑屏持续 16.67 ms、手机 60 帧/秒时，保护法全部拒判。改成 30 帧/秒，仍有 <strong>35.62% 的全部组合</strong> 被判绿。此处是故意制造的黑屏条件，无法据此估计真实黑屏出现频率。</p>
+<h3 id="用连续时间再验一次低帧率反例">用连续时间再验一次低帧率反例</h3>
+<p>上面的离散网格对短暂变色较敏感。以 30 帧/秒、红色持续 16.67 ms 为例，将三条轴的网格各加密一倍后，保护法中点不符率从 15.01% 变为 15.95%。因此另外直接计算允许变色的时间区间长度。</p>
+<p>设红色持续 L，若某帧框色取样中心是 t，则红段中心落入 t 前后 (L + e) / 2 的范围时，该帧不能完整为绿。把所有此类区间从前后 50 ms 的范围里扣掉，剩余长度对应判绿。再与中点前后 L / 2 取交集，便得到误判中点的长度。检查整段曝光时将半径扩大为 (L + E) / 2。仅红段中心做连续积分，照片与手机相位仍用网格。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>30 帧/秒，红色 16.67 ms</th>
+<th style="text-align: right;">判绿占全部</th>
+<th style="text-align: right;">中点不符且判绿占全部</th>
+<th style="text-align: right;">判绿中与中点不符</th>
+<th style="text-align: right;">判绿中与整段不符</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>首帧法</td>
+<td style="text-align: right;">74.85%</td>
+<td style="text-align: right;">9.77%</td>
+<td style="text-align: right;">13.05%</td>
+<td style="text-align: right;">16.30%</td>
+</tr>
+<tr>
+<td>保护法</td>
+<td style="text-align: right;">37.97%</td>
+<td style="text-align: right;">5.94%</td>
+<td style="text-align: right;">15.63%</td>
+<td style="text-align: right;">19.37%</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../examples/sync-limits/interval.csv">区间复算</a>采用 50、100、200 档照片相位，手机档数为其两倍。上表取最密一档，保护法三次中点不符比例均在 15.63% 至 15.64% 之间。保护法减少了总错判，但也大量筛掉本可判对的记录，<strong>剩余判绿里的错误占比反而升高</strong>。所以要保留全部照片、拒判及原因，不能只看成功配对的子集。</p>
+<h2 id="画面一直绿也会拒判">画面一直绿，也会拒判</h2>
+<p>假定背屏始终清楚且恒绿，基准 5,000 种相位中，照片混号占 8%，再加切换时手机混号，保护法共拒判 19.04%。其他条件同基准时，电脑改成 75 Hz，实际换号按刷新节拍分成 40 与约 53.33 ms 两种，保护法拒判 30.08%。120 Hz 下回到 19.04%。延长照片曝光至 16 ms、手机积分至 8 ms，拒判达 64.64%。切换更慢可能使号码更易读，也扩大只看一个号码的错位范围。</p>
+<p>网页若漏掉整个下一号，或已知手机漏掉首个同号帧，保护法全部拒判。迟一个刷新周期但没有跳号时，保护法仍可能通过。若按实际录像或日志看出可疑停顿，应手动断段。配对页的连续性核对是人工判断，不能由号码校验代替。</p>
+<h2 id="资料能支持哪些环节">资料能支持哪些环节</h2>
+<ul>
+<li>Z5II <a href="https://onlinemanual.nikonimglib.com/z5II/en/csma_focus_point_display_216.html">a10</a>开启后才可把 AF-C 绿框作为相机判断合焦的显示信号。<a href="https://onlinemanual.nikonimglib.com/z5II/en/focus_37.html">对焦注意事项</a>明确提醒，无法合焦也可能显示绿色。<a href="https://onlinemanual.nikonimglib.com/z5II/en/csma_af-c_priority_selection_207.html">a1</a>规定是否允许释放，手册没有在此给出绿框到曝光的固定时差。</li>
+<li><a href="https://onlinemanual.nikonimglib.com/z5II/en/parts_of_viewfinder_16.html">目镜感应器</a>也可能响应其他物体。靠近机身架手机前可先检查仅显示屏模式。<a href="https://onlinemanual.nikonimglib.com/z5II/en/csmd_view_all_in_continuous_mode_242.html">d13</a>和<a href="https://onlinemanual.nikonimglib.com/z5II/en/psm_photo_flicker_reduction_143.html">照片闪烁消减</a>列出部分连拍条件下的黑屏情形，不能推出单张黑屏的固定时长。</li>
+<li><a href="https://www.w3.org/TR/hr-time-3/">W3C 单调时钟</a>、<a href="https://html.spec.whatwg.org/multipage/webappapis.html#rendering-opportunity">HTML 渲染机会</a>和 <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame">requestAnimationFrame</a>说明时钟与调度。<a href="https://chromium.googlesource.com/chromium/src/base/+/a62fc5ab7abb8831e11ff69be917730f823127ef/tracing/protos/chrome_track_event.proto#2795">Chromium 的显示合成跟踪定义</a>单列合成器丢帧。<a href="https://doi.org/10.3758/s13428-020-01501-5">光电探测器实测研究</a>把网页要求的时长和屏幕实际发光时长分开测量。编号板保存的是请求记录。</li>
+<li><a href="https://developer.android.com/reference/android/hardware/camera2/CaptureResult#SENSOR_ROLLING_SHUTTER_SKEW">Android Camera2 的逐行偏差定义</a>按有效阵列首行至末行后一行的曝光起始差计量，裁切时还需换算。视频标称帧率本身给不出这个参数。</li>
+<li><a href="https://blog.kasson.com/nikon-z6-7/z7-magnified-lcd-lag/">Kasson 的 Z7 实验</a>同时拍摄实体示波器与背屏，报告未放大时景物延迟约 25 ms，最大放大时约 200 至 250 ms。这是另一款相机的景物回显，未测 AF 框叠加路径。本次未找到可直接用于 Z5II 绿框的实测延迟。即使另量了景物延迟，也不能把它从框色时间中直接扣除。</li>
+</ul>
+<h2 id="复算与审查">复算与审查</h2>
+<p>在 <code>night-lab</code> 下运行。仿真只用 Python 标准库，不访问相机和网络。默认重新计算并与随附表逐项比对。测试若找到 Node.js 和附带的配对页代码，还会比对长度 3 至 8 的全部 9,828 种 G、R、U 组合及缺号、未核实条件。</p>
+<pre><code class="language-powershell">python -B -m unittest discover -s tests -p test_sync_limits.py -v
+python -B -m afnight.sync_limits
+python -B -m afnight.sync_limits_interval
+</code></pre>
+<p><a href="../afnight/sync_limits.py">主程序</a>以 1/14,400 ms 为整数时间单位，仅为避免浮点边界误差。换号推迟到下一次可用刷新，按完整的刷新相位循环等权枚举。每个实际号段内等距取 50 个照片曝光中心、100 个手机帧起点相位，动态情形再取 100 个变化位置。网格均用小段中点。黑屏用一帧背屏刷新长度，中心仅在保证覆盖曝光中点的范围内移动。<code>fine_</code> 三轴档数都翻倍。固定整行偏差等价于线性滚动下两行的读出时间差，模型只取各位置一条代表行，未模拟相机对焦运算、液晶响应曲线或错误但校验恰好通过的号码。</p>
+<p><a href="../examples/sync-limits/results.csv">结果表</a>中 <code>photo / missing / neighbour / loss / obscured / change</code> 是互斥的拒判原因，依次涉及照片混号、同号缺失、保护边界不可用、已知漏帧、框色不清和变色。<code>green_refused</code> 统计整段曝光背屏为绿却被拒判的组合。<code>max_nearest_ms</code> 是已判 G 或 R 的组合中，最近支持帧离中点最远的网格值。<code>bound_ms</code> 是相同条件下的几何上界。没有判绿时相关比例留空。<a href="../afnight/sync_limits_interval.py">区间算法</a>和<a href="../tests/test_sync_limits.py">测试</a>可单独检查。网格权重是假设，结果没有跨设备的统计置信含义。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

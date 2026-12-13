@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>三卡位置计算器 · Nikon Z AF Lab</title>
+<style>
+*{box-sizing:border-box}html{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f3f3ef;color:#1b2a30;font-variant-numeric:tabular-nums}body{margin:0}main{max-width:1110px;margin:auto;padding:28px 30px 40px}nav,header,.row,.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}nav{padding-bottom:13px;border-bottom:1px solid #bcc4c2;font-size:14px}nav b,.small{font:600 12px/1.4 ui-monospace,Consolas,monospace;letter-spacing:1.2px}a{color:#075856;text-decoration-thickness:1px;text-underline-offset:4px}h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,41px);line-height:1.3;letter-spacing:-1px}h2{font-size:18px;margin:0 0 12px}p{line-height:1.72;color:#4b5a5e;font-size:15px}header{margin:24px 0 18px}header p{margin-top:4px}button,select,input,.go{font:inherit;border:1px solid #bac5bf;color:inherit;background:white;border-radius:6px;min-height:40px;padding:8px 11px;max-width:100%}button,.go,select{cursor:pointer}button:hover,button.on,.go{background:#174849;color:white;border-color:#174849;text-decoration:none}.go{font-weight:600;padding:12px 18px}.go:hover{background:#082c33}
+.layout{display:grid;grid-template-columns:285px minmax(0,1fr);gap:16px}.panel{background:#fff;border:1px solid #d8ddda;border-radius:14px;padding:21px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin-top:17px}label{font-size:14px;font-weight:500;display:block;color:#3c5056}input[type=number]{width:100%;display:block;margin-top:5px;color:#14292d;font-size:18px;font-weight:600}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{flex-grow:1;font-size:13px}.muted{font-size:13px;color:#596b71;line-height:1.65;margin-top:12px}.results{margin-top:15px;border-top:1px solid #d4dddc;padding-top:13px}.results strong{color:#12655b;font-size:24px;font-weight:650}.results p{margin-top:6px}figure{margin:0}svg{width:100%;display:block}svg text{font-size:16px;fill:#304448;font-family:inherit}#step{width:100%;min-height:22px;accent-color:#167b72;margin:8px 0 0;padding:0}.legend{font-size:13px;color:#506468}.accent{color:#10675d;font-size:16px}.bad{display:block;background:#fff2da;color:#633f0c;border-left:4px solid #b66f1b;margin:15px 0 0;padding:10px 15px;border-radius:4px}#error:empty{display:none}.lower{margin-top:16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border-top:4px solid var(--c);border-radius:5px;background:#f6f8f7;padding:14px 17px;min-width:0}.card b{color:var(--c)}.card p{font-size:14px}.card output{font-size:24px;font-weight:650;color:#1a3034;display:block;line-height:1.6}.mini{font-size:13px}.footer{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:18px;font-size:14px}.card small{color:#456266}.tag{font-weight:500;font-size:12px;border:1px solid #bdc8c5;border-radius:4px;padding:3px 7px;color:#465a5b}
+@media (max-width:810px){main{padding:16px}.layout{grid-template-columns:1fr}.fields{grid-template-columns:repeat(4,1fr)}.panel{padding:17px}}@media (max-width:640px){.fields{grid-template-columns:1fr 1fr;gap:10px}.grid{grid-template-columns:1fr;gap:8px}.card{padding:10px 16px}.card output{font-size:21px}.row h2{margin-bottom:2px}p{font-size:14px}.panel{padding:14px}nav b{letter-spacing:0}svg text{font-size:21px}.layout{gap:10px}header{margin:18px 0}header .go{font-size:14px;min-height:0;padding:9px 13px}svg .minor{display:none}}
+</style></head>
+<body><main>
+<nav><b>AF LAB &nbsp; / &nbsp; 03</b><a href="../../index.html">研究首页</a><a href="../../docs/tri-target.html">操作说明</a></nav>
+<header><div><h1>三张卡，放多远？</h1><p>给固定机位的静止测试设计一组前后错开的靶标。</p></div><a class="go" href="print.html">打开 A4 打印页 ↗</a></header>
+<div class="layout">
+<section class="panel">
+<h2>拍摄条件</h2>
+<div id="options" class="choices"></div>
+<div class="fields">
+<label>焦距 · mm<input type="number" id="f" min="5" max="1200" step="any" value="85"></label>
+<label>拍摄光圈 · f/<input type="number" id="n" min=".5" max="64" step="any" value="4"></label>
+<label>中心物距 · m<input type="number" id="d" min=".15" max="200" step="any" value="3"></label>
+<label>弥散直径 · px<input type="number" id="b" min=".1" max="30" step="any" value="4"></label>
+</div>
+<p class="muted">按 FX 画幅 35.9 mm、图宽 6048 px 估算。对准中卡时，两侧几何弥散直径相同。先试 4 px。</p>
+<div class="results" id="reading" aria-live="polite"></div>
+</section>
+<section class="panel">
+<div class="row"><h2>俯视图</h2><span class="tag">深度与横向分别缩放</span></div>
+<figure><svg id="diagram" role="img" aria-label="从相机背后向前看，左近，中间目标，右远。拖动下方滑块观察焦面。" viewBox="0 0 630 297"></svg></figure>
+<label class="row" for="step"><strong>试着移动焦面</strong><span class="accent" id="focus"></span></label>
+<input type="range" id="step" min="-1" max="1" step=".02" value="0">
+<div class="legend"><span>近卡</span><button type="button" id="zero">回到中卡</button><span>远卡</span></div>
+</section>
+</div>
+<p class="bad" id="error" role="status"></p>
+<section class="panel lower"><h2>按黑框中心定位</h2><div class="grid" id="cards"></div>
+<p class="muted">站在相机后方看，三块纸面平行于传感器，黑框中心等高。左右位移沿桌面横量，前后位移沿光轴量。推荐在中间放一条带刻度的胶带，先对中卡，再按相对位置放两侧。</p></section>
+<p class="muted">模型只给摆位起点。近摄实际焦距、出入瞳、场曲、调焦呼吸和画内处理都会造成偏差。焦面滑块展示理论直径，不能从实拍方向指数反推毫米。镜头或光圈变更后请重新标定。</p>
+<div class="footer"><a href="distances.csv">12 组预设数据</a><a href="../tri-demo/index.html">试读合成照片</a><a href="../../docs/tri-bench.html">合成验证</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), el=(a,s)=>{const x=document.createElement(a);x.textContent=s;return x};
+const fields=["f","n","d","b"], presets=[[85,4,3,4],[85,1.8,3,4],[35,4,1.8,4],[35,1.8,1.8,4]],p=35.9/6048;
+presets.forEach(arr=>{let btn=el("button",arr[0]+" mm · f/"+arr[1]);btn.onclick=()=>{fields.forEach((k,i)=>$(k).value=arr[i]);$("step").value=0;render()};$("options").append(btn)});
+const col=["#ad4b21","#116b60","#345eb0"],labels=["左侧 · 近卡","中间 · 主卡","右侧 · 远卡"];
+function sizeWarning(near){
+  if(near>760)return "近卡外框预计超过 760 px，自动定位可能拒判。请后退或缩短焦距，再核对三卡尺寸。";
+  if(near>720)return "近卡外框预计超过建议的 720 px，接近 760 px 定位上限。建议稍向后退。";
+  return "";
+}
+function render(){
+  const v=fields.map(k=>$(k).valueAsNumber), [f,n,d,b]=v, u=d*1000;
+  [...$("options").children].forEach((btn,i)=>btn.className=presets[i].every((a,k)=>a===v[k])?"on":"");
+  for(let id of ["cards","reading","focus","diagram","error"])$(id).replaceChildren();
+  $("step").disabled=true;
+  if(!fields.every(k=>Number.isFinite($(k).valueAsNumber)&&$(k).checkValidity())){$("error").textContent="请填入有效的正数。";return}
+  const h=p*b*n*(1-f/u)/f**2, z=[1/(1/u+h),u,1/(1/u-h)];
+  if(!(u>f&&z[0]>f&&z[2]>u&&z[2]<1e8)){$("error").textContent="没有合适的有限位置。减小弥散直径或光圈数值，或调整物距。";return}
+  const offset=[-144,0,144*z[2]/z[0]], s=z.map(t=>80*f/(1-f/u)/p/t);
+  const t=$("step").valueAsNumber, w=1/(1/u-t*h), blur=z.map(q=>Math.abs(1/q-1/w)*f**2/(n*p*(1-f/w)));
+  $("step").disabled=false;
+  $("reading").append(el("strong",((z[2]-z[0])/10).toFixed(1)+" cm"),el("p","前后总跨度。左右两张卡的中心相隔 "+((offset[2]+144)/10).toFixed(1)+" cm。"));
+  $("focus").textContent=(t===0?"对准中卡":t<0?"移向近卡":"移向远卡")+" · "+(w/1000).toFixed(3)+" m";
+  const warn=[],sizeNote=sizeWarning(s[0]);
+  if(sizeNote)warn.push(sizeNote);
+  if(s[2]<120)warn.push("远卡外框小于 120 px，建议靠近或用长焦。");
+  if(s[0]/s[2]>1.68)warn.push("前后卡尺寸比例过大，自动定位会拒判。");
+  if(s[0]*2.48>3024)warn.push("侧卡可能出画，请后退。");
+  if(Math.min(u-z[0],z[2]-u)<6)warn.push("一侧间隔小于 6 mm，手工摆位误差可能太大。");
+  if(z[2]/u>1.5)warn.push("远卡明显远于主卡，建议缩小错层。");
+  $("error").textContent=warn.join(" ");
+  const cx=[125,315,505], y=q=>q<=u?130+78*(u-q)/(u-z[0]):130-78*(q-u)/(z[2]-u);
+  const Y=y(w);
+  let draw='<rect x="1" y="1" width="628" height="292" rx="10" fill="#f5f7f6"/>';
+  draw+='<path d="M315 250V15M65 130H565" stroke="#b3c1c2" stroke-dasharray="4 6"/>';
+  draw+='<path d="M245 276H385V253H344L338 240H292L286 253H245Z" fill="#344a50"/><text x="315" y="271" text-anchor="middle" style="fill:white">相机</text>';
+  draw+='<path d="M19 '+Y+'H611" stroke="#14796e" stroke-width="2" stroke-dasharray="6 3"/><circle cx="30" cy="'+Y+'" r="5" fill="#148374"/>';
+  z.forEach((q,i)=>{
+    const x=cx[i], yy=y(q), pos=i===1?"基准面":(i===0?"前移 ":"后移 ")+Math.abs(q-u).toFixed(1)+" mm";
+    draw+='<g transform="translate('+x+' '+yy+')"><text y="-17" text-anchor="middle" font-weight="600" style="fill:'+col[i]+'">'+labels[i]+'</text><rect x="-57" y="-5" width="114" height="10" rx="3" fill="'+col[i]+'"/><text text-anchor="middle" y="28">'+pos+'</text><text text-anchor="middle" y="52" class="minor">'+blur[i].toFixed(2)+' px</text></g>';
+    let card=el("article","");card.className="card";card.style.setProperty("--c",col[i]);card.append(el("b",labels[i]),el("output",pos),el("p",(i===1?"对准镜头中心":(i===0?"向左 ":"向右 ")+Math.abs(offset[i]).toFixed(1)+" mm")),el("p","轴向 "+(q/1000).toFixed(3)+" m · 框宽约 "+Math.round(s[i])+" px"),el("small","当前焦面下弥散直径 "+blur[i].toFixed(2)+" px"));$("cards").append(card)
+  });
+  $("diagram").innerHTML=draw;
+}
+fields.concat("step").forEach(k=>$(k).oninput=render);$("zero").onclick=()=>{$("step").value=0;render()};render()
+</script></body></html>

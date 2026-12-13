@@ -1,0 +1,155 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>用四次测距和固定提前量，慢侧能反超吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="lead.md">Markdown</a></div></nav><article><h1 id="用四次测距和固定提前量慢侧能反超吗">用四次测距和固定提前量，慢侧能反超吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#提前多少凭什么提前">提前多少，凭什么提前</a></li>
+<li><a href="#新一批-36-段同速比较再跨速比较">新一批 36 段，同速比较再跨速比较</a></li>
+<li><a href="#突然停住会怎样">突然停住会怎样</a></li>
+<li><a href="#如何核对">如何核对</a></li>
+</ul>
+</div>
+</details>
+<p><strong>在预先选定的一组仿真条件里能。</strong> 将慢侧从两点直奔改成四点拟合并提前，命中率由 36.60% 升至 53.32%，超过仍使用旧策略的快侧 47.46%。让快侧也用新方法，它达到 55.61%。这说明软件可以缩小某种实现差异，不能据此预测某个 STM 和 SSVCM 镜头谁更准。</p>
+<p><a href="lag.html">先看响应滞后的反例</a>　·　<a href="../examples/lead/plan.json">固定方案</a>　·　<a href="../examples/lead/pairs.csv">逐条件对照</a>　·　<a href="transfer.html">扩大至其他场次</a></p>
+<h2 id="提前多少凭什么提前">提前多少，凭什么提前</h2>
+<p>每 62.5 ms 得到一次倒数物距 q = 1/d 的测量值，读数延迟 L。按<a href="lag.html">前一轮</a>的模型，机构响应为一阶滞后，命令以恒速 v 持续足够久后，实际位置大约落后 vτ。于是尝试把预测终点再提前固定的 <strong>31.25 ms</strong>。这一数值与主条件的假设时间常数匹配。换到其他档位仍固定，不逐项重调。</p>
+<p>用最近不超过四次的读数，对 q 随时间做直线最小二乘拟合。把最近一次的采样时刻设为 0，拟合线为 q̂(t) = a + bt。若只有一个读数，保持初始位置。有两个以上读数时，预测下次接收新读数时所需的位置，再加提前量。</p>
+<pre><code class="language-text">目标 = max(0, a + b × (L + 62.5 ms + 31.25 ms))
+指令速度 = (目标 − 当前命令位置) / 62.5 ms，超出范围时裁到 ±V
+</code></pre>
+<p>参与拟合的时间统一用秒。命令位置按理想速度轨迹产生。计分时另算响应滞后后的焦位，算法没有读取这个真值。引入更多观测可以压低随机噪声对斜率的影响，也可能把之前的速度带到变向之后。</p>
+<h2 id="新一批-36-段同速比较再跨速比较">新一批 36 段，同速比较再跨速比较</h2>
+<p>选用 <a href="reachable-data.html">Hermes 轨迹</a>，沿用三场。在各场中依次去除前面三批用过的 36 个编号，再按同一规则各抽 12 段。全部通过筛选。主条件取 85 mm f/1.8、每秒 7 张、30 ms 读数延迟、31.25 ms 响应时间常数、倒数物距独立噪声标准差 0.0015 m⁻¹。每轮 937 次曝光，其中 619 次目标点水平入画。限速单位为 m⁻¹/s。64 轮共用配对噪声，初值准确。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th style="text-align: right;">慢侧 0.28 的平均命中张数</th>
+<th style="text-align: right;">快侧 0.56 的平均命中张数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两点直奔 <code>secant</code></td>
+<td style="text-align: right;">342.95</td>
+<td style="text-align: right;">444.69</td>
+</tr>
+<tr>
+<td>两点匀速 <code>ramp</code></td>
+<td style="text-align: right;">284.00</td>
+<td style="text-align: right;">298.42</td>
+</tr>
+<tr>
+<td>四点拟合，不加提前量 <code>fit4</code></td>
+<td style="text-align: right;">289.17</td>
+<td style="text-align: right;">290.44</td>
+</tr>
+<tr>
+<td>两点，加提前量 <code>lead2</code></td>
+<td style="text-align: right;">441.66</td>
+<td style="text-align: right;">508.64</td>
+</tr>
+<tr>
+<td>四点拟合，加提前量 <code>lead4</code></td>
+<td style="text-align: right;">499.64</td>
+<td style="text-align: right;">521.05</td>
+</tr>
+</tbody>
+</table></div>
+<p>原来慢侧比快侧少中约 101.73 张。只改慢侧算法，反而多中 54.95 张。分解可见，低限速时仅将两点匀速换成四点拟合只多约 5 张。保留两点但加提前量则多约 158 张。组合改法的净收益依赖两项同时使用，不能把全部效果单归给“四点”或“提前”。</p>
+<ul>
+<li>慢侧 <code>lead4</code> 与快侧 <code>secant</code> 的累计命中为 31,977 对 28,460。各 937 × 64 次，慢侧多 5.86 个百分点。把每段等权平均，多 4.06 个百分点。每段合并各自的配对重复，30 胜、0 平、6 负。入画条件下多中 2,732 次。事先定的五项条件均满足。</li>
+<li><a href="../examples/lead/draws.csv">每轮总差</a>为 +19 到 +91 张。每轮都用原轨迹，不能当成 64 次外部复验。两侧同用 <code>lead4</code>，低速反而平均少 21.41 张，低 2.28 个百分点。</li>
+<li><a href="../examples/lead/grid.csv">全部 192 组</a>中，64 组满足反超判据。无噪声时为 0/64，标准差 0.0015 时为 22/64，0.004 时为 42/64。一些设定里相对收益扩大，绝对成绩依然很低。<strong>同用四点提前，低限速在 192 组总计数中 0 胜、1 平、191 负。</strong> 这些格子共享数据，格子占比不能解释为现实发生概率。</li>
+</ul>
+<h2 id="突然停住会怎样">突然停住会怎样</h2>
+<p>另造一条无噪声的倒数物距轨迹。从 0.25 m⁻¹ 开始，每秒增加 0.20 m⁻¹，一秒后保持、继续或改为同速反向。仍用主条件的光学与时间设定。将转折点当时的曝光排除，只看转折后前 3 张及全部 7 张。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>限速与事件</th>
+<th style="text-align: right;">两点直奔</th>
+<th style="text-align: right;">两点提前</th>
+<th style="text-align: right;">四点提前</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>慢，继续</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">3 / 7</td>
+<td style="text-align: right;">3 / 7</td>
+</tr>
+<tr>
+<td>慢，急停</td>
+<td style="text-align: right;">2 / 6</td>
+<td style="text-align: right;">2 / 6</td>
+<td style="text-align: right;">1 / 5</td>
+</tr>
+<tr>
+<td>慢，反向</td>
+<td style="text-align: right;">0 / 0</td>
+<td style="text-align: right;">0 / 3</td>
+<td style="text-align: right;">0 / 3</td>
+</tr>
+<tr>
+<td>快，反向</td>
+<td style="text-align: right;">1 / 3</td>
+<td style="text-align: right;">2 / 6</td>
+<td style="text-align: right;">1 / 5</td>
+</tr>
+</tbody>
+</table></div>
+<p>每格是前 3 张命中数 / 后续全部 7 张命中数。慢侧急停后，四点提前比两点提前多丢第二张。快侧反向也有同样的差别。<a href="../examples/lead/stop.csv">逐次光斑表</a>保留正负号。这是人为构造的反例，和走廊中的实测运动分开。</p>
+<h2 id="如何核对">如何核对</h2>
+<p>程序使用本地原始轨迹，来源及目录名见<a href="reachable-data.html">第一轮</a>。包内汇总可独立读表。关闭噪声与一阶滞后，两种旧命令和原精确分数实现的位置差小于 8 × 10⁻¹⁶ m⁻¹。已用独立实现核算所有分段计数、主比较重复和急停表。</p>
+<pre><code class="language-powershell">python -B -m afnight.lead_stats --out ../private/lead-from-tables
+python -B -m unittest discover -s tests -p test_lead.py
+python -B -m afnight.lead --source ../private/inputs/hermes --out ../private/lead-run --workers 2
+python -B -m afnight.lead_stats --run ../private/lead-run --out ../private/lead-tables
+</code></pre>
+<p><a href="../examples/lead/segments.csv">选择记录</a>　·　<a href="../examples/lead/records.csv.gz">分段计数</a>　·　<a href="../examples/lead/check.json">输入散列</a>　·　<a href="../afnight/lead.py">计算程序</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

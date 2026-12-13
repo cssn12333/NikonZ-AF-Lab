@@ -1,0 +1,28 @@
+{
+  "id": "lag-v1",
+  "purpose": "Sensitivity check after seeing the rates results. No camera-specific parameters. New within-run track IDs, same three data collection sessions; no independent-person assumption.",
+  "when": "Before drawing these further trajectories or running the response model. All three archive members already used previously.",
+  "source": "https://doi.org/10.34735/ped.2009.14",
+  "input": "Reuse reachable-data metadata/hash checks and filters, then remove reference and additional IDs (12 + 12 per scene) using the rates protocol. Apply the same rank rule once more, keep 12 per run. No replacements.",
+  "primary": "New trajectories only. 85 mm f/1.8, 7 exposures/s, 30 ms read delay. 31.25 ms first-order time constant, 0.0015 inverse m Gaussian noise. Compare ramp at cap 0.28 minus secant at 0.56. Report mean count difference in hits (signed slower minus faster), pooled percentage points, equal-segment difference, per-run and paired segment wins/ties/losses based on sums over equal paired draws. Secondary: equal policy speed contrast and exposure-timed fast method. No tuning.",
+  "mechanism": "Preserve the ideal command paths of rates and pass each through an open-loop first-order lag of time constant tau. y(0)=q0, tau dy/dt=x-y. x(t) is the controller trajectory before this transfer function. Closed-form piecewise linear integration, including stops within an interval. No actual feedback. At tau=0 use x(t). No true STM or SSVCM numbers, no assertion this is a physical model of either.",
+  "cap": [
+    "0.28",
+    "0.56"
+  ],
+  "tau_ms": [
+    0,
+    15.625,
+    31.25,
+    62.5
+  ],
+  "noise_sd": [
+    0,
+    0.0015,
+    0.004
+  ],
+  "noisy_draws": 64,
+  "seed": 98453861,
+  "settings": "All measured XY, 7/8 fps, 30/80 ms, 85 mm f/1.8 primary, all other 35/85 mm f/1.8 and f/4 secondary, same phase as rates. Perfect initial placement at the first measurement. Independent zero mean noise in later readings of inverse depth, clipped to nonnegative measured depth inverse; matched standard normal draws across policies, limits, formats, time constants, schedules and noise levels within each trajectory. Identical RNG key by source run index and within-split slot. One evaluation at sigma zero. All exposures and restricted horizontal in-frame counts.",
+  "checks": "Noiseless zero-tau trajectories must agree with the earlier exact fraction command simulation at every exposure; all lags for a given demand share a command path. Compare constant target, ramp with an analytic solution, stopping, causal reads, command and response speed limits. Keep failures, direction breakdowns, numeric tolerances, and equal counts of draws. All results are conditional; no statistical independence claim."
+}

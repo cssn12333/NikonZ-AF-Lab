@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Reproducing deterministic one-code changes in 14-bit lossless Nikon NEF · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="dither.md">Markdown</a></div></nav><article><h1 id="reproducing-deterministic-one-code-changes-in-14-bit-lossless-nikon-nef">Reproducing deterministic one-code changes in 14-bit lossless Nikon NEF</h1>
+<p>Local research note for decoder maintainers. No submission has been made.</p>
+<p><strong>Question.</strong> Should <code>analyze --raw-pixel</code> preserve the original predictor values on the Nikon <code>0x4630</code> identity-table path, or should the dithered values be documented and separately selectable? Is there an existing mode for preserving all integer samples? No change to compressed images with a nonlinear curve is proposed.</p>
+<h2 id="reproduce-on-one-cc0-file">Reproduce on one CC0 file</h2>
+<ol>
+<li>Use the <a href="https://raw.pixls.us/getfile.php/7746/nice/Nikon%20-%20Z5_2%20-%208bit%20compressed%20%283%3A2%29.NEF">raw.pixls.us Z5II DX sample 7746</a>. Verify the file digest against <a href="https://raw.pixls.us/json/getrepository.php?set=all">the archive</a> and the command below. Local name <code>7746.NEF</code>. The archive URL contains “8bit”. Use the digest, the 4000×2672 mosaic and the actual main SubIFD's 14-bit field to identify this input. No photo is included.</li>
+<li>Tested with <a href="https://github.com/dnglab/dnglab/releases/tag/v0.8.0">dnglab v0.8.0</a>, <a href="https://pypi.org/project/rawpy/0.28.0/">rawpy 0.28.0</a> using LibRaw 0.22.2, Python 3.13.7 and NumPy 2.5.1 on Windows x64. The release ZIP <code>dnglab-win-x64_v0.8.0.zip</code> has SHA-256 <code>d3add6b71568bf5f7938468b0b40a0ee1eaec01e0057fe78dcc453188010be9a</code>. Use a clean local environment. The supplied <a href="../../afnight/raw_dither.py">checker</a> performs no network operations. Pass the path to the trusted executable. It reads a hash-checked file, compares unscaled 16-bit mosaics at the same coordinates, and predicts all differences. No orientation change, clipping to photographic white, black subtraction, or demosaicing.</li>
+</ol>
+<pre><code class="language-powershell">python -B raw_dither.py 7746.NEF --dnglab ./dnglab.exe --expected-sha256 ba6c66ece60b18eaf6a3461ecfbccd346af785a1db311b3e651ae0284232a1c8
+</code></pre>
+<p>Expected <code>pixels=10688000</code>, <code>equal=2671874</code>, <code>one_lower=8016126</code>, <code>other=0</code>, <code>minimum=0</code>, <code>maximum=1</code>, <code>remaining=0</code> and <code>wrong_seed_errors=4006195</code>. The sign is LibRaw minus dnglab. The last control flips the low bit of the starting state and leaves all source pixels unchanged.</p>
+<h2 id="attribution-and-scope">Attribution and scope</h2>
+<p><a href="https://github.com/Glatzel/fornax/blob/30d9629226c7030eeb4176515c2a817ed0e9a127/docs/reference/decoders/reference/nikon-nef.md#L192-L203">Fornax already describes this behavior</a>. Our contribution is a coordinate-level prediction with a wrong-state control, plus tests of whether a row statistic changes materially.</p>
+<ul>
+<li><a href="https://github.com/dnglab/dnglab/blob/v0.8.0/rawler/src/decoders/nef.rs#L627-L690">NEF identity table, state initialization and per-sample call</a>. <a href="https://github.com/dnglab/dnglab/blob/v0.8.0/rawler/src/bits.rs#L215-L227">Lookup construction</a> and <a href="https://github.com/dnglab/dnglab/blob/v0.8.0/rawler/src/bits.rs#L247-L254">dithering step</a>. See also <a href="https://github.com/LibRaw/LibRaw/blob/0.22.2/src/decoders/decoders_dcraw.cpp#L840-L944">LibRaw's curve handling and sample output</a>.</li>
+<li>For interior 14-bit values and the identity table, the output is one code lower whenever the state modulo 2048 is below 1536. Endpoints 0 and 16383 remain unchanged. The initial state comes from the first 24 compressed-strip bits, MSB first. In raster order this bounded recurrence admits the equivalent modular update <code>s' = 15700 s mod (15700 × 65536 − 1)</code>. The checker uses modular block stepping and does not fit any parameter.</li>
+<li>The <a href="prediction.csv">prediction table</a> covers eleven available 14-bit files. Numerical findings are restricted to these inputs and versions. Seven numeric filenames refer to CC0 samples and four other identifiers refer to separately sourced review images. Images, original headers, executable code from the decoders and camera identifiers are excluded. The <a href="decoder_change.csv">sensitivity table</a> reports the locked horizontal residual contrast under both readers. For Z5II, the largest absolute change here was 0.222 percentage points. Image equality and stability of this statistic are different tests.</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

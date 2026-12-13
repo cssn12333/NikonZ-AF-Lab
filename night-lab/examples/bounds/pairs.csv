@@ -1,0 +1,5 @@
+kind,A,B,a_success,a_unknown,a_n,b_success,b_unknown,b_n,valid_pp,low_pp,high_pp,tie_possible,possible
+strict,A01,B01,2,2,6,1,0,6,33.333333333333336,16.666666666666668,50.0,False,A 高
+strict,A02,B02,2,2,6,1,2,6,25.0,-16.666666666666668,50.0,True,可反转
+usable,A01,B01,4,2,6,2,0,6,66.66666666666667,33.333333333333336,66.66666666666667,False,A 高
+usable,A02,B02,3,2,6,2,2,6,25.0,-16.666666666666668,50.0,True,可反转

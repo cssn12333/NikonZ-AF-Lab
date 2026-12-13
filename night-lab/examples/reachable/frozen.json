@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-12T19:14:08.455732+00:00",
+  "small_integer_cases": 168,
+  "sha256_lf": {
+    "examples/reachable/plan.json": "42fbfdcfdffef043e87a7f2c70407393c9659876b72c3ee4b75c07b85bc0ec1b",
+    "afnight/reachable.py": "4216a569c53fb79d58a08a893b71eb6321dc9c4ce673915be6cd6c8b3efc2eff",
+    "tests/test_reachable.py": "183551157d0bdd0737115f06df5440a76a58c85cfde800f0693e17ae6ab22943"
+  }
+}

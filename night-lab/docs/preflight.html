@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>拍完先查一趟有没有混进其他照片 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="preflight.md">Markdown</a></div></nav><article><h1 id="拍完先查一趟有没有混进其他照片">拍完先查一趟有没有混进其他照片</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#在-windows-使用">在 Windows 使用</a></li>
+<li><a href="#顺序或断点对不上时">顺序或断点对不上时</a></li>
+<li><a href="#命令行">命令行</a></li>
+<li><a href="#判定边界">判定边界</a></li>
+<li><a href="#本机测试">本机测试</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/preflight/index.html">合成检查报告</a> · <a href="../afnight/preflight.py">程序</a> · <a href="burst56.html">连拍字段的低字节反例</a></p>
+<p>这个小工具在盲评前运行。它读照片里的快门计数、亚秒时间和连拍起始信息，找出需要核对的分组。它不移动、删除或改写照片，也不会把有问题的照片自动剔除。</p>
+<h2 id="在-windows-使用">在 Windows 使用</h2>
+<ol>
+<li>准备同一次实验的总目录。MF 中只放手动合焦的参考，每次持续按 AF-ON 的一趟放 A01，预对焦后松开的对应一趟放 B01。增加时成对命名 A02、B02。所有组都要有文件。</li>
+<li>将 night-lab 与 af-lab 保持同级。安装 Python 3.13、NumPy、Pillow 和 ExifTool。双击 night-lab 里的 <code>preflight.cmd</code>，选择总目录。等读取完成后，默认浏览器会打开报告。默认输出位置为项目旁 <code>private/outputs/preflight</code> 下的时间戳目录。</li>
+<li>看“跨组核对”和各趟提示，展开记录核对顺序和断点。先排除拷贝重复、同名 JPEG 和 NEF 冲突、混入第二趟等问题，再双击 <code>af-lab/start.cmd</code> 对同一批做盲评。</li>
+<li>若显示 <code>low_byte</code>，表示起始标识以特定方式被省略，程序用独立拆解恢复了实际记录。可展开逐帧记录检查编号。若原始块与工具命名字段有其他冲突，标为 <code>conflict</code>，不使用这条可疑起始信息。</li>
+</ol>
+<h2 id="顺序或断点对不上时">顺序或断点对不上时</h2>
+<p><strong>盲评 v0.1 不读取预检报告。</strong> 快门编号齐全且唯一时，两边都按它排序。否则预检仍可能按连拍帧号排序，盲评统计则按自然文件名排序。盲评只在相邻两张都有快门编号、且后一张编号不等于前一张加一时中断编号连续性。仅靠连拍帧号发现的缺口不会自动生效。比如只剩第 1、2、4 张且无快门编号，第 2 和 4 张都发软，盲评会把它们连算成两张。</p>
+<ol>
+<li>保留原件和操作记录。若混入不同趟，按真实趟次把副本放回对应的 A/B 目录。若少拷了文件，先回卡补拷。不要把同一趟的几个片段算成独立重复。</li>
+<li>若只是文件名从 9999 回到 0001，先核对连拍帧号、时刻和原片。只给副本按已确认的时序加等宽前缀，如 <code>0001_DSC_9999</code>、<code>0002_DSC_0001</code>。同拍 JPEG 与 NEF 用同一前缀，保留对应表，重新预检。改名只影响文件名排序，不能补回缺图或制造计数断点。</li>
+<li>揭盲后按组名和文件名对齐预检、盲评和可选的三卡报告。盲评 <code>manifest.json</code> 的 <code>records</code> 已打乱，用 <code>run</code> 和 <code>file</code> 找到照片，核对组内 <code>frame</code> 与 <code>breakBefore</code>。三卡按 <code>group</code> 和 <code>file</code> 核对。顺序或断点仍有疑问时，<strong>不引用“最长连续未清晰”</strong>。若只是同组同一批照片重排，逐张清晰率不变。若有混组或缺图，另行核对分母。</li>
+</ol>
+<p>逐帧表的“预计盲评序”和“预计盲评断点”对应 JSON 的 <code>blind_frame</code>、<code>blind_break</code>。它们假设两边读取了相同文件和相同快门计数，表示统计顺序，与随机展示顺序无关。配对冲突时不给预测，MF 参考不做连续计数。预检 <code>gap</code> 仅标记有相邻编号证据的断点，标在后一张。没有标记也可能是信息不足。</p>
+<h2 id="命令行">命令行</h2>
+<p>在 night-lab 目录运行。演示只用人工构造的字段，无需相机或 ExifTool。原演示 A01 低字节为零、B01 中间缺帧、A02 缺少开头和 B02 完整片段的计数与帧率均未改动。新增的 A03、B03 分别演示文件名回卷和盲评跨过缺口。A04、B04 展示中间读数缺失时仍能发现的编号矛盾。</p>
+<pre><code class="language-powershell">python -B -m afnight.preflight --demo --out ../private/night/preflight-demo
+python -B -m afnight.preflight --input ../实拍输入 --out ../private/night/preflight-real
+python -B -m unittest discover -s tests -p test_preflight.py -v
+</code></pre>
+<p>输出为本地 <code>index.html</code> 和 <code>preflight.json</code>，已有目录不会覆盖。可以通过 <code>--exiftool</code> 指定 ExifTool 可执行文件或 Perl 脚本。</p>
+<h2 id="判定边界">判定边界</h2>
+<ul>
+<li>同名文件首先核对机型与快门数或匹配的亚秒时刻，更细的设置、AF 字段或连拍块若出现矛盾，一律标出并排除该条元数据。多机身同型号可重号，实际仍需分开拍摄和整理。</li>
+<li>机型限定 Z5II、Z9、Zf 的已见 16 字节、0100、小端结构，其他机型和未知格式只提示。独立拆解不读取像素位移的结论，不从标志判断实际摄影模式。趟次匹配四个量，分别是卡槽、文件夹、序列首图号和首图类型码。</li>
+<li>首选同一趟内唯一的快门计数排序。否则若完整连拍标识一致、帧号不同则按帧号排序，仍不能确定时保留自然文件名。检测到断点可能是少拷贝、相机计数策略或混组，不能把警告直接写成掉帧结论。</li>
+<li>同一起始标识下，检查所有已知帧号有无重复。两种编号都可读时，检查“快门编号减帧号”是否恒定。例如帧号 1、2、3，快门编号 112、缺、115，前后增量不符。旧版仅检查相邻记录，在 140 ms 等间隔示例中曾显示 7.143 fps，修正后留空。只凭这两端无法定位具体断点。若仅缺部分快门编号而帧号齐全连续、已知编号一致，仍可按预检顺序估计片段帧率。</li>
+<li>帧率用 <code>(记录张数−1) / 首末照片时间差</code>。有亚秒时刻、时区口径一致、时间严格递增、记录属于同一趟、没有已知内部编号断点或其他严重冲突才显示。它是记录片段的平均值，未含按按钮到第一张、最后一张到松开间隔。时间戳精度和时钟位置可能与真实曝光时刻不同，不能推算镜头响应或精确往返频率。</li>
+<li>文件夹和 MakerNote 都不能告诉我们操作员什么时候松开 AF-ON，不能证明最后一张以后是否少拷贝了照片，也不能核实曝光时刻绿框是否亮起。请保留操作记录。网页与 JSON 含文件名、起始标识及设置，默认仅供本机使用。</li>
+</ul>
+<h2 id="本机测试">本机测试</h2>
+<p>使用三份 <a href="gallery.html">dkamera 公开文件</a>复制构造一个测试目录，两张不同拍摄的图分属两组，含一对同拍 NEF 与 JPEG，且特意把配对 JPEG 再放入 MF。程序识别了中文路径、成对文件、两组低字节遗漏、非 AF-C、跨组重复和设置变化。测试目录只验证读入与异常路径，不能当作相机实拍实验。独立单元测试还覆盖时间倒序、重复帧号、非法块、未支持机型、同名冲突、单趟混组、文件名转义及输出保护。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

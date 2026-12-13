@@ -1,0 +1,8 @@
+{
+  "stage": "post-hoc channel ablation, no selection",
+  "purpose": "Separate contributions of identity association and person/non-person evidence in the previously frozen observer. Preserve the same model, failure floors and thresholds. Do not pool these seeds with the two earlier studies.",
+  "seeds": [68001,68002,68003,68004,68005,68006,68007,68008,68009,68010,68011,68012,68013,68014,68015,68016,68017,68018,68019,68020,68021,68022,68023,68024],
+  "cells": [[0.9,40],[0.97,0],[1.0,0]],
+  "arms": ["baseline","box","video","without_identity","without_presence","fusion","fusion_without_identity","fusion_without_presence"],
+  "notes": "Missing same falls back to the box-only prior. Missing human abstains from non-person veto. p=1 still has 25 Hz sampling, coordinate jitter and 12 percent packet loss. For each group report signed changes in matched hits against range-only, plus seed-level win, tie and loss counts. No retuning."
+}

@@ -1,0 +1,83 @@
+{
+  "criteria": [
+    {
+      "name": "round on round",
+      "hits": 9028,
+      "total": 9072,
+      "pct": 99.51499,
+      "goal": ">=70%",
+      "passed": true
+    },
+    {
+      "name": "round on line",
+      "hits": 1,
+      "total": 9072,
+      "pct": 0.01102,
+      "goal": "<=10%",
+      "passed": true
+    },
+    {
+      "name": "line on line",
+      "hits": 9061,
+      "total": 9072,
+      "pct": 99.87875,
+      "goal": ">=60%",
+      "passed": true
+    },
+    {
+      "name": "round on pooled null",
+      "hits": 0,
+      "total": 27216,
+      "pct": 0.0,
+      "goal": "<=10%",
+      "passed": true
+    },
+    {
+      "name": "unknown on unchanged",
+      "hits": 0,
+      "total": 9072,
+      "pct": 0.0,
+      "goal": "<=25%",
+      "passed": true
+    },
+    {
+      "name": "unknown on gain",
+      "hits": 0,
+      "total": 9072,
+      "pct": 0.0,
+      "goal": "<=25%",
+      "passed": true
+    },
+    {
+      "name": "unknown on jpeg",
+      "hits": 48,
+      "total": 9072,
+      "pct": 0.5291,
+      "goal": "<=25%",
+      "passed": true
+    },
+    {
+      "name": "unknown on round",
+      "hits": 42,
+      "total": 9072,
+      "pct": 0.46296,
+      "goal": "<=25%",
+      "passed": true
+    },
+    {
+      "name": "unknown on line",
+      "hits": 10,
+      "total": 9072,
+      "pct": 0.11023,
+      "goal": "<=25%",
+      "passed": true
+    }
+  ],
+  "passed": 9,
+  "n": 9,
+  "all_pass": true,
+  "exposures": 81648,
+  "synthetic_interventions": true,
+  "baseline_photos": 189,
+  "duplicate_psf_semantics": "Same numeric operator under either story. Zero separation by construction."
+}

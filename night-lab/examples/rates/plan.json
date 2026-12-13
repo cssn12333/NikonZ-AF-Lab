@@ -1,0 +1,33 @@
+{
+  "version": "rates-v1",
+  "type": "Synthetic optics replaying measured open-corridor positions. No Nikon parameters.",
+  "when": "Follow-up after observing reachable-data. Plan fixed before any new rate tests or performance inspection on the additional tracks. The original archive and its integrity checks were already available.",
+  "source": "https://doi.org/10.34735/ped.2009.14",
+  "primary": "On additional trajectories only, 85 mm f/1.8, 7 fps, 30 ms lag. Compare 0.28 inverse metres/s ramp vs 0.56 secant. Positive means slower ramp won by count over all exposures. Report also equal-segment average, wins, ties, losses and a count restricted to in-frame points. No inferential claim. Keep failures and non-monotonicity.",
+  "mechanism": "A 2x2 comparison ramp/secant x 0.28/0.56, plus hold, exposure-timed setpoint and a noncausal exact upper bound under a speed limit. A ratio of two is arbitrary, not a measured motor differential.",
+  "protocol": "Reuse reachable-data plan.json, input hashes, source sample, gates, exclusions, camera, timing, exact interpolation, fully known noiseless measurement after delay, exact first focus, thin-lens window and inside_x definition. Motion is measured only. Out-of-frame reads remain perfect.",
+  "splits": "Reuse the original 12 per run as reference. For each run remove those 12 IDs before reapplying the identical selection to take another 12 for confirmation. Do not replace failures. Different record IDs within a run are not necessarily independent people across runs. Do not distribute positions.",
+  "caps": [
+    "0.07",
+    "0.14",
+    "0.21",
+    "0.28",
+    "0.35",
+    "0.42",
+    "0.49",
+    "0.56",
+    "0.70",
+    "0.84",
+    "1.12",
+    "1.68",
+    "2.24"
+  ],
+  "policies": {
+    "hold": "Move at cap to newest received inverse depth, stop on reaching it.",
+    "secant": "Existing policy. Last two inverse depths give a slope. Aim ahead by delay plus one sampling interval; stop immediately on arrival.",
+    "timed": "Limit secant extrapolation to the next strictly future scheduled exposure if it precedes the next read. No access to future positions.",
+    "ramp": "Same goal as secant. Set a uniform velocity from the current position to that goal across the full next sample interval, clipped at the same speed limit. No instant jump. Interpolate before the next command.",
+    "maximum": "Knows entire future; same first-motion delay. Interval dynamic programming and an independent selection certificate."
+  },
+  "checks": "Exact fractions, positive caps, causal path speed checks, agreement with existing 0.28 counts on the original 36 segments, theoretical optimum not decreasing with speed, upper bound dominates all policies. For every split report 7 and 8 fps, 30 and 80 ms, 35 and 85 mm, f/4 and f/1.8. Step-by-step counts from fixed descending/ascending comparisons across the rate grid. Exploratory summaries distinguish visible points from all exposures."
+}

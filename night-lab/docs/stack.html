@@ -1,0 +1,388 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>真实光学焦栈上的清晰度指标复核 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="stack.md">Markdown</a></div></nav><article><h1 id="真实光学焦栈上的清晰度指标复核">真实光学焦栈上的清晰度指标复核</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#两种证据的分量不同">两种证据的分量不同</a></li>
+<li><a href="#什么在看分数前就已固定">什么在看分数前就已固定</a></li>
+<li><a href="#结果一-清晰标靶也会出现错误的端点峰值">结果一 清晰标靶也会出现错误的端点峰值</a></li>
+<li><a href="#结果二-真实场景中局部峰位相近整图选择仍会分歧">结果二 真实场景中局部峰位相近，整图选择仍会分歧</a></li>
+<li><a href="#对后续尼康实拍的建议">对后续尼康实拍的建议</a></li>
+<li><a href="#复现来源和使用范围">复现、来源和使用范围</a></li>
+</ul>
+</div>
+</details>
+<p><a href="../examples/stack/explore.html">打开离线交互图</a>　·　<a href="../examples/stack/plan.json">固定分析方案</a>　·　<a href="../examples/stack/summary.json">原始输入指纹和版本</a></p>
+<p><strong>同一批高分辨率照片，不改变拍摄结果，只改变分析用的像素间隔，Tenengrad 的峰值就能从最后一张移到人工清晰区间的中心。</strong> 这个反例来自真实分辨率标靶。换到四个 Sony 场景，九宫格内大多数局部峰位对轻度扰动很稳定，但整图分数有时会明显牺牲特定区域。</p>
+<p>对现有 AF 研究，建议保留未平滑梯度，同时报告固定目标区域在另一种空间尺度上的曲线、接近峰值的候选帧数和人工盲评。尤其当最高分在焦栈端点、多个帧得分相近或尺度改变后峰位跳动时，应标记复核。这里验证的是图像评分方法，没有测量尼康 Z 机身的合焦率或连续追焦控制。</p>
+<h2 id="两种证据的分量不同">两种证据的分量不同</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>数据</th>
+<th>实拍及位置标签</th>
+<th>能核对到哪一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://researchdata.bath.ac.uk/1063/">Joe Knapper，University of Bath，2021</a>，<a href="https://doi.org/10.15125/BATH-01063">DOI 10.15125/BATH-01063</a></td>
+<td>仅取 USAF 分辨率标靶，40× 物镜。20 个位置分别有 832×624 的 SD 和 3280×2464 的 HD，共 40 张 JPEG。文件名中的 z 与照片 UserComment 内的物镜台位置逐张核对。</td>
+<td>作者<a href="https://researchdata.bath.ac.uk/1063/11/comparison.ipynb">分析笔记本</a>第 4、5 个单元给出相对位置换算和人工判读范围。z 从 1134 到 2084，每级 50 步。人工区间为 1784–1884，含两端，对应第 14–16 级。只用于对照整幅标靶。</td>
+</tr>
+<tr>
+<td><a href="https://sites.google.com/view/cvia/focus-measure">Pertuz、Puig、Garcia 等，CVIA</a>，<a href="https://sites.google.com/view/cvia/downloads">原作者下载页</a></td>
+<td>Sony SNC RZ50P 相机实拍，分辨率 640×480。四个场景各有 50、50、100、100 张 JPEG。随包的 <code>focus.mat</code> 中 <code>u</code> 是以米计的对焦位置。按 <code>image1.jpg</code> 起的数字排序，位置从大到小。</td>
+<td>sony03、04 的第 100 个位置均为 NaN，各排除末帧，余 298 张。已知每张的对焦设定，未获得逐区域的独立最佳焦位标注。可以检验指标间一致性、对扰动的敏感性及区域差异。</td>
+</tr>
+</tbody>
+</table></div>
+<p>合计使用 338 张实拍图。两种标靶分辨率属于同一套位置序列，不能视为两次独立实验。标靶的手工区间也没有给每张图独立标注像素级误差。我们事先知道该区间，不以它拟合任何参数。按作者每 20 步约 1 μm 的换算，相邻级约 2.5 μm。这个换算仅属于该装置，不用于推断摄影镜头位移。</p>
+<p>此次没有找到同时具备可核对出处、研究访问条件和焦位记录的尼康 Z 公开焦栈。另查过 <a href="https://learntoautofocus-google.github.io/">Google Learning to Autofocus</a>，项目页列出的测试包即约 89 GB，未取用。CVIA 研究页给出概略扫焦范围，本次用各包的有限标记逐张计算，未对空值插补，未把摄影者设定距离当作物体真值。</p>
+<h2 id="什么在看分数前就已固定">什么在看分数前就已固定</h2>
+<p>在检查档案目录、图像尺寸、焦位标签和标靶作者注记后，先写入<a href="../examples/stack/plan.json">方案</a>再计算图像分数。方案原文件的 SHA-256 为 <code>ed4ee100ed3c30692c65027885a1bd7c55bf19debe0c674b8766c98dfc99dbca</code>。Sony 前两场景用于探索，后两场景留出。分开计算和合并重算的 60 行测区表、92 行整图表及 504 行扰动汇总均逐行一致。这里没有训练或选参，留出用于检查跨场景可重复性。下文的同图缩采样和整图选图损失是首轮结果后追加的检查。</p>
+<p><strong>固定测区。</strong> 解码为 8 位灰度。横纵中心均取宽高的 20%、50%、80%，按行从左上 R1 排到右下 R9。正方形边长在 Sony、SD、HD 上依次为 96、128、512 像素。原尺度测量不配准、不重新压缩。对于每一测区，原序列内至少有一张的灰度标准差达到 8，且区域平均灰度的跨帧中位数达到 8，才列入主分析。另保留全部测区结果。SD 和 HD 各仅 R4、R7 通过，Sony 的 36 区全通过。整图单列。</p>
+<p><strong>四种分数。</strong> 设灰度为 Y，d 为测区平均灰度与 1 中较大者的平方。峰位取最大值首次出现的序号。指标在同一张图、同一区域取值，均为分数越高越优。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>代号</th>
+<th>实现</th>
+<th>预期限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>和盲评工具同定义的 Tenengrad，取两个方向未缩放的 3×3 Sobel 梯度平方和的均值，去一圈边界</td>
+<td>理想无截断时灰度增益翻倍，T 增为四倍。细纹理和噪声均可能提高读数。</td>
+</tr>
+<tr>
+<td>N</td>
+<td>T 除以 d</td>
+<td>均值不触底且无量化和截断时抵消乘性增益。均值本身若随位置变化也会改变排序。</td>
+</tr>
+<tr>
+<td>S</td>
+<td>横纵各以 [1,4,6,4,1]/16 做一次有效卷积，再求 T，除以原区域的 d</td>
+<td>抑制细尺度变化，也会消减有用细节。</td>
+</tr>
+<tr>
+<td>B</td>
+<td>去除二维 Hann 窗加权均值后乘窗，对正交归一化频谱在半径 [1/16, 1/4) 周期/像素范围内求能量和，除以窗平方和与 d</td>
+<td>固定像素频段不随物体尺度自适应，窗边的结构贡献会减小。</td>
+</tr>
+</tbody>
+</table></div>
+<p>实现见<a href="../afnight/stack_metric.py">指标模块</a>。对照测试用独立二维卷积和完整复数频谱核验分离卷积与实数半谱实现。指标间比较峰位，不比较绝对分值。测区经过筛选不代表必定具有可识别的最佳位置。</p>
+<p><strong>七种人工扰动。</strong> 在真实照片灰度上施加数字增益、加性独立高斯噪声或平移。第 i 张相对进度按 (i−1)/(n−1) 定义。增益从 0.7 线性变到 1.3，另做反向。白噪声标准差恒为 8，或从 2 变到 12，另做反向。横纵各在 −2 到 +2 像素中均匀取整数，边界镜像填充。混合项按先平移、再逐渐增亮、再逐渐加大噪声的次序处理。结果四舍五入并截在 0–255。增益两项各一次，其他五项各用三个种子 9021、9022、9023。每一区域、每种指标共 17 次。四个指标在相同扰动图上比较，随机场按场景、帧和种子生成，跨相应处理复用。整图扰动只做 SD 标靶。</p>
+<p>这些是数字压力测试。真实曝光变化、感光度、相机降噪、主体运动和焦点呼吸可能产生不同的干扰。本研究没有模拟相位差检测，也没有从照片反推控制命令。</p>
+<h2 id="结果一-清晰标靶也会出现错误的端点峰值">结果一　清晰标靶也会出现错误的端点峰值</h2>
+<p><a href="../examples/stack/full.csv">原生尺度的整图对照</a>如下。表内是最高分所在的第几级。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>原图</th>
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">S</th>
+<th style="text-align: right;">B</th>
+<th>作者人工区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SD</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td>14–16</td>
+</tr>
+<tr>
+<td>HD</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">20</td>
+<td>14–16</td>
+</tr>
+</tbody>
+</table></div>
+<p>HD 原图的 T 在第 15 级为 332.40、末级为 336.63。区间内最好分数只比整段最高低约 1.26%，有 <strong>12/20</strong> 级达到整段最高分的 95%。换成 N 后，峰值移到另一端。其间整图平均灰度从 39.39 升到 43.60，除以均值平方足以重排相近的候选。S 只在第 15 级达到其峰值的 95%。SD 四指标都只有第 15 级达到这条线。</p>
+<p><strong>追加对照，固定原片只换分析尺度。</strong> SD 和 HD 分别采集，曝光、采样和图像处理可能不同。于是对同一套 HD 解码像素做两类简单的重采样，焦位及原片不变。<a href="../examples/stack/scale.csv">逐条件结果</a>和<a href="../examples/stack/profiles.csv">曲线值</a>可复算。</p>
+<ul>
+<li>以不重叠的 2×2、4×4、8×8 块取均值，保留小数。三种尺度的四指标都选第 15 级，每条曲线仅该级达到自身峰值的 95%。</li>
+<li>不取平均，每隔 4 像素直接采样。水平和垂直起点各取 0、1、2、3，遍历全部 16 个起始相位。每个相位的四指标仍都选第 15 级。</li>
+</ul>
+<p>因此，只改变评分时相邻样点所代表的空间距离，就能在同一套照片上重现峰值变化。仅用“块平均去噪”解释不充分。直接抽取也可能引入混叠，未分离光学传递函数、JPEG、相机锐化等来源。16 个起点复用了同一批照片，不能当作 16 组独立证据。没有依据指定某个固定缩放倍率供所有相机使用。</p>
+<h3 id="当噪声变化有方向">当噪声变化有方向</h3>
+<p>以 SD 整图比较，表内为选入作者区间的次数。箭头按原始位置序号递增方向。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>增加的扰动</th>
+<th style="text-align: right;">次数</th>
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">S</th>
+<th style="text-align: right;">B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单纯增益，两种方向</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>等强白噪声</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>噪声 2 → 12</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>噪声 12 → 2</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>位置轻移</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>混合</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>噪声递增时，T 三次都选最后一级，方向反过来三次都选第一级。S 在噪声递增时保住中心，但在递减时也三次都选第一级。归一化没有普遍压住噪声。这里的分母是同一组标靶经不同扰动产生的次数，17 次的构成由研究设计决定，不能换算成真实拍摄命中率。</p>
+<h2 id="结果二-真实场景中局部峰位相近整图选择仍会分歧">结果二　真实场景中局部峰位相近，整图选择仍会分歧</h2>
+<p>Sony <a href="../examples/stack/regions.csv">九个固定测区</a>内，四种指标最高分所在帧的最大跨度不超过 1 级的有 <strong>34/36</strong>。另两区的跨度为 2 级。相同场景的九个测区共享照片，四指标也都依赖图像空间结构。这种一致性不能证实真实物距。</p>
+<p><strong>追加的整图对照。</strong> 对每种指标分别取整图峰值帧 i 和该区自身峰值帧 j。计算局部分数损失 1 − 区域分数(i) / 区域分数(j)。表中为损失超过 5% 的区域数。<a href="../examples/stack/local.csv">逐区对照</a>同时列出焦位标签。5% 是描述用界线，不能用来判废成片。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sony 场景</th>
+<th style="text-align: right;">T</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">S</th>
+<th style="text-align: right;">B</th>
+<th style="text-align: right;">T 的整图峰位</th>
+<th style="text-align: right;">T 局部最大损失</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 探索</td>
+<td style="text-align: right;">6/9</td>
+<td style="text-align: right;">7/9</td>
+<td style="text-align: right;">6/9</td>
+<td style="text-align: right;">5/9</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">39.3%</td>
+</tr>
+<tr>
+<td>02 探索</td>
+<td style="text-align: right;">8/9</td>
+<td style="text-align: right;">7/9</td>
+<td style="text-align: right;">6/9</td>
+<td style="text-align: right;">7/9</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">47.9%</td>
+</tr>
+<tr>
+<td>03 留出</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">57</td>
+<td style="text-align: right;">4.2%</td>
+</tr>
+<tr>
+<td>04 留出</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">0/9</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">3.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>场景 02 的中央 R5 最直观。整图 T 峰值在第 23 张，随包焦位约 3.930 m。该区自身峰值在第 19 张，焦位约 4.097 m。在整图选中的照片上，该区只保留了自身峰值的约 52.1%。<strong>这种大损失在两组留出场景里没有复现。</strong> 因而可以用它说明整图评分存在反例，不能说局部测量在所有场景都有显著收益。</p>
+<h3 id="扰动会让局部峰位偏移多少">扰动会让局部峰位偏移多少</h3>
+<p>每个指标先求自己在未扰动序列上的最高分帧 j，再求扰动后选中的帧 k。偏移为 |k−j|。用原始曲线计算 1 − 原始分数(k) / 原始分数(j)，避免把加噪产生的新梯度误记成改善。这里的分母只衡量该指标自己的波动。即使它稳定地选错，偏移也可以为零。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Sony 留出 03、04</th>
+<th style="text-align: right;">每指标次数</th>
+<th style="text-align: right;">T 偏移 ≤1</th>
+<th style="text-align: right;">N 偏移 ≤1</th>
+<th style="text-align: right;">S 偏移 ≤1</th>
+<th style="text-align: right;">B 偏移 ≤1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐级增亮</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>逐级减暗</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>等强白噪声</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>噪声递增</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>噪声递减</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">53</td>
+</tr>
+<tr>
+<td>位置轻移</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">51</td>
+</tr>
+<tr>
+<td>混合</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">49</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">306</td>
+<td style="text-align: right;">302</td>
+<td style="text-align: right;">286</td>
+<td style="text-align: right;">298</td>
+<td style="text-align: right;">295</td>
+</tr>
+</tbody>
+</table></div>
+<p>按相同规则，探索场景分别为 300、297、306、306 次。两组中扰动前后差距最多 2 级，所有 Sony 测区的原始分数损失都未超过 5%。在留出组，如果改成要求峰值帧序号完全不动，T、N、S、B 的次数依次变为 208、227、236、241。哪个指标“更稳”取决于容许偏移量。每级的焦位间距并不相等，<a href="../examples/stack/stress.csv">扰动汇总</a>另列原始单位的偏移中位数。没有把不同相机的读数换算成共同物理误差。</p>
+<h2 id="对后续尼康实拍的建议">对后续尼康实拍的建议</h2>
+<ol>
+<li>先固定需要判清的眼部或靶区。静态靶用固定测区，位置有变化时增加独立跟随目标的裁片。机身 AF 框与整图得分作为对照，保留框变动记录。</li>
+<li>尽量统一曝光、预览来源、锐化及降噪。若灰度变化明显，同时看 T、N 及 S，报告冲突。比较原始尺度和预先选定的较粗尺度，记录峰距和 95% 候选帧数。候选多时保留平台，不强行指定一帧作真值。</li>
+<li>真实焦栈可以验证已标注位置与成像的对应，但不能复原高速追焦。需要同一套机身镜头的受控焦位标定、独立盲评和按趟重复，才能检验这些征象能否预测成片质量。此处没有建议改变镜头驱动。</li>
+</ol>
+<h2 id="复现来源和使用范围">复现、来源和使用范围</h2>
+<p>在 <code>night-lab</code> 下运行。已验环境为 Python 3.13、NumPy 2.5.1、SciPy 1.18.1、Pillow 12.3.0。先把 <a href="https://researchdata.bath.ac.uk/1063/1/USAF.zip">USAF.zip</a> 与 <a href="https://drive.google.com/file/d/1z-xx73AplBwLAo7vpOrJgP1WNcdiOPoD/view?usp=drive_open">CVIA 的 sony.zip</a> 放在数据目录，或仅在第一条命令追加 <code>--fetch</code> 补取缺失包。已有数据时所有分析离线运行。两个包共 94,012,354 字节。任何大小或 SHA-256 不符都停止。只从经核验的压缩包内存读取 JPEG 和位置标签，不释放压缩包内路径，不运行上游代码，结果中不含原始照片。</p>
+<pre><code class="language-powershell">python -m afnight.stack --data ../private/night/focusstack --out ../private/night/focusstack/rebuilt --details
+python -m afnight.stack_scale --data ../private/night/focusstack --out ../private/night/focusstack/rebuilt
+python -m afnight.stack_view --folder ../private/night/focusstack/rebuilt
+python -m unittest discover -s tests -p &quot;test_stack*.py&quot; -v
+</code></pre>
+<p>第一条命令更新 <code>summary.json</code>、<code>regions.csv</code>、<code>full.csv</code>、<code>stress.csv</code>。启用 <code>--details</code> 后另存 <code>trials.csv</code> 和 <code>curves.csv</code> 供逐项核验。用 <code>--split development</code> 或 <code>--split holdout</code> 可以在两个单独输出目录中分别核对方案。第二条独立重算追加项目的三张数值表，第三条只读取完整合并分析的数值表。直接运行 <code>python -m afnight.stack_view</code> 可从随附表格重建示例页。重建到其他位置时，如相对目录中无报告则隐藏报告链接。没有本地原始包时跳过实拍标签和 SD 整图重算单测。</p>
+<ul>
+<li>Bath 研究数据由 Joe Knapper 创建，University of Bath 持有权利。标靶包按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 发布。此次对其中图像进行灰度计算、扰动与重采样分析，提供独立数值结果。作者的 GPL 笔记本仅作人工参考范围的出处。此项目未使用其他样本。</li>
+<li>CVIA <a href="https://sites.google.com/view/cvia/focus-measure">研究说明</a>和<a href="https://sites.google.com/view/cvia/downloads">数据页</a>明确提供实拍序列下载。背景论文为 <a href="https://doi.org/10.1016/j.patcog.2012.11.011">Analysis of focus measure operators in shape-from-focus</a>。未发现允许重新分发原图的独立许可，因此仅链接来源、提供自行计算的数值及分析程序。原始材料不在项目授权范围内。</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

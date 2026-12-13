@@ -1,0 +1,12 @@
+{
+  "analysis":"levin-2009-v1",
+  "stage":"post-hoc external challenge after seeing the synthetic and Bath results. Frozen before reading comparative metrics. File im05_flit01 inspected for keys, shapes and numeric ranges.",
+  "source":"https://webee.technion.ac.il/people/anat.levin/papers/LevinEtalCVPR09Data.rar",
+  "bytes":14249189,
+  "sha256":"87dff21f430c0686249f0cbbe27e71a3a5d4fce471b597631c161d6f50362030",
+  "independence":"Eight motion exposures, four spatial crops each. Each set of 9 windows shares one crop. All views and controls reuse each exposure.",
+  "primary":"Real x and y, native scale. Luminance times 255 rounded and saturated. 68x68 patches centered on grid 47,127,207. 288 comparisons without quality exclusions. Keep unknowns. Primary outcome distribution of round/line/none/unknown, all-requests drop by factor two using central 24x24 raw gradient-squared.",
+  "stress_criteria":"Reuse original line-simulation acceptance criteria as stress only. <=10% round, >=60% line, <=25% unknown. Criteria do not assert straight-line kernel truth. No retuning.",
+  "controls":"Same x versus x, and x versus direct convolution with supplied non-negative f kernels. Keep linear x,y values until measurement. Secondary 2x and 3x block averages from top left, central 68x68 each, one pair per file. Native central subset also reported. No dropping weak cases or choosing a best scale.",
+  "verification":"Report unique f/x hashes; spectral-shape variation by second moment singular scales. Assess error of convolution versus opposite orientation, unblurred x, and other seven f labels using 32px interior margin per side, normalized by centered y energy. No matching this control with measured shift. No paper benchmark method comparisons."
+}

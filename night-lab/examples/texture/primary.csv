@@ -1,0 +1,3 @@
+size,offset,method,outcome,images,groups,comparisons,events,unknown,percentage,equal_group_percentage,lower_pct,upper_pct
+24,4,crop,drop,189,41,756,3,0,0.3968,0.0705,0.0,0.1918
+24,4,crop,either,189,41,756,5,0,0.6614,0.0902,0.0,0.2311

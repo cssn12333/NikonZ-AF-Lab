@@ -1,0 +1,5 @@
+{
+ "scope": "Post hoc diagnostic. The planned comparison without alignment matched only 16 of 32 pairs. No change to frozen arm or targets.",
+ "method": "For each of 8 kernels and both orientations, fit a common integer translation within +/-14 px by mean relative squared error of the other three crops in the same exposure. Apply that shift unchanged to the held crop's central 191x191 window. No gain or offset fitted. Order by training error for prediction. Also count how often the supplied kernel has the lowest held error within each fixed orientation. Add a translated, unblurred control. Do not tune or select the motion-versus-round classifier.",
+ "supplementary": "Report best within-crop translation fit to distinguish a common shift failure from irreconcilable data. The supplement is an optimistic fit, not a test set."
+}

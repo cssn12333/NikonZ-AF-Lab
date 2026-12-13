@@ -1,0 +1,23 @@
+{
+  "code": "d1c0247e84d660d31bb5b9e5a66712707a1a20767d562c0160874b655bfd029d",
+  "criterion": {
+    "DK-04.nef": false,
+    "DK-06.nef": false,
+    "PB-01.nef": false,
+    "PB-02.nef": false
+  },
+  "libraw": [
+    0,
+    22,
+    2
+  ],
+  "numpy": "2.5.1",
+  "protocol": "82e425450e548228e95e1fbb0290ac8602d5a8d061bc979b9a0ef007602fc66e",
+  "rawpy": "0.28.0",
+  "stage": "media",
+  "tables": {
+    "classes.csv": "7e6051681703d1071007735e745f77382ab90733feeb59c6d5932a14d03b3fec",
+    "coverage.csv": "1214cfd2154ae5a0dca9cfbe29056cc59b6fdc77f56371bb54c1733b73d6f1b8",
+    "scores.csv": "b42dd6aa1a7b6d317277c1f1361e3f45306ea6cf3249d03e0a3f9215b024e62e"
+  }
+}

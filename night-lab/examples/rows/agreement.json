@@ -1,0 +1,10 @@
+{
+  "checked": 11,
+  "exact": 0,
+  "pixels": 247351424,
+  "extra_passed": 3,
+  "extra_required": 4,
+  "plan_sha256": "3cf68d651d3dc0893eda990a5275d68648fd7197fcfb4fa13ba6f9c7cb36d58e",
+  "code_sha256": "4572e4a0edd41c8795e58ce5237fd5def48b4ad545f0684a92db33e63b19ac28",
+  "base_sha256": "c4a6f535fbe6527b55bd0df4de64e69ec664181f9cec9ff02b31365c678a029b"
+}

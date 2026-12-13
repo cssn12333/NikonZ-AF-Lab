@@ -1,0 +1,182 @@
+{
+  "plan_sha256": "ed4ee100ed3c30692c65027885a1bd7c55bf19debe0c674b8766c98dfc99dbca",
+  "split": "all",
+  "versions": {
+    "numpy": "2.5.1",
+    "scipy": "1.18.1",
+    "pillow": "12.3.0"
+  },
+  "sha256": {
+    "USAF.zip": "5b326c44144075c48e165566602ef2e12f8c8ae1f1df467f9b0ff2f9dfb7991c",
+    "sony.zip": "7537ae59400a6116cdc84a914d7cb70f037a4fb692346fc59ae50d145d179910"
+  },
+  "seeds": [
+    9021,
+    9022,
+    9023
+  ],
+  "cases": [
+    "clean",
+    "gain_up",
+    "gain_down",
+    "white8",
+    "ramp_up",
+    "ramp_down",
+    "shift",
+    "mixed"
+  ],
+  "manual_interval_z": [
+    1784,
+    1884
+  ],
+  "scenes": [
+    {
+      "scene": "USAF_SD",
+      "split": "chart",
+      "unit": "z_steps",
+      "n": 20,
+      "skipped": [],
+      "first": 1134,
+      "last": 2084,
+      "eligible": 2,
+      "span_le1": 2,
+      "median_span": 0.0,
+      "edge_peaks": {
+        "T": 0,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 1.0,
+        "N": 1.0,
+        "S": 1.0,
+        "B": 1.0
+      }
+    },
+    {
+      "scene": "USAF_HD",
+      "split": "chart",
+      "unit": "z_steps",
+      "n": 20,
+      "skipped": [],
+      "first": 1134,
+      "last": 2084,
+      "eligible": 2,
+      "span_le1": 0,
+      "median_span": 16.5,
+      "edge_peaks": {
+        "T": 1,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 4.0,
+        "N": 12.0,
+        "S": 1.0,
+        "B": 8.5
+      }
+    },
+    {
+      "scene": "sony01",
+      "split": "development",
+      "unit": "m",
+      "n": 50,
+      "skipped": [],
+      "first": 4.991729194214736,
+      "last": 3.158766163540184,
+      "eligible": 9,
+      "span_le1": 8,
+      "median_span": 1,
+      "edge_peaks": {
+        "T": 0,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 3,
+        "N": 2,
+        "S": 3,
+        "B": 3
+      }
+    },
+    {
+      "scene": "sony02",
+      "split": "development",
+      "unit": "m",
+      "n": 50,
+      "skipped": [],
+      "first": 5.08659828279277,
+      "last": 3.1015007125345972,
+      "eligible": 9,
+      "span_le1": 9,
+      "median_span": 0,
+      "edge_peaks": {
+        "T": 0,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 2,
+        "N": 2,
+        "S": 3,
+        "B": 2
+      }
+    },
+    {
+      "scene": "sony03",
+      "split": "holdout",
+      "unit": "m",
+      "n": 99,
+      "skipped": [
+        100
+      ],
+      "first": 6.126621416813641,
+      "last": 2.9623836234742167,
+      "eligible": 9,
+      "span_le1": 8,
+      "median_span": 0,
+      "edge_peaks": {
+        "T": 0,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 5,
+        "N": 5,
+        "S": 5,
+        "B": 5
+      }
+    },
+    {
+      "scene": "sony04",
+      "split": "holdout",
+      "unit": "m",
+      "n": 99,
+      "skipped": [
+        100
+      ],
+      "first": 6.126621416813641,
+      "last": 2.9623836234742167,
+      "eligible": 9,
+      "span_le1": 9,
+      "median_span": 1,
+      "edge_peaks": {
+        "T": 0,
+        "N": 0,
+        "S": 0,
+        "B": 0
+      },
+      "median_near95": {
+        "T": 4,
+        "N": 3,
+        "S": 4,
+        "B": 4
+      }
+    }
+  ]
+}

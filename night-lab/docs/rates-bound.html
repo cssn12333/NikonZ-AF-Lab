@@ -1,0 +1,226 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>每步结束时两种焦位相同，为什么曝光时却不同？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="rates-bound.md">Markdown</a></div></nav><article><h1 id="每步结束时两种焦位相同为什么曝光时却不同">每步结束时两种焦位相同，为什么曝光时却不同？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#先看首张再看后续">先看首张，再看后续</a></li>
+<li><a href="#一步之内最多差多少">一步之内最多差多少</a></li>
+<li><a href="#多中的张数从哪里来">多中的张数从哪里来</a></li>
+<li><a href="#让全知模型也等到第二条读数">让全知模型也等到第二条读数</a></li>
+<li><a href="#独立复算怎样做">独立复算怎样做</a></li>
+</ul>
+</div>
+</details>
+<p><strong>同样的限速、起点和预测目标下，直奔和匀速在每次收到新读数时位置完全相同。差异只出现在两条指令之间。</strong> 即使每次收指令都记录焦位，仍可能漏掉两种走法在曝光时的区别。这个结论有严格前提，只描述<a href="rates.html">主实验</a>里没有惯性、立即变速的理想指令。</p>
+<p><a href="../examples/rates-bound/step.html">拖动曝光时刻，观察两条线</a>　·　<a href="../examples/rates-bound/summary.csv">各组汇总</a>　·　<a href="../examples/rates-bound/records.csv">逐段计数</a>　·　<a href="../examples/rates-bound/contrasts.csv">两档限速对照</a>　·　<a href="../afnight/rates_bound.py">独立程序</a></p>
+<h2 id="先看首张再看后续">先看首张，再看后续</h2>
+<p>追加组 36 段，85 mm f/1.8、8 张/秒、30 ms 延迟，使用原始曝光节拍。每次比较都固定同一个限速，只从直奔改成匀速。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>虚拟限速 m⁻¹/s</th>
+<th style="text-align: right;">每段首张，共 36 张</th>
+<th style="text-align: right;">其余曝光，共 1,049 张</th>
+<th style="text-align: right;">全部 1,085 张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.28</td>
+<td style="text-align: right;">32 → 14</td>
+<td style="text-align: right;">637 → 810</td>
+<td style="text-align: right;">669 → 824</td>
+</tr>
+<tr>
+<td>0.56</td>
+<td style="text-align: right;">34 → 14</td>
+<td style="text-align: right;">522 → 871</td>
+<td style="text-align: right;">556 → 885</td>
+</tr>
+</tbody>
+</table></div>
+<p>两档限速下，匀速的全段命中数都更高，首张都更低。这里每段从准确焦位开始，没有更早的读数。第一条读数在 30 ms 收到，仍保持原位。到 92.5 ms 收到第二条，才能估算速度。首张在 125 ms 曝光，刚走完这一间隔的 52%。拍摄者若早已持续跟焦，初始条件就变了。</p>
+<p>这个例子是看到整段结果后再拆开看的。换回主比较的 7 张/秒、30 ms，慢侧首张同为 35/36，快侧为 36 → 35。不能把前表当作“匀速总会损失首张”的规律。</p>
+<h2 id="一步之内最多差多少">一步之内最多差多少</h2>
+<p>焦位用以米为单位的对焦距离的倒数表示。每隔 <code>H = 62.5 ms</code> 获得一条目标轴向距离的倒数读数 <code>qᵢ</code>，延迟 L 后收到。两法都把最近两次读数之差除以 H，估算变化率 u，瞄准下一条读数送达时的预计值 <code>g = max(0, qᵢ + u × (L + H))</code>。首条令 u 为零。限速为 <code>V</code>，一个间隔最多走 <code>U = V × H</code>，时间统一换成秒。两法在当前时刻从同一个焦位 <code>x</code> 出发，接到同一目标 <code>g</code>。把 <code>g − x</code> 限制在 <code>[−U, U]</code> 里，得到本步带方向的实际位移 <code>d</code>。</p>
+<ul>
+<li><strong>直奔</strong>立即以限速朝目标走，提前到达就停。走完一整步后到 <code>x + d</code>。</li>
+<li><strong>匀速</strong>用 <code>d/H</code> 的速度走满这一间隔。同样到 <code>x + d</code>。</li>
+<li>下一条预测只取相同的已送达读数、时刻和外推规则。由共同初值归纳，每步开头和结尾的焦位都相同，即使目标换向或一步走不到目标也是如此。<strong>这里的共同终点是实际走到的地方，未必是 g。</strong></li>
+</ul>
+<p>曝光位于间隔的比例 <code>θ</code> 处，0 ≤ θ ≤ 1。两种焦位沿同一个方向相对起点移动，直奔已走 <code>min(|d|, θU)</code>，匀速已走 <code>θ|d|</code>。绝对差满足</p>
+<pre><code class="language-text">Δ = min(|d|, θU) − θ|d| ≤ θ(1 − θ)U ≤ U / 4
+</code></pre>
+<p>在固定 θ 下，若 <code>|d| ≤ θU</code>，差值为 <code>(1 − θ)|d|</code>，随行程增加。若 <code>|d| ≥ θU</code>，差值为 <code>θ(U − |d|)</code>，随行程减少。二者在 <code>|d| = θU</code> 相接。再取 θ = 1/2，就能达到最后的界。两档限速 0.28、0.56 的全局最大差分别是 <strong>0.004375 和 0.00875 m⁻¹</strong>。这个量既不等于镜组移动毫米数，也没有给出哪一法更接近真实目标。</p>
+<p>如果本步不动、全程以限速移动，或曝光恰在间隔边界，两者差值必为零。要观察两种指令的差异，应保留<strong>间隔内部、提前能到达目标</strong>的时刻。若改变限速、把目标改为曝光时刻的位置、引入加速度限制、回差、滞后或不同的反馈读数，上述同终点证明就不能直接沿用。</p>
+<h2 id="多中的张数从哪里来">多中的张数从哪里来</h2>
+<p>把同段、同一曝光的结果逐一对齐。主条件为 7 张/秒、30 ms、85 mm f/1.8，计全部曝光。下表所有改变均从直奔到匀速。原组只作参考，追加组单独报告。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align: right;">限速</th>
+<th style="text-align: right;">分母</th>
+<th style="text-align: right;">二者都中</th>
+<th style="text-align: right;">二者都失</th>
+<th style="text-align: right;">失转中</th>
+<th style="text-align: right;">中转失</th>
+<th style="text-align: right;">净增</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原组</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">668</td>
+<td style="text-align: right;">193</td>
+<td style="text-align: right;">74</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">69</td>
+</tr>
+<tr>
+<td>原组</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">940</td>
+<td style="text-align: right;">559</td>
+<td style="text-align: right;">101</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">196</td>
+</tr>
+<tr>
+<td>追加</td>
+<td style="text-align: right;">0.28</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">641</td>
+<td style="text-align: right;">204</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">71</td>
+</tr>
+<tr>
+<td>追加</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">532</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">193</td>
+</tr>
+</tbody>
+</table></div>
+<p>追加组慢侧有 205 张处在用满限速的间隔，其余 737 张两法在曝光时的焦位有别。快侧对应 61 和 881 张。<strong>位置不同和命中改变是两回事。</strong> 慢侧只有 97 张改变了命中判定，快侧有 305 张。命中只按几何离焦直径不超过 12 µm 计。</p>
+<ul>
+<li>追加组的 84 和 249 次失转中，全来自原来焦位比目标近的情况。慢侧 13 次中转失中，新焦位偏远 11 次、偏近 2 次。快侧 56 次中转失中，偏远 55 次、偏近 1 次。方向由模拟位置直接算出，无法从照片单独反推镜头动作。</li>
+<li>只看目标点水平入画的 632 次，慢侧 65 次失转中，8 次中转失，净增 57。快侧分别是 153 和 25，净增 128。画外仍提供理想读数，筛选只用于计分。</li>
+<li>两侧都直奔时，追加组慢侧领先 <code>654 − 588 = 66</code> 张。只改慢侧，领先 <code>66 + 71 = 137</code> 张。快侧也改，变为 <code>137 − 193 = −56</code> 张。137 是慢侧匀速与快侧直奔的总差。单改慢侧的净增为 71。</li>
+<li>匀速也会少中。追加组 8 张/秒、80 ms，慢侧 53 次失转中、59 次中转失，净减 6。快侧 99 次失转中、162 次中转失，净减 63。不要把一个拍摄节拍下的符号外推到其他节拍。</li>
+</ul>
+<h2 id="让全知模型也等到第二条读数">让全知模型也等到第二条读数</h2>
+<p>原上限从延迟 <code>L</code> 结束就能动。它知道整段未来。两种因果方法首条读数只保持初值，最早在 <code>L + H</code> 才能动。现在把全知模型的初始焦位也锁到 <code>L + H</code>，其他条件和曝光分母都保持不变。以下是追加组按全部曝光优化的最高命中数，左列数值按原起步，箭头右边多等一条读数。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>张/秒</th>
+<th style="text-align: right;">延迟</th>
+<th style="text-align: right;">分母</th>
+<th style="text-align: right;">限速 0.28</th>
+<th style="text-align: right;">限速 0.56</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">795 → 794</td>
+<td style="text-align: right;">899 → 899</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">80 ms</td>
+<td style="text-align: right;">942</td>
+<td style="text-align: right;">795 → 761</td>
+<td style="text-align: right;">899 → 865</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">30 ms</td>
+<td style="text-align: right;">1,085</td>
+<td style="text-align: right;">911 → 907</td>
+<td style="text-align: right;">1,031 → 1,031</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">80 ms</td>
+<td style="text-align: right;">1,085</td>
+<td style="text-align: right;">911 → 876</td>
+<td style="text-align: right;">1,031 → 997</td>
+</tr>
+</tbody>
+</table></div>
+<p>主条件的慢侧上限只少 1 张，快侧不变。原组同条件在两种起步下均为 799、900，分母 940。80 ms 延迟时影响大得多。第二条读数要等到 142.5 ms，7 张/秒的首张只比它晚约 0.357 ms，8 张/秒的首张还要早 17.5 ms。上限差是整段重新优化的差，不能全算成首张的损失。</p>
+<p>多等一步只对齐了最早能动的时刻。全知仍可提前知道未来并连续规划。两种上限都不代表实际镜头性能，也不等于某个控制方法的预计命中数。</p>
+<h2 id="独立复算怎样做">独立复算怎样做</h2>
+<p>这是<a href="rates.html">原实验</a>后的补充检查，沿用<a href="reachable-data.html">来源与筛选</a>、虚拟相机、几何光斑条件和曝光时刻。没有重新拟合镜头。源轨迹由 Forschungszentrum Jülich 发布，见 <a href="https://doi.org/10.34735/ped.2009.14">Hermes 开边界走廊实验</a>。这里只发布加工后的配对计数，未包含行人 ID 或轨迹坐标。</p>
+<p><strong>抽样。</strong> 按原方案重选每场 12 段，删去这些编号后按同一规则另取 12 段。三场在原 ID 排序中，原组与追加组同抽样槽的 36 对恰好都相差一个名次。编号相邻不说明行人在现场相邻。这里的配对比较始终是同一轨迹、同一曝光下换方法，不把两个组同槽的行人当成同一个人或独立重复。</p>
+<p><strong>计分。</strong> 使用 16 Hz 周期作时间单位，按曝光时刻直接求最近已送达的读数索引和间隔比例。位置真值按平面坐标线性插值，只供计分和全知上限使用。以毫米为单位，焦距 <code>f = 85</code>，目标和虚拟焦位的倒数距离分别为 <code>qₜ</code> 和 <code>q</code>，单位 m⁻¹。薄透镜像距 <code>s(q) = 1 / (1/f − q/1000)</code>。由相似三角形，光斑直径为 <code>(f/1.8) × |s(q)/s(qₜ) − 1|</code>，以 <code>0.012 mm</code> 为闭区间上界。</p>
+<p><strong>上限。</strong> 从允许的像距范围反算每次曝光的焦位区间 <code>[l,u]</code>。设初始焦位锁定至 <code>w</code>，时刻 t 的累计可移动量为 <code>r = V × max(0,t − w)</code>。对一组要求命中的曝光，用两个数 A、B 表示可能的焦位，区间为 <code>[A − r,B + r]</code> 与非负轴的交集，初始 <code>A = B = 初始焦位</code>。每次曝光都保留不要求命中的选择。若要求此次命中，更新</p>
+<pre><code class="language-text">A′ = max(A, l + r)
+B′ = min(B, u − r)
+只有 A′ − B′ ≤ 2r 才保留这一选择
+</code></pre>
+<p>这正是把原可达区间和本次允许区间取交集。时间向前时左右两端按同一限速扩张。已要求命中的张数相同时，若另一状态 A 更小或相同、B 更大或相同，就涵盖了本状态此后的所有可行焦位，可删去被涵盖的状态。保留所有未被涵盖的状态，最后找能同时要求命中的最多张数。即使某条路径顺便命中其他曝光，也不会低估最优值，因为该路径实际命中的全部曝光本身就是一组可行要求。用精确分数和等比例整数计算，不依赖原实验的匹配算法或区间合并程序。</p>
+<p>在 <code>night-lab</code> 目录用 Python 3.10 及以上标准库复核。默认只核对<a href="../examples/rates-bound/hashes.json">输入和结果散列</a>、逐段配对关系、计数恒等式及原表基准。测试另含静止、反向、边界和 768 种小规模时序的穷举最优值对照。</p>
+<pre><code class="language-powershell">python -B -m afnight.rates_bound
+python -B -m unittest discover -s tests -p test_rates_bound.py -v
+</code></pre>
+<p>有权使用原始轨迹时，可按<a href="reachable-data.html">数据准备说明</a>把元数据 JSON 和数字 ZIP 或三个原始 TXT 放在同一输入目录，输出目录须未存在。</p>
+<pre><code class="language-powershell">python -B -m afnight.rates_bound --source ./inputs/hermes --out ./rates-bound-replay
+</code></pre>
+<p>完整重算包含两组各 36 段、2 档帧率、2 档延迟和 2 档限速，共 576 行，固定 85 mm f/1.8。两个控制方法的总命中、水平入画命中、分母以及原全知上限与<a href="../examples/rates/records.csv">原表</a>逐行相符。<code>aligned_max</code> 为多等一条读数后的上限。<code>gain_near</code> 和 <code>gain_far</code> 按直奔原来失焦的方向计，<code>loss_near</code> 和 <code>loss_far</code> 按改匀速之后的失焦方向计。<code>stationary</code>、<code>saturated</code>、<code>boundary</code>、<code>interior</code> 分别计不动、满速走完整步、曝光恰在指令边界，以及两法位置不同的曝光数。如有重叠先归入边界。偏近、偏远均以目标为参照。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

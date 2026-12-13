@@ -1,0 +1,198 @@
+"""Independent blind spectral audit. Execute from pdaf-independent via python -B spectral.py."""
+import csv, hashlib, json, os, sys, time
+from pathlib import Path
+
+for key in "OMP_NUM_THREADS OPENBLAS_NUM_THREADS MKL_NUM_THREADS NUMEXPR_NUM_THREADS".split():
+    os.environ[key]="1"
+ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT.parent/"pdaf/deps"))
+import numpy as np
+
+CASES=(7745,7744,7746)
+FIX=ROOT.parents[2]/"af-lab/examples/z5/fixtures.json"
+RAW=ROOT.parents[1]/"work/rawcheck"
+AXES=("row","column")
+B=8191
+
+def hashfile(path):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file,"sha256").hexdigest()
+
+def jsondump(path,obj):
+    path.write_text(json.dumps(obj,indent=2,allow_nan=False,ensure_ascii=False)+"\n","utf-8")
+
+def series(plane,n,black,white,extras):
+    ny,nx=((v-16)//n for v in plane.shape)
+    tiles=plane[8:8+n*ny,8:8+n*nx].reshape(ny,n,nx,n).transpose(0,2,1,3)
+    ok=(((tiles>black+8)&(tiles<white-16)).sum((2,3)) >= .90*n*n)
+    info={"accepted":int(ok.sum()),"total":int(ok.size),"grid":[ny,nx]}
+    scores={}
+    for axis in AXES:
+        roi,mask=(tiles,ok) if axis=="row" else (tiles.transpose(1,0,3,2),ok.T)
+        d=np.abs(np.diff(roi.astype(np.float64),axis=-1))
+        regular=np.log1p(d).mean(axis=-1)
+        modes={"log":regular}
+        if extras:
+            modes.update(energy=(np.minimum(d,64)**2).mean(axis=-1),tie=(d==0).mean(axis=-1),
+                         first=regular,second=regular)
+        for method,profile in modes.items():
+            use=mask.copy()
+            if method=="first":
+                use[:,use.shape[1]//2:]=False
+            if method=="second":
+                use[:,:use.shape[1]//2]=False
+            counts=use.sum(axis=1)
+            valid=counts>=3
+            signals=(profile*use[:,:,None]).sum(axis=1)/np.maximum(counts[:,None],1)
+            x=np.arange(n)-(n-1)/2
+            signals-=signals.mean(axis=1,keepdims=True)
+            signals-=(signals@x/(x@x))[:,None]*x
+            win=np.hanning(n)
+            coeff=np.fft.rfft(signals*win,axis=1)[:,3:]/win.sum()
+            freq=np.arange(3,n//2+1)/n
+            coeff*=np.exp(-2j*np.pi*8*freq)
+            coeff[~valid]=0
+            scores[(axis,method)]=(coeff,valid)
+    return info,scores
+
+def stats(planes,blacks,white,n,offsets,extras):
+    inf,planescores={},{}
+    for parity,a in planes.items():
+        inf[parity],planescores[parity]=series(a,n,blacks[parity],white,extras)
+    groups={}
+    index={}
+    for axis in AXES:
+        for method in ("log","energy","tie","first","second") if extras else ("log",):
+            for parity in planes:
+                c,ok=planescores[parity][axis,method]
+                k=int(ok.sum())
+                unit=np.divide(c,abs(c),out=np.zeros_like(c),where=abs(c)>=1e-12)
+                if method=="log" and n==96:
+                    groups.setdefault(axis,[]).append(unit/np.sqrt(k) if k>=8 else np.zeros_like(unit))
+                for i in range(c.shape[1]):
+                    m=i+3
+                    row=dict(axis=axis,parity=parity,m=m,n=n,period_px=2*n/m,method=method,K=k)
+                    if k>=8:
+                        shifted=c[:,i].sum()/k*(1 if m*2==n else 2)
+                        phase=np.angle(shifted)
+                        adjusted=phase-np.pi*m/n*offsets[axis]
+                        row.update(T=float(abs(unit[:,i].sum())/np.sqrt(k)),
+                            R=float(abs(unit[:,i].sum())/k),amplitude=float(abs(shifted)),
+                            phase_visible_deg=float(np.degrees(phase)),
+                            phase_crop_deg=float(np.degrees(np.angle(np.exp(1j*adjusted)))))
+                    index[axis,parity,method,m]=row
+    return inf,index,groups
+
+def rank(index):
+    return sorted((r for r in index.values() if r["method"]=="log" and "T" in r),key=lambda r:-r["T"])
+
+def tail_max(index,groups,seed):
+    rng=np.random.default_rng(seed)
+    rotations=np.exp(-2j*np.pi*np.arange(96)[:,None]*np.arange(3,49)[None,:]/96)
+    maxima=np.zeros(B)
+    exceed={}
+    for axis in AXES:
+        z=np.asarray(groups[axis]).transpose(1,0,2)
+        observed=abs(z.sum(axis=0))
+        counts=np.zeros_like(observed,dtype="int32")
+        shifts=rng.integers(0,96,size=(B,z.shape[0]))
+        for i in range(0,B,256):
+            r=rotations[shifts[i:i+256]]
+            simulated=abs(np.einsum("bkm,kpm->bpm",r,z))
+            counts+=(simulated>=observed[None]-1e-10).sum(axis=0)
+            maxima[i:i+256]=np.maximum(maxima[i:i+256],simulated.max(axis=(1,2)))
+        exceed[axis]=counts
+    for r in rank(index):
+        r["p_max"]=float((1+(maxima>=r["T"]-1e-10).sum())/(B+1))
+        r["p_cell"]=float((1+exceed[r["axis"]][int(r["parity"],2),r["m"]-3])/(B+1))
+    return {str(p):float(np.quantile(maxima,p)) for p in (0,.5,.95,.99,1)}
+
+def synthetic(out):
+    size=(13*96+16,14*96+16)
+    gen=np.random.default_rng(710)
+    noise={f"{i:02b}":gen.standard_normal(size) for i in range(4)}
+    answers=[]
+    for code in (0,1):
+        planes={p:np.rint(2048+24*v) for p,v in noise.items()}
+        if code:
+            planes["00"]=np.rint(2048+24*noise["00"]*
+                (1+.2*np.cos(2*np.pi*13*np.arange(size[0])[:,None]/96)))
+        inf,index,groups=stats(planes,dict.fromkeys(planes,512),16383,96,dict.fromkeys(AXES,0),False)
+        null=tail_max(index,groups,930000+code)
+        top=rank(index)[0]
+        target=index["row","00","log",13]
+        answers.append({"injected":bool(code),"best":top,"target":target,"null":null})
+        savecsv(out/("positive.csv" if code else "negative.csv"),index)
+        if code and not (top==target and top["p_max"]<=.01):
+            raise RuntimeError("Synthetic detector failed")
+    jsondump(out/"controls.json",answers)
+    return answers
+
+def savecsv(path,index):
+    fields="axis parity m n period_px method K T R amplitude phase_visible_deg phase_crop_deg p_max p_cell".split()
+    with path.open("w",encoding="utf8",newline="") as file:
+        writer=csv.DictWriter(file,fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(index.values())
+
+def analyze(case,path,out):
+    import rawpy
+    ident=case["id"]
+    assert rawpy.__version__=="0.28.0"
+    with rawpy.imread(str(path)) as raw:
+        image=raw.raw_image_visible
+        assert raw.raw_pattern.shape==(2,2) and image.ndim==2
+        colors=raw.raw_colors_visible[:2,:2].copy()
+        desc=raw.color_desc.decode("ascii")
+        planes={f"{i}{j}":image[i::2,j::2] for i in range(2) for j in range(2)}
+        blacks={key:int(raw.black_level_per_channel[colors[int(key[0]),int(key[1])]]) for key in planes}
+        white=int(raw.white_level)
+        crop=case["crop_hi_speed"]
+        meta={"id":ident,"sha256":case["archive_nef_sha256"],"visible_yx":list(image.shape),
+              "color":{key:desc[colors[int(key[0]),int(key[1])]] for key in planes},
+              "black":blacks,"white":white,"crop_hi_speed":crop,
+              "margins_top_left":[int(raw.sizes.top_margin),int(raw.sizes.left_margin)]}
+        offsets={"row":crop[6],"column":crop[5]}
+        for n in (96,120):
+            inf,index,groups=stats(planes,blacks,white,n,offsets,n==96)
+            result={"tiles":inf}
+            if n==96:
+                result["null_max"]=tail_max(index,groups,930000+ident)
+                result["tested"]=len(rank(index))
+                result["passed"]=[r for r in rank(index) if r["p_max"]<=.01]
+            result["top"]=rank(index)[0]
+            meta[str(n)]=result
+            savecsv(out/f"{ident}_{n}.csv",index)
+    jsondump(out/f"{ident}.json",meta)
+    return meta
+
+def main(folder):
+    frozen=json.loads((ROOT/"freeze.json").read_text("utf8"))
+    assert hashfile(ROOT/"plan.md")==frozen["plan"].lower()
+    assert hashfile(FIX)==frozen["fixture"].lower()
+    every=json.loads(FIX.read_text("utf8"))["cases"]
+    chosen={r["id"]:r for r in every if r["reference"]["NEFCompression"]=="Lossless"}
+    assert set(chosen)==set(CASES)
+    paths={i:RAW/f"{i}.NEF" for i in CASES}
+    for i in CASES:
+        assert hashfile(paths[i])==chosen[i]["archive_nef_sha256"]
+    assert folder.isalnum()
+    out=ROOT/folder
+    out.mkdir()
+    controls=synthetic(out)
+    print("Controls",[(r["injected"],r["best"]["p_max"]) for r in controls],flush=True)
+    if folder=="synthetic":
+        return
+    assert hashfile(Path(__file__))==json.loads((ROOT/"codefreeze.json").read_text("utf8"))["script"].lower()
+    import rawpy
+    meta={"python":sys.version,"rawpy":rawpy.__version__,"libraw":rawpy.libraw_version,
+          "numpy":np.__version__,"OMP_NUM_THREADS":os.environ["OMP_NUM_THREADS"],
+          "plan":frozen["plan"],"code":hashfile(Path(__file__))}
+    jsondump(out/"versions.json",meta)
+    for ident in CASES:
+        result=analyze(chosen[ident],paths[ident],out)
+        print("Completed",ident,result["96"]["tested"],len(result["96"]["passed"]),flush=True)
+
+if __name__=="__main__":
+    main(sys.argv[1])
+

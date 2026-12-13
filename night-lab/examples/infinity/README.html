@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Nikon FocusDistance 与未知标签选项 · ExifTool reproduction · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="README.md">Markdown</a></div></nav><article><h1 id="nikon-focusdistance-与未知标签选项-exiftool-reproduction">Nikon FocusDistance 与未知标签选项 · ExifTool reproduction</h1>
+<p><a href="report.html">English draft for maintainers</a> · <a href="probe.pl">Perl probe</a> · <a href="cli.csv">CLI</a> · <a href="api.csv">API</a> · <a href="versions.csv">Releases</a></p>
+<h2 id="中文简报">中文简报</h2>
+<p>同一份完整 NEF，默认显示 <code>26002 m</code>，加 <code>-u</code> 显示 <code>Inf</code>，两次加 <code>-n</code> 后都是 <code>26002.1112170994</code>。五个原版 ExifTool 版本都能复现。已定位到普通距离标签的打印转换依赖一个可选步数标签。未确认这种差异是否符合维护者意图，也没有独立物距证据。按读取选项分开记录，保留数值、显示和步数缺失状态。本包没有照片、软件副本或补丁，未向上游提交。</p>
+<p>只做最小验证时，把 <code>probe.pl</code> 放到原版 Perl 发行包的 <code>exiftool</code> 旁，在该目录运行 <code>perl -Ilib probe.pl</code>。这会比较合成的标签块，无需照片。若另有下列完整文件，加文件名即可。命令不会联网或改写文件。</p>
+<h2 id="english-brief">English brief</h2>
+<p>With the same complete NEF, enabling <code>-u</code> changes a known tag from <code>26002 m</code> to <code>Inf</code>. Both reads give <code>26002.1112170994</code> with <code>-n</code>. The helper is opt-in and the formatter explicitly checks it. The intended display policy and physical focus distance remain unverified. The draft asks for clarification. No submission, patch or bundled media.</p>
+<p>Place <code>probe.pl</code> beside the stock Perl entry point and run the first command for synthetic controls. The second additionally verifies and reads the sample. Both are offline and read-only.</p>
+<pre><code class="language-powershell">perl -Ilib probe.pl
+perl -Ilib probe.pl 6885.NEF
+</code></pre>
+<p><a href="https://raw.pixls.us/getfile.php/6885/nice/Nikon%20-%20Z%20f%20-%2014bit%2014bit%20compressed%20%283%3A2%29.NEF">CC0 sample 6885</a> · 31,109,991 bytes · SHA-256 <code>83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15</code></p>
+<p>The CLI table has 45 rows. The API table has 30 file reads and 60 synthetic controls. Empty cells denote absent or excluded output. Repeated reads of the same file do not add independent samples. To check one release, the Perl probe and <a href="report.html">four commands</a> are sufficient. For the optional Python runner, put <code>infinity.py</code> beside <code>probe.pl</code> and <code>versions.csv</code> or use the original project layout. Supply five unpacked directories named <code>Image-ExifTool-13.50</code>, <code>Image-ExifTool-13.55</code>, <code>Image-ExifTool-13.65</code>, <code>Image-ExifTool-13.66</code>, and <code>Image-ExifTool-13.68</code> under <code>versions</code>. Use a fresh output directory.</p>
+<pre><code class="language-powershell">python -B infinity.py --versions versions --sample 6885.NEF --out results
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

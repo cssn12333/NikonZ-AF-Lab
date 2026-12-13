@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Nikon 0x0056 skips valid burst fields when the low byte of the packed start word is zero · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../../index.html">← AF LAB / Z</a><a href="../../README.html">使用说明</a><a href="report.md">Markdown</a></div></nav><article><h1 id="nikon-0x0056-skips-valid-burst-fields-when-the-low-byte-of-the-packed-start-word-is-zero">Nikon 0x0056 skips valid burst fields when the low byte of the packed start word is zero</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#two-cc0-originals">Two CC0 originals</a></li>
+<li><a href="#quick-test-in-a-perl-source-tree">Quick test in a Perl source tree</a></li>
+<li><a href="#reproduction-without-camera-files">Reproduction without camera files</a></li>
+<li><a href="#candidate-explanation">Candidate explanation</a></li>
+</ul>
+</div>
+</details>
+<p>Local draft for review. No issue or patch has been submitted.</p>
+<p>ExifTool 13.68 omits BurstStartSlotNumber, BurstStartFolderNumber, BurstStartImageNumber, BurstStartImageType and BurstShotNumber on two Nikon Z5II captures in a <a href="https://www.dkamera.de/testbericht/nikon-z5ii/beispielaufnahmen.html">public gallery</a>. The <a href="https://www.dkamera.de/media/testberichte/nikon/z5ii/6_beispielaufnahmen/bilder/1_jpg/04.jpg">ordinary JPEG</a> has packed start 0x03202200 and ordinal 1. The <a href="https://www.dkamera.de/media/testberichte/nikon/z5ii/6_beispielaufnahmen/bilder/3_raw_jpg/jpg/04.jpg">paired JPEG</a> and <a href="https://www.dkamera.de/media/testberichte/nikon/z5ii/6_beispielaufnahmen/bilder/4_real_raw/04.NEF?download">NEF</a> have 0x03204d00 and ordinal 5. Decoding the documented masks gives folder 100 and start numbers 272 and 616. The type stored in both start words is JPEG. I checked all three complete files.</p>
+<h2 id="two-cc0-originals">Two CC0 originals</h2>
+<p>Both full NEF files from <a href="https://raw.pixls.us/">raw.pixls.us</a> reproduced the omission. The type code in the packed start word is 0 even though the containers are NEF. These were selected as counterexamples, not as a prevalence sample.</p>
+<ul>
+<li><a href="https://raw.pixls.us/getfile.php/6885/nice/Nikon%20-%20Z%20f%20-%2014bit%2014bit%20compressed%20%283%3A2%29.NEF">Nikon Zf 6885</a>, 01.00.h0. Slot 1, folder 100, start 40, ordinal 1. No warnings. SHA-256 <code>83c82be0be8865d796096dfbcc8ef2abf5af1bd37db44dfad6715070b0c99d15</code>.</li>
+<li><a href="https://raw.pixls.us/getfile.php/5147/nice/Nikon%20-%20Z%209%20-%208bit%208bit%20compressed%20%283%3A2%29.NEF">Nikon Z9 5147</a>, 01.00.k0. Slot 1, folder 100, start 16, ordinal 3. An unrelated minor AutoCaptureOffset warning appears with both readers. SHA-256 <code>e113deb305d84153b26251ce259d1f839be1f36b048cbe83a4548cbda806c0f5</code>.</li>
+</ul>
+<h2 id="quick-test-in-a-perl-source-tree">Quick test in a Perl source tree</h2>
+<p>Download the standalone <a href="burst56.t">burst56.t</a>, then run <code>perl -Ilib /path/to/burst56.t</code> from the top of an ExifTool source tree. It uses Test::More and the <a href="https://metacpan.org/pod/Image::ExifTool#ImageInfo">in-memory ImageInfo API</a>. The test constructs minimal TIFF headers with a single Nikon MakerNote. Each test case checks parsing and the five numeric fields. No image files, third-party fixtures, Python or writes are required.</p>
+<p>In <a href="versions.json">four verified CPAN releases</a> (13.55, 13.65, 13.66 and 13.68) the unmodified reader failed tests 6, 12, 14 and 16. All 18 checks passed in each corresponding local copy with only the format declaration added. Version 13.50 did not define BurstStartImageNumber. On separate clean copies of the CPAN 13.68 distribution, <code>prove -Ilib t</code> passed all 612 upstream tests in 116 files before and after the change. The proposed regression file was run separately.</p>
+<h2 id="reproduction-without-camera-files">Reproduction without camera files</h2>
+<p>Save <a href="../../afnight/burst56.py">burst56.py</a>. It only needs Python 3.13, Pillow and an ExifTool executable or Perl entry point. From the folder containing the script run the following with an appropriate path.</p>
+<pre><code class="language-text">python burst56.py --exiftool /path/to/exiftool --out repro --keep
+exiftool -config &quot;&quot; -T -FileName -BurstStartImageNumber -BurstShotNumber repro/fixtures/kind0-slot1-0007.jpg repro/fixtures/kind0-slot1-0008.jpg repro/fixtures/kind0-slot1-0009.jpg
+</code></pre>
+<p>Expected start values are 7, 8 and 9 with ordinal 5 in each case. Only the middle file has no burst fields. All three files contain an artificial little-endian Nikon Type 3 MakerNote with a 16-byte 0100 block. No serial, image or other data from the gallery is needed.</p>
+<h2 id="candidate-explanation">Candidate explanation</h2>
+<p>In <a href="https://github.com/exiftool/exiftool/blob/3d7a0538324e9b04aa8930201b007009491321d2/lib/Image/ExifTool/Nikon.pm#L12310-L12356">Nikon.pm</a>, the hidden BurstFlag at offset 4 appears to use the default int8u format. The address fields use int32u at that offset. For a JPEG start the first byte in a little-endian record is zero whenever the start image number is divisible by eight.</p>
+<p>Adding <code>Format =&gt; 'int32u',</code> to the hidden BurstFlag entry in a separate local copy recovered all five fields on all five real files. See the <a href="presence.patch">one-line candidate patch</a>. In 273 generated cases, the 22 missing JPEG-start cases recovered, 250 other populated cases remained correct and one empty control stayed empty. Both slots were tested. This is a proposed read-path fix. I have not checked every model or write path. Would a four-byte presence test be appropriate across the supported 0x0056 layouts?</p></article>
+<footer><a href="#top">回到开头</a><a href="../../index.html">研究首页</a><a href="../../docs/reproduce.html">复算方法</a></footer></body></html>

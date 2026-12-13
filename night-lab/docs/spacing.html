@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>三卡间距加大，方向就更可靠吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="spacing.md">Markdown</a></div></nav><article><h1 id="三卡间距加大方向就更可靠吗">三卡间距加大，方向就更可靠吗？</h1><details><summary>本页目录 · 4 节</summary><div class="toc">
+<ul>
+<li><a href="#先分开三个像素量">先分开三个像素量</a></li>
+<li><a href="#全部计入拒判也占分母">全部计入，拒判也占分母</a></li>
+<li><a href="#读不到的原因与应用">读不到的原因与应用</a></li>
+<li><a href="#从何处复算">从何处复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>这次只有 12 种组合中的 4 种通过全部条件。</strong> 参照间距取 2 或 4 像素、额外抖动取 0 或 1 像素时，汇总结果通过。间距增大到 6 像素时，即使没有额外抖动，640 个模拟机位里也有 76 个整组不再给方向。把卡拉得更开并不总能增加可用读数。</p>
+<p><a href="../examples/tri-bench/explore.html#spacing">交互对照</a>　·　<a href="../examples/tri-target/index.html">摆位计算</a>　·　<a href="../examples/spacing/protocol.json">事先固定的条件</a>　·　<a href="../examples/spacing/summary.csv">全部计数</a>　·　<a href="../examples/spacing/gates.csv">每档是否通过</a></p>
+<h2 id="先分开三个像素量">先分开三个像素量</h2>
+<ul>
+<li><strong>间距</strong>是主卡在几何焦面时，侧卡按薄透镜几何计算的离焦光斑直径。2、4、6 像素由改变侧卡的实际物距获得。在<a href="../examples/tri-target/index.html">摆位页</a>里对应“弥散直径”。它没有把三张卡横向只分开几个像素。</li>
+<li><strong>待测偏移量</strong>在三种间距间保持相同的倒数物距变化。用主卡几何光斑的设计像素量标记大小和正负。主测试取 ±2、±4，零位另测误报，±1 只看小偏差。</li>
+<li><strong>额外抖动</strong>用同一运动模糊核相对自身中心的均方根半径描述。0、1、2.5、5 像素与上面的直径定义不同。八个形状来自 <a href="motion.html">Levin 等的实测研究</a>，形状经过居中、旋转和缩放。没有给特定快门或防抖挡数贴标签。</li>
+</ul>
+<h2 id="全部计入拒判也占分母">全部计入，拒判也占分母</h2>
+<p>每档主测试 5,120 次，几何零位 1,280 次。主判据是原有 <code>display</code> 的主测试正确率至少 90%，报反不超过 1%，零位误报不超过 5%，零位未知不超过 10%。余下主测试包括报中间。不给出方向时无法宣称读对。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align: right;">间距</th>
+<th style="text-align: right;">额外抖动</th>
+<th style="text-align: right;">主测试方向对</th>
+<th style="text-align: right;">报反</th>
+<th style="text-align: right;">主测试未知</th>
+<th style="text-align: right;">零位误报</th>
+<th style="text-align: right;">零位未知</th>
+<th>全过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,120</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>是</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,120</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>是</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">608</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">152</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5,088</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">0</td>
+<td>是</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5,120</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>是</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4,512</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">608</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">152</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">596</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">4,441</td>
+<td style="text-align: right;">148</td>
+<td style="text-align: right;">1,030</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">557</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,388</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">1,111</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">2.5</td>
+<td style="text-align: right;">315</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4,714</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,172</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,090</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,255</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,075</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,268</td>
+<td>否</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">43</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5,077</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1,275</td>
+<td>否</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>只看汇总也会漏掉风险。</strong> 额外抖动为 1、间距为 2 时，零位误报 55/1,280，合计 4.30%。35 mm f/1.8 与 85 mm f/1.8 分别为 5.94% 与 7.19%，单看都超过门槛。相对 4 像素间距，2 像素间距的零位误报多 4.30 个百分点。固定这八种形状，按光学条件和形状分层重抽完整机位 4,096 次，描述区间为 2.89 至 5.78 个百分点。<a href="../examples/spacing/paired.csv">配对统计</a>另附<a href="../examples/spacing/paths.csv">逐形状结果</a>。</p>
+<p><strong>细小偏移与稳健性存在取舍。</strong> 同在额外抖动为 1 时，±1 像素的小偏移各档合计 2,560 次。2、4、6 间距下，分别判对 2,180、1,158、5 次。间距改动也改变了同样大小的偏离占前后参考差的比例。不能按主测试赢家直接给所有镜头选间距。</p>
+<h2 id="读不到的原因与应用">读不到的原因与应用</h2>
+<ul>
+<li>每个设置的<a href="../examples/spacing/calibration.csv">标定</a>在程序内部都能建立。6 像素间距且没有额外抖动时，1,064 条未知中，1,062 条先被记为参考质量原因，另 2 条先触发弱边框。<a href="../examples/spacing/refusals.csv">拒判清单</a>按首个记录原因计数。能建立标定与有足够可靠的参考是两次检查。</li>
+<li>2.5 和 5 像素下，能量与对比度检查会排除大量输入。以 4 像素间距、5 像素抖动为例，零位没有误报，1,280 次中却有 1,268 次未知。只报告误判为零没有实际意义。</li>
+<li>光学计算只保留有限窗口。最差一次记录的加权保留能量约 94.75%。6 像素间距、f/4 的两组中，分别有 58 与 67 个机位出现至少一次低于 98%。需把数值截断与图像质量分开检查，不能认定所有拒判都由真实镜头造成。</li>
+<li>本实验冻结原有 <code>tri_session.display</code>，没有把之后新增的<a href="tri-target.html">实拍参考保护</a>追溯套用。现场仍从固定机位的清晰主卡和独立盲评开始。优先拍稳并检查参照质量，若看不清主卡细节，方向工具无法补出清晰度。</li>
+</ul>
+<h2 id="从何处复算">从何处复算</h2>
+<p>四个设置为 35 mm 对 1.8 m、85 mm 对 3 m，各取 f/4 与 f/1.8。每个设置 8 种实测形状、每形状 20 个随机机位，共 640 个配对单元。每个单元比较三种间距，同一间距 9 次独立参考，7 档偏离各 2 次曝光。合计 17,280 张参考、26,880 张待测渲染，后者各派生四档抖动，共 107,520 行。四档来自同一张模拟待测图，不能当成四次独立曝光。</p>
+<p>将 JPEG 解码亮度按 2.2 次幂近似线性化，使用 OpenCV <code>filter2D</code> 做相关运算，再反变换和量化。它是后加的数字退化，与曝光内像素积分有差异。半径经离散权重再校验。按<a href="motion.html">运动模糊说明</a>准备<a href="https://webee.technion.ac.il/people/anat.levin/papers/LevinEtalCVPR09Data.rar">作者数据包</a>，在 night-lab 下执行。</p>
+<pre><code class="language-powershell">python -B -m afnight.spacing --rar ../private/night/motion/original.rar --out ../private/check-spacing --workers 2
+python -B -m afnight.spacing_stats --run ../private/check-spacing --out ../private/check-spacing-tables
+</code></pre>
+<p><a href="../examples/spacing/query.csv.gz">逐次判读</a>　·　<a href="../examples/spacing/demand.csv">分离正负偏移</a>　·　<a href="../examples/spacing/frozen.json">程序与协议散列</a></p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

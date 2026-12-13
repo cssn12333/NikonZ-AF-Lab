@@ -1,0 +1,8 @@
+{
+  "name": "identity-latch-v1",
+  "reason": "All nine training candidates failed, especially when the operator switched late. Freeze a one-way commitment diagnostic before accessing either held-out split. No further selection.",
+  "inputs": "Use unchanged identity-v1 protocol and generators except the three declared substitutions below. Disjoint new seeds. Keep full channel, placebo, request-only, video and box controls and all original evaluation floors.",
+  "test_seeds": [48001,48002,48003,48004,48005,48006,48007,48008,48009,48010,48011,48012,48013,48014,48015,48016,48017,48018,48019,48020,48021,48022,48023,48024],
+  "stress_seeds": [58001,58002,58003,58004,58005,58006,58007,58008,58009,58010,58011,58012,58013,58014,58015,58016],
+  "policy": "Use the selected training vote gate and one-way commitment per jump. Before age 60 ms a positive vote may commit to fast once age >=20 ms. At age 60 if undecided, only a current negative vote can extend waiting. An apparent nonperson allows waiting to 360 ms. For a human or unknown, cap total wait at clamp(240ms - observed jump size / speed limit,60,180) using ms units. Once committed do not switch expert until the next jump. While still waiting accept an affirmative vote. Restore the reference after an uncommitted excursion using the long expert until the 60 ms handover. Scope capped at 500 ms. Evaluate both policies on each new tape to isolate commitment. No re-tuning."
+}

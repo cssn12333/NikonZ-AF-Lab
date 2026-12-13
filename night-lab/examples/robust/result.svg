@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="994" viewBox="0 0 1160 994">
+<title>稳健预测留出评分及缺测反向算例</title>
+<rect width="1160" height="994" fill="#f4f4ef"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="48" y="52" fill="#102d32" font-size="28" text-anchor="start" font-weight="700">持续误锁时命中率提高，反向和换人仍有代价</text>
+<text x="1110" y="48" fill="#087165" font-size="16" text-anchor="end" font-weight="600">AF NIGHT   /   合成仿真   ·   非相机实测</text>
+<text x="48" y="90" fill="#506669" font-size="17" text-anchor="start" font-weight="400">每项按预先约定的门槛判定。除最后一行外，变化均相对 cv5。</text>
+<text x="48" y="135" fill="#506669" font-size="16" text-anchor="start" font-weight="400">主计分窗口</text>
+<text x="347" y="135" fill="#506669" font-size="16" text-anchor="end" font-weight="400">变化</text>
+<text x="459" y="135" fill="#506669" font-size="16" text-anchor="end" font-weight="400">门槛</text>
+<text x="552" y="135" fill="#506669" font-size="16" text-anchor="end" font-weight="400">判定</text>
+<text x="1110" y="92" fill="#506669" font-size="16" text-anchor="end" font-weight="400">命中率变化 / 百分点</text>
+<text x="596" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">-5</text>
+<path d="M596 149L596 579" stroke="#d3ddd4" stroke-width="1"/>
+<text x="651" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">0</text>
+<path d="M651 149L651 579" stroke="#506669" stroke-width="1"/>
+<text x="761" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">+10</text>
+<path d="M761 149L761 579" stroke="#d3ddd4" stroke-width="1"/>
+<text x="871" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">+20</text>
+<path d="M871 149L871 579" stroke="#d3ddd4" stroke-width="1"/>
+<text x="981" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">+30</text>
+<path d="M981 149L981 579" stroke="#d3ddd4" stroke-width="1"/>
+<text x="1091" y="135" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">+40</text>
+<path d="M1091 149L1091 579" stroke="#d3ddd4" stroke-width="1"/>
+<path d="M48 148L1110 148" stroke="#d3ddd4" stroke-width="1"/>
+<text x="48" y="172" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">匀速迎面</text>
+<text x="347" y="172" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+14.817</text>
+<text x="459" y="172" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-1.0</text>
+<text x="552" y="172" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 166L813.99 166" stroke="#087165" stroke-width="6"/>
+<circle cx="813.99" cy="166" r="4" fill="#087165"/>
+<text x="48" y="205" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">随机加速度</text>
+<text x="347" y="205" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+11.055</text>
+<text x="459" y="205" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-1.0</text>
+<text x="552" y="205" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 199L772.61 199" stroke="#087165" stroke-width="6"/>
+<circle cx="772.61" cy="199" r="4" fill="#087165"/>
+<text x="48" y="238" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">静止</text>
+<text x="347" y="238" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+14.018</text>
+<text x="459" y="238" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-1.0</text>
+<text x="552" y="238" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 232L805.2 232" stroke="#087165" stroke-width="6"/>
+<circle cx="805.2" cy="232" r="4" fill="#087165"/>
+<text x="48" y="271" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">急停前三张</text>
+<text x="347" y="271" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+3.681</text>
+<text x="459" y="271" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">+0.5</text>
+<text x="552" y="271" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 265L691.49 265" stroke="#087165" stroke-width="6"/>
+<circle cx="691.49" cy="265" r="4" fill="#087165"/>
+<text x="48" y="304" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">反向前三张</text>
+<text x="347" y="304" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+0.579</text>
+<text x="459" y="304" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">+0.5</text>
+<text x="552" y="304" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 298L657.37 298" stroke="#087165" stroke-width="6"/>
+<circle cx="657.37" cy="298" r="4" fill="#087165"/>
+<text x="48" y="337" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">缺测反向前三张</text>
+<text x="347" y="337" fill="#a34422" font-size="17" text-anchor="end" font-weight="600">-2.778</text>
+<text x="459" y="337" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-2.0</text>
+<text x="552" y="337" fill="#a34422" font-size="16" text-anchor="end" font-weight="400">未过</text>
+<path d="M651 331L620.44 331" stroke="#a34422" stroke-width="6"/>
+<circle cx="620.44" cy="331" r="4" fill="#a34422"/>
+<text x="48" y="370" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">持续偏近误锁</text>
+<text x="347" y="370" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+22.292</text>
+<text x="459" y="370" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">+4.0</text>
+<text x="552" y="370" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 364L896.21 364" stroke="#087165" stroke-width="6"/>
+<circle cx="896.21" cy="364" r="4" fill="#087165"/>
+<text x="48" y="403" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">持续偏远误锁</text>
+<text x="347" y="403" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+25.694</text>
+<text x="459" y="403" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">+4.0</text>
+<text x="552" y="403" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 397L933.64 397" stroke="#087165" stroke-width="6"/>
+<circle cx="933.64" cy="397" r="4" fill="#087165"/>
+<text x="48" y="436" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">偏近单点异常</text>
+<text x="347" y="436" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+27.106</text>
+<text x="459" y="436" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-1.0</text>
+<text x="552" y="436" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 430L949.17 430" stroke="#087165" stroke-width="6"/>
+<circle cx="949.17" cy="430" r="4" fill="#087165"/>
+<text x="48" y="469" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">偏远单点异常</text>
+<text x="347" y="469" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+37.940</text>
+<text x="459" y="469" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-1.0</text>
+<text x="552" y="469" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 463L1068.34 463" stroke="#087165" stroke-width="6"/>
+<circle cx="1068.34" cy="463" r="4" fill="#087165"/>
+<text x="48" y="502" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">向近换人前五张</text>
+<text x="347" y="502" fill="#087165" font-size="17" text-anchor="end" font-weight="600">+3.444</text>
+<text x="459" y="502" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-3.0</text>
+<text x="552" y="502" fill="#087165" font-size="16" text-anchor="end" font-weight="400">通过</text>
+<path d="M651 496L688.89 496" stroke="#087165" stroke-width="6"/>
+<circle cx="688.89" cy="496" r="4" fill="#087165"/>
+<text x="48" y="535" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">向远换人前五张</text>
+<text x="347" y="535" fill="#a34422" font-size="17" text-anchor="end" font-weight="600">-3.736</text>
+<text x="459" y="535" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">-3.0</text>
+<text x="552" y="535" fill="#a34422" font-size="16" text-anchor="end" font-weight="400">未过</text>
+<path d="M651 529L609.9 529" stroke="#a34422" stroke-width="6"/>
+<circle cx="609.9" cy="529" r="4" fill="#a34422"/>
+<text x="48" y="568" fill="#102d32" font-size="17" text-anchor="start" font-weight="400">反向对比 short_2.0</text>
+<text x="347" y="568" fill="#a34422" font-size="17" text-anchor="end" font-weight="600">+0.486</text>
+<text x="459" y="568" fill="#102d32" font-size="17" text-anchor="end" font-weight="400">+0.5</text>
+<text x="552" y="568" fill="#a34422" font-size="16" text-anchor="end" font-weight="400">未过</text>
+<path d="M651 562L656.35 562" stroke="#a34422" stroke-width="6"/>
+<circle cx="656.35" cy="562" r="4" fill="#a34422"/>
+<path d="M48 589L1110 589" stroke="#d3ddd4" stroke-width="1"/>
+<text x="48" y="634" fill="#102d32" font-size="24" text-anchor="start" font-weight="700">缺测期间继续外推，会错过真正的转向</text>
+<text x="48" y="669" fill="#506669" font-size="16" text-anchor="start" font-weight="400">最差并列窗口之一   /   配置 1，0.96 m/s，种子 86011，相位序号 1。三次曝光中，cv5 全中，稳健策略全失。</text>
+<text x="48" y="712" fill="#506669" font-size="15" text-anchor="start" font-weight="400">目标与焦面 / m⁻¹</text>
+<path d="M630 706L653 706" stroke="#102d32" stroke-width="3"/>
+<text x="660" y="712" fill="#102d32" font-size="15" text-anchor="start" font-weight="400">真实位置</text>
+<path d="M785 706L808 706" stroke="#087165" stroke-width="3"/>
+<text x="815" y="712" fill="#087165" font-size="15" text-anchor="start" font-weight="400">cv5 焦面</text>
+<path d="M940 706L963 706" stroke="#a34422" stroke-width="3"/>
+<text x="970" y="712" fill="#a34422" font-size="15" text-anchor="start" font-weight="400">稳健策略焦面</text>
+<rect x="337.84" y="740" width="249.2" height="177" fill="#e2e5dd"/>
+<text x="90" y="917.0" fill="#506669" font-size="15" text-anchor="end" font-weight="400">0.30</text>
+<path d="M105 912.0L1106 912.0" stroke="#d3ddd4" stroke-width="1"/>
+<text x="90" y="868.2" fill="#506669" font-size="15" text-anchor="end" font-weight="400">0.32</text>
+<path d="M105 863.2L1106 863.2" stroke="#d3ddd4" stroke-width="1"/>
+<text x="90" y="819.4" fill="#506669" font-size="15" text-anchor="end" font-weight="400">0.34</text>
+<path d="M105 814.4L1106 814.4" stroke="#d3ddd4" stroke-width="1"/>
+<text x="90" y="770.6" fill="#506669" font-size="15" text-anchor="end" font-weight="400">0.36</text>
+<path d="M105 765.6L1106 765.6" stroke="#d3ddd4" stroke-width="1"/>
+<text x="110.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1000</text>
+<text x="288.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1100</text>
+<text x="466.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1200</text>
+<text x="644.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1300</text>
+<text x="822.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1400</text>
+<text x="1000.0" y="941" fill="#506669" font-size="15" text-anchor="middle" font-weight="400">1500</text>
+<text x="346.74" y="759" fill="#102d32" font-size="15" text-anchor="start" font-weight="400">反向并缺测 140 ms</text>
+<path d="M485.58 766L485.58 917" stroke="#506669" stroke-width="1"/>
+<text x="491.58" y="780" fill="#506669" font-size="14" text-anchor="start" font-weight="400">1211</text>
+<path d="M745.46 766L745.46 917" stroke="#506669" stroke-width="1"/>
+<text x="751.46" y="757" fill="#506669" font-size="14" text-anchor="start" font-weight="400">1357</text>
+<path d="M994.66 766L994.66 917" stroke="#506669" stroke-width="1"/>
+<text x="1000.66" y="757" fill="#506669" font-size="14" text-anchor="start" font-weight="400">1497</text>
+<polyline points="140.26,834.9 175.86,829.71 211.46,824.46 231.04,821.54 247.06,819.14 282.66,813.75 318.26,808.29 353.86,807.74 389.46,813.21 425.06,818.6 460.66,823.93 485.58,827.62 496.26,829.19 531.86,834.38 567.46,839.51 603.06,844.57 638.66,849.56 674.26,854.5 709.86,859.37 745.46,864.19 781.06,868.94 816.66,873.64 852.26,878.28 887.86,882.87 923.46,887.4 959.06,891.88 994.66,896.3 1030.26,900.68 1065.86,905.0 1101.46,909.27" stroke="#102d32" fill="none" stroke-width="2.8" stroke-dasharray="6 4"/>
+<circle cx="485.58" cy="827.62" r="4" fill="#102d32"/>
+<circle cx="745.46" cy="864.19" r="4" fill="#102d32"/>
+<circle cx="994.66" cy="896.3" r="4" fill="#102d32"/>
+<polyline points="140.26,839.77 175.86,833.58 211.46,826.01 231.04,824.3 247.06,823.68 282.66,821.11 318.26,814.76 353.86,806.82 389.46,804.57 425.06,806.33 460.66,813.79 485.58,822.45 496.26,826.55 531.86,840.21 567.46,852.47 603.06,860.86 638.66,865.94 674.26,867.45 709.86,865.91 745.46,859.18 781.06,855.22 816.66,855.94 852.26,861.94 887.86,873.7 923.46,886.01 959.06,893.2 994.66,897.56 1030.26,902.0 1065.86,907.47 1101.46,908.41" stroke="#087165" fill="none" stroke-width="2.8" />
+<circle cx="485.58" cy="822.45" r="4" fill="#087165"/>
+<circle cx="745.46" cy="859.18" r="4" fill="#087165"/>
+<circle cx="994.66" cy="897.56" r="4" fill="#087165"/>
+<polyline points="140.26,836.19 175.86,830.23 211.46,827.12 231.04,825.0 247.06,823.6 282.66,819.7 318.26,812.33 353.86,803.14 389.46,791.9 425.06,784.24 460.66,782.32 485.58,782.81 496.26,782.89 531.86,780.9 567.46,776.05 603.06,771.11 638.66,766.51 674.26,764.95 709.86,766.48 745.46,773.66 781.06,786.24 816.66,799.9 852.26,813.57 887.86,827.23 923.46,840.89 959.06,854.56 994.66,868.22 1030.26,881.89 1065.86,895.33 1101.46,904.9" stroke="#a34422" fill="none" stroke-width="2.8" />
+<circle cx="485.58" cy="782.81" r="4" fill="#a34422"/>
+<circle cx="745.46" cy="773.66" r="4" fill="#a34422"/>
+<circle cx="994.66" cy="868.22" r="4" fill="#a34422"/>
+<text x="48" y="978" fill="#506669" font-size="15" text-anchor="start" font-weight="400">按采样或曝光时刻连线，竖线标记三次曝光。灰色区域是强制缺测区间。</text>
+<text x="1110" y="978" fill="#506669" font-size="15" text-anchor="end" font-weight="400">时间 / ms</text>
+</g></svg>

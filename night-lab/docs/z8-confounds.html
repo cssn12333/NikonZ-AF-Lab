@@ -1,0 +1,240 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z8 的 FocusResult 能单独说明曝光时清晰吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="z8-confounds.md">Markdown</a></div></nav><article><h1 id="z8-的-focusresult-能单独说明曝光时清晰吗">Z8 的 FocusResult 能单独说明曝光时清晰吗？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#先把几个容易混淆的标志拆开">先把几个容易混淆的标志拆开</a></li>
+<li><a href="#真正换过标志的四趟">真正换过标志的四趟</a></li>
+<li><a href="#389-对是怎样产生的">389 对是怎样产生的？</a></li>
+<li><a href="#标志与镜位码全相同分数还能变吗">标志与镜位码全相同，分数还能变吗？</a></li>
+<li><a href="#分母与复算">分母与复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>这批表无法把末次对焦结果、拍摄先后和镜位变化分开。</strong> 34 趟连拍只有 4 趟同时出现 <code>FocusResult=0</code> 和 <code>1</code>。同一趟里取一张 0、一张 1，要求同框、同曝光、同距离码，分数更高的一张有 <strong>384/389</strong> 次是 1（98.7%）。把分数遮住，直接挑拍得更晚的一张，有 <strong>385/389</strong> 次是 1。再要求镜位码也完全相同，<strong>没有一对</strong>。</p>
+<p>在这批记录中，单靠帧序就能得到近似的对应比例。不能把上面的 98.7% 当成机身判焦准确率。原表没有独立的清晰度盲评，也没有与每次曝光配对的取景器颜色记录。</p>
+<p><img alt="四次同框变化附近的分数、末次结果、保持位及镜位码" src="../examples/z8-confounds/changes.svg" /></p>
+<h2 id="先把几个容易混淆的标志拆开">先把几个容易混淆的标志拆开</h2>
+<p>本次只读 Tony-Liu217 公开的 Z8 实验观测版本 04.24 的<a href="https://raw.githubusercontent.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv">逐帧表</a>、<a href="https://raw.githubusercontent.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/bursts_cleaned.csv">逐趟表</a>和<a href="https://raw.githubusercontent.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/cleaning_manifest.json">清洗清单</a>。固定提交为 <code>3e77842768520eded453d0a0907fa7e2c874fd68</code>。以下都是查看已有资料后的探索性复算。</p>
+<ul>
+<li><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/af_telemetry_decode.py#L471-L486">上游读取的 focus_result</a>来自 AFInfo2 的 0x4A 字节。<a href="https://github.com/exiftool/exiftool/blob/a0eb57a5eb9f043bd67530fec6efece88931bb64/lib/Image/ExifTool/Nikon.pm#L4990-L4996">ExifTool 的说明</a>将 AF-S 和 AF-C 下的这个值解释为末次 AF 操作的结果。表中共有 1,611 个 1 和 40 个 0。本文用数值称呼它，不对原片作清晰或失焦判定。</li>
+<li><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/af_telemetry_decode.py#L573-L590">实验遥测的译码</a>另有 <code>af_focus_status</code> 及 <code>lock_hold_bit</code>。前者取一个状态字节的低四位，后者取同一字节的第 4 位，最低位从 0 算起。这个版本的 <a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/af_telemetry_decode.py#L620-L631">lock_flag</a> 由 <code>af_focus_status==2</code> 直接算出，把两列都当成支持证据会重复计数。</li>
+<li><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/af_telemetry_decode.py#L242-L285">框内分数 box_tenengrad</a>取自图像梯度，NEF 使用内嵌 JPEG。测量区域由机身框决定。纹理、抖动、降噪和锐化都可能改变分数。镜位码是实验遥测的 <code>hw_lens_enc_clean</code>，与原厂镜头位置字段或曝光时真实焦平面的对应未经标定。</li>
+</ul>
+<p><a href="../examples/z8-confounds/flags.csv">标志交叉表</a>揭示了另一层混杂。在 1,645 帧有实验状态的记录中，<strong>AF-S 的 172 帧全部标为 1（DRIVING），AF-C 的 1,473 帧全部标为 2（IN_FOCUS_LOCKED）</strong>。所有 40 个 FocusResult 为 0 的记录也标为 IN_FOCUS_LOCKED。每趟内部该状态都不变，无法估计它在同一种模式里与清晰度的关系。英文名称是上游译码标签，这种一一对应仅限本样本。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>有实验状态的 AF-C 记录</th>
+<th style="text-align: right;">保持位为 0</th>
+<th style="text-align: right;">保持位为 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FocusResult 为 0</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>FocusResult 为 1</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,429</td>
+</tr>
+</tbody>
+</table></div>
+<p>左下角 4 帧全是各趟留下的最后一帧，分属 B04、B18、B28、B34。只有 B04 与前一张同框，分数比为 0.977，镜位码未动。另三趟最后一张都换框，且没有下一帧可核对。不能由此推断保持位下降必然表示失焦或松开快门。</p>
+<h2 id="真正换过标志的四趟">真正换过标志的四趟</h2>
+<p>先取原编号相邻的照片，逐趟检查所有跳变。表中 t 为 FocusResult 取新值时的趟内帧号，从 0 开始。前后比用后一张分数除以前一张，码差也按后减前。四行在 t−2 至 t+1 均同框、同曝光、同距离码。上图将各趟 t 的分数定为 100%，不能用图中高度比较不同靶标的绝对清晰度。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>趟与原记录</th>
+<th>结果变化</th>
+<th style="text-align: right;">t</th>
+<th style="text-align: right;">t−2 → t−1 分数比</th>
+<th style="text-align: right;">t−1 → t 分数比</th>
+<th style="text-align: right;">这两步的镜位码差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L66-L69">B03</a>，固定靶</td>
+<td>0 → 1</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">3.390</td>
+<td style="text-align: right;">1.119</td>
+<td style="text-align: right;">−87、−13</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L103-L106">B04</a>，固定靶</td>
+<td>0 → 1</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1.431</td>
+<td style="text-align: right;">1.013</td>
+<td style="text-align: right;">−21、−6</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L134-L137">B05</a>，固定靶</td>
+<td>0 → 1</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">4.101</td>
+<td style="text-align: right;">0.979</td>
+<td style="text-align: right;">−158、−3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L539-L544">B14</a>，带前景鸟靶</td>
+<td>1 → 0</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">1.319</td>
+<td style="text-align: right;">1.373</td>
+<td style="text-align: right;">+101、−10</td>
+</tr>
+</tbody>
+</table></div>
+<p>前三趟的保持位都在 t−1 从 0 变 1。分数较大幅度的上升也在前一步，B05 到 t 还略降。但三次都来自固定靶开始追焦，且前一步镜位码变化更大。时间顺序、镜位和保持位一起变化，无法断言标志有固定的一帧延迟。</p>
+<p>B14 提供了相反方向的例子。第 31 到 32 帧，结果从 1 变 0，分数反而提高了约 37%。第 32–34 帧结果连续为 0，保持位始终为 1。第 35 帧恢复为 1 时框已经变化。全部 5 次结果跳变和 7 次保持位跳变均保留在<a href="../examples/z8-confounds/changes.csv">变化表</a>，其中 raw_line 按原 CSV 表头为第 1 行计数。</p>
+<h2 id="389-对是怎样产生的">389 对是怎样产生的？</h2>
+<p>在同一趟内把两种结果的可用照片两两组合。曝光要求 ISO、快门和光圈相同。框要求参考画幅宽高、中心和框宽高六个数都相同。距离码取非空且一致的 <code>lens_dist_code</code>。它和实验镜位码是两个变量。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>趟</th>
+<th style="text-align: right;">参与的 0 / 1 照片数</th>
+<th style="text-align: right;">配对数</th>
+<th style="text-align: right;">分数较高的是 1</th>
+<th style="text-align: right;">拍得较晚的是 1</th>
+<th style="text-align: right;">最小镜位码绝对差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B03</td>
+<td style="text-align: right;">4 / 28</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td>B04</td>
+<td style="text-align: right;">9 / 14</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">126</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>B05</td>
+<td style="text-align: right;">7 / 21</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">146</td>
+<td style="text-align: right;">147</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>B14</td>
+<td style="text-align: right;">2 / 2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>389 对只来自 87 张照片。</strong> 固定靶三趟的 0 全在开头，贡献 385 对。B14 恰好相反，符合限制的两张 1 都在两张 0 前面，分数也都较低。把每趟的比例等权平均，分数排序为 74.83%，记录顺序为 75%。时间对照完全不用图像或镜位。这只是给定一对不同标志后的事后比较，无法事先预测哪张可用。</p>
+<p><a href="../examples/z8-confounds/pairs.csv">逐趟配对表</a>还列出四个收紧或放宽的对照。下列各行沿用同曝光、同距离码，每种条件单独比较。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th style="text-align: right;">剩余配对</th>
+<th style="text-align: right;">分数较高的是 1</th>
+<th style="text-align: right;">拍得较晚的是 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同框，限原编号相邻</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>同框，镜位码差至多 9</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">34</td>
+<td style="text-align: right;">35</td>
+</tr>
+<tr>
+<td>同框，镜位码相同</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">无可比数据</td>
+<td style="text-align: right;">无可比数据</td>
+</tr>
+<tr>
+<td>允许换框，镜位码相同</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>至多 9 码沿用<a href="z8-direction.html">相邻帧研究</a>的小步边界。36 对只用了 3 张结果为 0 的照片，仍有大量重复。放宽框限制后仅有的两对均在 B14，分别为<a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L539-L544">第 32、33 帧</a>与<a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L571-L572">第 63、62 帧</a>。这两对都换了评分框，拍摄间隔也分别拉长到 31 和 29 个帧号。</p>
+<h2 id="标志与镜位码全相同分数还能变吗">标志与镜位码全相同，分数还能变吗？</h2>
+<p>再看 500 PF、AF-C、鸟类识别的 25 趟。只取结果、保持位、锁定标志都为 1 的可用记录，按趟、曝光、框、距离码和镜位码全部相同分组。允许不相邻，按时间取每个重复组最先出现的两张，每张照片最多用一次。</p>
+<ul>
+<li>1,286 张符合条件。其中 506 张构成 181 个重复组，剩下 780 张没有组内对照。最先两张的高低分数比中位数为 1.049，2/181 组至少相差两倍，分别是 <a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L721-L722">B17 第 26、27 帧</a>和 <a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L1299-L1304">B28 第 41、45 帧</a>。</li>
+<li>若每组改取最高与最低分，4/181 组达到两倍，涉及 3 趟。最大为 <a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/data/4.24_official/frames_cleaned.csv#L1323-L1352">B28 同一镜位码出现 8 次的组</a>，高低比 2.491。组越大越有机会取到极值，这个数不能当作一对随机照片的期望差异。</li>
+</ul>
+<p>见<a href="../examples/z8-confounds/repeat.csv">重复组表</a>。这些反例只说明此处记录的字段不能唯一决定框内梯度。相同坐标不保证纹理相同，相同镜位码也不保证曝光时镜片位置相同。没有据此判废任何照片。</p>
+<h2 id="分母与复算">分母与复算</h2>
+<p><a href="../examples/z8-confounds/support.csv">逐趟核对</a>覆盖 34 趟、1,651 帧。各趟内部的 ISO、快门和光圈都不变，无法单独评估它们在趟内的效果。各趟编号和快门序号连续。B18 开头 6 帧无实验状态、有效框和分数，虽都记录结果 1，仍排除在分数比较之外。另排除<a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/clean_official_dataset.py#L129-L173">上游标记回退</a>的 28 帧，其中 24 帧曾补入替代码，4 帧镜位留空。余 1,617 帧满足框有效、正分数、曝光齐全且有未回退镜位的条件。另有 199 帧距离码空白，均在 B31–B34，未将空白配成同码。</p>
+<p><a href="https://github.com/Tony-Liu217/Nikon-Z8-Expeed7-AF-Research-and-Optimization/blob/3e77842768520eded453d0a0907fa7e2c874fd68/firmware_telemetry/clean_official_dataset.py#L129-L173">清洗过程</a>本身就用到 FocusResult 来标记开头追焦。因此没有先按稳态筛选，更没有拿清洗标签当作独立真值。若先限稳态，会丢掉 40 张结果为 0 中的 37 张。相邻比较不跨缺值。上述四趟由观察结果后选择，无独立留出，不做总体概率推断。</p>
+<p><a href="../afnight/z8_confounds.py">复算程序</a>只用 Python 标准库，从固定版本的三份本地数据核验完整 SHA-256。把上面三个来源链接的原始文件按原名放在同一目录，在 night-lab 运行。第一条核对附表与图，加 <code>--out ../private/night/z8-confounds/replay</code> 可另存到新目录。<a href="../tests/test_z8_confounds.py">测试</a>还用内存 SQL 独立连接逐帧表核对分母。若没有本地原表，跳过两项依赖它的测试。</p>
+<pre><code class="language-powershell">python -B -m afnight.z8_confounds --data ../private/data/z8
+python -B -m unittest discover -s tests -p test_z8_confounds.py -v
+</code></pre></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>慢一倍的限速，靠预测能追回来吗？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="transfer.md">Markdown</a></div></nav><article><h1 id="慢一倍的限速靠预测能追回来吗">慢一倍的限速，靠预测能追回来吗？</h1><details><summary>本页目录 · 5 节</summary><div class="toc">
+<ul>
+<li><a href="#先把四个组合放在一起">先把四个组合放在一起</a></li>
+<li><a href="#第一次曝光可能改变拍摄者的选择">第一次曝光可能改变拍摄者的选择</a></li>
+<li><a href="#保持单次误差大小只改变相邻读数的关系">保持单次误差大小，只改变相邻读数的关系</a></li>
+<li><a href="#为什么只报告-25-场">为什么只报告 25 场</a></li>
+<li><a href="#两种复算深度">两种复算深度</a></li>
+</ul>
+</div>
+</details>
+<p><strong>取决于测距误差怎样随时间变化，也取决于另一侧用什么方法。</strong> 只给慢侧换预测算法，在一组固定条件下，25 场的总命中率都从落后变为领先，合并多中 5.57 个百分点。仅将误差从独立改成前后相关，合并结果变成落后 4.68 个百分点。两侧都换成新算法，原条件下快侧仍然领先。</p>
+<p><a href="../examples/transfer/index.html">交互比较 192 组条件</a>　·　<a href="../examples/transfer/primary.csv">分场主结果</a>　·　<a href="../examples/transfer/sensitivity.csv">敏感性</a>　·　<a href="../examples/transfer/grid.csv">完整汇总</a>　·　<a href="#replay">复算方法</a>　·　<a href="transfer-site.html">换到 BaSiGo 的五场复核</a></p>
+<p>实测部分仅为走廊内的平面行走轨迹。以下所有命中均按假设的光学和控制模型计算。<strong>没有测到 Z5II 的内部读数、误差相关性、马达速度或时间常数。</strong> 这些结果不能估计哪支镜头能提升几成命中率，也不能解释某张照片为什么亮了绿框。</p>
+<h2 id="先把四个组合放在一起">先把四个组合放在一起</h2>
+<p>固定虚拟相机，85 mm、f/1.8，每秒 7 次曝光。按 16 Hz 采样，读数迟 30 ms 到达。命令限速为每秒改变 0.28 或 0.56 m⁻¹ 的倒数物距，简称慢侧和快侧。实际焦位按一阶响应跟随命令，时间常数 31.25 ms。初始读数和初始焦位准确，以后在倒数物距上叠加标准差 0.0015 m⁻¹ 的独立高斯噪声。相同曝光、算法、限速之间共享对应的测量序列。命中标准为曝光时几何弥散圆直径不超过 12 µm。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>限速</th>
+<th>算法</th>
+<th style="text-align: right;">命中次数</th>
+<th style="text-align: right;">命中率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>慢</td>
+<td>两点直奔 <code>secant</code></td>
+<td style="text-align: right;">4,325,970</td>
+<td style="text-align: right;">43.025%</td>
+</tr>
+<tr>
+<td>快</td>
+<td>两点直奔</td>
+<td style="text-align: right;">5,213,092</td>
+<td style="text-align: right;">51.848%</td>
+</tr>
+<tr>
+<td>慢</td>
+<td>四点提前 <code>lead4</code></td>
+<td style="text-align: right;">5,772,872</td>
+<td style="text-align: right;">57.415%</td>
+</tr>
+<tr>
+<td>快</td>
+<td>四点提前</td>
+<td style="text-align: right;">5,957,563</td>
+<td style="text-align: right;">59.252%</td>
+</tr>
+</tbody>
+</table></div>
+<p>每行分母为 <strong>157,103 个模拟曝光时刻 × 64 轮配对噪声 = 10,054,592 次判断</strong>。64 轮用于观察噪声变化，同一场或同一段里相邻的判断相互依赖。不能按一千万张独立实拍给出统计显著性。</p>
+<p>两点直奔取最近两次读数，沿直线外推到下一次读数送达时，按限速直奔目标，到达即停。四点提前取最近至多四次读数做直线最小二乘拟合，固定再向前预测 31.25 ms，以限速内的匀速指令走完一个读数周期。<strong>拟合窗口、提前量、移动方式同时有差别。</strong> 单独改其中一项，可在交互页选择“两点匀速”“四点拟合”“两点提前”核对。<a href="lead.html">控制公式和第一批对照</a>解释了这五种选项。</p>
+<ul>
+<li>同用两点直奔，慢侧落后 8.82 个百分点。只升级慢侧后，增加 1,446,902 次命中，领先快侧旧算法 559,780 次。</li>
+<li>快侧也换四点提前时，慢侧少中 184,691 次，差 <strong>−1.84 个百分点</strong>。这时 25 场都由快侧领先。</li>
+<li>以慢侧新对快侧旧，每段先合计 64 轮，共 4,099 胜、41 平、870 负。各段等权平均为 +4.04 个百分点，各场等权为 +3.59。长段、人数较多的场次在按曝光合并时权重更大。</li>
+<li>只计水平入画的 73,707 个时刻，结果为 3,008,516 对 2,689,657，差 +6.76 个百分点，24 场领先。判定仅看目标点能否投到宽 36 mm 的画幅内。模型在画外仍有读数，忽略了遮挡、身份丢失、垂直构图和重新捕获。</li>
+</ul>
+<h2 id="第一次曝光可能改变拍摄者的选择">第一次曝光可能改变拍摄者的选择</h2>
+<p>主组没有预热，起始后约 142.86 ms 拍第一张。第三次读数要在 155 ms 才送达，所谓的四点方法这时只有两次读数可用。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>计入的曝光</th>
+<th style="text-align: right;">分母</th>
+<th style="text-align: right;">慢侧四点提前</th>
+<th style="text-align: right;">快侧两点直奔</th>
+<th style="text-align: right;">慢减快，百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每段首张</td>
+<td style="text-align: right;">320,640</td>
+<td style="text-align: right;">94,621</td>
+<td style="text-align: right;">172,926</td>
+<td style="text-align: right;">−24.42</td>
+</tr>
+<tr>
+<td>所有后续</td>
+<td style="text-align: right;">9,733,952</td>
+<td style="text-align: right;">5,678,251</td>
+<td style="text-align: right;">5,040,166</td>
+<td style="text-align: right;">+6.56</td>
+</tr>
+<tr>
+<td>全部</td>
+<td style="text-align: right;">10,054,592</td>
+<td style="text-align: right;">5,772,872</td>
+<td style="text-align: right;">5,213,092</td>
+<td style="text-align: right;">+5.57</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要第一张就清晰时，应单独检验首张。事后逐张复查发现，前三张合计只领先 0.36 个百分点，25 场里仅 9 场领先，水平入画的结果甚至少中 80 次。见<a href="transfer-prefix.html">短连拍附录</a>。曝光的相位固定，另有<a href="warmup.html">固定曝光时刻的预热对照</a>和<a href="../examples/warmup/index.html">交互图</a>。其首拍锚点向后移了 500 ms，所以其中的 24.42% 是另一个窗口的命中率，与这里的 −24.42 个百分点含义不同。</p>
+<h2 id="保持单次误差大小只改变相邻读数的关系">保持单次误差大小，只改变相邻读数的关系</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>测距条件</th>
+<th style="text-align: right;">慢侧四点提前</th>
+<th style="text-align: right;">快侧两点直奔</th>
+<th style="text-align: right;">慢减快，百分点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立误差</td>
+<td style="text-align: right;">57.42%</td>
+<td style="text-align: right;">51.85%</td>
+<td style="text-align: right;">+5.57</td>
+</tr>
+<tr>
+<td>相邻相关系数 0.85</td>
+<td style="text-align: right;">57.05%</td>
+<td style="text-align: right;">61.74%</td>
+<td style="text-align: right;">−4.68</td>
+</tr>
+<tr>
+<td>无噪声</td>
+<td style="text-align: right;">67.67%</td>
+<td style="text-align: right;">71.80%</td>
+<td style="text-align: right;">−4.13</td>
+</tr>
+</tbody>
+</table></div>
+<p>两组有噪声的试验共享标准正态随机数。起始误差固定为零，第二次读数叠加相同噪声。之后相关组用 <code>eᵢ = 0.85 eᵢ₋₁ + √(1−0.85²) σ zᵢ</code>。两组各次非初始读数的边际标准差相同，但两相邻读数之差的噪声方差会变。上表中主要变化来自快侧两点直奔命中率上升。预测目标的方差和最终命中率有区别，详见<a href="lead-noise.html">噪声、预测误差与反例</a>。</p>
+<p>扩大到 35 和 85 mm、f/1.8 和 f/4、7 和 8 张/秒、30 和 80 ms 读数延迟、0 至 62.5 ms 的四档响应常数以及上面三种误差，得到 192 种设置。合并计数严格满足“慢侧旧 &lt; 快侧旧 &lt; 慢侧新”的有 <strong>23 组，全在独立误差下</strong>。两侧都用四点提前时，192 组的慢侧总数都落后。各设置复用了轨迹和读数，这个比例不代表实际相机遇到反超的概率。</p>
+<h2 id="为什么只报告-25-场">为什么只报告 25 场</h2>
+<p>使用 Forschungszentrum Jülich 与 Bergische Universität Wuppertal 的 BMBF Hermes 项目 <a href="https://doi.org/10.34735/ped.2009.14">2009 年单向开放走廊数据</a>，另见<a href="https://ped.fz-juelich.de/da/doku.php?id=corridor3">实验说明</a>。先前四批都取自同三场。本次在查看其余场次成绩之前写下<a href="../examples/transfer/plan.json">主比较与判据</a>。已知目录和早期结果，属于同一设施内换场验证。</p>
+<ol>
+<li>元数据列出 32 场，排除之前的 3 场和 1 场先导，计划 28 场。原 ZIP 只有 29 个 TXT，排除已用场后只剩 <strong>25 场</strong>。另 3 场共标称 400 人次，状态均为 data revised。开算前记录了<a href="../examples/transfer/availability.json">缺口与处理约定</a>，<a href="../examples/transfer/manifest.csv">清单</a>保留缺项，未替补。</li>
+<li>另有 <code>uo-080-300-300</code> 标为修订但文件在包里，按计划保留它和另列的 v2。排除前者后，24/24 场仍反超，合并 +5.62 个百分点。不同场之间可能有重复参与者。元数据里 <code>uo-070-180-180</code> 的宽度写为 <code>1.8m</code>，初次解析中止，核对几何边界后仅对该写法做了兼容，随后全部从头重算。</li>
+<li>5,014 条轨迹中 1 条缺入口、3 条时长不合格，剩下 5,010 段。按<a href="reachable-data.html">原门线和连续性规则</a>截取，虚拟相机放在当场走廊横向中心，轴向位置为 −2.5 m。按 16 Hz 原读数分段线性插值获得曝光真值。详情见<a href="../examples/transfer/coverage.csv">逐场保留数</a>。</li>
+<li>已取得的 25 场中，主比较按全段曝光合并均反超。按计划 28 场计算，反超数只能定在 25 至 28 之间，过半条件已满足。其余预定方向条件在可用数据上满足，<strong>28 场的合并命中率仍然未知</strong>。不能给未提供的轨迹指定权重和得分。</li>
+<li>独立实现按同一源档重放 25 场，核对主组 2 档限速 × 5 种方法 × 3 种计数（全部、水平入画、首张），750 项逐一一致。这只检查计算一致性，无法验证模型是否符合相机。</li>
+</ol>
+<p><a id="replay"></a></p>
+<h2 id="两种复算深度">两种复算深度</h2>
+<p>在 <code>night-lab</code> 目录执行，依赖 Python 3.13 和 NumPy 2.5.1。每次给汇总命令一个不存在的输出目录。第一条仅从<a href="../examples/transfer/by_run.csv.gz">48,000 条分场聚合</a>检查分母、可见性、首张、重复和缺失，结合覆盖表生成 3 张 CSV 和 <a href="../examples/transfer/summary.json">summary.json</a>。逐段胜负与段等权统计从覆盖表读取，独立重建它们需运行原档计算。</p>
+<pre><code class="language-powershell">python -B -m afnight.transfer_stats --out ../transfer-tables
+</code></pre>
+<p>从来源取得<a href="https://ped.fz-juelich.de/experiments/2009.05.12_Duesseldorf_Messe_Hermes/data/zip/2009unidirectional_open_metadata.json">元数据 JSON</a>和<a href="https://ped.fz-juelich.de/experiments/2009.05.12_Duesseldorf_Messe_Hermes/data/zip/2009unidirectional_open_trajectories_txt.zip">轨迹 ZIP</a>，保留原文件名放在同一个 <code>../source</code> 文件夹，勿解压。程序核对两文件散列，版本变化会停止，需单独调查。模型代码和计划的换行统一后散列见<a href="../examples/transfer/frozen.json">运行记录</a>。原始行人数据不随本包分发。</p>
+<pre><code class="language-powershell">python -B -m afnight.transfer --source ../source --out ../transfer-run --workers 2
+python -B -m afnight.transfer_stats --run ../transfer-run --out ../transfer-full
+</code></pre>
+<p><strong>下一项值得实测的量</strong>是同一目标同一距离下，焦点读数相邻误差有多相关。首先要确认读数到底反映相机内部估计、实际镜组位置，还是文件写入时量化过的状态。若只能观测到曝光后文件，先做可验证的首张与后续、持续按与松开 AF-ON 的差异。<a href="telemetry.html">相同焦位、不同测量误差的反例</a>说明了为什么不能把 EXIF 距离的自相关直接代入本表。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

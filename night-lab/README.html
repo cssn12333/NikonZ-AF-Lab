@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>绿框亮了，焦点在哪？ · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="index.html">← AF LAB / Z</a><a href="README.html">使用说明</a><a href="README.md">Markdown</a></div></nav><article><h1 id="绿框亮了焦点在哪">绿框亮了，焦点在哪？</h1><details><summary>本页目录 · 3 节</summary><div class="toc">
+<ul>
+<li><a href="#先回答视频里的问题">先回答视频里的问题</a></li>
+<li><a href="#有相机时只做第一对就够试流程">有相机时，只做第一对就够试流程</a></li>
+<li><a href="#交接和复查">交接和复查</a></li>
+</ul>
+</div>
+</details>
+<p>Nikon Z AF Lab v0.2.0 本地研究候选版，2026-12-13。请把 <code>night-lab</code> 和 <code>af-lab</code> 两个目录一起解压并保持同级。<strong>双击 <a href="index.html">index.html</a> 开始</strong>，看报告和交互示例无需安装软件。页面使用本地文件，点击外部来源才会离开本地。</p>
+<h2 id="先回答视频里的问题">先回答视频里的问题</h2>
+<p><a href="https://www.bilibili.com/video/BV1tvC6zXETm/">第三期</a>提出全开光圈下亮绿框、眼部却不清晰的现象。<a href="https://onlinemanual.nikonimglib.com/z5II/zh-cn-prc/csma_focus_point_display_216.html">Z5II 的 a10 说明</a>描述了相机判断合焦时的显示。要判断某一帧发生了什么，还要对上当时的显示、目标部位、实际曝光和成片细节。现有公开样本没有凑齐这些证据。其他机型的追踪日志、检测输入大小、对焦点坐标和照片中的结果码，各自能回答的问题不同。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>想先判断什么</th>
+<th>最有用的观察</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绿框能否预测清晰</td>
+<td>Z8 表中，同框、同曝光、同距离码的 389 对里，按分数选能对应结果码 1 共 384 次，只按拍摄先后也有 385 次。来自 4 趟，不能据此估计准确率。</td>
+<td><a href="docs/z8-confounds.html">逐趟反例</a> · <a href="docs/sync.html">如何同步拍屏</a></td>
+</tr>
+<tr>
+<td>Z5II 有没有直接的文件证据</td>
+<td>7 张无损 NEF 的蓝色位置在同一组行上残差最小。1 张未达预设幅度。这没有确定相位像素位置或实际测距区域。</td>
+<td><a href="examples/rows/explore.html">看 12 行图</a> · <a href="docs/row-ties.html">整数复算修正</a></td>
+</tr>
+<tr>
+<td>预测软件能补偿镜头速度吗</td>
+<td>5,010 段真实行走配合虚拟相机，按全段曝光计分，含水平画外时刻。只给慢侧换算法，独立误差下领先 5.57 个百分点，相关误差下落后 4.68。两侧都换，原条件下慢侧仍落后 1.84。</td>
+<td><a href="examples/transfer/index.html">换条件试算</a> · <a href="docs/transfer.html">分母与假设</a> · <a href="examples/warmup/index.html">预热交互</a></td>
+</tr>
+<tr>
+<td>纸靶能否判断跑焦方向</td>
+<td>同一批几何零位模拟图，只换中央参考就有 404/576 次改判。实拍时要复查参考、光照、抖动和机位。</td>
+<td><a href="examples/tri-bench/explore.html">切换五组试验</a> · <a href="docs/tri-target.html">怎么布置</a></td>
+</tr>
+<tr>
+<td>哪一项能先贡献给开源项目</td>
+<td>ExifTool 13.68 在部分 Nikon 连拍记录上漏报五个字段。已用 5 份完整文件和合成测试复现，另有一行候选补丁。</td>
+<td><a href="docs/burst56.html">复现与对照</a> · <a href="examples/burst56/report.html">英文问题草稿</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../af-lab/docs/landscape.html">查开源项目与六期视频</a>　·　<a href="docs/external-afc.html">公开动态实拍评测</a>　·　<a href="docs/aperture-data.html">同名光圈读数</a>　·　<a href="docs/afcompat.html">AFInfo 0402 的两种点名</a></p>
+<h2 id="有相机时只做第一对就够试流程">有相机时，只做第一对就够试流程</h2>
+<p>暂按 Z5II 与 24–120 mm f/4 S 规划，先用 85 mm、f/4、固定机位和静止纸靶。实装机身、固件和镜头以记录为准。先试<a href="../af-lab/examples/blind.html">合成盲评</a>，再看<a href="../af-lab/docs/field-guide.html">第一对怎么拍</a>。若目标是人眼，静态纸靶只能先排查持续驱动、成像和评分问题。</p>
+<ol>
+<li>打印<a href="../af-lab/examples/target.html">平面靶</a>。选定一个能看出细节差异的区域，固定光线、曝光和其他条件。另存试拍。确认松开 AF-ON 后，快门不会再次启动对焦。</li>
+<li>一个总目录下建 <code>MF</code>、<code>A01</code>、<code>B01</code>。分别放手动对好焦的 3 至 5 张参考、预对焦后持续按 AF-ON 的一趟、预对焦后松开的完整一趟。两趟起始条件保持一致。先用同规格 JPEG 试流程，原片另留。</li>
+<li>依次双击 <a href="preflight.cmd">preflight.cmd</a> 和 <a href="../af-lab/start.cmd">start.cmd</a>，都选总目录。<a href="docs/preflight.html">预检</a>先查错组和缺片。盲评中先判固定纹理，无法判断就记未知，点“完成并揭示分组”，看到结果后再点“保存记录 JSON”。中途存档与最终文件名可能相同，分开放。</li>
+<li>双击 <a href="review.cmd">review.cmd</a>，选择与盲评页同目录的 <code>manifest.json</code> 和已保存的评分 JSON。<a href="docs/bounds.html">查看未知帧能否改变结论</a>。一对只验证流程，正式比较按趟配对，<a href="docs/power.html">预先规划数量</a>。</li>
+</ol>
+<p>两个人独立盲评时，请使用同一份盲评页，各自保存最终 JSON。双击 <a href="raters.cmd">raters.cmd</a> 可<a href="docs/raters.html">核对哪些照片在两人之间产生分歧</a>。</p>
+<p>换到人眼时，请用<a href="docs/eye-field.html">第二阶段人眼实验</a>，先看<a href="docs/live-status.html">联机软件和背屏的区别</a>。同一次试验分开看虹膜和睫毛，目标眼先指定。拍摄实际光圈与仿真条件分别记录。</p>
+<p>纸靶试验想核对颜色再加<a href="docs/sync.html">实体编号板与背屏录像</a>。记录只能说明曝光附近抽到的颜色，<a href="docs/sync-limits.html">录像帧间可能漏掉变色</a>。想核对方向再试<a href="docs/tri-target.html">三卡</a>，另加 NEAR 和 FAR 两组参考。保存盲评后才运行 <a href="tri.cmd">tri.cmd</a>，最后用 <a href="join.cmd">join.cmd</a> <a href="docs/tri-join.html">逐张对齐</a>。不要根据三卡输出倒改盲评。</p>
+<h2 id="交接和复查">交接和复查</h2>
+<ul>
+<li><a href="docs/reproduce.html">复算与输入清单</a>列出 Windows 环境、无需原片的检查、需要另取的数据，以及结果目录。命令行入口按项目分开运行。首次安装及特定取档命令需要网络。</li>
+<li><a href="docs/distribution.html">对外贡献与来源</a>列明 6 个独立复现包及发布前待确认项。尚未选定总许可，未对外发布。示例中的像素为合成练习，数据表里另有公开资料的派生统计。</li>
+<li><a href="../af-lab/index.html">第一版入口</a>保留原版研究、评分器、说明和测试。优先采用增补报告中明确列出的修正。此次没有对用户相机做实测，没有改机、写入固件或取得 NX Studio 的逐帧官方标注。</li>
+</ul></article>
+<footer><a href="#top">回到开头</a><a href="index.html">研究首页</a><a href="docs/reproduce.html">复算方法</a></footer></body></html>

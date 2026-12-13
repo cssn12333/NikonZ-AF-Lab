@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data: file:">
+<title>Z5II 原片中每隔 12 行，蓝位残差都会变小吗 · AF Lab</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6f2;color:#183133;font:16px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+nav{background:#102e32;color:#fff}
+nav div,article{width:min(1060px,92%);margin:auto}
+nav div{padding:16px 0;display:flex;align-items:center;gap:22px;font-size:14px}
+nav a{color:#fff;text-decoration:none}
+nav a:first-child{font:bold 16px Consolas,monospace;letter-spacing:.06em;margin-right:auto}
+article{padding:20px 0 60px;overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;margin:28px 0 22px}
+h2{margin:38px 0 20px;padding-top:24px;border-top:1px solid #c9d8d4;font-size:23px}
+h3{font-size:19px;margin:30px 0 12px}
+a{color:#006b61;text-underline-offset:3px;text-decoration-thickness:1px}
+li{margin:8px 0}
+ul,ol{padding-left:1.6em}
+code,pre{font:14px/1.6 Consolas,monospace}code{background:#e4ece8;padding:.1em .28em;border-radius:3px}
+pre{overflow:auto;color:#f5faf7;background:#163438;border-radius:7px;padding:16px}pre code{background:none;padding:0}
+.table{overflow:auto;margin:14px 0 24px;border:1px solid #d5dfdc;border-radius:6px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.7;min-width:600px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:10px 13px;vertical-align:top;border:1px solid #e1e8e4;border-width:0 1px 1px 0}
+th{background:#dfece6}td:first-child{font-weight:550}td{min-width:70px}
+table.wide td:first-child,table.wide th:first-child{width:20%;min-width:145px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#f3f8f4}
+blockquote{margin:10px 0;padding:5px 16px;border-left:4px solid #447d75}
+@media(max-width:600px){body{font-size:15px}nav div{gap:12px}h1{margin-top:16px}}
+@media print{body{background:white;font-size:10pt}nav{display:none}.table{overflow:visible}table{min-width:0;font-size:8pt}td,th{min-width:0;padding:4px}tr{break-inside:avoid}pre{white-space:pre-wrap;background:white;color:black}}
+
+:root{scroll-padding-top:12px}
+body{letter-spacing:.005em}
+article{max-width:1030px}
+article img{display:block;width:auto;max-width:100%;height:auto;border:1px solid #d9e0dc;border-radius:8px;background:#fff;margin:22px auto}
+details{background:#e9efeb;border:1px solid #d6e2dd;border-radius:8px;padding:10px 18px;margin:14px 0 24px;color:#1f4c4d}
+details li{margin:2px 0}details a{text-decoration:none}details a:hover{text-decoration:underline}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+nav div{flex-wrap:wrap}nav a:first-child{letter-spacing:.025em}
+nav a:hover{text-decoration:underline}footer{width:min(1030px,92%);margin:auto;border-top:1px solid #cedeD6;padding:20px 0 44px}
+footer a{margin-right:20px}
+@media(max-width:600px){td{min-width:85px}article{padding:8px 0 25px}article img{border-radius:2px}pre{font-size:13px}nav div{gap:10px;padding:13px 0}nav a:first-child{font-size:14px}}
+@media print{h2,h3{break-after:avoid}img{max-height:185mm;object-fit:contain}summary,details,footer{display:none}}
+</style></head>
+<body id="top"><nav><div><a href="../index.html">← AF LAB / Z</a><a href="../README.html">使用说明</a><a href="rows.md">Markdown</a></div></nav><article><h1 id="z5ii-原片中每隔-12-行蓝位残差都会变小吗">Z5II 原片中每隔 12 行，蓝位残差都会变小吗</h1><details><summary>本页目录 · 6 节</summary><div class="toc">
+<ul>
+<li><a href="#这能回答视频里的哪一层问题">这能回答视频里的哪一层问题</a></li>
+<li><a href="#先固定一组再看其他文件">先固定一组，再看其他文件</a></li>
+<li><a href="#一格数字如何得到">一格数字如何得到</a></li>
+<li><a href="#换方向换解码器换机型">换方向、换解码器、换机型</a></li>
+<li><a href="#两套解码器为何不是逐点相同">两套解码器为何不是逐点相同</a></li>
+<li><a href="#从本地文件复算">从本地文件复算</a></li>
+</ul>
+</div>
+</details>
+<p><strong>7 份 Z5II 无损 NEF 在同一组蓝色位置出现了最低的水平插值残差。</strong> 行号从未旋转的 RAW 数组顶端 0 开始，除以 12 余 9，即 9、21、33……这一组。3 份 CC0 样本的残差相对其余五组低约 27%。再查 4 份其他来源的样本，降幅从 4.86% 到 35.70%，有一张没达到预设的 10% 门槛。</p>
+<p><a href="../examples/rows/explore.html">交互看 11 份样本与四个色位</a>　·　<a href="spectral.html">独立频谱复核</a>　·　<a href="row-coordinates.html">行坐标与公开源码</a>　·　<a href="row-roi.html">小窗口评分</a>　·　<a href="../examples/rows/upstream.html">给上游的英文问题草稿</a></p>
+<h2 id="这能回答视频里的哪一层问题">这能回答视频里的哪一层问题</h2>
+<p><a href="https://www.bilibili.com/video/BV1tvC6zXETm/?t=19">视频第 3 期 00:19 起</a>引出了测距支撑范围与识别框的差异。前期<a href="../../af-lab/docs/landscape.html">六期对照</a>里，能查到的周期旁证主要来自其他型号。这次在 Z5II 拍摄、保存并解码的原始数组里找到了稳定的数值特征。</p>
+<p><strong>“处理过的某类行有统计差异”是可复算的观察。</strong> 产生差异的物理像素、插值方向、读出通道及机内算法仍有多种可能。文件里没有左右子孔径原始测量，无法仅凭余数 9 推断相位像素掩模、AF 使用的行数、水平或垂直敏感性、AF 更新频率，也无法解释一张特定照片里眼睛为何发虚。物理结构定位需要另有传感器证据。本文不建议据此修改任何相机或 RAW 转换器参数。</p>
+<h2 id="先固定一组再看其他文件">先固定一组，再看其他文件</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>画幅 / ISO</th>
+<th style="text-align: right;">有效图块</th>
+<th style="text-align: right;">最低蓝位余数</th>
+<th style="text-align: right;">残差降幅</th>
+<th style="text-align: right;">同向图块比例</th>
+<th>五项门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7745，选定位置</td>
+<td>FX</td>
+<td style="text-align: right;">2,542</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">27.03%</td>
+<td style="text-align: right;">87.73%</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>7744，复核</td>
+<td>1:1</td>
+<td style="text-align: right;">1,681</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">26.73%</td>
+<td style="text-align: right;">90.30%</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>7746，复核</td>
+<td>DX</td>
+<td style="text-align: right;">1,040</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">27.03%</td>
+<td style="text-align: right;">90.67%</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>DK-04</td>
+<td>FX / 100</td>
+<td style="text-align: right;">2,515</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">14.63%</td>
+<td style="text-align: right;">66.12%</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>DK-06</td>
+<td>FX / 12,800</td>
+<td style="text-align: right;">1,601</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">35.70%</td>
+<td style="text-align: right;">98.50%</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>PB-01</td>
+<td>FX / 100</td>
+<td style="text-align: right;">1,695</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">4.86%</td>
+<td style="text-align: right;">61.71%</td>
+<td>未过降幅</td>
+</tr>
+<tr>
+<td>PB-02</td>
+<td>FX / 360</td>
+<td style="text-align: right;">2,360</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">13.64%</td>
+<td style="text-align: right;">92.42%</td>
+<td>通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>勘误</strong>　表内保留原浮点计算值。<a href="row-ties.html">平手图块的整数复算</a>将 DK-04 的同向比例修正为 66.08%，PB-01 为 61.30%。降幅与通过情况不变。后续引用同向比例请用修正值。</p>
+<p><a href="../examples/rows/primary.csv">主表</a>　·　<a href="../examples/rows/holdout.csv">后四张</a>　·　<a href="../examples/rows/protocol.json">原方案</a>　·　<a href="../examples/rows/replication.json">追加方案</a></p>
+<ol>
+<li><a href="https://raw.pixls.us/">raw.pixls.us 公开档案</a>的 11 份 Z5II 文件逐一对照<a href="../../af-lab/examples/z5/fixtures.json">原片摘要</a>。本机 rawpy 0.28.0、LibRaw 0.22.2 对 8 份 HE / HE★ 给出 <code>LibRawDataError</code>。未把这 8 份当成阴性或坏文件，也未改用预览图。其余三份按上述顺序研究。<a href="../../af-lab/docs/z5-metadata.html">样本名称</a>与 URL 中的位深描述可能误导，按完整散列与 RAW 子目录识别。三个画幅来自同一批归档，不能当三台相机。</li>
+<li>先依据 <a href="https://photonstophotos.net/GeneralTopics/Sensors_%26_Raw/Sensor_Analysis_Primer/Energy_Spectra_and_Filtering.htm">Z6 的水平滤波研究</a>指定蓝位、每 12 行和水平残差。在 FX 的 6 种蓝位中挑残差最小的一种，后两张固定检验同一位置。DX 记录的顶部偏移 684 也是 12 的倍数，无法通过它判别物理传感器原点和文件原点。</li>
+<li>看到第一批结果后，另定四份不同来源的 FX 文件作为外部检查。在<a href="gallery.html">已有清单</a>里选既有完整样片、同一来源最高 ISO、另一来源首张和并列最高 ISO 中编号最小者。<a href="https://www.dkamera.de/testbericht/nikon-z5ii/beispielaufnahmen.html">dkamera</a>与 <a href="https://www.photographyblog.com/reviews/nikon_z5_ii_review">Photography Blog</a>各两份，均核对<a href="../examples/rows/checked.csv">完整 SHA-256</a>与原来的头部。只提供数值。四份均须通过才算完整复现，实际 <strong>3/4，未达到</strong>。场景、亮度和 ISO 同时变化，不能归因为单一设置。</li>
+<li>七张均记录同一镜头型号 NIKKOR Z 24–70mm f/4 S、相同机身固件字段 01.00.d1。缺少用户设备、其他版本、测试靶与独立同场对照。七份文件已包含在<a href="cohort.html">三份清单的并集</a>中，不重复加拍摄次数。</li>
+</ol>
+<h2 id="一格数字如何得到">一格数字如何得到</h2>
+<p>用 <a href="https://letmaik.github.io/rawpy/api/rawpy.RawPy.html">rawpy 的 raw_image</a> 直接取未去马赛克数组。核对 RGGB、色号、边距和位深。相邻同色样本隔 2 个原始像素。用下式评价中心值相对左右邻居的偏离程度，低值表示原始数字沿行方向更接近局部直线。</p>
+<pre><code class="language-text">H(y,x) = |2 × I(y,x) − I(y,x−2) − I(y,x+2)|
+</code></pre>
+<p>把每个色位单独抽出，四边各略去 24 个同色位置，按完整 48 × 48 同色小块分析。每个块按原行号除以 12 的余数分为六组。三点都须高于黑电平加 32、低于白电平的 95%。每组至少保留一半位置，且六个组内中位数的中位数至少为 2。各组中位数加 0.5 取自然对数，与另外五组的平均对数作差。保留图块等权，差值均值为 d，报告 100 × (1 − exp(d))%。<strong>此降幅不是光量损失，也不是相位像素占比。</strong> 同向比例为对数差小于零的图块占比。</p>
+<p>要求至少 100 个有效块、该位置是唯一最低点、降幅至少 10%、同向比例超过 60%、随机轮换尾部比例不高于 0.01。每次把同一 96 原行带内所有横向块一起轮换六组，保留带内横向关联。做 8,192 次，FX 初选时每次重选最低组，其余 Z5II 用指定组。七份文件均无更极端的随机轮换，加一修正为 1/8,193。这个检验依赖行带可轮换的假设，衡量同一画面内位置的一致性，不是跨相机的统计显著性。<a href="../examples/rows/bands.csv">行带汇总</a>与<a href="../afnight/rows.py">源码</a>可复算。</p>
+<h2 id="换方向换解码器换机型">换方向、换解码器、换机型</h2>
+<ul>
+<li>7745 的蓝位左右各隔 4 个原像素时，余 9 的降幅仍有 19.30%。上下各隔 2 个原像素时为 30.41%，竖直比较本身会把特殊行带到相邻组。绿色 G1 的特征集中在余 8、10，G2 在余 9 也有较小变化。<a href="../examples/rows/phases.csv">主表全部色位</a>　·　<a href="../examples/rows/holdout_phases.csv">外部四份全部色位</a></li>
+<li><a href="../examples/rows/refs.csv">四个对照</a>各自选最强位置。Z6、Z6II、Zf 的蓝位最低点均为余 9，降幅分别 21.09%、11.43%、20.29%。D750 为余 5，只有 0.20%，轮换比例 0.701。各机型只有一张，采集条件不同。</li>
+<li><a href="spectral.html">另一种独立方法</a>从行频谱选中 G1，Z6 和 Zf 通过，Z6II 和 D750 未通过。Z6II 蓝位水平插值残差和绿色谱峰的判据不同。此前<a href="https://photonstophotos.net/GeneralTopics/Sensors_%26_Raw/Sensor_Analysis_Primer/Energy_Spectra_and_Repeating_Patterns.htm">频谱手册</a>也展示过 Z6 与 Z6II 谱形的差异。这些结果可以同时成立。</li>
+</ul>
+<h2 id="两套解码器为何不是逐点相同">两套解码器为何不是逐点相同</h2>
+<p>用 <a href="https://github.com/dnglab/dnglab/releases/tag/v0.8.0">dnglab v0.8.0</a> 原始像素输出，与 LibRaw 在完全相同坐标逐点比较。11 份文件共 247,351,424 个样本，其中 64,079,493 个相同，183,271,931 个 dnglab 小 1，没有其他差值。因此原定的逐点一致检查 <strong>0/11 通过</strong>。<a href="../examples/rows/decoders.csv">原始对照</a>保留双方摘要。</p>
+<p><a href="https://github.com/Glatzel/fornax/blob/30d9629226c7030eeb4176515c2a817ed0e9a127/docs/reference/decoders/reference/nikon-nef.md#L192-L203">Fornax 已记录这种差一档的现象</a>。这里增加了位置级验证。根据 <a href="https://github.com/dnglab/dnglab/blob/v0.8.0/rawler/src/decoders/nef.rs#L627-L690">NEF 解码路径</a>及<a href="https://github.com/dnglab/dnglab/blob/v0.8.0/rawler/src/bits.rs#L215-L254">抖动计算</a>，对 14 位、线性表为恒等映射的 <code>0x4630</code> 路径，用数据段前 24 位产生确定序列，预测哪些位置会少 1。<strong>全部样本预测吻合。</strong> 将起始值最低位翻转作为负对照，留下 91,604,727 处不匹配。<a href="../examples/rows/prediction.csv">预测表</a>　·　<a href="../examples/rows/dither.html">独立英文复现说明</a></p>
+<p><a href="../examples/rows/decoder_change.csv">重做蓝位检验</a>，7 张 Z5II 的降幅最大只变动 0.222 个百分点，最低位置和通过状态都没变。因此不能把行周期归咎于这里识别出的解码差异。两套软件共有的处理以及写入文件之前的处理仍未排除。</p>
+<h2 id="从本地文件复算">从本地文件复算</h2>
+<p>在 <code>night-lab</code> 运行。按样本表命名，可将七张 CC0 的 NEF 放在一个文件夹中。这三条命令只读取指定文件，不下载输入。可选的第二、三条需要本机已取得对应版本的 dnglab 可执行文件。要补四张评测图，在 <code>--inputs</code> 后追加本地目录，并给第二、三条加 <code>--include-reviews</code>。</p>
+<pre><code class="language-powershell">python -B -m afnight.rows --inputs ../private/cc0 --out ../private/rows-new
+python -B -m afnight.row_replica --inputs ../private/cc0 --dnglab ../private/tools/dnglab.exe --out ../private/equality-new
+python -B -m afnight.row_sensitivity --inputs ../private/cc0 --dnglab ../private/tools/dnglab.exe --out ../private/compare-new
+</code></pre>
+<p>所有命令核对输入散列。若仅复核一个案例，按<a href="../examples/rows/dither.html">英文小实验</a>把所链接的 Python 文件和本地样本放在同一目录即可。</p></article>
+<footer><a href="#top">回到开头</a><a href="../index.html">研究首页</a><a href="../docs/reproduce.html">复算方法</a></footer></body></html>

@@ -1,0 +1,4 @@
+direction,clock,n,seen,not_seen,first_frame_median_seen,elapsed_median_seen_ms,observed_after,relapses,regained,adjacent_hits,gaps,uncertain,scope,left,right,uninformative,sample_lo_ms,sample_hi_ms,rank95_lo_ms,rank95_hi_ms,fit_lo_ms,fit_hi_ms,fit_ok,gradient_gap,iterations,naive_ms,mid_bracket_ms
+near_far,independent,6,5,1,2,150.0,2,1,1,2,1,1,onset_proxy,1,1,0,55.0,235.0,0.0,inf,105.0,115.0,1,9.30204e-05,37,220.0,145.0
+far_near,independent,2,2,0,3,290.0,0,0,0,0,0,0,assume_single_transition,0,0,0,165.0,345.0,0,inf,255.0,345.0,1,0.0,0,330.0,255.0
+far_near,unknown,1,1,0,2,140.0,1,0,0,1,0,0,unknown_zero,,,,,,,,,,,,,,

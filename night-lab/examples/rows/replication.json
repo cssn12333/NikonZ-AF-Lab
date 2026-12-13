@@ -1,0 +1,13 @@
+{
+  "name": "raw-row-12-replication",
+  "timing": "After discovery and test of two other crops. Filename, header, lens, firmware, ISO and compression known. No pixel statistics for these four files examined before locking conditions.",
+  "codes": [
+    "DK-04",
+    "DK-06",
+    "PB-01",
+    "PB-02"
+  ],
+  "selection": "The existing dkamera full source, highest ISO in that source, first Photography Blog sample and first tied maximum ISO. Same lens model and firmware per headers. Not a randomized sample.",
+  "criteria": "Test fixed blue phase 9 in raw_image coordinates with the same rows.py thresholds and band-rotation test as Z5II crop holdouts. Use random seed 24613+90001 through 24613+90004 in listed order. All available cameras must meet all five thresholds to claim a complete replication. Report inaccessible or incompatible sources as missing. No substitutions.",
+  "decode": "For these and the seven files in rows.py, compare all 16-bit samples from rawpy and dnglab analyze --raw-pixel (PGM header, big endian), before any rescaling. Keep failures without offset searches. Report number of differences, dimensions and digest of the flattened little-endian array. Metadata is not part of this equality test."
+}

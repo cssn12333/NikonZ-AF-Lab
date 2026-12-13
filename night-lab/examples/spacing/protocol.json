@@ -1,0 +1,20 @@
+{
+ "id":"three-plane-spacing-1",
+ "question":"Can the reported near/far direction survive common motion-like convolution, and does spacing the physical cards for 2, 4 or 6 px expected geometric diameter change that answer?",
+ "status":"New paired sensitivity before its runs, after the original protocols, measured kernel orientation audit and first texture tests. Uses the original detector and labels. No inference on camera shake frequency or actual direction error.",
+ "setups":[[35,4.0,1.8],[35,1.8,1.8],[85,4.0,3.0],[85,1.8,3.0]],
+ "gaps_px":[2.0,4.0,6.0],
+ "center_demand_px":[-4,-2,-1,0,1,2,4],
+ "rms_radius_px":[0,1.0,2.5,5.0],
+ "kernel_id":[1,2,3,4,5,6,7,8],
+ "draws_per_path":20,
+ "replicates":2,
+ "rig_seed":37813,
+ "noise_seed":7648291,
+ "reference_jitter_px":0.16,
+ "match":"A block fixes setup, motion-kernel shape and rig replication. Pair 3 spacings on same latent aberrations, physical focus excursions, card placement errors, reference jitter and seed schedule. Render only once per spacing, signed excursion and replicate, reuse query for all 4 convolution levels. Different projected image sizes do not have identical noise fields. Reference images have no added motion.",
+ "units":"Positive center demand is focus toward the camera; its number is a signed change in inverse focal distance expressed in pixels of the geometric circle denominator at center, not measured blur or actual millimeters. The simulated field offsets are rescaled to fixed physical units. Each observed kernel supplied by Levin et al. is reflected for convolution, centered, rotated by a random angle and rescaled to a chosen sampled radial RMS. Apply to approximate linear luminance after decoding the simulated frame, so results describe a digital stress and not sensor data.",
+ "method":"Use public tri_session.display as primary, guarded as secondary. No inferred threshold tuning. Every exposure stays in denominator, including setup failures. Score signed direction hit and opposite for 2 and 4 px, zero false direction and zero unknown. 1 px exploratory. Eligibility checks by gap and stress level pooled over setups: correct at |demand| >= 2 at least 90%, opposite <=1%, false direction on center <=5%, center unknown <=10%. Also report all setup cells. Do not nominate a universal best from these same data.",
+ "contrast":"Within each stress compare 2 minus 4 and 6 minus 4, for direction correct at 2 and 4 px, center false and unknown. Show all eight path means and descriptive uncertainty by resampling full paired rig blocks within each fixed setup and path, 4096 draws. This conditions on the eight measured shapes. Report response granularity, refusal, clipped PSF energy and per-setup limitations.",
+ "boot_seed":9633
+}
